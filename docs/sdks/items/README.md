@@ -298,7 +298,9 @@ if ($response->statusCode === 200) {
 
 ## publicApiV1PriceListsItemsReassignRetired
 
-Create a NEW active price entry from a retired one, pointing it at a live catalog target and confirming its price. This is not a restore: the retired entry keeps its historical price, reason and date and is returned by `?status=retired` exactly as before. The response carries the new entry, with its own `id`. If the live target already has an active price in this list, the request is rejected instead of leaving two active prices for the same target.
+Create a NEW active price entry from a retired one, pointing at a live catalog target with a confirmed price.
+- Not a restore: the retired entry keeps its history; the response carries the new entry with its own `id`.
+- Rejected if the live target already has an active price in this list.
 
 ### Example Usage: missing_api_key
 

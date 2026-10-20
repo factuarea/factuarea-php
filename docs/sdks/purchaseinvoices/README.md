@@ -577,7 +577,9 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesCreate
 
-Record an invoice received from a supplier. Catalog lines accept `product_id`, `variant_id`, `presentation_id`, `supplier_offer_id` and an optional `confirmed_base_quantity`. When `supplier_offer_id` is provided, the supplier cost, purchase unit and base-unit conversion are frozen in the invoice line snapshot; `unit_price` may be omitted. Creating the invoice as `pending` registers the inbound stock once. A `draft` invoice does not affect stock until it is later marked as paid.
+Record an invoice received from a supplier.
+- With `supplier_offer_id`, cost, purchase unit and base conversion are frozen; `unit_price` is optional.
+- `pending` registers inbound stock once; `draft` leaves stock untouched until marked as paid.
 
 ### Example Usage: api_key_revoked
 
@@ -801,7 +803,42 @@ if ($response->object !== null) {
 
 List expenses recorded from suppliers with cursor-based pagination.
 
-### Example Usage
+### Example Usage: by_purchase_order
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.list" method="get" path="/companies/{company}/purchase-invoices" example="by_purchase_order" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesListRequest(
+    company: 'b0de14eb-8171-4073-93ef-448267c4dc7c',
+    sort: Operations\PublicApiV1PurchaseInvoicesListSort::MinusCreated,
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesList(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.list" method="get" path="/companies/{company}/purchase-invoices" example="success" -->
 ```php
@@ -1284,7 +1321,9 @@ if ($response->twoHundredApplicationPdfBytes !== null) {
 
 ## publicApiV1PurchaseInvoicesPaymentReceipt
 
-Streams the PDF receipt of ONE payment of an expense, partial payments included: every active payment has its own receipt, which shows the expense as it stood right after that payment (payments up to it, amount paid and amount pending). Without `payment_id` it returns the receipt of the most recent active payment (by payment date, then by registration). Returns 422 when the expense has no active payments or when the requested payment has been reversed, and 404 when the expense or `payment_id` does not exist.
+Stream the PDF receipt of one payment of an expense, partial payments included.
+- Without `payment_id`, returns the receipt of the most recent active payment.
+- Returns 422 without active payments or if reversed; 404 if the expense or `payment_id` is unknown.
 
 ### Example Usage
 
@@ -1792,7 +1831,9 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesRegisterPayment
 
-Record a partial (or total) payment against an expense and append it to its ledger. Body: `amount`, `paid_on`, `payment_method`, plus the optional `bank_account_id`, `reference` and `notes`. Three invariants are enforced and return `422`: the amount must be greater than zero and no larger than the outstanding balance, `paid_on` cannot be later than today (an earlier date than the supplier document issue date is accepted as an advance payment), and a cancelled expense accepts no payments. Once the accumulated payments cover the total, the expense settles on its own — you do not need to call `mark_paid` as well. Returns `201` with the payment just created and a `Location` header pointing at the ledger.
+Record a partial or total payment against an expense and append it to its ledger; returns `201` with a `Location` header.
+- Returns `422` if amount is zero or above the balance, `paid_on` is future, or the expense is cancelled.
+- When payments cover the total the expense settles on its own; no `mark_paid` call is needed.
 
 ### Example Usage: api_key_revoked
 
@@ -1977,7 +2018,9 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesMarkPaid
 
-Record payment of an expense using the optional `paid_on` date (defaults to today; it cannot be later than today, and an earlier date than the supplier document issue date is accepted as an advance payment). When a draft expense contains stock-managed catalog lines, this transition registers their frozen base quantities as inbound stock exactly once. A pending expense has already registered them, so marking it as paid never duplicates stock.
+Record payment of an expense, using the optional `paid_on` date (defaults to today, never later than today).
+- A draft expense with stock-managed lines registers its inbound stock exactly once on this transition.
+- A pending expense already registered it, so marking it paid never duplicates stock.
 
 ### Example Usage
 

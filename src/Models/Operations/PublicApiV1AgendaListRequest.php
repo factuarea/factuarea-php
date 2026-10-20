@@ -37,7 +37,7 @@ class PublicApiV1AgendaListRequest
     public LocalDate $to;
 
     /**
-     * Comma-separated agenda layers: `tasks`, `invoice_due`, `purchase_invoice_due`, `quote_expiry`, `proforma_expiry`, `recurring_invoice_run`, `fiscal_deadline`, `absence`, `holiday`; default all.
+     * Comma-separated agenda layers, default all: any item `type`, such as `tasks`, `invoice_due`, `fiscal_deadline`, `holiday`, `sales_order_delivery` or `purchase_order_receipt`.
      *
      * @var ?string $sources
      */

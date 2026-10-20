@@ -16,4 +16,6 @@ enum CreateSeriesRequestDocumentType: string
     case DeliveryNote = 'delivery_note';
     case Proforma = 'proforma';
     case TransportDocument = 'transport_document';
+    case SalesOrder = 'sales_order';
+    case PurchaseOrder = 'purchase_order';
 }

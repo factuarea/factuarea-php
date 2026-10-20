@@ -34,7 +34,10 @@
 
 ## publicApiV1ContactsArchive
 
-Archive a contact: a reversible removal that parks it out of the day-to-day operations while keeping it fully readable. Archiving is ALWAYS allowed — invoices, contracts or supplier offers referencing the contact never block it — and it is idempotent: archiving an already archived contact returns 200 and keeps the first `archived_at`. The contact keeps its identity, its roles with their status, the directional profiles, the bank accounts, the legacy aliases and every document, stays retrievable by `id` with `is_archived: true`, and can be brought back with `POST /companies/{company}/contacts/{contact}/restore`. It requires `contacts:delete`, like the other two removals, because it takes the contact out of the operation. To make the contact disappear from the application instead, use `DELETE /companies/{company}/contacts/{contact}`. A UUID owned by another company returns the same 404 `contact_not_found` as an unknown UUID.
+Archive a contact: a reversible removal that keeps it fully readable (`is_archived: true`).
+- Always allowed and idempotent: archiving again returns 200 and keeps the first `archived_at`.
+- Requires `contacts:delete`; undo with `POST /companies/{company}/contacts/{contact}/restore`.
+- The generic buyer contact of a sales channel is never archived: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -95,6 +98,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsAssignContactRole
 
 Assign `customer`, `supplier`, or `lead` to a contact without changing its other roles. Assigning an already-present role is idempotent and returns the canonical contact.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -155,6 +159,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsRemoveContactRole
 
 Remove one role and its directional profile only when it has no historical or active references. A referenced role returns 422 and can be deactivated instead; removing the final role leaves the contact as unassigned while preserving its identity and history.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -214,7 +219,9 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsBulkArchive
 
-Archive up to 500 contacts by `ids` with partial success. Archiving is always allowed and reversible: every contact keeps its identity, history, aliases and documents, stays retrievable with `is_archived: true` and can be brought back one by one with `POST /companies/{company}/contacts/{contact}/restore`. Every UUID is evaluated inside the authenticated tenant; the only per-row failure is a UUID the company does not own (`contact_not_found`), returned with `id`, `error_code` and a Spanish `error_message` without aborting the successful entries. To make the contacts disappear from the application instead, use `POST /companies/{company}/contacts/bulk-delete`.
+Archive up to 500 contacts by `ids` with partial success.
+- Always allowed and reversible, one by one, with `POST /companies/{company}/contacts/{contact}/restore`.
+- Per-row failures: a UUID the company does not own (`contact_not_found`) and the generic buyer contact of a sales channel, never archived (`business_rule_violation`); the rest still succeed.
 
 ### Example Usage: api_key_expired
 
@@ -592,6 +599,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsBulkChangeContactRoleStatus
 
 Set one customer, supplier or fiscal lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
+- The generic buyer contact of a sales channel is never modified: it fails in `failures` with `business_rule_violation` and the rest still succeed.
 
 ### Example Usage: api_key_expired
 
@@ -996,6 +1004,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsBulkCreate
 
 Create or upsert up to 500 canonical contacts. Each row accepts the same identity, cumulative roles and directional profiles as `POST /companies/{company}/contacts`. With `dry_run=true`, validate every row without persisting and return its classification.
+- A row whose `external_id` starts with the reserved prefix `channel-holder:` fails with `validation_failed` on `external_id`; the other rows go on.
 
 ### Example Usage: dry_run
 
@@ -1321,7 +1330,9 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsBulkDelete
 
-Delete up to 500 contacts by `ids` with partial success, applying to each one the same soft delete as `DELETE /companies/{company}/contacts/{contact}`: the contact disappears from every read surface while its identity, roles, aliases and documents are preserved, and its fiscal identity and `external_id` are released so they can be registered again. Every UUID is evaluated inside the authenticated tenant; the only per-row failure is a UUID the company does not own (`contact_not_found`, already deleted contacts included), returned with `id`, `error_code` and a Spanish `error_message` without aborting the successful entries. The deletion is irreversible through the API; for a reversible bulk removal use `POST /companies/{company}/contacts/bulk/archive`.
+Delete up to 500 contacts by `ids` with partial success, applying the same soft delete as the single delete.
+- Irreversible through the API; for a reversible one use `POST /companies/{company}/contacts/bulk/archive`.
+- Per-row failures, with `id`, `error_code` and `error_message`: `contact_not_found`, and `business_rule_violation` for the generic buyer contact of a sales channel, never deleted.
 
 ### Example Usage: api_key_expired
 
@@ -1690,6 +1701,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsChangeContactRoleStatus
 
 Set one commercial role to `active` or `inactive`. The other role and the platform RBAC role of every user remain unchanged.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 
@@ -1719,7 +1731,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -1759,7 +1771,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -1799,7 +1811,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -1839,7 +1851,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -1879,7 +1891,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2039,7 +2051,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2072,7 +2084,10 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsCreate
 
-Create one canonical commercial contact with no assigned relationship or any cumulative combination of `customer`, `supplier` and `lead`. The response uses `id` with the generated UUID v7 and includes the common identity plus the directional profiles when applicable. A repeated `Idempotency-Key` replays the original response without duplicating the contact; an existing `external_id` is updated idempotently within the authenticated company.
+Create one canonical contact with no role or any combination of `customer`, `supplier` and `lead`; the response `id` is a UUID v7.
+- A repeated `Idempotency-Key` replays the original response without duplicating the contact.
+- An existing `external_id` is updated idempotently within the company.
+- An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
 
 ### Example Usage: api_key_expired
 
@@ -2615,7 +2630,10 @@ if ($response->businessContactList !== null) {
 
 ## publicApiV1ContactsDelete
 
-Delete a contact. It is a soft delete: the contact disappears from every read surface — list, search, options and selectors, stats, export, activities and its own detail, which answers 404 `contact_not_found` from then on — while nothing is physically removed. Its identity, roles, directional profiles, bank accounts, legacy aliases and every invoice, quote, delivery note or expense that references it are preserved exactly as they were, and those documents keep showing their customer or supplier data. Deleting releases the fiscal identity and the `external_id`, so the same tax ID or external ID can be registered again as a different contact. A deleted contact can no longer be used in new documents, not even through its legacy alias. The operation is irreversible through the API — `POST /companies/{company}/contacts/{contact}/restore` only unarchives — and deleting an unknown, foreign or already deleted UUID returns 404 `contact_not_found`. For a reversible removal that keeps the contact readable, use `POST /companies/{company}/contacts/{contact}/archive` instead. It emits the `contact.deleted` webhook event.
+Soft delete a contact: it disappears from every read surface and its detail answers 404 `contact_not_found`.
+- Irreversible through the API (`restore` only unarchives); documents that reference it are preserved.
+- Releases the tax ID and `external_id`; emits `contact.deleted`. Use `archive` to keep it readable.
+- The generic buyer contact of a sales channel is never deleted: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -2734,6 +2752,8 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdate
 
 Update only the common identity and contact fields. Roles and directional profiles have explicit endpoints so changing customer data can never overwrite supplier defaults. A duplicate fiscal identity or external ID returns 409.
+- An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 
@@ -3934,7 +3954,9 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1ContactsOptions
 
-Retrieve selectable values for contact forms and filters. Required `field` accepts `country` (the ISO country catalogue), `country_code` (countries present in the authenticated company), `province`, `city` or `tag`. For existing contact values, narrow results with `search` (maximum 100 characters), `country_code` and `province`; `limit` defaults to 50 and accepts 1–250. These values are tenant-scoped. The `country` field always returns the complete ISO catalogue, without applying search or limit. Example: `GET /companies/{company}/contacts/options?field=city&country_code=ES&province=Murcia&limit=50`. Requires `contacts:read` and the canonical contacts rollout; this read does not create catalogue values.
+Retrieve selectable values for contact forms and filters; `field` is required (`country`, `country_code`, `province`, `city` or `tag`).
+- Narrow with `search` (max 100 characters), `country_code` and `province`; `limit` defaults to 50 (1-250).
+- `country` always returns the full ISO catalogue; requires `contacts:read`.
 
 ### Example Usage
 
@@ -4048,20 +4070,11 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsImport
 
-Import canonical contacts from CSV with target roles, explicit field mapping, conflict strategy and optional `dry_run`. Returns per-row classifications and a stable import_uuid for synchronous 200 and queued 202 results. Dry-run is always synchronous and does not reserve or consume quota. New admissions share bulk_import_rows_per_month; imports admitted under the previous contact exemption retain it. Applied create/update/add_role rows consume quota; admission rejects with 429 import_row_quota_exceeded before writing or queueing when the allowance is exhausted.
-
-Fill in the downloaded template before applying the import. A file with no data rows returns 422 with code `business_rule_violation`, subcode `empty_import` and param `file`, before creating an import record or queueing work. Preview and `dry_run=true` accept a file containing only column headers and preserve `source_headers` with total 0.
-
-```bash
-curl -X POST https://api.factuarea.com/v1/companies/{company}/contacts/import \
-  -F file=@contacts.csv \
-  -F 'target_roles[]=customer' \
-  -F 'target_roles[]=supplier' \
-  -F conflict_strategy=reject \
-  -F dry_run=true
-```
-
-Limits: the file accepts CSV, TXT, XLSX or XLS up to 10 MB; `target_roles` accepts at most three distinct roles. Use the preview endpoint before importing. A queued import returns `202`.
+Import contacts from CSV with target roles, field mapping, conflict strategy and optional `dry_run`.
+- Returns an `import_uuid` with 200 (sync) or 202 (queued); `dry_run` is synchronous and uses no quota.
+- Exhausted allowance returns 429 `import_row_quota_exceeded`; an empty file 422 subcode `empty_import`.
+- CSV, TXT, XLSX or XLS up to 10 MB.
+- A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
 
 ### Example Usage: api_key_expired
 
@@ -4572,6 +4585,7 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 ## publicApiV1ContactsPreviewImport
 
 Validate a contact import without writing. Each row is classified as create, update, add-role, merge candidate, conflict or invalid; ambiguous identities are never merged automatically. A file containing only column headers returns 200 with total 0, no rows and source_headers preserved in their original order, so clients can inspect template columns before adding data.
+- A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
 
 ### Example Usage: api_key_expired
 
@@ -4993,7 +5007,10 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsRestore
 
-Undo the archival of a contact: it clears the archive mark and touches nothing else. Roles keep the status they had before archiving — a role left `inactive` stays `inactive` — and the directional profiles, the fiscal identity and the bank accounts are left exactly as they were. The operation is idempotent: restoring a contact that is not archived returns 200 without writing anything or emitting `business_contact.restored`. The scope is `contacts:write` and not `contacts:delete` because restoring destroys nothing, it reinstates. A UUID owned by another company returns the same 404 `contact_not_found` as an unknown UUID.
+Undo the archival of a contact; nothing else changes and roles keep their previous status.
+- Idempotent: restoring a contact that is not archived returns 200 and writes nothing.
+- Needs `contacts:write`, not `contacts:delete`.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -5111,7 +5128,10 @@ if ($response->businessContactList !== null) {
 
 ## publicApiV1ContactsUpdateBankAccounts
 
-Replace the ENTIRE set of bank accounts of the contact. There is no way to add or drop a single account, because the invariants belong to the set — at most one default collection account and one default payment account, no repeated IBAN once normalized, and an account marked as default must accept that use — and checking them one by one would force the contact through invalid intermediate states. That is why `bank_accounts` is required: an empty list deletes every account, and omitting the key is a 422, never a silent "leave them as they are". A set identical to the current one writes nothing and emits no event. Bank accounts can never be edited from the identity update, which rejects the field like roles and directional profiles.
+Replace the ENTIRE set of bank accounts of a contact; single accounts cannot be added or dropped.
+- `bank_accounts` is required: an empty list deletes every account, and omitting it returns 422.
+- Set invariants: one default collection and one default payment account, no repeated IBAN.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 
@@ -5486,6 +5506,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdateCustomerProfile
 
 Update sales, collection, tax and DIR3 defaults for the customer role. Supplier defaults are never changed. The contact must already have the customer role.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -5545,6 +5566,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdateSupplierProfile
 
 Update purchase, payment and tax defaults for the supplier role. Customer defaults are never changed. The contact must already have the supplier role.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 

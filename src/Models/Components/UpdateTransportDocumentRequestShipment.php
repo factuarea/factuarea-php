@@ -13,14 +13,6 @@ class UpdateTransportDocumentRequestShipment
 {
     /**
      *
-     * @var ?string $loadingPlaceId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('loading_place_id')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $loadingPlaceId = null;
-
-    /**
-     *
      * @var ?string $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
@@ -50,6 +42,22 @@ class UpdateTransportDocumentRequestShipment
     #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_note_id')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $deliveryNoteId = null;
+
+    /**
+     *
+     * @var ?string $stockTransferId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock_transfer_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $stockTransferId = null;
+
+    /**
+     *
+     * @var ?string $originWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('origin_warehouse_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $originWarehouseId = null;
 
     /**
      * $goods
@@ -89,24 +97,26 @@ class UpdateTransportDocumentRequestShipment
     public ?UpdateTransportDocumentRequestDestination $destination = null;
 
     /**
-     * @param  ?string  $loadingPlaceId
      * @param  ?string  $id
      * @param  ?LocalDate  $transportDate
      * @param  ?string  $observations
      * @param  ?string  $deliveryNoteId
+     * @param  ?string  $stockTransferId
+     * @param  ?string  $originWarehouseId
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateTransportDocumentRequestGood>  $goods
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateTransportDocumentRequestDeclaredMeasure  $declaredMeasure
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateTransportDocumentRequestOrigin  $origin
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateTransportDocumentRequestDestination  $destination
      * @phpstan-pure
      */
-    public function __construct(?string $loadingPlaceId = null, ?string $id = null, ?LocalDate $transportDate = null, ?string $observations = null, ?string $deliveryNoteId = null, ?array $goods = null, ?UpdateTransportDocumentRequestDeclaredMeasure $declaredMeasure = null, ?UpdateTransportDocumentRequestOrigin $origin = null, ?UpdateTransportDocumentRequestDestination $destination = null)
+    public function __construct(?string $id = null, ?LocalDate $transportDate = null, ?string $observations = null, ?string $deliveryNoteId = null, ?string $stockTransferId = null, ?string $originWarehouseId = null, ?array $goods = null, ?UpdateTransportDocumentRequestDeclaredMeasure $declaredMeasure = null, ?UpdateTransportDocumentRequestOrigin $origin = null, ?UpdateTransportDocumentRequestDestination $destination = null)
     {
-        $this->loadingPlaceId = $loadingPlaceId;
         $this->id = $id;
         $this->transportDate = $transportDate;
         $this->observations = $observations;
         $this->deliveryNoteId = $deliveryNoteId;
+        $this->stockTransferId = $stockTransferId;
+        $this->originWarehouseId = $originWarehouseId;
         $this->goods = $goods;
         $this->declaredMeasure = $declaredMeasure;
         $this->origin = $origin;

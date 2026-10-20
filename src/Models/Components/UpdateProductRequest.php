@@ -132,6 +132,15 @@ class UpdateProductRequest
     public ?float $grossWeightKg = null;
 
     /**
+     * Public ID (UUID v7) of an ACTIVE warehouse of your company to become the product's own default warehouse. Partial update: absent leaves the current one untouched, while `null` or an empty value removes it (the movements then fall back to the default warehouse of your company). A warehouse that is archived or not of your company is rejected with 422 on this field.
+     *
+     * @var ?string $defaultWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $defaultWarehouseId = null;
+
+    /**
      * Product amounts are read-only EUR: only `EUR` (or absence/null) is accepted.
      *
      * @var ?\Factuarea\Sdk\Models\Components\UpdateProductRequestCurrency $currency
@@ -214,6 +223,7 @@ class UpdateProductRequest
      * @param  ?float  $stock
      * @param  ?float  $lowStockThreshold
      * @param  ?float  $grossWeightKg
+     * @param  ?string  $defaultWarehouseId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductRequestCurrency  $currency
      * @param  ?string  $taxRateId
      * @param  ?array<string, string>  $metadata
@@ -223,7 +233,7 @@ class UpdateProductRequest
      * @param  ?string  $impactToken
      * @phpstan-pure
      */
-    public function __construct(?string $name = null, ?string $price = null, ?UpdateProductRequestItemKind $itemKind = null, ?UpdateProductRequestBaseUnit $baseUnit = null, ?bool $manageStock = null, ?bool $isActive = null, ?UpdateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $grossWeightKg = null, ?UpdateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
+    public function __construct(?string $name = null, ?string $price = null, ?UpdateProductRequestItemKind $itemKind = null, ?UpdateProductRequestBaseUnit $baseUnit = null, ?bool $manageStock = null, ?bool $isActive = null, ?UpdateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?UpdateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
     {
         $this->name = $name;
         $this->price = $price;
@@ -239,6 +249,7 @@ class UpdateProductRequest
         $this->stock = $stock;
         $this->lowStockThreshold = $lowStockThreshold;
         $this->grossWeightKg = $grossWeightKg;
+        $this->defaultWarehouseId = $defaultWarehouseId;
         $this->currency = $currency;
         $this->taxRateId = $taxRateId;
         $this->metadata = $metadata;

@@ -1,0 +1,14 @@
+# ErpImportOutcome
+
+
+## Fields
+
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `rowNumber`                                                                   | *int*                                                                         | :heavy_check_mark:                                                            | N/A                                                                           |
+| `result`                                                                      | [Components\ErpImportResult](../../Models/Components/ErpImportResult.md)      | :heavy_check_mark:                                                            | N/A                                                                           |
+| `action`                                                                      | *string*                                                                      | :heavy_check_mark:                                                            | What was done or intended with the row: `create`, `skip` or `fail`.           |
+| `reason`                                                                      | [Components\ErpImportReason](../../Models/Components/ErpImportReason.md)      | :heavy_check_mark:                                                            | N/A                                                                           |
+| `groupKey`                                                                    | *string*                                                                      | :heavy_check_mark:                                                            | N/A                                                                           |
+| `targetUuid`                                                                  | *string*                                                                      | :heavy_check_mark:                                                            | N/A                                                                           |
+| `errors`                                                                      | array<[Components\ErpImportError](../../Models/Components/ErpImportError.md)> | :heavy_check_mark:                                                            | Errors and warnings of the row.                                               |

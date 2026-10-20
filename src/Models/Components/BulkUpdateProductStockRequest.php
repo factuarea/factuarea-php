@@ -13,7 +13,7 @@ namespace Factuarea\Sdk\Models\Components;
 class BulkUpdateProductStockRequest
 {
     /**
-     * Up to 500 entries `{product_id, stock, operation?, variant_id?}`. `variant_id` targets the own balance of a variant of that product; entries whose product or variant is unknown are skipped silently.
+     * Up to 500 entries `{product_id, stock, operation?, variant_id?, warehouse_id?}`. `variant_id` targets the own balance of a variant of that product; entries whose product, variant or warehouse is unknown are skipped silently.
      *
      * @var array<\Factuarea\Sdk\Models\Components\Update> $updates
      */

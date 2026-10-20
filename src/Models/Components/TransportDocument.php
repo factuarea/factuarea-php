@@ -72,6 +72,15 @@ class TransportDocument
     public array $versions;
 
     /**
+     * Non-blocking warnings of a draft built from delivery notes or stock transfers (missing tax ID of a party, origin or destination left empty). Empty when there are none, and always empty once the document is issued.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\TransportDocumentWarning> $warnings
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warnings')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\TransportDocumentWarning>')]
+    public array $warnings;
+
+    /**
      *
      * @var \DateTime $createdAt
      */
@@ -238,6 +247,7 @@ class TransportDocument
      * @param  \Factuarea\Sdk\Models\Components\TransportDocumentVehicle  $vehicle
      * @param  array<\Factuarea\Sdk\Models\Components\TransportDocumentShipment>  $shipments
      * @param  array<\Factuarea\Sdk\Models\Components\TransportDocumentVersion>  $versions
+     * @param  array<\Factuarea\Sdk\Models\Components\TransportDocumentWarning>  $warnings
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
      * @param  ?string  $number
@@ -261,7 +271,7 @@ class TransportDocument
      * @param  ?\DateTime  $filesPurgedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, TransportDocumentObject $object, TransportDocumentStatus $status, TransportDocumentCompanyRole $companyRole, TransportDocumentVehicle $vehicle, array $shipments, array $versions, \DateTime $createdAt, \DateTime $updatedAt, ?string $number = null, ?string $publicUrl = null, ?int $currentVersion = null, ?TransportDocumentParty $shipper = null, ?TransportDocumentParty $carrier = null, ?string $specialAuthorization = null, ?LocalDate $transportDate = null, ?string $observations = null, ?\DateTime $issuedAt = null, ?\DateTime $lastModifiedAt = null, ?\DateTime $closedAt = null, ?CloseMode $closeMode = null, ?\DateTime $reopenDeadline = null, ?\DateTime $cancelledAt = null, ?string $cancelReason = null, ?\DateTime $supersededAt = null, ?string $supersedingReference = null, ?\DateTime $retentionUntil = null, ?\DateTime $filesPurgedAt = null)
+    public function __construct(string $id, TransportDocumentObject $object, TransportDocumentStatus $status, TransportDocumentCompanyRole $companyRole, TransportDocumentVehicle $vehicle, array $shipments, array $versions, array $warnings, \DateTime $createdAt, \DateTime $updatedAt, ?string $number = null, ?string $publicUrl = null, ?int $currentVersion = null, ?TransportDocumentParty $shipper = null, ?TransportDocumentParty $carrier = null, ?string $specialAuthorization = null, ?LocalDate $transportDate = null, ?string $observations = null, ?\DateTime $issuedAt = null, ?\DateTime $lastModifiedAt = null, ?\DateTime $closedAt = null, ?CloseMode $closeMode = null, ?\DateTime $reopenDeadline = null, ?\DateTime $cancelledAt = null, ?string $cancelReason = null, ?\DateTime $supersededAt = null, ?string $supersedingReference = null, ?\DateTime $retentionUntil = null, ?\DateTime $filesPurgedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -270,6 +280,7 @@ class TransportDocument
         $this->vehicle = $vehicle;
         $this->shipments = $shipments;
         $this->versions = $versions;
+        $this->warnings = $warnings;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
         $this->number = $number;

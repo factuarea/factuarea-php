@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 
-/** Type of the Factuarea entity the tasks are linked to: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product` or `employee`. */
+/** Type of the entity the tasks are linked to. The schema lists the accepted values: sales and purchase documents, ERP orders, receipts and transfers, contacts, products and employees. */
 enum EntityType: string
 {
     case Invoice = 'invoice';
@@ -21,4 +21,9 @@ enum EntityType: string
     case Contact = 'contact';
     case Product = 'product';
     case Employee = 'employee';
+    case SalesOrder = 'sales_order';
+    case PurchaseOrder = 'purchase_order';
+    case ReturnOrder = 'return_order';
+    case GoodsReceipt = 'goods_receipt';
+    case StockTransfer = 'stock_transfer';
 }

@@ -1,6 +1,6 @@
 # AgendaItem
 
-An item of the combined agenda: a due task, a document due date or expiry, a recurring run, a tax deadline, an absence or a holiday.
+An item of the combined agenda: a due task, a document due date or expiry, a recurring run, a tax deadline, an absence, a holiday, or the expected delivery of a sales order or receipt of a purchase order.
 
 
 ## Fields

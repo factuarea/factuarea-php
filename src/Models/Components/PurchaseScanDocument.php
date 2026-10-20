@@ -28,4 +28,6 @@ enum PurchaseScanDocument: string
     case RecipientTaxId = 'recipient_tax_id';
     case TotalsConfirmed = 'totals_confirmed';
     case ExtractionConfirmed = 'extraction_confirmed';
+    case OrderReference = 'order_reference';
+    case PurchaseOrderId = 'purchase_order_id';
 }

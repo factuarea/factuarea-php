@@ -50,7 +50,10 @@ class IntegrationsEvents
     /**
      * List integration events
      *
-     * Browse everything the payment gateways have sent to Factuarea. This is the inbox to open when a charge did not generate its invoice: every discarded event carries a typed `discard_reason` and whether it can be reprocessed. Newest first, and scoped to the authenticated company. The raw content of the event is never returned.
+     * Browse everything the payment gateways and the connected stores have sent to Factuarea: the inbox to open when a charge or a store order did not produce its document.
+     * - Every discarded event carries a typed `discard_reason` and whether it can be reprocessed.
+     * - A store event also carries its store, the visible order number and the sales order or invoice it produced; filter by `store_id`.
+     * - Newest first, scoped to the authenticated company; the raw content is never returned.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1IntegrationsEventsListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1IntegrationsEventsListResponse
@@ -169,24 +172,10 @@ class IntegrationsEvents
     /**
      * Replay a parked integration event
      *
-     * Reprocess a gateway event that was parked, once the cause that prevented it from producing its effect is gone.
-     *
-     * **Before you call it**
-     *
-     * - The event must be published with `is_replayable` set to `true` — anything else returns 422.
-     * - Fix the cause first: turn automatic invoicing back on, re-link the connected account, wait for the exchange rate.
-     * - It needs the write scope `integration_events:write`, never the read scope of the inbox.
-     *
-     * **What it can do**
-     *
-     * > **This action can have real fiscal consequences.** If the cause is already resolved, the replay CAN ISSUE A REAL INVOICE, with its series number and its registration in VeriFactu. Confirm with the account owner before calling it.
-     *
-     * **What comes back**
-     *
-     * - `202` means accepted and queued, **not** completed.
-     * - The body returns the event as it stands now, not the outcome of the retry.
-     * - The outcome appears as a NEW event in the inbox — poll `GET /v1/companies/{company}/integrations/events` to see how it ended.
-     * - It never duplicates invoices: the replay goes through the same idempotency check as the original attempt.
+     * Reprocess a parked gateway event once the cause that parked it is fixed.
+     * - Needs `integration_events:write`; the event must have `is_replayable: true`, otherwise 422.
+     * - It can issue a real invoice with VeriFactu registration; confirm with the owner first.
+     * - 202 means queued, not completed; the outcome arrives as a new event, and invoices are never duplicated.
      *
      * @param  string  $company
      * @param  string  $event

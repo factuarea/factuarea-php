@@ -9,7 +9,7 @@
 
 ## publicApiV1AccountPersonalizationTemplates
 
-List the PDF templates available for the account's plan (plan-aware) plus the accepted format for the `accent_color`. Use it to discover which `pdf_template` slugs and colors can be set via `PATCH /v1/companies/{company}/personalization`.
+List the PDF templates available for the account's plan (plan-aware) plus the accepted format for the `accent_color`. Use it to discover which `pdf_template` slugs and colors can be set via `PATCH /v1/companies/{company}/personalization`. Each template lists in `document_types` the document types it can print.
 
 ### Example Usage
 

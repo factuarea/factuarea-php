@@ -225,6 +225,7 @@ class UpdateBusinessContactV1Request
     public ?array $metadata = null;
 
     /**
+     * Third-party integration key from your ERP/CRM, up to 100 characters and unique per company. The prefix `channel-holder:` (in any letter case) is reserved for the generic buyer contacts of the sales channels: a value starting with it is rejected with 422 `validation_failed` (`param` `external_id`).
      *
      * @var ?string $externalId
      */

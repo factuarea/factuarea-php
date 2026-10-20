@@ -323,6 +323,15 @@ class Proforma
     public ?\DateTime $linkExpiresAt;
 
     /**
+     * Sales order this proforma was converted into, as `{id, number}`, or `null` when it was not converted into one. A proforma converted into a sales order is in the `converted` status.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ProformaSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ProformaSalesOrder|null')]
+    public ?ProformaSalesOrder $salesOrder;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ProformaObject  $object
      * @param  string  $number
@@ -362,9 +371,10 @@ class Proforma
      * @param  ?string  $externalId
      * @param  ?array<string, string>  $metadata
      * @param  ?\DateTime  $linkExpiresAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ProformaSalesOrder  $salesOrder
      * @phpstan-pure
      */
-    public function __construct(string $id, ProformaObject $object, string $number, SeriesRef $series, ClientRef $client, string $status, LocalDate $issuedOn, string $operationRegime, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $shippingCost, string $totalWithShipping, string $currency, array $lines, array $tags, array $customFields, bool $linkIsActive, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?int $validityDays = null, ?string $reference = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null)
+    public function __construct(string $id, ProformaObject $object, string $number, SeriesRef $series, ClientRef $client, string $status, LocalDate $issuedOn, string $operationRegime, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $shippingCost, string $totalWithShipping, string $currency, array $lines, array $tags, array $customFields, bool $linkIsActive, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?int $validityDays = null, ?string $reference = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?ProformaSalesOrder $salesOrder = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -405,5 +415,6 @@ class Proforma
         $this->externalId = $externalId;
         $this->metadata = $metadata;
         $this->linkExpiresAt = $linkExpiresAt;
+        $this->salesOrder = $salesOrder;
     }
 }

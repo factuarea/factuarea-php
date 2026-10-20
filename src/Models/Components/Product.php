@@ -232,6 +232,22 @@ class Product
     public ?TaxRateRef $taxRate;
 
     /**
+     * Opaque identifier (UUID v7) of the PREFERRED warehouse of the product, or `null` when it has none. It is the product step of the warehouse resolution chain (document line, then document, then this preference, then the default warehouse of the company), and an archived preference stops counting so the chain goes on with the next step. It can be set, changed or cleared when the product is created or updated; leaving the field out does not touch it.
+     *
+     * @var ?string $defaultWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_id')]
+    public ?string $defaultWarehouseId;
+
+    /**
+     * Name of that warehouse, or `null` when there is none.
+     *
+     * @var ?string $defaultWarehouseName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_name')]
+    public ?string $defaultWarehouseName;
+
+    /**
      * Product attached video, or `null` if there is none.
      *
      * @var ?\Factuarea\Sdk\Models\Components\ProductVideo $video
@@ -372,6 +388,8 @@ class Product
      * @param  array<string, mixed>  $specifications
      * @param  ?string  $sku
      * @param  ?\Factuarea\Sdk\Models\Components\TaxRateRef  $taxRate
+     * @param  ?string  $defaultWarehouseId
+     * @param  ?string  $defaultWarehouseName
      * @param  ?bool  $manageStock
      * @param  ?\Factuarea\Sdk\Models\Components\ProductVideo  $video
      * @param  ?string  $description
@@ -387,7 +405,7 @@ class Product
      * @param  ?\Factuarea\Sdk\Models\Components\ProductReplacementLink  $replacedBy
      * @phpstan-pure
      */
-    public function __construct(string $id, ProductObject $object, string $name, string $price, string $currency, string $stock, ProductItemKind $itemKind, ProductBaseUnit $baseUnit, array $gallery, bool $isActive, array $tags, int $presentationCount, int $variantCount, int $supplierOfferCount, int $optionGroupCount, int $configurationCount, ProductCatalogAvailabilityMode $catalogAvailabilityMode, array $presentations, array $variants, array $supplierOffers, array $optionGroups, array $configurations, bool $isLowStock, bool $isInStock, array $specifications, ?string $sku = null, ?TaxRateRef $taxRate = null, ?ProductVideo $video = null, ?string $description = null, ?string $lowStockThreshold = null, ?string $preferredSupplierOfferId = null, ?array $metadata = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?BaseUnitChange $baseUnitChange = null, ?string $grossWeightKg = null, ?string $externalId = null, ?ProductReplacementLink $replaces = null, ?ProductReplacementLink $replacedBy = null, ?bool $manageStock = false)
+    public function __construct(string $id, ProductObject $object, string $name, string $price, string $currency, string $stock, ProductItemKind $itemKind, ProductBaseUnit $baseUnit, array $gallery, bool $isActive, array $tags, int $presentationCount, int $variantCount, int $supplierOfferCount, int $optionGroupCount, int $configurationCount, ProductCatalogAvailabilityMode $catalogAvailabilityMode, array $presentations, array $variants, array $supplierOffers, array $optionGroups, array $configurations, bool $isLowStock, bool $isInStock, array $specifications, ?string $sku = null, ?TaxRateRef $taxRate = null, ?string $defaultWarehouseId = null, ?string $defaultWarehouseName = null, ?ProductVideo $video = null, ?string $description = null, ?string $lowStockThreshold = null, ?string $preferredSupplierOfferId = null, ?array $metadata = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?BaseUnitChange $baseUnitChange = null, ?string $grossWeightKg = null, ?string $externalId = null, ?ProductReplacementLink $replaces = null, ?ProductReplacementLink $replacedBy = null, ?bool $manageStock = false)
     {
         $this->id = $id;
         $this->object = $object;
@@ -416,6 +434,8 @@ class Product
         $this->specifications = $specifications;
         $this->sku = $sku;
         $this->taxRate = $taxRate;
+        $this->defaultWarehouseId = $defaultWarehouseId;
+        $this->defaultWarehouseName = $defaultWarehouseName;
         $this->video = $video;
         $this->description = $description;
         $this->lowStockThreshold = $lowStockThreshold;

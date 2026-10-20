@@ -361,7 +361,7 @@ $request = new Operations\PublicApiV1PurchaseScansConvertRequest(
     purchaseScan: '<value>',
     idempotencyKey: '<value>',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertPurchaseScanRequest(
+    body: new Components\ConvertPurchaseScanV1Request(
         expectedVersion: 53718,
     ),
 );
@@ -400,7 +400,7 @@ $request = new Operations\PublicApiV1PurchaseScansConvertRequest(
     purchaseScan: '<value>',
     idempotencyKey: '<value>',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertPurchaseScanRequest(
+    body: new Components\ConvertPurchaseScanV1Request(
         expectedVersion: 53718,
     ),
 );
@@ -439,7 +439,7 @@ $request = new Operations\PublicApiV1PurchaseScansConvertRequest(
     purchaseScan: '<value>',
     idempotencyKey: '<value>',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertPurchaseScanRequest(
+    body: new Components\ConvertPurchaseScanV1Request(
         expectedVersion: 53718,
     ),
 );
@@ -478,7 +478,7 @@ $request = new Operations\PublicApiV1PurchaseScansConvertRequest(
     purchaseScan: '<value>',
     idempotencyKey: '<value>',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertPurchaseScanRequest(
+    body: new Components\ConvertPurchaseScanV1Request(
         expectedVersion: 53718,
     ),
 );
@@ -517,7 +517,7 @@ $request = new Operations\PublicApiV1PurchaseScansConvertRequest(
     purchaseScan: '<value>',
     idempotencyKey: '<value>',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertPurchaseScanRequest(
+    body: new Components\ConvertPurchaseScanV1Request(
         expectedVersion: 53718,
     ),
 );
@@ -556,7 +556,7 @@ $request = new Operations\PublicApiV1PurchaseScansConvertRequest(
     purchaseScan: '<value>',
     idempotencyKey: '<value>',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertPurchaseScanRequest(
+    body: new Components\ConvertPurchaseScanV1Request(
         expectedVersion: 53718,
     ),
 );
@@ -1796,7 +1796,9 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseScansCreate
 
-Upload up to 20 PDF, JPEG or PNG files as `multipart/form-data` (`files[]`, 20 MiB each, 100 MiB per request). Each file is scanned for safety and stored encrypted. It is queued for OCR when automatic scanning is enabled; otherwise it remains `received` until explicitly started. Responds `202` with `accepted[]` (index plus the full scan detail) and `rejected[]` (index, filename, error code); `422` when no file was accepted. Send an `Idempotency-Key` header: a replay returns the same result without re-ingesting.
+Upload up to 20 PDF, JPEG or PNG files as `multipart/form-data` (`files[]`) to the purchase scanner.
+- Responds `202` with `accepted[]` and `rejected[]`; `422` when no file was accepted.
+- Send an `Idempotency-Key` header: a replay returns the same result without re-ingesting.
 
 ### Example Usage: api_key_expired
 

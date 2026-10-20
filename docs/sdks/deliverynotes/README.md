@@ -16,17 +16,22 @@
 * [publicApiV1DeliveryNotesShow](#publicapiv1deliverynotesshow) - Retrieve a delivery note
 * [publicApiV1DeliveryNotesUpdate](#publicapiv1deliverynotesupdate) - Update a delivery note
 * [publicApiV1DeliveryNotesPdf](#publicapiv1deliverynotespdf) - Download delivery note PDF
+* [publicApiV1DeliveryNotesPackingList](#publicapiv1deliverynotespackinglist) - Download the packing list PDF
+* [publicApiV1DeliveryNotesShippingLabel](#publicapiv1deliverynotesshippinglabel) - Download the shipping label PDF
 * [publicApiV1DeliveryNotesDuplicate](#publicapiv1deliverynotesduplicate) - Duplicate a delivery note
 * [publicApiV1DeliveryNotesFindByExternalId](#publicapiv1deliverynotesfindbyexternalid) - Find a delivery note by external ID
 * [publicApiV1DeliveryNotesStats](#publicapiv1deliverynotesstats) - Retrieve delivery note stats
 * [publicApiV1DeliveryNotesStatuses](#publicapiv1deliverynotesstatuses) - List delivery note statuses
+* [publicApiV1DeliveryNotesFulfilmentStatuses](#publicapiv1deliverynotesfulfilmentstatuses) - List delivery note fulfilment statuses
 * [publicApiV1DeliveryNotesMarkDelivered](#publicapiv1deliverynotesmarkdelivered) - Mark delivery note as delivered
 * [publicApiV1DeliveryNotesSend](#publicapiv1deliverynotessend) - Send a delivery note
 * [publicApiV1DeliveryNotesSign](#publicapiv1deliverynotessign) - Sign a delivery note
 
 ## publicApiV1DeliveryNotesBulkDelete
 
-Delete several delivery notes in a single request. The body takes an `ids` array of delivery note identifiers (UUID v7). Returns a `BulkPartialSuccessResult` with `total`, `successful`, `failed` counts and a `failures` list (`id` + `error_code` + Spanish `error_message`) for those that could not be deleted (e.g. signed or invoiced). Supports `Idempotency-Key` for safe retries.
+Delete several delivery notes in one request: `ids` array of UUID v7.
+- Returns a `BulkPartialSuccessResult`; `failures` list the notes not deleted (e.g. signed or invoiced).
+- Supports `Idempotency-Key`.
 
 ### Example Usage: api_key_revoked
 
@@ -750,7 +755,9 @@ if ($response->object !== null) {
 
 ## publicApiV1DeliveryNotesConvert
 
-Convert a delivery note into an invoice. The delivery note moves to `invoiced` with `converted_to_id` populated and the new invoice is returned under `data`. Only `target=invoice` is supported.
+Convert a delivery note into an invoice: the note moves to `invoiced` with `converted_to_id` and the invoice is returned under `data`. Only `target=invoice` is supported.
+- A note from a sales order counts the invoice against it and the invoice keeps it as `sales_order`; units already invoiced are 422 `sales_order_line_quantity_exceeded`.
+- A note serving an order of a channel invoiced when it is paid (web shop or connected store) is 422 `delivery_note_order_invoiced_at_payment`.
 
 ### Example Usage: api_key_revoked
 
@@ -1082,6 +1089,7 @@ if ($response->object !== null) {
 ## publicApiV1DeliveryNotesCreate
 
 Create a new delivery note (albarán) in `draft` status. Delivery notes track goods shipped to a customer and can later be converted to invoices.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 
@@ -1496,6 +1504,9 @@ if ($response->object !== null) {
 ## publicApiV1DeliveryNotesUpdate
 
 Update a draft delivery note. Once signed or invoiced, the delivery note becomes immutable.
+- Editing the lines of a draft delivery note born from a sales order resyncs what the order counts as served, in the same operation.
+- Serving more than the order line has pending is 422 `business_rule_violation` with `subcode` `sales_order_line_quantity_exceeded`, and nothing changes.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 
@@ -1741,9 +1752,130 @@ if ($response->bytes !== null) {
 | Errors\Error            | 500                     | application/json        |
 | Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
+## publicApiV1DeliveryNotesPackingList
+
+Download the PDF representation of a packing list. Returns the binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` (file download); otherwise it is served `inline`. It is the document that travels WITH the goods: the shipment identified by the number of the delivery note and its packages reference, the packages ordered by position with their weight and dimensions, the derived total weight, and the contents. It carries no amounts, so it can be handed to the carrier and to the recipient without disclosing what was charged.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.packing_list" method="get" path="/companies/{company}/delivery-notes/{delivery_note}/packing-list" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->deliveryNotes->publicApiV1DeliveryNotesPackingList(
+    company: 'c4471b54-86b1-4f19-a176-2509e074944a',
+    deliveryNote: 'c3559ea4-aa53-4bdb-a865-bff3fac8a17d',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `deliveryNote`                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the delivery note.                                                                                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                              |
+| `download`                                                                                                                                                                                                                                                                                                                                                                   | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Send `1` to get the PDF as an attachment (`Content-Disposition: attachment`) instead of inline.                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1DeliveryNotesPackingListResponse](../../Models/Operations/PublicApiV1DeliveryNotesPackingListResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
+## publicApiV1DeliveryNotesShippingLabel
+
+Download the PDF of a shipping label (`application/pdf`), one label per package; pass `?download=1` for `Content-Disposition: attachment`, otherwise it is served `inline`.
+- The paper is 100 x 150 mm, not A4, and cannot be changed by a parameter.
+- It carries recipient, shipment identifier and, when the note has one, carrier and tracking number; no barcode and no QR.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.shipping_label" method="get" path="/companies/{company}/delivery-notes/{delivery_note}/shipping-label" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->deliveryNotes->publicApiV1DeliveryNotesShippingLabel(
+    company: 'd971fbbb-1cdf-4d18-8d32-fdefde9a5225',
+    deliveryNote: '37f306c5-c6a4-423f-8ee3-73219423ce8b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `deliveryNote`                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the delivery note.                                                                                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                              |
+| `download`                                                                                                                                                                                                                                                                                                                                                                   | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Send `1` to get the PDF as an attachment (`Content-Disposition: attachment`) instead of inline.                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1DeliveryNotesShippingLabelResponse](../../Models/Operations/PublicApiV1DeliveryNotesShippingLabelResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1DeliveryNotesDuplicate
 
 Create a new draft delivery note by copying lines, client, and metadata.
+- A note made out to the generic buyer contact of a sales channel is not duplicated: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -2078,9 +2210,69 @@ if ($response->object !== null) {
 | Errors\Error            | 500                     | application/json        |
 | Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
+## publicApiV1DeliveryNotesFulfilmentStatuses
+
+Return the closed catalog of the PHYSICAL fulfilment axis of a delivery note (seven statuses), with each `value`, localized `label` and UI color.
+- NOT the commercial status: both axes have a `delivered`, the physical one meaning the goods reached the recipient, and they never move each other.
+- It lists statuses, not transition targets: `pending` is included even though no transition leads back to it.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_statuses" method="get" path="/companies/{company}/delivery-notes/fulfilment-statuses" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->deliveryNotes->publicApiV1DeliveryNotesFulfilmentStatuses(
+    company: '87b2f90d-a64f-4e8f-b368-37292d1132fd',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1DeliveryNotesFulfilmentStatusesResponse](../../Models/Operations/PublicApiV1DeliveryNotesFulfilmentStatusesResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1DeliveryNotesMarkDelivered
 
-Transition a delivery note to the `delivered` state (public `sent`). Canonical REST replacement for the deprecated `POST /change_status`. Returns 409 `invalid_status_transition` if the note cannot transition. Supports `Idempotency-Key` for safe retries.
+Transition a delivery note to the `delivered` state (public `sent`); canonical REST replacement for the deprecated `POST /change_status`.
+- This is the COMMERCIAL status (issued to the customer), not the fulfilment `delivered`, which has its own transition and is not changed here.
+- Returns 409 `invalid_status_transition` if the note cannot transition; supports `Idempotency-Key`.
 
 ### Example Usage
 
@@ -2318,7 +2510,9 @@ if ($response->object !== null) {
 
 ## publicApiV1DeliveryNotesSign
 
-Record a handwritten signature on a delivery note, typically captured from the recipient on delivery. The signature must be a base64-encoded PNG (≤2 MB); other formats return 422. Signing sets `signed_at`/`signed_by` but does not change the status. The signature audit log retains hashed recipient PII for 5 years (Spanish LSSI-CE); use the `signature-audits/{auditId}/forget` endpoint to honor a GDPR erasure request.
+Record a handwritten signature on a delivery note: base64 PNG up to 2 MB, other formats return 422.
+- Sets `signed_at`/`signed_by` without changing the status.
+- The audit log keeps hashed PII for 5 years; erase it via `signature-audits/{auditId}/forget`.
 
 ### Example Usage: api_key_revoked
 

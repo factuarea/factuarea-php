@@ -47,15 +47,18 @@ class StockMovements
     }
 
     /**
-     * List stock movements of a product
+     * List the stock movements of the company
      *
-     * Read the append-only stock ledger of a product, from the most recently applied movement to the oldest, so an integration can audit where a balance came from and reconcile inventory against its own system. Each row carries the signed `delta` and the `stock_after` balance in BASE units as decimal strings, the reason, the source document, the acting user and the managing variant. `stock_after` is the balance at the instant the movement was applied and is derived from the COMPLETE ledger, so it does not change when `direction` hides the interleaved rows. Paginated by cursor (`limit` + `starting_after`); optional `direction=in|out` narrows it to stock in or stock out.
+     * Read the append-only stock ledger of the WHOLE company, newest first, to audit inventory without walking the catalog product by product.
+     * - Each row is a product ledger row plus `product_id`, `product_name` and `product_sku`.
+     * - Filters: `product_id` and `warehouse_id` (an id of another company gives an empty page), `reason` and `source_type` (`eq`/`in`), `direction` (`in`/`out`) and `occurred_at[gte|lte]`.
+     * - Cursor-paginated (`limit` + `starting_after`).
      *
-     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsStockMovementsListRequest  $request
-     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsStockMovementsListResponse
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1ProductsStockMovementsList(Operations\PublicApiV1ProductsStockMovementsListRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsStockMovementsListResponse
+    public function publicApiV1StockMovementsList(Operations\PublicApiV1StockMovementsListRequest $request, ?Options $options = null): Operations\PublicApiV1StockMovementsListResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -83,11 +86,11 @@ class StockMovements
             ];
         }
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
-        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/products/{product}/stock-movements', Operations\PublicApiV1ProductsStockMovementsListRequest::class, $request);
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/stock-movements', Operations\PublicApiV1StockMovementsListRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
 
-        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1ProductsStockMovementsListRequest::class, $request, $urlOverride);
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1StockMovementsListRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -95,7 +98,7 @@ class StockMovements
         $httpOptions['headers']['Accept'] = 'application/json';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
-        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.products.stock_movements.list', null, $this->sdkConfiguration->securitySource);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.stock_movements.list', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
         $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
@@ -120,8 +123,8 @@ class StockMovements
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ProductsStockMovementsListPaginatedList', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
-                $response = new Operations\PublicApiV1ProductsStockMovementsListResponse(
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListPaginatedList', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1StockMovementsListResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
                     rawResponse: $httpResponse,

@@ -1,18 +1,21 @@
-# Products.StockMovements
+# StockMovements
 
 ## Overview
 
 ### Available Operations
 
-* [publicApiV1ProductsStockMovementsList](#publicapiv1productsstockmovementslist) - List stock movements of a product
+* [publicApiV1StockMovementsList](#publicapiv1stockmovementslist) - List the stock movements of the company
 
-## publicApiV1ProductsStockMovementsList
+## publicApiV1StockMovementsList
 
-Read the append-only stock ledger of a product, from the most recently applied movement to the oldest, so an integration can audit where a balance came from and reconcile inventory against its own system. Each row carries the signed `delta` and the `stock_after` balance in BASE units as decimal strings, the reason, the source document, the acting user and the managing variant. `stock_after` is the balance at the instant the movement was applied and is derived from the COMPLETE ledger, so it does not change when `direction` hides the interleaved rows. Paginated by cursor (`limit` + `starting_after`); optional `direction=in|out` narrows it to stock in or stock out.
+Read the append-only stock ledger of the WHOLE company, newest first, to audit inventory without walking the catalog product by product.
+- Each row is a product ledger row plus `product_id`, `product_name` and `product_sku`.
+- Filters: `product_id` and `warehouse_id` (an id of another company gives an empty page), `reason` and `source_type` (`eq`/`in`), `direction` (`in`/`out`) and `occurred_at[gte|lte]`.
+- Cursor-paginated (`limit` + `starting_after`).
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.products.stock_movements.list" method="get" path="/companies/{company}/products/{product}/stock-movements" example="success" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_movements.list" method="get" path="/companies/{company}/stock-movements" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -31,13 +34,12 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-$request = new Operations\PublicApiV1ProductsStockMovementsListRequest(
-    company: 'McGlynn, Hegmann and McLaughlin',
-    product: 'Refined Plastic Computer',
+$request = new Operations\PublicApiV1StockMovementsListRequest(
+    company: 'fb3c357f-be02-4b35-a76c-c103af1e4d88',
     factuareaVersion: LocalDate::parse('2026-06-01'),
 );
 
-$response = $sdk->products->stockMovements->publicApiV1ProductsStockMovementsList(
+$response = $sdk->stockMovements->publicApiV1StockMovementsList(
     request: $request
 );
 
@@ -48,13 +50,13 @@ if ($response->paginatedList !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                          | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `$request`                                                                                                                         | [Operations\PublicApiV1ProductsStockMovementsListRequest](../../Models/Operations/PublicApiV1ProductsStockMovementsListRequest.md) | :heavy_check_mark:                                                                                                                 | The request object to use for the request.                                                                                         |
+| Parameter                                                                                                          | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                         | [Operations\PublicApiV1StockMovementsListRequest](../../Models/Operations/PublicApiV1StockMovementsListRequest.md) | :heavy_check_mark:                                                                                                 | The request object to use for the request.                                                                         |
 
 ### Response
 
-**[?Operations\PublicApiV1ProductsStockMovementsListResponse](../../Models/Operations/PublicApiV1ProductsStockMovementsListResponse.md)**
+**[?Operations\PublicApiV1StockMovementsListResponse](../../Models/Operations/PublicApiV1StockMovementsListResponse.md)**
 
 ### Errors
 

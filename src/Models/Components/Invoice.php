@@ -473,6 +473,15 @@ class Invoice
     public ?string $sourceStoreId;
 
     /**
+     * Sales order this invoice comes from, as `{id, number}`, or `null` when it does not come from one. Informational: it is not part of the VERI*FACTU fingerprint nor of the record sent to the tax agency.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceSalesOrder|null')]
+    public ?InvoiceSalesOrder $salesOrder;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\InvoiceObject  $object
      * @param  bool  $isNumberAssigned
@@ -530,9 +539,10 @@ class Invoice
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceScheduledAction  $scheduledAction
      * @param  ?string  $channel
      * @param  ?string  $sourceStoreId
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceSalesOrder  $salesOrder
      * @phpstan-pure
      */
-    public function __construct(string $id, InvoiceObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, InvoicePayments $payments, bool $isCorrective, bool $isSent, InvoiceOrigin $origin, \DateTime $createdAt, \DateTime $updatedAt, ?string $number = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null)
+    public function __construct(string $id, InvoiceObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, InvoicePayments $payments, bool $isCorrective, bool $isSent, InvoiceOrigin $origin, \DateTime $createdAt, \DateTime $updatedAt, ?string $number = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceSalesOrder $salesOrder = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -591,5 +601,6 @@ class Invoice
         $this->scheduledAction = $scheduledAction;
         $this->channel = $channel;
         $this->sourceStoreId = $sourceStoreId;
+        $this->salesOrder = $salesOrder;
     }
 }

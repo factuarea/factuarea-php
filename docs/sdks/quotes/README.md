@@ -10,6 +10,7 @@
 * [publicApiV1QuotesBulkSend](#publicapiv1quotesbulksend) - Bulk send quotes
 * [publicApiV1QuotesBulkStatus](#publicapiv1quotesbulkstatus) - Bulk change quote status
 * [publicApiV1QuotesConvert](#publicapiv1quotesconvert) - Convert quote to invoice
+* [publicApiV1QuotesConvertToSalesOrder](#publicapiv1quotesconverttosalesorder) - Convert quote to sales order
 * [publicApiV1QuotesCreate](#publicapiv1quotescreate) - Create a quote
 * [publicApiV1QuotesList](#publicapiv1quoteslist) - List all quotes
 * [publicApiV1QuotesDelete](#publicapiv1quotesdelete) - Delete a quote
@@ -953,15 +954,81 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
-| Errors\Error                           | 500                                    | application/json                       |
-| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 402, 403, 404, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+
+## publicApiV1QuotesConvertToSalesOrder
+
+Turn an accepted quote into a sales order; the body carries at most the destination series, with no partial line selection, and the response is the created order with its lines.
+- Needs two scopes: `sales_orders:write` (the route) and `quotes:read` over the source quote.
+- Irreversible: the quote moves to `converted` and no operation takes it back.
+- On the entry plan the monthly sales order cap applies: once reached it returns 402 and nothing is created.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert_to_sales_order" method="post" path="/companies/{company}/quotes/{quote}/convert-to-sales-order" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertToSalesOrderRequest(
+    company: '21d83cd5-80e4-447b-b233-be8ff4e81283',
+    quote: '79c40306-b812-4832-813c-fc73ec4d2e1c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteToSalesOrderV1Request(
+        targetSeriesId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8b21',
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                        | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                       | [Operations\PublicApiV1QuotesConvertToSalesOrderRequest](../../Models/Operations/PublicApiV1QuotesConvertToSalesOrderRequest.md) | :heavy_check_mark:                                                                                                               | The request object to use for the request.                                                                                       |
+
+### Response
+
+**[?Operations\PublicApiV1QuotesConvertToSalesOrderResponse](../../Models/Operations/PublicApiV1QuotesConvertToSalesOrderResponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 402, 403, 404, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1QuotesCreate
 
 Create a new sales quote in `draft` status. Quotes can later be converted to invoices via `POST /v1/companies/{company}/quotes/{quote}/convert`.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 
@@ -1396,6 +1463,7 @@ if ($response->object !== null) {
 ## publicApiV1QuotesUpdate
 
 Update a draft quote. Once accepted/rejected/converted, the quote becomes immutable.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 

@@ -53,6 +53,14 @@ class PublicApiV1IntegrationsEventsListRequest
     public ?DiscardReason $discardReason = null;
 
     /**
+     * Only the events of this store (the `id` of one of your stores); events without a store never match. A store of another company returns an empty page; a non-UUID value is 422.
+     *
+     * @var ?string $storeId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=store_id')]
+    public ?string $storeId = null;
+
+    /**
      * Whether the event was parked with its content so it can be replayed.
      *
      * @var ?bool $isParked
@@ -106,6 +114,7 @@ class PublicApiV1IntegrationsEventsListRequest
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1IntegrationsEventsListStatus  $status
      * @param  ?string  $eventType
      * @param  ?\Factuarea\Sdk\Models\Operations\DiscardReason  $discardReason
+     * @param  ?string  $storeId
      * @param  ?bool  $isParked
      * @param  ?\DateTime  $createdAtGte
      * @param  ?\DateTime  $createdAtLte
@@ -114,13 +123,14 @@ class PublicApiV1IntegrationsEventsListRequest
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?Provider $provider = null, ?PublicApiV1IntegrationsEventsListStatus $status = null, ?string $eventType = null, ?DiscardReason $discardReason = null, ?bool $isParked = null, ?\DateTime $createdAtGte = null, ?\DateTime $createdAtLte = null, ?string $startingAfter = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?Provider $provider = null, ?PublicApiV1IntegrationsEventsListStatus $status = null, ?string $eventType = null, ?DiscardReason $discardReason = null, ?string $storeId = null, ?bool $isParked = null, ?\DateTime $createdAtGte = null, ?\DateTime $createdAtLte = null, ?string $startingAfter = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->provider = $provider;
         $this->status = $status;
         $this->eventType = $eventType;
         $this->discardReason = $discardReason;
+        $this->storeId = $storeId;
         $this->isParked = $isParked;
         $this->createdAtGte = $createdAtGte;
         $this->createdAtLte = $createdAtLte;

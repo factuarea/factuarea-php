@@ -55,3 +55,5 @@ Typed reason why the event was discarded, from the closed catalogue.
 | `RefundOfNonInvoicedCharge`                     | refund_of_non_invoiced_charge                   |
 | `StripeInvoiceWithoutAmount`                    | stripe_invoice_without_amount                   |
 | `DeauthorizationNotApplicable`                  | deauthorization_not_applicable                  |
+| `StorefrontOrderPayment`                        | storefront_order_payment                        |
+| `InterposedOrderNotCreatable`                   | interposed_order_not_creatable                  |

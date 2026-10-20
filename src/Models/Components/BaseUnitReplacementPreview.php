@@ -79,6 +79,15 @@ class BaseUnitReplacementPreview
     public array $pendingDocuments;
 
     /**
+     * How the stock of the product is split by warehouse when it moves to the new product: one portion per warehouse (and per old variant), with one stock-out and one stock-in per warehouse. The remainder of the rounding goes to the largest portion so the portions add up exactly to the converted total. Empty when the product holds no stock.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\WarehouseStock> $warehouseStock
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_stock')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\WarehouseStock>')]
+    public array $warehouseStock;
+
+    /**
      * Send it back as `impact_token` to execute THIS plan.
      *
      * @var string $impactToken
@@ -103,11 +112,12 @@ class BaseUnitReplacementPreview
      * @param  bool  $priceConfirmationRequired
      * @param  array<\Factuarea\Sdk\Models\Components\BaseUnitReplacementPreviewItem>  $items
      * @param  array<\Factuarea\Sdk\Models\Components\PendingDocument>  $pendingDocuments
+     * @param  array<\Factuarea\Sdk\Models\Components\WarehouseStock>  $warehouseStock
      * @param  string  $impactToken
      * @param  ?string  $equivalence
      * @phpstan-pure
      */
-    public function __construct(BaseUnitReplacementPreviewObject $object, string $productId, FromBaseUnit $fromBaseUnit, ToBaseUnit $toBaseUnit, bool $equivalenceCalculated, bool $priceConfirmationRequired, array $items, array $pendingDocuments, string $impactToken, ?string $equivalence = null)
+    public function __construct(BaseUnitReplacementPreviewObject $object, string $productId, FromBaseUnit $fromBaseUnit, ToBaseUnit $toBaseUnit, bool $equivalenceCalculated, bool $priceConfirmationRequired, array $items, array $pendingDocuments, array $warehouseStock, string $impactToken, ?string $equivalence = null)
     {
         $this->object = $object;
         $this->productId = $productId;
@@ -117,6 +127,7 @@ class BaseUnitReplacementPreview
         $this->priceConfirmationRequired = $priceConfirmationRequired;
         $this->items = $items;
         $this->pendingDocuments = $pendingDocuments;
+        $this->warehouseStock = $warehouseStock;
         $this->impactToken = $impactToken;
         $this->equivalence = $equivalence;
     }

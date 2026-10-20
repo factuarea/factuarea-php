@@ -10,6 +10,7 @@
 * [publicApiV1ProformasBulkSend](#publicapiv1proformasbulksend) - Bulk send proformas
 * [publicApiV1ProformasBulkStatus](#publicapiv1proformasbulkstatus) - Bulk change proforma status
 * [publicApiV1ProformasConvert](#publicapiv1proformasconvert) - Convert proforma to invoice
+* [publicApiV1ProformasConvertToSalesOrder](#publicapiv1proformasconverttosalesorder) - Convert proforma to sales order
 * [publicApiV1ProformasCreate](#publicapiv1proformascreate) - Create a proforma
 * [publicApiV1ProformasList](#publicapiv1proformaslist) - List all proformas
 * [publicApiV1ProformasDelete](#publicapiv1proformasdelete) - Delete a proforma
@@ -1208,9 +1209,75 @@ if ($response->object !== null) {
 | Errors\Error                           | 500                                    | application/json                       |
 | Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
+## publicApiV1ProformasConvertToSalesOrder
+
+Turn a proforma into a sales order; the body carries at most the destination series, with no partial line selection, and the response is the created order with its lines.
+- Needs two scopes: `sales_orders:write` (the route) and `proformas:read` over the source proforma.
+- Irreversible: the proforma moves to `converted` and no operation takes it back.
+- On the entry plan the monthly sales order cap applies: once reached it returns 402 and nothing is created.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: '74f0c842-f72e-45d9-a63f-a35e82968a15',
+    proforma: 'd724144b-3ae3-4098-a599-be91d1fa1392',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        targetSeriesId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8b21',
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                              | Type                                                                                                                                   | Required                                                                                                                               | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                             | [Operations\PublicApiV1ProformasConvertToSalesOrderRequest](../../Models/Operations/PublicApiV1ProformasConvertToSalesOrderRequest.md) | :heavy_check_mark:                                                                                                                     | The request object to use for the request.                                                                                             |
+
+### Response
+
+**[?Operations\PublicApiV1ProformasConvertToSalesOrderResponse](../../Models/Operations/PublicApiV1ProformasConvertToSalesOrderResponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 402, 403, 404, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+
 ## publicApiV1ProformasCreate
 
 Create a new proforma invoice in `draft` status. Proformas can later be converted to final invoices.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 
@@ -1637,6 +1704,7 @@ if ($response->object !== null) {
 ## publicApiV1ProformasUpdate
 
 Update a draft proforma. Once converted, the proforma becomes immutable.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 

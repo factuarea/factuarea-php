@@ -10,7 +10,8 @@
 
 ## publicApiV1InvoicesQuarterlyAvailable
 
-Returns the quarters that have at least one invoice, with breakdown by invoice type (F1/F2/F3/R5), and the quarters that only have charges left out of invoicing by the company's connected Stripe accounts (or refunds of such charges): those come back with `invoice_count` 0 and an empty breakdown, and their quarterly ZIP contains only the charges CSV. Useful to populate "quarter to export" selectors.
+List the quarters with at least one invoice, broken down by type (F1/F2/F3/R5), plus quarters with only Stripe charges left out of invoicing.
+- Those come back with `invoice_count` 0 and an empty breakdown; their ZIP holds only the charges CSV.
 
 ### Example Usage
 
@@ -66,7 +67,9 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesQuarterlyDownloadZip
 
-Builds a ZIP with all invoice PDFs of the given quarter. When the company has charges left out of invoicing in that quarter (from any of its connected Stripe accounts) and `include_non_invoiced_charges` is not `false` (default `true`), the ZIP also includes the CSV `cobros_sin_factura_Q{quarter}_{year}.csv` with the charges of the quarter and the refunds that happen in the quarter (date, type, description, origin, reason, reference, currency, amount, refunded amount and net amount; a refund of a charge from an earlier quarter is a negative line) and totals per currency; without such charges the file is not added. If the quarter has no invoices but has such charges, the ZIP contains only the CSV. Returns ZIP metadata (path, processed counts, errors).
+Build a ZIP with all invoice PDFs of a quarter and return its metadata (path, counts, errors).
+- Unless `include_non_invoiced_charges` is `false`, it adds a CSV of charges left out of invoicing and their refunds.
+- A quarter with only such charges yields a CSV-only ZIP.
 
 ### Example Usage: api_key_revoked
 
@@ -203,7 +206,9 @@ if ($response->bytes !== null) {
 
 ## publicApiV1InvoicesQuarterlySendEmail
 
-Generates the quarterly ZIP and emails it to the recipient, typically the tax accountant. When the company has charges left out of invoicing in that quarter (from any of its connected Stripe accounts) and `include_non_invoiced_charges` is not `false` (default `true`), the ZIP also includes the CSV `cobros_sin_factura_Q{quarter}_{year}.csv` with the charges of the quarter and the refunds that happen in the quarter (date, type, description, origin, reason, reference, currency, amount, refunded amount and net amount; a refund of a charge from an earlier quarter is a negative line) and totals per currency; without such charges the file is not added. If the quarter has no invoices but has such charges, the ZIP contains only the CSV.
+Generate the quarterly ZIP and email it to a recipient, typically the tax accountant.
+- Unless `include_non_invoiced_charges` is `false`, it adds a CSV of charges left out of invoicing and their refunds.
+- A quarter with only such charges yields a CSV-only ZIP.
 
 ### Example Usage: api_key_revoked
 

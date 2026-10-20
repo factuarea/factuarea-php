@@ -127,7 +127,10 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1EmployeeInvitationsSend
 
-Invite a person to join your company as an employee (Control Horario portal). Only `email` is required — the `employee` role is fixed by the server, never taken from the payload. The invited person receives an email with an acceptance link. Inviting an email that already belongs to a company user, or one that already has a pending invitation, returns 422. Employee invitations do not consume the plan `users` seat limit.
+Invite a person to your company as an employee (Control Horario portal); only `email` is required and the role is fixed to `employee`.
+- The person receives an email with an acceptance link.
+- Returns 422 for an email that already belongs to a company user or has a pending invitation.
+- Does not consume the plan `users` seat limit.
 
 ### Example Usage: api_key_revoked
 

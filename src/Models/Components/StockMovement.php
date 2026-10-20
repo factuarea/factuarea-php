@@ -44,7 +44,7 @@ class StockMovement
     public string $stockAfter;
 
     /**
-     * Why the movement happened. Closed catalog: `invoice_sent`, `invoice_annulled`, `invoice_unsent`, `corrective_created`, `delivery_note_delivered`, `delivery_note_cancelled`, `purchase_invoice_registered`, `purchase_invoice_reverted`, `manual_adjustment`, `initial`, `base_unit_replacement_out`, `base_unit_replacement_in`. The last two are the pair a base unit replacement writes: `_out` empties the old product (in its unit) and `_in` fills the new one (in its unit).
+     * Why the movement happened. Closed catalog of nineteen reasons: `invoice_sent`, `invoice_annulled`, `invoice_unsent`, `corrective_created`, `delivery_note_delivered`, `delivery_note_cancelled`, `purchase_invoice_registered`, `purchase_invoice_reverted`, `manual_adjustment`, `initial`, `base_unit_replacement_out`, `base_unit_replacement_in`, `goods_receipt_posted`, `goods_receipt_reverted`, `stock_transfer_dispatched`, `stock_transfer_received`, `return_received`, `return_reverted` and `stock_transfer_cancelled`. `base_unit_replacement_out`/`_in` are the pair a base unit replacement writes: `_out` empties the old product (in its unit) and `_in` fills the new one (in its unit). A stock transfer writes `stock_transfer_dispatched` at the origin when it is dispatched, `stock_transfer_received` at the destination on every reception (partial ones included), and `stock_transfer_cancelled` at the origin when a dispatched transfer is cancelled: it gives back what was dispatched and never received.
      *
      * @var string $reason
      */
@@ -52,13 +52,13 @@ class StockMovement
     public string $reason;
 
     /**
-     * Kind of document that caused the movement. `manual` for an adjustment with no source document; `base_unit_replacement` for the transfer of a base unit replacement.
+     * Kind of document that caused the movement. `manual` for an adjustment with no source document; `base_unit_replacement` for the transfer of a base unit replacement; `goods_receipt`, `stock_transfer` and `return_order` for the goods receipts, stock transfers and returns of the physical inventory.
      *
-     * @var \Factuarea\Sdk\Models\Components\SourceType $sourceType
+     * @var \Factuarea\Sdk\Models\Components\StockMovementSourceType $sourceType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('source_type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SourceType')]
-    public SourceType $sourceType;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StockMovementSourceType')]
+    public StockMovementSourceType $sourceType;
 
     /**
      *
@@ -139,12 +139,28 @@ class StockMovement
     public ?string $variantName;
 
     /**
+     * Warehouse the movement was booked to, `null` for a movement recorded before the physical axis existed. It is NOT replaced by the company default warehouse: attributing it would invent a fact about the past.
+     *
+     * @var ?string $warehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_id')]
+    public ?string $warehouseId;
+
+    /**
+     * Name of that warehouse as the master has it, `null` in the same case. Travels next to the id so rows served from different warehouses are readable without resolving ids one by one.
+     *
+     * @var ?string $warehouseName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_name')]
+    public ?string $warehouseName;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\StockMovementObject  $object
      * @param  string  $id
      * @param  string  $delta
      * @param  string  $stockAfter
      * @param  string  $reason
-     * @param  \Factuarea\Sdk\Models\Components\SourceType  $sourceType
+     * @param  \Factuarea\Sdk\Models\Components\StockMovementSourceType  $sourceType
      * @param  \DateTime  $occurredAt
      * @param  string  $baseUnitCode
      * @param  ?string  $sourceId
@@ -155,9 +171,11 @@ class StockMovement
      * @param  ?string  $conversionFactor
      * @param  ?string  $variantId
      * @param  ?string  $variantName
+     * @param  ?string  $warehouseId
+     * @param  ?string  $warehouseName
      * @phpstan-pure
      */
-    public function __construct(StockMovementObject $object, string $id, string $delta, string $stockAfter, string $reason, SourceType $sourceType, \DateTime $occurredAt, string $baseUnitCode, ?string $sourceId = null, ?string $sourceLabel = null, ?string $performedBy = null, ?string $commercialQuantity = null, ?string $commercialUnitCode = null, ?string $conversionFactor = null, ?string $variantId = null, ?string $variantName = null)
+    public function __construct(StockMovementObject $object, string $id, string $delta, string $stockAfter, string $reason, StockMovementSourceType $sourceType, \DateTime $occurredAt, string $baseUnitCode, ?string $sourceId = null, ?string $sourceLabel = null, ?string $performedBy = null, ?string $commercialQuantity = null, ?string $commercialUnitCode = null, ?string $conversionFactor = null, ?string $variantId = null, ?string $variantName = null, ?string $warehouseId = null, ?string $warehouseName = null)
     {
         $this->object = $object;
         $this->id = $id;
@@ -175,5 +193,7 @@ class StockMovement
         $this->conversionFactor = $conversionFactor;
         $this->variantId = $variantId;
         $this->variantName = $variantName;
+        $this->warehouseId = $warehouseId;
+        $this->warehouseName = $warehouseName;
     }
 }

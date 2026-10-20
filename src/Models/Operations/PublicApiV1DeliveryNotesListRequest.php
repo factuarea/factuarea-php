@@ -205,6 +205,22 @@ class PublicApiV1DeliveryNotesListRequest
     public ?string $carrierCompanyContains = null;
 
     /**
+     * Reference the system that created the delivery note uses to identify it, unique per company. Exact match on `external_id`.
+     *
+     * @var ?string $externalId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=external_id')]
+    public ?string $externalId = null;
+
+    /**
+     * Reference the system that created the delivery note uses to identify it, unique per company. Comma-separated list. Any of the values matches.
+     *
+     * @var ?string $externalIdIn
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=external_id[in]')]
+    public ?string $externalIdIn = null;
+
+    /**
      * Town or city of the delivery address (not the client address). Exact match on `delivery_city`.
      *
      * @var ?string $deliveryCity
@@ -293,6 +309,38 @@ class PublicApiV1DeliveryNotesListRequest
     public ?string $tagsIn = null;
 
     /**
+     * State of the physical axis: `pending`, `picking`, `prepared`, `handed_over`, `in_transit`, `delivered` or `failed`. Exact match on `fulfilment_status`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1DeliveryNotesListFulfilmentStatus $fulfilmentStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=fulfilment_status')]
+    public ?PublicApiV1DeliveryNotesListFulfilmentStatus $fulfilmentStatus = null;
+
+    /**
+     * State of the physical axis: `pending`, `picking`, `prepared`, `handed_over`, `in_transit`, `delivered` or `failed`. Comma-separated list. Any of the values matches.
+     *
+     * @var ?string $fulfilmentStatusIn
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=fulfilment_status[in]')]
+    public ?string $fulfilmentStatusIn = null;
+
+    /**
+     * Public ID of the carrier the shipment is assigned to. A foreign or unknown carrier yields an empty page; a malformed value is rejected. Exact match on `carrier_id`.
+     *
+     * @var ?string $carrierId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=carrier_id')]
+    public ?string $carrierId = null;
+
+    /**
+     * Public ID of the carrier the shipment is assigned to. A foreign or unknown carrier yields an empty page; a malformed value is rejected. Comma-separated list. Any of the values matches.
+     *
+     * @var ?string $carrierIdIn
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=carrier_id[in]')]
+    public ?string $carrierIdIn = null;
+
+    /**
      * Sort order: `created`, `number`, `delivery_date` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1DeliveryNotesListSort $sort
@@ -358,6 +406,8 @@ class PublicApiV1DeliveryNotesListRequest
      * @param  ?string  $vehiclePlateContains
      * @param  ?string  $carrierCompany
      * @param  ?string  $carrierCompanyContains
+     * @param  ?string  $externalId
+     * @param  ?string  $externalIdIn
      * @param  ?string  $deliveryCity
      * @param  ?string  $deliveryCityIn
      * @param  ?string  $deliveryCityContains
@@ -369,13 +419,17 @@ class PublicApiV1DeliveryNotesListRequest
      * @param  ?string  $deliveryPostalCodeContains
      * @param  ?string  $tags
      * @param  ?string  $tagsIn
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1DeliveryNotesListFulfilmentStatus  $fulfilmentStatus
+     * @param  ?string  $fulfilmentStatusIn
+     * @param  ?string  $carrierId
+     * @param  ?string  $carrierIdIn
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1DeliveryNotesListSort  $sort
      * @param  ?string  $search
      * @param  ?array<string, string>  $metadata
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $clientId = null, ?string $clientIdIn = null, ?string $seriesId = null, ?string $seriesIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $deliveryDateGte = null, ?LocalDate $deliveryDateLte = null, ?LocalDate $deliveryDateGt = null, ?LocalDate $deliveryDateLt = null, ?bool $signed = null, ?string $number = null, ?string $numberContains = null, ?string $vehiclePlate = null, ?string $vehiclePlateContains = null, ?string $carrierCompany = null, ?string $carrierCompanyContains = null, ?string $deliveryCity = null, ?string $deliveryCityIn = null, ?string $deliveryCityContains = null, ?string $deliveryProvince = null, ?string $deliveryProvinceIn = null, ?string $deliveryProvinceContains = null, ?string $deliveryPostalCode = null, ?string $deliveryPostalCodeIn = null, ?string $deliveryPostalCodeContains = null, ?string $tags = null, ?string $tagsIn = null, ?PublicApiV1DeliveryNotesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $clientId = null, ?string $clientIdIn = null, ?string $seriesId = null, ?string $seriesIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $deliveryDateGte = null, ?LocalDate $deliveryDateLte = null, ?LocalDate $deliveryDateGt = null, ?LocalDate $deliveryDateLt = null, ?bool $signed = null, ?string $number = null, ?string $numberContains = null, ?string $vehiclePlate = null, ?string $vehiclePlateContains = null, ?string $carrierCompany = null, ?string $carrierCompanyContains = null, ?string $externalId = null, ?string $externalIdIn = null, ?string $deliveryCity = null, ?string $deliveryCityIn = null, ?string $deliveryCityContains = null, ?string $deliveryProvince = null, ?string $deliveryProvinceIn = null, ?string $deliveryProvinceContains = null, ?string $deliveryPostalCode = null, ?string $deliveryPostalCodeIn = null, ?string $deliveryPostalCodeContains = null, ?string $tags = null, ?string $tagsIn = null, ?PublicApiV1DeliveryNotesListFulfilmentStatus $fulfilmentStatus = null, ?string $fulfilmentStatusIn = null, ?string $carrierId = null, ?string $carrierIdIn = null, ?PublicApiV1DeliveryNotesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -401,6 +455,8 @@ class PublicApiV1DeliveryNotesListRequest
         $this->vehiclePlateContains = $vehiclePlateContains;
         $this->carrierCompany = $carrierCompany;
         $this->carrierCompanyContains = $carrierCompanyContains;
+        $this->externalId = $externalId;
+        $this->externalIdIn = $externalIdIn;
         $this->deliveryCity = $deliveryCity;
         $this->deliveryCityIn = $deliveryCityIn;
         $this->deliveryCityContains = $deliveryCityContains;
@@ -412,6 +468,10 @@ class PublicApiV1DeliveryNotesListRequest
         $this->deliveryPostalCodeContains = $deliveryPostalCodeContains;
         $this->tags = $tags;
         $this->tagsIn = $tagsIn;
+        $this->fulfilmentStatus = $fulfilmentStatus;
+        $this->fulfilmentStatusIn = $fulfilmentStatusIn;
+        $this->carrierId = $carrierId;
+        $this->carrierIdIn = $carrierIdIn;
         $this->sort = $sort;
         $this->search = $search;
         $this->metadata = $metadata;

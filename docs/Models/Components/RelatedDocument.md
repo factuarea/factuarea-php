@@ -1,0 +1,13 @@
+# RelatedDocument
+
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `type`                                                                           | [Components\RelatedDocumentType](../../Models/Components/RelatedDocumentType.md) | :heavy_check_mark:                                                               | Type of the related document.                                                    |
+| `id`                                                                             | *string*                                                                         | :heavy_check_mark:                                                               | Opaque identifier (UUID v7) of the document.                                     |
+| `number`                                                                         | *string*                                                                         | :heavy_check_mark:                                                               | Number of the document, or `null` while it has none (a draft).                   |
+| `status`                                                                         | *string*                                                                         | :heavy_check_mark:                                                               | Status token of the document, in the vocabulary of its own family.               |
+| `statusLabel`                                                                    | *string*                                                                         | :heavy_check_mark:                                                               | Label of that status in Spanish, ready to display.                               |
+| `date`                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                    | :heavy_check_mark:                                                               | Date of the document (`YYYY-MM-DD`), or `null`.                                  |
