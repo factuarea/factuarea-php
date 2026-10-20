@@ -28,10 +28,17 @@ entirely in `src/Custom/` for this reason.
 ## The pinned spec
 
 `spec/openapi.json` is a copy of the Factuarea public OpenAPI document, pinned to
-the axis contract exported from the `feat/epic-nif-axis-api` branch of
-`factuarea-app` at commit `e639f925ff` (OpenAPI 3.1, 664 operations).
-The pinned file SHA-256 is `fcf93063ad922ca774e78e3d22f2e7b45a711a387fe1a5e72add5ff6c9685848`. It is
-committed so the SDK is fully reproducible from this repo alone.
+the contract exported from the `feat/epic-erp-omnichannel` branch of
+`factuarea-app` at commit `02f9cf1388` (OpenAPI 3.1, 851 operations over 687
+paths, 12 of them not generated).
+The pinned file SHA-256 is `413e960779db20c92c5e665b2a10c3069f5f3ec17773158c7116d3dc7b87d1aa`; its canonical
+fingerprint (see [`SPEC_SYNC.md`](SPEC_SYNC.md)) is
+`8b60f85a1ce019af80c1d577cff7cbea37ee09c1c5565f6a383c890631e8fbf1`. It is committed so the SDK is fully
+reproducible from this repo alone.
+
+**Wave note (2026-10-20):** the source of this pin was the frozen contract
+(`backend/api.json` of the main repository), not the document published at
+`https://docs.factuarea.com/api/openapi`, which does not serve this contract yet.
 
 To update the SDK to a newer API version, replace `spec/openapi.json` with the new
 pinned document and regenerate (below). Bump the version in

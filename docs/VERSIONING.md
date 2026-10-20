@@ -25,6 +25,17 @@ The pinned value must be one of the versions the API accepts: an unknown one is
 rejected with 400 `unsupported_api_version`. Releases up to `0.4.1` pinned
 `2026-06-04`, which the API never accepted.
 
+### Request versions newer than the pin
+
+The API accepts `2026-06-01`, `2026-09-01`, `2026-10-01` and `2026-11-01` as
+request versions. The newest one, `2026-11-01`, changes one observable value:
+the `paused` status of an online store. A request sent with an earlier version
+reads a paused store as `active`; a request sent with `2026-11-01` reads it as
+`paused` (`Components\StoreStatus::Paused`). The SDK's default pin
+(`FactuareaVersionHook::DEFAULT_VERSION`, `2026-10-01`) does not change with
+this release. To read the `paused` status, set `Factuarea-Version: 2026-11-01`
+on the client or on the call, as described below.
+
 ### Overriding the pinned version
 
 A caller can send a different `Factuarea-Version` (e.g. to try a newer API
@@ -62,6 +73,8 @@ or renamed, its concrete replacement.
 | `0.5.0`     | `2026-10-01`        | Tasks and projects: +81 operations (80 of Tasks, Projects, Task labels, Task timers, Users, Notifications and Agenda, plus `invoices.issue`). |
 | `0.6.0`     | `2026-10-01`        | Unattended checkout, VeriFactu representation and series update: +7 operations (contact imports, VeriFactu representation, blocked-record retry, `series.update`). |
 | `0.7.0`     | `2026-10-01`        | Transport control document (DeCA), Stripe charge rules and employee batches: +41 operations in the spec, 29 generated (17 of Transport documents, 6 of Stripe charge rules and non-invoiced charges, 6 of Employee batches; the 12 seat offer redemption operations are not generated). |
+| `0.8.0`     | `2026-10-01`        | Axis contract (published 2026-10-17): 664 operations over 534 paths, 652 generated. Company resources under `/v1/companies/{company}/…`, account resources under `/v1/accounts/{account}/…`, contacts replace clients and suppliers. |
+| `0.9.0`     | `2026-10-01`        | Orders, stock and purchasing: 851 operations over 687 paths, 839 generated (the 12 seat offer redemption operations are not generated). Sales orders, purchase orders, warehouses, goods receipts, stock transfers, stock reservations, returns, stock movements and warehouse stock, with the 20 import operations. |
 
 When a new spec is pinned (see [`SPEC_SYNC.md`](SPEC_SYNC.md)):
 

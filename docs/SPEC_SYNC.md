@@ -7,6 +7,32 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
+## Wave note — 2026-10-20
+
+The pinned `spec/openapi.json` of this wave (`0.9.0`) comes from the **frozen
+contract** (`backend/api.json` of `factuarea-app`, commit `02f9cf1388`), not from
+the published document. Its canonical fingerprint is
+`8b60f85a1ce019af80c1d577cff7cbea37ee09c1c5565f6a383c890631e8fbf1` (851 operations, 687 paths). It comes from the JavaScript procedure of the main
+repository; the `jq` digests of the compare step are comparable only with each
+other, never with this value.
+
+State of the three pieces:
+
+- **Emitter** (`SDK Spec Dispatch` in the private repo): **active since
+  2026-10-17**. The risk of a dispatch reaching this receiver was accepted
+  explicitly. The pause described in the header of `spec-sync.yml` for the
+  emitter no longer reflects that state.
+- **`schedule`** of this receiver: stays retired until the canonical fingerprint
+  of the document published at `$SPEC_URL` equals the one of the pinned copy
+  above. Reactivation is a human step, taken after the `main` deployment, and it
+  replaces the pause note with the evidence (see *Pausing a trigger*).
+- **Do not merge any `spec-sync/update` pull request** while the published
+  document differs from the pinned one (open here: #23). A run that downloads the
+  production document would replace this contract with an older one; close or
+  leave such a pull request unmerged.
+
+---
+
 ## Receiver side (implemented here)
 
 [`.github/workflows/spec-sync.yml`](../.github/workflows/spec-sync.yml) is the

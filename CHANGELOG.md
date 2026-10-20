@@ -5,6 +5,99 @@ adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
 
+## [0.9.0] — 2026-10-20
+
+The SDK adds the **order, stock and purchasing surface** of the public API on top
+of the published `0.8.0`. The spec now declares **851 operations** over **687
+paths** (up from 664 over 534). 839 are generated; the 12 seat offer redemption
+operations are still not (see *Known gaps*). The default `Factuarea-Version` is
+unchanged (`FactuareaVersionHook::DEFAULT_VERSION` stays `2026-10-01`). In `0.x`
+a breaking change travels in a `minor`, so this release is `0.9.0`. The
+hand-written layer (`src/Custom/`) and its tests are untouched.
+
+### Added
+
+- **New resource families**, each with its own accessor on the client:
+  `SalesOrders`, `PurchaseOrders`, `Warehouses`, `GoodsReceipts`,
+  `StockTransfers`, `StockReservations`, `Returns`, `StockMovements` and
+  `WarehouseStock`. Their sub-resources (lines, receipts, locations, packages,
+  shipment, picking queue and list, carriers, product links, availability,
+  buyer, shipping address, reorder suggestions, invoice matching) are exposed as
+  roughly 45 new root classes such as `Availability`, `Locations`, `Packages`,
+  `Carriers` and `Storefront*`.
+- **Imports**: 20 operations covering the four importable families
+  (warehouses, warehouse stock, sales orders and purchase orders). For each one
+  there is an execution, a preview, a template download, a status query and a
+  download of the rows that were not applied (`WarehousesImports`, `WarehouseStockImports`,
+  `SalesOrdersImports`, `PurchaseOrdersImports`). Execution and preview take an
+  `idempotencyKey`; the idempotency client in `src/Custom/` supplies one
+  automatically.
+- **Task links** accept the 14 `entity_type` values of the contract, and the
+  transport control document (DeCA) dispatch carries `origin_warehouse_id` and
+  `stock_transfer_id`.
+- **Agenda and purchase scans**: the agenda includes the
+  `sales_order_delivery` and `purchase_order_receipt` item types; the purchase
+  scan conversion has its own request model.
+- **Second round of the order, stock and purchasing contract**:
+  - `StockMovements::publicApiV1StockMovementsList()` lists the stock movements
+    of the whole company, filterable by product, warehouse, direction, reason,
+    source type and period, with cursor pagination.
+  - Package contents on shipments (`ShipmentPackage::$contents`) and tax ID and
+    address on carriers.
+  - The default warehouse of a product (`defaultWarehouseId`,
+    `defaultWarehouseName`) and the per-warehouse availability with its
+    in-transit quantity (`per_warehouse`, `in_transit_quantity`).
+  - Transit and location fields on stock transfers
+    (`destination_location_id` on receipt).
+  - Editable sections and related documents on sales orders
+    (`editableSections`, `relatedDocuments`).
+  - Matching a purchase invoice against a purchase order with excluded lines,
+    several invoices per order and a recorded resolution
+    (`excludedLines`, `resolution`, `purchaseOrderId`); closing a purchase order
+    with a `reason`.
+  - Rejected quantity and rejection reason on goods receipt lines
+    (`rejectedQuantity`, `rejectedBaseQuantity`, `rejectionReason`,
+    `rejectionNote`).
+  - `StoreStatus` includes `Paused`. The API returns it only to requests that
+    send `Factuarea-Version: 2026-11-01`; see
+    [`docs/VERSIONING.md`](docs/VERSIONING.md).
+
+### Changed — breaking
+
+Regenerating renames or drops some component models. A caller that type-hints,
+constructs or imports one of them has to adapt:
+
+- `Components\ConvertPurchaseScanRequest` → `Components\ConvertPurchaseScanV1Request`
+  (the body of `PurchaseScans::publicApiV1PurchaseScansConvert()`).
+- `Components\Data` → `Components\AccountEventEnvelopeData` (the `data` of an
+  account event envelope).
+- `Components\FirstDiagnostic` → `Components\BusinessContactImportFirstDiagnostic`,
+  and `Components\ErpImportFirstDiagnostic*` for the ERP imports.
+- `Components\FirstDiagnosticSeverity` →
+  `Components\BusinessContactImportFirstDiagnosticSeverity` or
+  `Components\ErpImportFirstDiagnosticSeverity`.
+- `Components\OutcomeSeverity` → `Components\BusinessContactImportOutcomeSeverity`
+  or `Components\ErpImportOutcomeSeverity`.
+- `Components\PaymentStatus` → `Components\PurchaseInvoicePaymentStatus`
+  (purchase invoices) or the `Storefront*PaymentStatus` enums (storefront orders).
+- `Components\PendingOptionGroup` →
+  `Components\ResolvedCatalogSelectionPendingOptionGroup` or
+  `Components\StorefrontCatalogSelectionPendingOptionGroup`.
+- `Components\Quantity` (documentation-only union): the fields are typed inline
+  (`float|string`) or by the per-field enums `PackageQuantity*`,
+  `MeasuredBaseQuantity*` and `SavePurchaseScanReviewV1RequestQuantity*`.
+- `Components\SourceType` → `Components\StockMovementSourceType`
+  (product stock movements) or `Components\CompanyStockMovementSourceType`
+  (company stock movements).
+
+### Known gaps
+
+- The seat offer redemption operations (`/employee-seat-offer-redemptions` and
+  `/gestoria-seat-offer-redemptions`, 6 each, 12 in total) are still not
+  generated: their offer schema uses the JSON Schema `not` keyword, which the
+  generator does not support. Call them over HTTP until the contract or an
+  overlay removes it.
+
 ## [0.8.0] — 2026-10-17
 
 The SDK moves to the **axis contract** of the public API, on top of the

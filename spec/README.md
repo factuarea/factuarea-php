@@ -1,10 +1,11 @@
 # OpenAPI spec (pinned)
 
 `openapi.json` is a copy of the Factuarea public OpenAPI document, **pinned** to
-commit `e639f925ff` of the `feat/epic-nif-axis-api` branch of the private
-`factuarea` repository (`php artisan public-api:export-spec --api=public-api`).
+commit `02f9cf1388` of the `feat/epic-erp-omnichannel` branch of the private
+`factuarea` repository (the frozen contract, `backend/api.json`).
 
-- OpenAPI **3.1.0**, **664** operations over **534** paths (652 generated; the 12 seat offer redemption operations use the JSON Schema `not` keyword, which the generator does not support).
+- OpenAPI **3.1.0**, **851** operations over **687** paths (839 generated; the 12 seat offer redemption operations use the JSON Schema `not` keyword, which the generator does not support).
+- Canonical fingerprint `8b60f85a1ce019af80c1d577cff7cbea37ee09c1c5565f6a383c890631e8fbf1` (keys sorted recursively, `x-codeSamples` dropped, serialised without whitespace).
 - Committed here so the SDK is fully reproducible from this repository alone.
 - The SDK is generated from this file. To move to a newer API version, replace
   this file with the new pinned document and follow
