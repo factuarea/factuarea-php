@@ -69,7 +69,8 @@ regenerates `src/`, `docs/`, `composer.json`, `phpunit.xml`, etc. Then:
 # Resolve dependencies on PHP 8.2 so dev deps stay 8.2-compatible (see note).
 composer update
 composer test
-composer stan
+composer stan -- src --level=5
+composer stan -- src/Custom --level=8
 ```
 
 ### Overlay: drop `x-speakeasy-pagination`
@@ -162,7 +163,7 @@ hand-written `src/Custom/` layer is generator-independent and keeps working.
    `src/Custom/FactuareaClient.php` (which references the generated builder and
    `Security`) needs adjusting.
 
-4. Run `composer test` and `composer stan` before publishing.
+4. Run `composer test`, `composer stan -- src --level=5` and `composer stan -- src/Custom --level=8` before publishing. The generated `phpstan.neon` declares no level, so a bare `composer stan` stops with «No rules detected»; CI passes the level on the command line.
 
 Because the spec carries vendor-neutral metadata (`x-speakeasy-*` are ignored by
 other generators; pagination/retry semantics are also implemented in

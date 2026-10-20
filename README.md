@@ -260,7 +260,8 @@ documented fallback to `openapi-generator`).
 ```bash
 composer install
 composer test   # PHPUnit, HTTP fully mocked — no network
-composer stan   # PHPStan static analysis
+composer stan -- src --level=5           # PHPStan, as CI runs it (phpstan.neon is generated without a level)
+composer stan -- src/Custom --level=8    # hand-written code, stricter
 ```
 
 ---
