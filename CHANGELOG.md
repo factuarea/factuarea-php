@@ -4,6 +4,30 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [Unreleased]
+
+### Changed — breaking: CRM on the company axis
+
+The CRM (the 33 capabilities, **408 operations**) enters the SDK **generated** from
+the single released OpenAPI document, with every path under
+`/companies/{company}/crm/…`: the company `id` is the `company` argument of each
+method and there is no flat `/crm/…` or `/v1/crm/…` form. There is one breaking
+window for the whole CRM axis: the before/after tables, verbs, paths, errors and
+scopes are in the portal entry
+[`changelog/crm-company-axis`](https://docs.factuarea.com/docs/changelog/crm-company-axis).
+A module or plan error of the contract (`feature_not_available_in_plan`,
+`module_not_available_in_sandbox`, `resource_not_found` for an unreleased or
+unratified module) raises the SDK typed exception.
+
+No hand-written CRM layer is carried over: `src/Custom/Crm`, `Native139`,
+`NativeCrm134`, `CrmMetaNativeBatch80`, `ServiceLevel` and the native specs do not
+exist in this SDK. The hand-written helpers stay as they were (webhook signature
+verification, `PageIterator`, idempotency, request overrides, version hook).
+
+> Status: `spec/openapi.json` is the frozen document; the generated CRM layer
+> lands with the `speakeasy run` regeneration of the publication phase. See
+> [`docs/CRM-RELEASE-EVIDENCE.md`](docs/CRM-RELEASE-EVIDENCE.md).
+
 ## [0.9.0] — 2026-11-04
 
 Regenerates the SDK from the published contract of the public API: **736
