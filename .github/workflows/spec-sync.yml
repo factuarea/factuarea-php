@@ -62,8 +62,9 @@ on:
   repository_dispatch:
     types: [spec-updated]
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 * * *"
+  # PAUSED schedule since 2026-11-15; reactivate when: la comparación jq -S de la cabecera (spec/openapi.json fijado contra https://docs.factuarea.com/api/openapi) da el mismo digest en ambos lados
+  # schedule:
+  #   - cron: "17 6 * * *"
 
 permissions:
   contents: write
