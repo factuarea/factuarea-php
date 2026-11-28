@@ -10,7 +10,7 @@ pending regeneration** (publication phase, CI with `SPEAKEASY_API_KEY`).
 | Branch | `feat/epic-crm-axis-sync` (local, not pushed) |
 | Phase commit | the one that adds this file: `git log -1 --format=%H -- docs/CRM-RELEASE-EVIDENCE.md` |
 | Frozen document | `spec/openapi.json`, copied from `backend/api.json` of the main repo, indented to 2 |
-| Canonical digest | `fda57836698a6175dfa37d24aa0f8535e63b2ba0a1c9394f883a5ccf54c18af5` (`canonicalize` of `factuarea-node/scripts/spec-sync.mjs`: no `x-codeSamples`, sorted keys, compact JSON, sha256). Equal to `evidence/export/openapi-final.sha256` of `crm-developer-surfaces-sync`. |
+| Canonical digest | `9ab60e624e63fe8b9cfb9dab888681df062f03d9662a59f3ea4d13a4bd53a83e` (`canonicalize` of `factuarea-node/scripts/spec-sync.mjs`: no `x-codeSamples`, sorted keys, compact JSON, sha256). Equal to `evidence/export/openapi-final.sha256` of `crm-developer-surfaces-sync`. |
 | Operations in the document | 1144 over 944 paths, of which 408 CRM (32 of the 33 capabilities contribute a `v1` operation; `customer-portal` is excluded by design) |
 | Package version | `0.9.0` in `.speakeasy/gen.lock` (`releaseVersion`); `composer.json` carries no `version`. The next version is set by the publication phase. |
 | Speakeasy | `gen.lock` pins `speakeasyVersion 1.806.0`, `generationVersion 2.956.1`; `workflow.yaml` uses `latest` with four overlays |
