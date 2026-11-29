@@ -9,9 +9,9 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** File format: `xlsx` or `csv`. */
-enum FileFormat: string
+/** `disposal` (scrapped or lost) or `sale`. */
+enum FixedAssetReason: string
 {
-    case Xlsx = 'xlsx';
-    case Csv = 'csv';
+    case Disposal = 'disposal';
+    case Sale = 'sale';
 }

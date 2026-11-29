@@ -21,6 +21,14 @@ class PublicApiV1PurchaseInvoicesExpenseCategoriesRequest
     public string $company;
 
     /**
+     * Which categories to list: `active` (the default), `archived` or `all`. Any other value returns 422 on `status`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=status')]
+    public ?PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status = null;
+
+    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -30,12 +38,14 @@ class PublicApiV1PurchaseInvoicesExpenseCategoriesRequest
 
     /**
      * @param  string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus  $status
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, ?PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status = null, ?LocalDate $factuareaVersion = null)
     {
         $this->company = $company;
+        $this->status = $status;
         $this->factuareaVersion = $factuareaVersion;
     }
 }

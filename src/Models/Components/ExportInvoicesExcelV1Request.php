@@ -90,12 +90,12 @@ class ExportInvoicesExcelV1Request
     /**
      * File format: `xlsx` or `csv`.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\FileFormat $fileFormat
+     * @var ?\Factuarea\Sdk\Models\Components\ExportInvoicesExcelV1RequestFileFormat $fileFormat
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('file_format')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\FileFormat|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ExportInvoicesExcelV1RequestFileFormat|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?FileFormat $fileFormat = null;
+    public ?ExportInvoicesExcelV1RequestFileFormat $fileFormat = null;
 
     /**
      * @param  ?array<string>  $invoiceIds
@@ -106,10 +106,10 @@ class ExportInvoicesExcelV1Request
      * @param  ?string  $seriesId
      * @param  ?string  $search
      * @param  ?\Factuarea\Sdk\Models\Components\ExportInvoicesExcelV1RequestFormat  $format
-     * @param  ?\Factuarea\Sdk\Models\Components\FileFormat  $fileFormat
+     * @param  ?\Factuarea\Sdk\Models\Components\ExportInvoicesExcelV1RequestFileFormat  $fileFormat
      * @phpstan-pure
      */
-    public function __construct(?array $invoiceIds = null, ?ExportInvoicesExcelV1RequestStatus $status = null, ?\DateTime $dateFrom = null, ?\DateTime $dateTo = null, ?string $clientId = null, ?string $seriesId = null, ?string $search = null, ?ExportInvoicesExcelV1RequestFormat $format = null, ?FileFormat $fileFormat = null)
+    public function __construct(?array $invoiceIds = null, ?ExportInvoicesExcelV1RequestStatus $status = null, ?\DateTime $dateFrom = null, ?\DateTime $dateTo = null, ?string $clientId = null, ?string $seriesId = null, ?string $search = null, ?ExportInvoicesExcelV1RequestFormat $format = null, ?ExportInvoicesExcelV1RequestFileFormat $fileFormat = null)
     {
         $this->invoiceIds = $invoiceIds;
         $this->status = $status;

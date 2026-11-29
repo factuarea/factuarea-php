@@ -95,6 +95,8 @@ class Factuarea
 
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
+    public PurchaseInvoices $purchaseInvoices;
+
     public Packs $packs;
 
     public Projects $projects;
@@ -108,8 +110,6 @@ class Factuarea
     public WorkSchedules $workSchedules;
 
     public DeliveryNotes $deliveryNotes;
-
-    public PurchaseInvoices $purchaseInvoices;
 
     public Products $products;
 
@@ -141,6 +141,8 @@ class Factuarea
 
     public Employees $employees;
 
+    public FixedAssets $fixedAssets;
+
     public PdfTemplatePreviews $pdfTemplatePreviews;
 
     public PriceLists $priceLists;
@@ -152,6 +154,8 @@ class Factuarea
     public PdfArtifacts $pdfArtifacts;
 
     public TaxReports $taxReports;
+
+    public VatRegisters $vatRegisters;
 
     public AdditionalNifSeats $additionalNifSeats;
 
@@ -233,6 +237,7 @@ class Factuarea
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
         $this->contacts = new Contacts($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
+        $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
         $this->purchaseScans = new PurchaseScans($this->sdkConfiguration);
@@ -240,7 +245,6 @@ class Factuarea
         $this->pdfTemplates = new PdfTemplates($this->sdkConfiguration);
         $this->workSchedules = new WorkSchedules($this->sdkConfiguration);
         $this->deliveryNotes = new DeliveryNotes($this->sdkConfiguration);
-        $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
         $this->products = new Products($this->sdkConfiguration);
         $this->taxes = new Taxes($this->sdkConfiguration);
         $this->employeeBatches = new EmployeeBatches($this->sdkConfiguration);
@@ -256,12 +260,14 @@ class Factuarea
         $this->stores = new Stores($this->sdkConfiguration);
         $this->stripeAutoinvoicing = new StripeAutoinvoicing($this->sdkConfiguration);
         $this->employees = new Employees($this->sdkConfiguration);
+        $this->fixedAssets = new FixedAssets($this->sdkConfiguration);
         $this->pdfTemplatePreviews = new PdfTemplatePreviews($this->sdkConfiguration);
         $this->priceLists = new PriceLists($this->sdkConfiguration);
         $this->taskLabels = new TaskLabels($this->sdkConfiguration);
         $this->webhookEndpoints = new WebhookEndpoints($this->sdkConfiguration);
         $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);
         $this->taxReports = new TaxReports($this->sdkConfiguration);
+        $this->vatRegisters = new VatRegisters($this->sdkConfiguration);
         $this->additionalNifSeats = new AdditionalNifSeats($this->sdkConfiguration);
         $this->agenda = new Agenda($this->sdkConfiguration);
         $this->gestoria = new Gestoria($this->sdkConfiguration);

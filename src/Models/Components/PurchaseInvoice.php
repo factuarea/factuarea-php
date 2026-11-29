@@ -129,7 +129,7 @@ class PurchaseInvoice
     public PaymentStatus $paymentStatus;
 
     /**
-     * Operation class for the input VAT of Modelo 303. Defaults to `corriente`. `isp` (domestic reverse charge, Art. 84.Uno.2 LIVA) and `intracomunitaria` are self-assessed: the buyer declares both the output VAT and the deductible input VAT.
+     * Operation class for the input VAT of Modelo 303. When omitted on creation it is proposed from the supplier's country and tax identification (see `operation_class_source`) and falls back to `corriente` when there is not enough data. `isp` (domestic reverse charge, Art. 84.Uno.2 LIVA) and `intracomunitaria` are self-assessed: the buyer declares both the output VAT and the deductible input VAT.
      *
      * @var \Factuarea\Sdk\Models\Components\PurchaseInvoiceOperationClass $operationClass
      */
@@ -306,6 +306,15 @@ class PurchaseInvoice
     public ?float $deductiblePercentage;
 
     /**
+     * Where `operation_class` came from: `explicit` when the client sent it, `supplier_country` when it was omitted on creation and derived from the supplier's country and tax identification, `default` when it was omitted and there was not enough data to derive it (no supplier, supplier without identification or special territory), so `corriente` was applied. `null` for expenses created before this field existed.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\OperationClassSource $operationClassSource
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('operation_class_source')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\OperationClassSource|null')]
+    public ?OperationClassSource $operationClassSource;
+
+    /**
      * Fiscal allocation period (format `YYYY-MM` or `YYYY-QN`), or `null`.
      *
      * @var ?string $taxPeriod
@@ -386,6 +395,7 @@ class PurchaseInvoice
      * @param  ?string  $expenseAccount
      * @param  ?string  $expenseCategoryId
      * @param  ?float  $deductiblePercentage
+     * @param  ?\Factuarea\Sdk\Models\Components\OperationClassSource  $operationClassSource
      * @param  ?string  $taxPeriod
      * @param  ?string  $internalNotes
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceAttachment  $attachment
@@ -393,7 +403,7 @@ class PurchaseInvoice
      * @param  ?string  $notes
      * @phpstan-pure
      */
-    public function __construct(string $id, PurchaseInvoiceObject $object, bool $isSimplified, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $paidAmount, string $pendingAmount, PaymentStatus $paymentStatus, PurchaseInvoiceOperationClass $operationClass, bool $exclude347, bool $isReverseCharge, array $tags, array $customFields, array $lines, \DateTime $createdAt, \DateTime $updatedAt, ?string $externalInvoiceNumber = null, ?string $externalId = null, ?string $internalCode = null, ?SupplierRef $supplier = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, mixed $bankAccount = null, ?string $expenseAccount = null, ?string $expenseCategoryId = null, ?float $deductiblePercentage = null, ?string $taxPeriod = null, ?string $internalNotes = null, ?PurchaseInvoiceAttachment $attachment = null, ?array $metadata = null, ?string $notes = null)
+    public function __construct(string $id, PurchaseInvoiceObject $object, bool $isSimplified, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $paidAmount, string $pendingAmount, PaymentStatus $paymentStatus, PurchaseInvoiceOperationClass $operationClass, bool $exclude347, bool $isReverseCharge, array $tags, array $customFields, array $lines, \DateTime $createdAt, \DateTime $updatedAt, ?string $externalInvoiceNumber = null, ?string $externalId = null, ?string $internalCode = null, ?SupplierRef $supplier = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, mixed $bankAccount = null, ?string $expenseAccount = null, ?string $expenseCategoryId = null, ?float $deductiblePercentage = null, ?OperationClassSource $operationClassSource = null, ?string $taxPeriod = null, ?string $internalNotes = null, ?PurchaseInvoiceAttachment $attachment = null, ?array $metadata = null, ?string $notes = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -432,6 +442,7 @@ class PurchaseInvoice
         $this->expenseAccount = $expenseAccount;
         $this->expenseCategoryId = $expenseCategoryId;
         $this->deductiblePercentage = $deductiblePercentage;
+        $this->operationClassSource = $operationClassSource;
         $this->taxPeriod = $taxPeriod;
         $this->internalNotes = $internalNotes;
         $this->attachment = $attachment;

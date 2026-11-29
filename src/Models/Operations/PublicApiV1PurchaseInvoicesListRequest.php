@@ -69,6 +69,14 @@ class PublicApiV1PurchaseInvoicesListRequest
     public ?string $supplierIdIn = null;
 
     /**
+     * Expense category ID (UUID v7), archived ones included, or `none` for expenses without a category. An unknown or foreign category returns an empty page. Exact match on `expense_category_id`.
+     *
+     * @var ?string $expenseCategoryId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=expense_category_id')]
+    public ?string $expenseCategoryId = null;
+
+    /**
      * Creation date (ISO 8601). Greater than or equal to the given value.
      *
      * @var ?\DateTime $createdGte
@@ -261,6 +269,7 @@ class PublicApiV1PurchaseInvoicesListRequest
      * @param  ?string  $statusIn
      * @param  ?string  $supplierId
      * @param  ?string  $supplierIdIn
+     * @param  ?string  $expenseCategoryId
      * @param  ?\DateTime  $createdGte
      * @param  ?\DateTime  $createdLte
      * @param  ?\DateTime  $createdGt
@@ -285,7 +294,7 @@ class PublicApiV1PurchaseInvoicesListRequest
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $supplierIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $issuedOnGte = null, ?LocalDate $issuedOnLte = null, ?LocalDate $issuedOnGt = null, ?LocalDate $issuedOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $externalInvoiceNumber = null, ?string $externalInvoiceNumberContains = null, ?string $tags = null, ?string $tagsIn = null, ?PublicApiV1PurchaseInvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $supplierIdIn = null, ?string $expenseCategoryId = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $issuedOnGte = null, ?LocalDate $issuedOnLte = null, ?LocalDate $issuedOnGt = null, ?LocalDate $issuedOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $externalInvoiceNumber = null, ?string $externalInvoiceNumberContains = null, ?string $tags = null, ?string $tagsIn = null, ?PublicApiV1PurchaseInvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -294,6 +303,7 @@ class PublicApiV1PurchaseInvoicesListRequest
         $this->statusIn = $statusIn;
         $this->supplierId = $supplierId;
         $this->supplierIdIn = $supplierIdIn;
+        $this->expenseCategoryId = $expenseCategoryId;
         $this->createdGte = $createdGte;
         $this->createdLte = $createdLte;
         $this->createdGt = $createdGt;

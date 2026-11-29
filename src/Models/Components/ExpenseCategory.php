@@ -27,6 +27,7 @@ class ExpenseCategory
     public ExpenseCategoryObject $object;
 
     /**
+     * Name of the expense category, unique within the company (case-insensitive, archived categories included).
      *
      * @var string $name
      */
@@ -34,15 +35,25 @@ class ExpenseCategory
     public string $name;
 
     /**
+     * When the category was archived (ISO 8601), or `null` while it is active. An archived category keeps its expenses but is no longer offered and cannot be assigned to an expense (422 `expense_category_archived`).
+     *
+     * @var ?\DateTime $archivedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('archived_at')]
+    public ?\DateTime $archivedAt;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ExpenseCategoryObject  $object
      * @param  string  $name
+     * @param  ?\DateTime  $archivedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, ExpenseCategoryObject $object, string $name)
+    public function __construct(string $id, ExpenseCategoryObject $object, string $name, ?\DateTime $archivedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->name = $name;
+        $this->archivedAt = $archivedAt;
     }
 }
