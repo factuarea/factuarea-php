@@ -4,11 +4,11 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.813.0
   generationVersion: 2.969.4
-  releaseVersion: 0.11.0
+  releaseVersion: 0.12.0
 persistentEdits:
-  generation_id: 7cf45e1a-a610-4f7f-8d3f-5252aa40353f
-  pristine_commit_hash: 0762ddb3c2679427c399eec3a034524fee4a8e35
-  pristine_tree_hash: b961b3e9dd0af0ac94c7a39a51bed8e8de848dc8
+  generation_id: 7a9cb6d8-4a53-45ea-9cf9-839aefa75f18
+  pristine_commit_hash: 3fa9c582165ce8a7d535a6790b8bde2d1bb76037
+  pristine_tree_hash: 56c4fe79aaee47f73881be749633bf0a8782f7fd
 features:
   php:
     additionalProperties: 0.1.1
@@ -43549,8 +43549,8 @@ trackedFiles:
     pristine_git_object: e27126ee6032f26add1659fe60160c61860c98cb
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:219588f6c7ca545ed6acb060da0afa8382fdc08b
-    pristine_git_object: 528fc067f467583330b072f4395eddb20a0634c4
+    last_write_checksum: sha1:a338076e3fd63dd5786140fa3b409c97b668f566
+    pristine_git_object: 880e402c694b9f9b433e1e44222777ef2f37abc3
   src/Series.php:
     id: 5440b1edb5f5
     last_write_checksum: sha1:f8496b09571a2475126bdcf28e9444b5fdeb3068

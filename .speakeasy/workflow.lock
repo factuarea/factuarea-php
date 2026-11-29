@@ -6,7 +6,6 @@ sources:
         sourceBlobDigest: sha256:37221efb3c44e26ab16e9ff81e1428da3fe1edeba5dc53e384b7ab12782f76e1
         tags:
             - latest
-            - main
             - 1.0.0
 targets:
     factuarea:
@@ -15,7 +14,7 @@ targets:
         sourceRevisionDigest: sha256:6b9dad539770e0c2910dbe8e2af4e0e17af875889fc8ae9039a7a7ad9e50f121
         sourceBlobDigest: sha256:37221efb3c44e26ab16e9ff81e1428da3fe1edeba5dc53e384b7ab12782f76e1
         codeSamplesNamespace: factuarea-public-api-php-code-samples
-        codeSamplesRevisionDigest: sha256:cb37cbe8a54d07287b297949ccd3bcd980231a37db6c00130920ca9764ebaa8e
+        codeSamplesRevisionDigest: sha256:3163b74982cda49fb6eb53d80eeaad6d2d247dd7655cbf231b0441c31021dafe
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

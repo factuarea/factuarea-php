@@ -26,11 +26,11 @@ class SDKConfiguration
 
     public string $openapiDocVersion = '1.0.0';
 
-    public string $sdkVersion = '0.11.0';
+    public string $sdkVersion = '0.12.0';
 
     public string $genVersion = '2.969.4';
 
-    public string $userAgent = 'speakeasy-sdk/php 0.11.0 2.969.4 1.0.0 factuarea/factuarea-php';
+    public string $userAgent = 'speakeasy-sdk/php 0.12.0 2.969.4 1.0.0 factuarea/factuarea-php';
 
     public ?RetryConfig $retryConfig = null;
 
