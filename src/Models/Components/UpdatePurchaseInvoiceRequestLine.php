@@ -288,6 +288,16 @@ class UpdatePurchaseInvoiceRequestLine
     public ?UpdatePurchaseInvoiceRequestChannel $channel = null;
 
     /**
+     * Optional. Makes the line an investment good (bien de inversión), as on create. Sending `lines` replaces the lines AND their assets: resend the block of an existing asset WITH its `id` to keep and update it (even if its line moved); a block without `id` creates a new asset, and an asset whose block is not resent is removed (422 `purchase_invoice_has_declared_fixed_asset_quotas` when it already has quotas declared in a filed modelo 130). Omitting `lines` leaves every asset untouched. An empty object is rejected with 422.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestFixedAsset $fixedAsset
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fixed_asset')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestFixedAsset|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdatePurchaseInvoiceRequestFixedAsset $fixedAsset = null;
+
+    /**
      * @param  float  $quantity
      * @param  float  $taxRate
      * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestPurchaseMeasurement  $purchaseMeasurement
@@ -321,9 +331,10 @@ class UpdatePurchaseInvoiceRequestLine
      * @param  ?float  $regularUnitPrice
      * @param  ?LocalDate  $soldOn
      * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestChannel  $channel
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestFixedAsset  $fixedAsset
      * @phpstan-pure
      */
-    public function __construct(float $quantity, float $taxRate, ?UpdatePurchaseInvoiceRequestPurchaseMeasurement $purchaseMeasurement = null, ?string $description = null, ?float $discountPercent = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?string $supplierOfferId = null, ?float $confirmedBaseQuantity = null, ?string $unit = null, ?float $retentionRate = null, ?bool $vatDeductible = null, ?float $surchargeRate = null, ?UpdatePurchaseInvoiceRequestExemptionReason $exemptionReason = null, ?UpdatePurchaseInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?UpdatePurchaseInvoiceRequestPriceSource $priceSource = null, ?int $sourceLineIndex = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?UpdatePurchaseInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?UpdatePurchaseInvoiceRequestChannel $channel = null)
+    public function __construct(float $quantity, float $taxRate, ?UpdatePurchaseInvoiceRequestPurchaseMeasurement $purchaseMeasurement = null, ?string $description = null, ?float $discountPercent = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?string $supplierOfferId = null, ?float $confirmedBaseQuantity = null, ?string $unit = null, ?float $retentionRate = null, ?bool $vatDeductible = null, ?float $surchargeRate = null, ?UpdatePurchaseInvoiceRequestExemptionReason $exemptionReason = null, ?UpdatePurchaseInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?UpdatePurchaseInvoiceRequestPriceSource $priceSource = null, ?int $sourceLineIndex = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?UpdatePurchaseInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?UpdatePurchaseInvoiceRequestChannel $channel = null, ?UpdatePurchaseInvoiceRequestFixedAsset $fixedAsset = null)
     {
         $this->quantity = $quantity;
         $this->taxRate = $taxRate;
@@ -358,5 +369,6 @@ class UpdatePurchaseInvoiceRequestLine
         $this->regularUnitPrice = $regularUnitPrice;
         $this->soldOn = $soldOn;
         $this->channel = $channel;
+        $this->fixedAsset = $fixedAsset;
     }
 }

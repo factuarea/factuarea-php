@@ -20,12 +20,15 @@ use Speakeasy\Serializer\DeserializationContext;
 class PurchaseInvoices
 {
     private SDKConfiguration $sdkConfiguration;
+    public ExpenseCategories $expenseCategories;
+
     /**
      * @param  SDKConfiguration  $sdkConfig
      */
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
+        $this->expenseCategories = new ExpenseCategories($this->sdkConfiguration);
     }
     /**
      * @param  string  $baseUrl
@@ -435,6 +438,8 @@ class PurchaseInvoices
      * Record an invoice received from a supplier.
      * - With `supplier_offer_id`, cost, purchase unit and base conversion are frozen; `unit_price` is optional.
      * - `pending` registers inbound stock once; `draft` leaves stock untouched until marked as paid.
+     * - When `operation_class` is omitted, it is proposed from the supplier's country and tax identification (`operation_class_source` says where it came from).
+     * - A line that is an investment good carries a `fixed_asset` block: the server creates the asset and derives its value from the line.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequest  $body
      * @param  string  $company
@@ -794,14 +799,17 @@ class PurchaseInvoices
     /**
      * List expense categories
      *
-     * List the expense categories available to your company. Use the returned `id` as the scanner review field `expense_category`. The complete catalog is returned in `data`, without pagination.
+     * List the expense categories of your company. Use the returned `id` as the scanner review field `expense_category` or as the `expense_category_id` of an expense.
+     * - By default only the active categories are returned; `status` (`active`, `archived` or `all`) selects the archived ones too. Each category carries `archived_at`, `null` while it is active.
+     * - The complete catalog is returned in `data`, ordered by name, without pagination.
      *
      * @param  string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus  $status
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseInvoicesExpenseCategories(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse
+    public function publicApiV1PurchaseInvoicesExpenseCategories(string $company, ?Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -830,12 +838,15 @@ class PurchaseInvoices
         }
         $request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesRequest(
             company: $company,
+            status: $status,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-invoices/expense-categories', Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -845,6 +856,7 @@ class PurchaseInvoices
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_invoices.expense_categories', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -879,7 +891,7 @@ class PurchaseInvoices
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -2282,6 +2294,9 @@ class PurchaseInvoices
      * Update an expense
      *
      * Update an expense.
+     * - Sending `lines` replaces the lines, and so the fixed assets: resend the `fixed_asset` block of an asset WITH its `id` to keep it; a line without the block or its `id` creates a new asset or removes the old one. Omitting `lines` keeps every asset.
+     * - An asset with quotas declared in a filed modelo 130 cannot be removed (422 `purchase_invoice_has_declared_fixed_asset_quotas`).
+     * - A `fixed_asset.id` of another expense is rejected with 422 `fixed_asset_block_not_of_this_invoice`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdateResponse

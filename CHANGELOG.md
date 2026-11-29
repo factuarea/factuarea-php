@@ -4,6 +4,140 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.12.0] — 2026-11-29
+
+Regenerates the SDK from the published contract (API `v1.17.90`) after two
+releases of the API: the **Stripe auto-invoicing for subscriptions and customers
+outside Spain** (`v1.17.83`) and the **expenses release**: investment goods,
+expense categories you manage, the Modelo 130 filing mark and the VAT registers.
+**751 operations** over **596 paths** (+15 / −0) and a typed method for every one
+of them. Three resource classes and 98 model classes are added, none is removed
+and two are renamed. Several constructors take new arguments before existing
+ones, one listing method takes a new positional argument and the request class of
+the PDF template preview is re-pointed back: see *Changed — breaking*. The default
+`Factuarea-Version` is unchanged (`2026-10-01`). In `0.x` a breaking change
+travels in a `minor`.
+
+### Changed — breaking
+
+- **Two classes are renamed, with the same cases and fields.** `FileFormat`, the
+  `fileFormat` of `ExportInvoicesExcelV1Request` (the body of
+  `invoices->publicApiV1InvoicesExportExcel`), is now
+  `ExportInvoicesExcelV1RequestFileFormat`; the VAT registers bring their own
+  `ExportVatRegisterV1RequestFileFormat`. `Recipient`, the recipient of
+  `PdfPreviewForm`, is now `PdfPreviewFormRecipient`; the invoice brings its own
+  `InvoiceRecipient` (see *Added*). Update the `use` statements.
+- **`purchaseInvoices->publicApiV1PurchaseInvoicesExpenseCategories()` takes
+  `$status` as its second argument**, before `$factuareaVersion`:
+  `(string $company, ?PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status = null, ?LocalDate $factuareaVersion = null, ?Options $options = null)`.
+  A call that passed the version by position has to name it.
+- **Constructors that take new arguments before existing ones.** Reading a
+  response is unaffected. Code that builds these classes by hand with positional
+  arguments, such as test doubles, has to pass the new ones, by name:
+  - `ChargeRule` takes the required `appliesToSubscriptions` (`bool`) right after
+    `outcome`.
+  - `ConnectedAccount` takes the required `crossBorderSupply`
+    (`ConnectedAccountCrossBorderSupply`) and `applyCustomerWithholding` (`bool`)
+    right after `emailInvoiceToPayer`, and the optional `simplifiedSeriesId` and
+    `documentLanguage` at the end.
+  - `UpdateConnectedAccountRequest` takes the optional `crossBorderSupply` and
+    `applyCustomerWithholding` before `seriesId`, and `simplifiedSeriesId` and
+    `documentLanguage` at the end.
+  - `Invoice` and `InvoiceWithCheckoutBlocks` take the optional `recipient` right
+    after `number` and `documentLanguage` right after `sourceStoreId`.
+  - `PurchaseInvoice` takes the optional `operationClassSource` before
+    `taxPeriod`, and `PurchaseInvoiceLine` the optional `fixedAsset` before
+    `sourceLineIndex`.
+  - `PublicApiV1PurchaseInvoicesListRequest` takes the optional
+    `expenseCategoryId` right after `supplierIdIn`, and
+    `PublicApiV1PurchaseInvoicesExpenseCategoriesRequest` the optional `status`
+    before `factuareaVersion`.
+- **`CreatePdfTemplatePreviewRequest2` is re-pointed back to the
+  `persisted_draft` source.** It is `PdfPreviewPersistedDraftSource` with
+  `CreatePdfTemplatePreviewRequestDocumentType4`, `…Purpose4`, `…Format4` and
+  `…Locale4`, as in `0.10.0`; the `…6` enums that `0.11.0` used stay in the
+  package. The contract of that operation did not change: the generator folds its
+  `persisted_draft` and `presentation_revision` variants without the triple into
+  one class, and which one it types changes between generations. A
+  `presentation_revision` preview that omits the triple is now sent with
+  `RawRequest` (README, *Document templates, presentation and PDF statuses*); the
+  `persisted_draft` one, with the typed class.
+
+### Added
+
+- **Investment goods** (bienes de inversión), the new `fixedAssets` resource:
+  `publicApiV1FixedAssetsList` (filtered by `statusIn`, `assetType`,
+  `purchaseInvoiceId` and `search`), `…Show`, `…Create`, `…Update`, `…Dispose`
+  and `…Delete`, with `FixedAsset`, its yearly and quarterly plan
+  (`FixedAssetPlanYear`, `FixedAssetPlanQuarter`), its history and its
+  `Disposal`. Reads need `purchase_invoices:read`; `create`, `update` and
+  `dispose`, `purchase_invoices:write`; `delete`, `purchase_invoices:delete`.
+  `dispose` and `delete` are irreversible and their requests take a required
+  `idempotencyKey`: reuse it on a retry so it never repeats them.
+- **Expense categories you manage.** `purchaseInvoices->expenseCategories`
+  carries `publicApiV1PurchaseInvoicesExpenseCategoriesCreate`, `…Update`
+  (rename), `…Archive` and `…Restore`, all with `purchase_invoices:write`.
+  `ExpenseCategory` gains `archivedAt`; the list takes `status` (`active` by
+  default, `archived` or `all`) and `purchaseInvoices->publicApiV1PurchaseInvoicesList`
+  takes `expenseCategoryId` (the category UUID, or `none` for the expenses
+  without one). A name already used in the company, ignoring case and counting
+  the archived ones, answers `422` `expense_category_name_taken`, and assigning an
+  archived category answers `422` `expense_category_archived`.
+- **Modelo 130 filing mark.** `taxReports->publicApiV1TaxReportsMarkFiled`,
+  `…ReopenFiled` and `…Filings` (`TaxReportFiling`) mark a quarter as filed,
+  reopen it and list the marks. Marking and reopening need `tax_reports:write`;
+  listing, `tax_reports:read`. Marking declares the depreciation quotas of the
+  quarter and freezes them; reopening makes them recalculable again.
+- **VAT registers**, the new `vatRegisters` resource:
+  `publicApiV1VatRegistersSummary` (`VatRegisterSummary`) and
+  `publicApiV1VatRegistersExport` for the books of `Book` (`Issued`, `Received`,
+  `InvestmentGoods`), both with `tax_reports:read`. With `xlsx` (the default) the
+  export is one workbook with the sheets `EXPEDIDAS`, `RECIBIDAS` and
+  `BIENES-INVERSIÓN` (the last one only when it has rows).
+- **The classification and the assets of an expense.** `PurchaseInvoice` gains
+  `operationClassSource` (`OperationClassSource`: `explicit`,
+  `supplier_country`, `default`, or `null` on the expenses that already existed)
+  and `PurchaseInvoiceLine` gains `fixedAsset`
+  (`PurchaseInvoiceLineFixedAsset`, or `null`). The lines of
+  `CreatePurchaseInvoiceRequest` and `UpdatePurchaseInvoiceRequest` take
+  `fixedAsset` (`CreatePurchaseInvoiceRequestFixedAsset`,
+  `UpdatePurchaseInvoiceRequestFixedAsset`), the last argument of their
+  constructors: the block creates, updates or deletes the asset of that line.
+- **Stripe auto-invoicing settings** (API `v1.17.83`). `ConnectedAccount` and
+  `UpdateConnectedAccountRequest` carry `simplifiedSeriesId`, `documentLanguage`
+  (`es`, `en`, `ca` or `null`), `crossBorderSupply` (`services` or `goods`) and
+  `applyCustomerWithholding`. `ChargeRule` and `ChargeRuleRequest` carry
+  `appliesToSubscriptions` (the last argument of the request constructor).
+  `Invoice` and `InvoiceWithCheckoutBlocks` carry `documentLanguage` and
+  `recipient` (`InvoiceRecipient`, set only on a complete invoice issued without
+  the recipient's tax ID, whose `client` has no `id`); no write operation accepts
+  either. `IntegrationEventDiscardReason` gains ten cases, from
+  `StripeTaxRateUnresolved` to `WithholdingWithStripeTax`.
+
+### Changed
+
+- **An expense created without `operationClass` is no longer always
+  `corriente`**: the class is proposed from the supplier's country and tax
+  identification, and `operationClassSource` says where it came from. On update,
+  omitting it keeps the stored class.
+- **Deleting, annulling, returning to draft or removing the line of an expense
+  whose asset has quotas declared in a Modelo 130** answers `422`
+  `purchase_invoice_has_declared_fixed_asset_quotas`.
+- The Modelo 303 `totals` of a tax report preview gain `baseInversion` and
+  `cuotaInversion` (boxes [30] and [31]); the `[02]` of the Modelo 130 also adds
+  the depreciation quotas of the assets used in the activity.
+- `invoices->publicApiV1InvoicesExportExcel` adds four columns (country, type of
+  identification, tax ID and VAT qualification), and the amounts of the `xlsx`
+  are numbers.
+- `purchaseInvoices->publicApiV1PurchaseInvoicesUpdate` and
+  `taxReports->publicApiV1TaxReportsMarkFiled` document a retryable `409`
+  `resource_conflict`.
+- Some automatic results of the Stripe auto-invoicing change without any change
+  of configuration (Stripe Tax, customers outside Spain, plan changes, the
+  customer balance): see the portal release note
+  [Stripe auto-invoicing for subscriptions and customers outside Spain](https://docs.factuarea.com/changelog/stripe-autoinvoicing-international).
+- Generated with Speakeasy `1.813.0` (generator `2.969.4`).
+
 ## [0.11.0] — 2026-11-23
 
 Regenerates the SDK from the published contract (API `v1.17.79`) after two

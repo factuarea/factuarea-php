@@ -253,6 +253,15 @@ class PurchaseInvoiceLine
     public ?bool $optionAdjustmentsAbsorbed;
 
     /**
+     * The fixed asset (bien de inversión) that originates from this line, or `null` when the line is not an investment good.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLineFixedAsset $fixedAsset
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fixed_asset')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoiceLineFixedAsset|null')]
+    public ?PurchaseInvoiceLineFixedAsset $fixedAsset;
+
+    /**
      * Zero-based ordinal of the line within this expense, in the stable read order. Send it back on create/update to keep a line matched to its historical counterpart (measures, units and frozen cost are preserved when the physical selection and the supplier do not change). It is NOT a primary key and it grants no access to any other document.
      *
      * @var ?int $sourceLineIndex
@@ -331,6 +340,7 @@ class PurchaseInvoiceLine
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLinePriceSemantics  $priceSemantics
      * @param  ?string  $priceAdjustmentTotal
      * @param  ?bool  $optionAdjustmentsAbsorbed
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLineFixedAsset  $fixedAsset
      * @param  ?int  $sourceLineIndex
      * @param  ?string  $confirmedBaseQuantity
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLinePurchaseMeasurement  $purchaseMeasurement
@@ -338,7 +348,7 @@ class PurchaseInvoiceLine
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLineIndirectTaxRegime  $indirectTaxRegime
      * @phpstan-pure
      */
-    public function __construct(PurchaseInvoiceLineObject $object, float|string $quantity, string $unitPrice, float $taxRate, float $retentionRate, float $surchargeRate, string $subtotal, string $taxes, string $retentionAmount, string $surchargeAmount, bool $vatDeductible, string $total, array $options, ?string $description = null, ?string $additionalDescription = null, ?float $discountPercent = null, ?ProductRef $product = null, ?PurchaseInvoiceLineVariant $variant = null, ?PurchaseInvoiceLinePresentation $presentation = null, ?string $supplierOfferId = null, ?string $itemKind = null, ?string $commercialUnitCode = null, ?string $baseUnitCode = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $priceSource = null, ?string $priceUnitCode = null, ?PurchaseInvoiceLineConfiguration $configuration = null, ?PurchaseInvoiceLinePriceSemantics $priceSemantics = null, ?string $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?int $sourceLineIndex = null, ?string $confirmedBaseQuantity = null, ?PurchaseInvoiceLinePurchaseMeasurement $purchaseMeasurement = null, ?string $exemptionReason = null, ?PurchaseInvoiceLineIndirectTaxRegime $indirectTaxRegime = null)
+    public function __construct(PurchaseInvoiceLineObject $object, float|string $quantity, string $unitPrice, float $taxRate, float $retentionRate, float $surchargeRate, string $subtotal, string $taxes, string $retentionAmount, string $surchargeAmount, bool $vatDeductible, string $total, array $options, ?string $description = null, ?string $additionalDescription = null, ?float $discountPercent = null, ?ProductRef $product = null, ?PurchaseInvoiceLineVariant $variant = null, ?PurchaseInvoiceLinePresentation $presentation = null, ?string $supplierOfferId = null, ?string $itemKind = null, ?string $commercialUnitCode = null, ?string $baseUnitCode = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $priceSource = null, ?string $priceUnitCode = null, ?PurchaseInvoiceLineConfiguration $configuration = null, ?PurchaseInvoiceLinePriceSemantics $priceSemantics = null, ?string $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?PurchaseInvoiceLineFixedAsset $fixedAsset = null, ?int $sourceLineIndex = null, ?string $confirmedBaseQuantity = null, ?PurchaseInvoiceLinePurchaseMeasurement $purchaseMeasurement = null, ?string $exemptionReason = null, ?PurchaseInvoiceLineIndirectTaxRegime $indirectTaxRegime = null)
     {
         $this->object = $object;
         $this->quantity = $quantity;
@@ -371,6 +381,7 @@ class PurchaseInvoiceLine
         $this->priceSemantics = $priceSemantics;
         $this->priceAdjustmentTotal = $priceAdjustmentTotal;
         $this->optionAdjustmentsAbsorbed = $optionAdjustmentsAbsorbed;
+        $this->fixedAsset = $fixedAsset;
         $this->sourceLineIndex = $sourceLineIndex;
         $this->confirmedBaseQuantity = $confirmedBaseQuantity;
         $this->purchaseMeasurement = $purchaseMeasurement;

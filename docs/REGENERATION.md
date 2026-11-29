@@ -35,20 +35,23 @@ alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **736** over **585** paths: 651 under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `0a53e3e56a8dfefda252225e23edc26e9a9bf10f38a4c3b008afa24d6a5dd967` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON) | `daf71e0a3d18766f300f6f04d15f8ebdddbd98d23e8ba93c5eb01cdd988dcc78` |
+| Operations | **751** over **596** paths: 666 under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `42b1c9c815400456801fe957a8b571118b7bce62d33a37398e95cbc6faa84e1a` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON) | `aba3af7b83046499eeb7008c3392bdd9904538428d9dc434eada1e9768c8d698` |
 
-`src/` is generated from this pin (Speakeasy `1.811.0`, generator `2.968.1`):
-**736 typed methods, one per operation**. Against the 664-operation contract of
+`src/` is generated from this pin (Speakeasy `1.813.0`, generator `2.969.4`):
+**751 typed methods, one per operation**. Against the 664-operation contract of
 `0.8.0` (652 generated methods) it adds the **50 document-template operations**,
 generates the **12 seat offer redemption operations** that `0.8.0` could not
 (the contract no longer uses JSON Schema `not`) and adds **22 operations** the
 API published since: packs, promotions, product web channels and the account
 seats. No operation is removed. The `0.10.0` pin keeps those 736 operations and
-drops the legacy client events with their models, and the `0.11.0` pin keeps them
+drops the legacy client events with their models, the `0.11.0` pin keeps them
 again and adds the exemption cause of the Stripe charge rules and the
-rectification chain of an invoice (see [`CHANGELOG.md`](../CHANGELOG.md)). See
+rectification chain of an invoice, and the `0.12.0` pin adds **15 operations**
+(investment goods, expense category management, the Modelo 130 filing mark and
+the VAT registers) and the Stripe auto-invoicing settings for customers outside
+Spain (see [`CHANGELOG.md`](../CHANGELOG.md)). See
 [Document-template contract](#document-template-contract-regenerated) for the
 signature changes and the checks that were run, and
 [Changes already published by the API](#changes-already-published-by-the-api)
@@ -187,7 +190,7 @@ generation, broke on the new signatures and response models.
 ```bash
 # 0. The pin, unchanged.
 sha256sum spec/openapi.json
-# 0a53e3e56a8dfefda252225e23edc26e9a9bf10f38a4c3b008afa24d6a5dd967
+# 42b1c9c815400456801fe957a8b571118b7bce62d33a37398e95cbc6faa84e1a
 
 # 1. Public methods of the generated layer BEFORE (src/*.php: neither src/Custom nor src/Hooks).
 grep -o 'public function publicApi[A-Za-z0-9]*' src/*.php \

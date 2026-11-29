@@ -850,6 +850,15 @@ if ($response->object !== null) {
 * [publicApiV1FaceSubmissionsCancel](docs/sdks/facesubmissions/README.md#publicapiv1facesubmissionscancel) - Request FACe submission cancellation
 * [publicApiV1FaceSubmissionsShow](docs/sdks/facesubmissions/README.md#publicapiv1facesubmissionsshow) - Retrieve a durable FACe attempt
 
+### [FixedAssets](docs/sdks/fixedassets/README.md)
+
+* [publicApiV1FixedAssetsCreate](docs/sdks/fixedassets/README.md#publicapiv1fixedassetscreate) - Create a fixed asset
+* [publicApiV1FixedAssetsList](docs/sdks/fixedassets/README.md#publicapiv1fixedassetslist) - List fixed assets
+* [publicApiV1FixedAssetsDelete](docs/sdks/fixedassets/README.md#publicapiv1fixedassetsdelete) - Delete a fixed asset
+* [publicApiV1FixedAssetsShow](docs/sdks/fixedassets/README.md#publicapiv1fixedassetsshow) - Retrieve a fixed asset
+* [publicApiV1FixedAssetsUpdate](docs/sdks/fixedassets/README.md#publicapiv1fixedassetsupdate) - Update a fixed asset
+* [publicApiV1FixedAssetsDispose](docs/sdks/fixedassets/README.md#publicapiv1fixedassetsdispose) - Dispose of a fixed asset
+
 ### [Gestoria](docs/sdks/gestoria/README.md)
 
 * [publicApiV1GestoriaWorkforceSummary](docs/sdks/gestoria/README.md#publicapiv1gestoriaworkforcesummary) - Retrieve the consolidated workforce compliance overview
@@ -1246,6 +1255,7 @@ if ($response->object !== null) {
 * [publicApiV1PurchaseInvoicesAttachFile](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesattachfile) - Attach a file to an expense
 * [publicApiV1PurchaseInvoicesBulkDelete](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesbulkdelete) - Bulk delete expenses
 * [publicApiV1PurchaseInvoicesBulkStatus](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesbulkstatus) - Bulk change expense status
+* [publicApiV1PurchaseInvoicesExpenseCategories](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesexpensecategories) - List expense categories
 * [publicApiV1PurchaseInvoicesCreate](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicescreate) - Create an expense
 * [publicApiV1PurchaseInvoicesList](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoiceslist) - List all expenses
 * [publicApiV1PurchaseInvoicesDelete](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesdelete) - Delete an expense
@@ -1256,12 +1266,18 @@ if ($response->object !== null) {
 * [publicApiV1PurchaseInvoicesPaymentReceipt](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicespaymentreceipt) - Download the receipt PDF of an expense payment
 * [publicApiV1PurchaseInvoicesFindByExternalId](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesfindbyexternalid) - Find an expense by external ID
 * [publicApiV1PurchaseInvoicesStats](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesstats) - Get expense stats
-* [publicApiV1PurchaseInvoicesExpenseCategories](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesexpensecategories) - List expense categories
 * [publicApiV1PurchaseInvoicesOverdue](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesoverdue) - List overdue expenses
 * [publicApiV1PurchaseInvoicesPending](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicespending) - List pending expenses
 * [publicApiV1PurchaseInvoicesListPayments](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoiceslistpayments) - List expense payments
 * [publicApiV1PurchaseInvoicesRegisterPayment](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesregisterpayment) - Register an expense payment
 * [publicApiV1PurchaseInvoicesMarkPaid](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesmarkpaid) - Mark expense as paid
+
+#### [PurchaseInvoices.ExpenseCategories](docs/sdks/expensecategories/README.md)
+
+* [publicApiV1PurchaseInvoicesExpenseCategoriesArchive](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesarchive) - Archive an expense category
+* [publicApiV1PurchaseInvoicesExpenseCategoriesCreate](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriescreate) - Create an expense category
+* [publicApiV1PurchaseInvoicesExpenseCategoriesRestore](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesrestore) - Restore an expense category
+* [publicApiV1PurchaseInvoicesExpenseCategoriesUpdate](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesupdate) - Rename an expense category
 
 ### [PurchaseScanEmails](docs/sdks/purchasescanemails/README.md)
 
@@ -1522,8 +1538,11 @@ if ($response->object !== null) {
 * [publicApiV1TaxReportsGenerate347](docs/sdks/taxreports/README.md#publicapiv1taxreportsgenerate347) - Generate Modelo 347
 * [publicApiV1TaxReportsActivities](docs/sdks/taxreports/README.md#publicapiv1taxreportsactivities) - List tax report activities
 * [publicApiV1TaxReportsStats](docs/sdks/taxreports/README.md#publicapiv1taxreportsstats) - Retrieve tax report stats
+* [publicApiV1TaxReportsFilings](docs/sdks/taxreports/README.md#publicapiv1taxreportsfilings) - List the filing marks of the Modelo 130
 * [publicApiV1TaxReportsHistory](docs/sdks/taxreports/README.md#publicapiv1taxreportshistory) - List tax report history
+* [publicApiV1TaxReportsMarkFiled](docs/sdks/taxreports/README.md#publicapiv1taxreportsmarkfiled) - Mark a Modelo 130 quarter as filed
 * [publicApiV1TaxReportsPreview](docs/sdks/taxreports/README.md#publicapiv1taxreportspreview) - Preview a tax report
+* [publicApiV1TaxReportsReopenFiled](docs/sdks/taxreports/README.md#publicapiv1taxreportsreopenfiled) - Reopen a filed Modelo 130 quarter
 
 ### [TimeBalances](docs/sdks/timebalances/README.md)
 
@@ -1583,6 +1602,11 @@ if ($response->object !== null) {
 
 * [publicApiV1UsersMe](docs/sdks/users/README.md#publicapiv1usersme) - Retrieve the current user
 * [publicApiV1UsersList](docs/sdks/users/README.md#publicapiv1userslist) - List users
+
+### [VatRegisters](docs/sdks/vatregisters/README.md)
+
+* [publicApiV1VatRegistersExport](docs/sdks/vatregisters/README.md#publicapiv1vatregistersexport) - Export the VAT registers
+* [publicApiV1VatRegistersSummary](docs/sdks/vatregisters/README.md#publicapiv1vatregisterssummary) - Retrieve a VAT register summary
 
 ### [Verifactu](docs/sdks/verifactu/README.md)
 

@@ -1,4 +1,4 @@
-# FileFormat
+# ExportInvoicesExcelV1RequestFileFormat
 
 File format: `xlsx` or `csv`.
 
