@@ -434,7 +434,7 @@ final class KnowledgeBaseHttpTest extends TestCase
         } catch (UnconfirmedMutationException $error) {
             self::assertSame(self::KEY, $error->idempotencyKey);
             self::assertSame('public-api.v1.crm-public-help-center.publish', $error->operationId);
-            self::assertSame($failure, $error->getPrevious());
+            self::assertNull($error->getPrevious());
             self::assertCount(1, $this->history);
         }
         $result = $client->publicHelpCenter->publicApiV1CrmPublicHelpCenterReceiptPublish(new Model\PublicApiV1CrmPublicHelpCenterReceiptPublishParameters(idempotencyKey: self::KEY));

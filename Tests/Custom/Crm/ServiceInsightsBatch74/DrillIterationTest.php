@@ -28,6 +28,8 @@ use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
+require_once __DIR__.'/ReportingMother.php';
+
 final class DrillIterationTest extends TestCase
 {
     /** @var \ArrayObject<int,array{request:RequestInterface,response:?ResponseInterface,error:?\Throwable,options:array<string,mixed>}> */

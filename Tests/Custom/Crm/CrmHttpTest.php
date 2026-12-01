@@ -204,7 +204,9 @@ final class CrmHttpTest extends TestCase
 
     public function test_transport_failure_is_unconfirmed_and_retains_the_original_key(): void
     {
-        $client = $this->client([new ConnectException('timeout', new Request('POST', 'https://api.factuarea.com/v1/crm/leads')),
+        $private = 'fact_live_transport_secret_fixture';
+        $client = $this->client([new ConnectException('timeout '.$private, new Request('POST', 'https://api.factuarea.com/v1/crm/leads',
+            ['Authorization' => 'Bearer '.$private], json_encode(['email' => $private.'@example.test'], JSON_THROW_ON_ERROR))),
             $this->response($this->receipt(), 201)]);
         try {
             $client->leads->crmCreateLead(new Model\CrmCreateLeadParameters(
@@ -215,6 +217,10 @@ final class CrmHttpTest extends TestCase
             self::assertSame('unconfirmed', $error->outcome);
             self::assertSame('original-timeout', $error->idempotencyKey);
             self::assertSame('crmCreateLead', $error->operationId);
+            self::assertNull($error->getPrevious());
+            self::assertStringNotContainsString($private, (string) $error);
+            self::assertStringNotContainsString($private, serialize($error));
+            self::assertStringNotContainsString($private, json_encode(get_object_vars($error), JSON_THROW_ON_ERROR));
             self::assertCount(1, $this->history);
         }
     }

@@ -359,6 +359,9 @@ Initial pre-GA release.
 
 ## Unreleased — native CRM source
 
+- Make the sandbox Lead example usable from a Composer-installed dependency and as an included recipe with the host's configured client. Validate the original create key before HTTP, preserve scope failures between pages and never retry an uncertain write.
+- Detach private Guzzle causes from `UnconfirmedMutationException` while preserving its constructor and original operation/key recovery identity. Native HTTP error facts remain sanitized.
+
 - Add current ContactPeople, Lead and Pipeline methods/typed DTOs through `Custom\Crm\CrmClient`, generated from a frozen native fragment.
 - Preserve omitted/null, UUID identities, decimal strings, original idempotency keys and confirmed receipts; adapt native CRM pagination through the existing page iterator.
 - Share the existing HTTP/auth/hooks/errors and avoid automatic retries of non-GET operations. This source update does not publish a package or activate server availability.

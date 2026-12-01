@@ -10,6 +10,8 @@ use Factuarea\Sdk\Custom\Crm\ServiceInsights\ServiceMetricsRequest;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__.'/ReportingMother.php';
+
 final class TypedRequestsTest extends TestCase
 {
     public function test_native_empty_and_supplied_filters_preserve_omission_and_public_identity_types(): void

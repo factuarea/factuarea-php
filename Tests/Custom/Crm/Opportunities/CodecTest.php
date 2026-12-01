@@ -19,6 +19,8 @@ use Factuarea\Sdk\Custom\Crm\Opportunities\TypedFilters;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__.'/OpportunityMother.php';
+
 final class CodecTest extends TestCase
 {
     public function test_native_detail_preserves_exact_money_dates_public_id_aliases_and_nested_typed_snapshots(): void

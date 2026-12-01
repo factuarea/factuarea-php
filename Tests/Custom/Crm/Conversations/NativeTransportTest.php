@@ -28,6 +28,8 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
 /** Exercises only the canonical configured SDK/Guzzle boundary with an offline handler. */
+require_once __DIR__.'/ConversationMother.php';
+
 final class NativeTransportTest extends TestCase
 {
     /** @var \ArrayObject<int,array{request:RequestInterface,response:?ResponseInterface,error:?\Throwable,options:array<string,mixed>}> */

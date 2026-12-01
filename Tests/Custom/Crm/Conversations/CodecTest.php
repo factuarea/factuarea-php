@@ -14,6 +14,8 @@ use Factuarea\Sdk\Custom\Crm\Omitted;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__.'/ConversationMother.php';
+
 final class CodecTest extends TestCase
 {
     public function test_public_identity_and_native_delivery_facts_round_trip_without_promoting_intent_or_quarantine(): void

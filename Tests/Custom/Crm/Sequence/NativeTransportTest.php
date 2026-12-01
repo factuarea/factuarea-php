@@ -166,7 +166,7 @@ final class NativeTransportTest extends TestCase
             $native = $error->getPrevious();
             self::assertInstanceOf(UnconfirmedMutationException::class, $native);
             self::assertSame($intent->originalKey, $native->idempotencyKey);
-            self::assertSame($failure, $native->getPrevious());
+            self::assertNull($native->getPrevious());
         }
         self::assertCount(1, $this->history);
         self::assertSame(1, $client->originalSave($intent->originalKey)->body->data->version);
