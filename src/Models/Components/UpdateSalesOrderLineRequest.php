@@ -76,7 +76,7 @@ class UpdateSalesOrderLineRequest
     public ?float $vatRate = null;
 
     /**
-     * Withholding percentage of the line, between 0 and 100. The sign the tax catalog publishes is accepted and the magnitude is what gets stored.
+     * Withholding percentage of the line, between 0 and 100, sent as a magnitude: a negative value (the sign the tax catalog stores some withholdings with) is rejected with 422.
      *
      * @var ?float $retentionRate
      */
@@ -130,7 +130,7 @@ class UpdateSalesOrderLineRequest
     public ?string $warehouseId = null;
 
     /**
-     * The catalog selection is declared WHOLE: sending any of its keys recomposes the line with the selection sent; sending none keeps the current one, also when only the quantity changes. Public ID of the catalog variant of the line, as the order publishes it in `lines[].variant_id`. Requires `product_id`; a variant of another product is rejected, and one of another company like a missing one.
+     * The catalog selection is declared WHOLE: sending any of its keys recomposes the line with the selection sent; sending none keeps the current one, also when only the quantity changes. Public identifier (UUID v7) of the variant of the product (`product_id`) that the line sells. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `variant_id` when you send a single line). Omit it for a product without active variants. The variant must belong to the product and be active; it decides the price of the line and the stock balance it moves. On an edit, a product that the document already stored without any variant is not rejected again; a product new to the document, or one the document stored with a variant, is judged as on create. Public ID as the order publishes it in `lines[].variant_id`. Requires `product_id`; a variant of another product is rejected, and one of another company like a missing one.
      *
      * @var ?string $variantId
      */

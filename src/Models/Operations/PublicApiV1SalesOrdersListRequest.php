@@ -55,10 +55,10 @@ class PublicApiV1SalesOrdersListRequest
     /**
      * Origin channel, fixed at creation: `manual`, `store`, `storefront`, `api`, `quote`, `proforma` or `assistant`. Exact match on `channel`.
      *
-     * @var ?\Factuarea\Sdk\Models\Operations\Channel $channel
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListChannel $channel
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=channel')]
-    public ?Channel $channel = null;
+    public ?PublicApiV1SalesOrdersListChannel $channel = null;
 
     /**
      * Origin channel, fixed at creation: `manual`, `store`, `storefront`, `api`, `quote`, `proforma` or `assistant`. Comma-separated list. Any of the values matches.
@@ -85,7 +85,7 @@ class PublicApiV1SalesOrdersListRequest
     public ?string $seriesId = null;
 
     /**
-     * Warehouse ID (UUID v7) the order ships from. A warehouse that does not belong to the company in the path yields an EMPTY page, never a rejection. Exact match on `warehouse_id`.
+     * Warehouse ID (UUID v7): matches the warehouse of the order header or of any of its lines. A warehouse of another company yields an empty page, never a rejection.
      *
      * @var ?string $warehouseId
      */
@@ -213,7 +213,23 @@ class PublicApiV1SalesOrdersListRequest
     public ?LocalDate $expectedDeliveryDateLt = null;
 
     /**
-     * Sort order: `created`, `number`, `expected_delivery_date` ascending, or with a `-` prefix for descending (default `-created`).
+     * Pending portfolio: `deliver` (something left to serve), `invoice` (left to invoice) or `invoiceable` (can be invoiced now). Without the delivery notes module, `deliver` returns no order.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListPending $pending
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=pending')]
+    public ?PublicApiV1SalesOrdersListPending $pending = null;
+
+    /**
+     * Expected delivery: `late` (overdue with something left to serve) or `week` (due within seven days, today included). Without the delivery notes module it returns no order.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListDelivery $delivery
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=delivery')]
+    public ?PublicApiV1SalesOrdersListDelivery $delivery = null;
+
+    /**
+     * Sort order: `created`, `number`, `expected_delivery_date`, `buyer_name` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListSort $sort
      */
@@ -221,7 +237,7 @@ class PublicApiV1SalesOrdersListRequest
     public ?PublicApiV1SalesOrdersListSort $sort = null;
 
     /**
-     * Free-text search. Escaped `LIKE %term%` (case-insensitive, max 80 chars) across the resource's key text columns, combined with the other filters (AND) and compatible with the cursor.
+     * Free-text search over the order number, the buyer name and the external reference (`external_id`), case-insensitive, up to 80 characters.
      *
      * @var ?string $search
      */
@@ -251,7 +267,7 @@ class PublicApiV1SalesOrdersListRequest
      * @param  ?string  $endingBefore
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListStatus  $status
      * @param  ?string  $statusIn
-     * @param  ?\Factuarea\Sdk\Models\Operations\Channel  $channel
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListChannel  $channel
      * @param  ?string  $channelIn
      * @param  ?string  $businessContactId
      * @param  ?string  $seriesId
@@ -271,12 +287,14 @@ class PublicApiV1SalesOrdersListRequest
      * @param  ?LocalDate  $expectedDeliveryDateLte
      * @param  ?LocalDate  $expectedDeliveryDateGt
      * @param  ?LocalDate  $expectedDeliveryDateLt
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListPending  $pending
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListDelivery  $delivery
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersListSort  $sort
      * @param  ?string  $search
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1SalesOrdersListStatus $status = null, ?string $statusIn = null, ?Channel $channel = null, ?string $channelIn = null, ?string $businessContactId = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?string $externalId = null, ?string $externalIdIn = null, ?LocalDate $orderDate = null, ?LocalDate $orderDateGte = null, ?LocalDate $orderDateLte = null, ?LocalDate $orderDateGt = null, ?LocalDate $orderDateLt = null, ?LocalDate $expectedDeliveryDate = null, ?LocalDate $expectedDeliveryDateGte = null, ?LocalDate $expectedDeliveryDateLte = null, ?LocalDate $expectedDeliveryDateGt = null, ?LocalDate $expectedDeliveryDateLt = null, ?PublicApiV1SalesOrdersListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1SalesOrdersListStatus $status = null, ?string $statusIn = null, ?PublicApiV1SalesOrdersListChannel $channel = null, ?string $channelIn = null, ?string $businessContactId = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?string $externalId = null, ?string $externalIdIn = null, ?LocalDate $orderDate = null, ?LocalDate $orderDateGte = null, ?LocalDate $orderDateLte = null, ?LocalDate $orderDateGt = null, ?LocalDate $orderDateLt = null, ?LocalDate $expectedDeliveryDate = null, ?LocalDate $expectedDeliveryDateGte = null, ?LocalDate $expectedDeliveryDateLte = null, ?LocalDate $expectedDeliveryDateGt = null, ?LocalDate $expectedDeliveryDateLt = null, ?PublicApiV1SalesOrdersListPending $pending = null, ?PublicApiV1SalesOrdersListDelivery $delivery = null, ?PublicApiV1SalesOrdersListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -303,6 +321,8 @@ class PublicApiV1SalesOrdersListRequest
         $this->expectedDeliveryDateLte = $expectedDeliveryDateLte;
         $this->expectedDeliveryDateGt = $expectedDeliveryDateGt;
         $this->expectedDeliveryDateLt = $expectedDeliveryDateLt;
+        $this->pending = $pending;
+        $this->delivery = $delivery;
         $this->sort = $sort;
         $this->search = $search;
         $this->factuareaVersion = $factuareaVersion;

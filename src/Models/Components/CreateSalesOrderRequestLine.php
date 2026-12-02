@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
+use Brick\DateTime\LocalDate;
 class CreateSalesOrderRequestLine
 {
     /**
@@ -74,7 +74,7 @@ class CreateSalesOrderRequestLine
     public ?float $vatRate = null;
 
     /**
-     * Withholding percentage of the line, between 0 and 100. The sign the tax catalog publishes is accepted and the magnitude is what gets stored.
+     * Withholding percentage of the line, between 0 and 100, sent as a magnitude: a negative value (the sign the tax catalog stores some withholdings with) is rejected with 422.
      *
      * @var ?float $retentionRate
      */
@@ -204,6 +204,48 @@ class CreateSalesOrderRequestLine
     public ?bool $optionAdjustmentsAbsorbed = null;
 
     /**
+     *
+     * @var ?string $promotionUuidSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('promotion_uuid_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $promotionUuidSnapshot = null;
+
+    /**
+     *
+     * @var ?string $promotionNameSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('promotion_name_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $promotionNameSnapshot = null;
+
+    /**
+     *
+     * @var ?float $regularUnitPrice
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('regular_unit_price')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $regularUnitPrice = null;
+
+    /**
+     *
+     * @var ?LocalDate $soldOn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sold_on')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?LocalDate $soldOn = null;
+
+    /**
+     * Origin channel of the order, fixed on creation and changed by no later operation: `manual` (entered by a person), `store` (a connected e-commerce store), `storefront` (your own public storefront), `api` (this API), `quote` and `proforma` (converted from one of those documents) or `assistant` (created through the conversational assistant).
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateSalesOrderRequestLineChannel $channel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('channel')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateSalesOrderRequestLineChannel|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateSalesOrderRequestLineChannel $channel = null;
+
+    /**
      * @param  float  $quantity
      * @param  ?string  $productId
      * @param  ?string  $description
@@ -226,9 +268,14 @@ class CreateSalesOrderRequestLine
      * @param  ?\Factuarea\Sdk\Models\Components\CreateSalesOrderRequestPriceSemantics  $priceSemantics
      * @param  ?float  $priceAdjustmentTotal
      * @param  ?bool  $optionAdjustmentsAbsorbed
+     * @param  ?string  $promotionUuidSnapshot
+     * @param  ?string  $promotionNameSnapshot
+     * @param  ?float  $regularUnitPrice
+     * @param  ?LocalDate  $soldOn
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateSalesOrderRequestLineChannel  $channel
      * @phpstan-pure
      */
-    public function __construct(float $quantity, ?string $productId = null, ?string $description = null, ?string $additionalDescription = null, ?float $unitPrice = null, ?float $discount = null, ?float $vatRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $vatId = null, ?string $retentionId = null, ?string $surchargeId = null, ?string $warehouseId = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?CreateSalesOrderRequestPriceSource $priceSource = null, ?CreateSalesOrderRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null)
+    public function __construct(float $quantity, ?string $productId = null, ?string $description = null, ?string $additionalDescription = null, ?float $unitPrice = null, ?float $discount = null, ?float $vatRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $vatId = null, ?string $retentionId = null, ?string $surchargeId = null, ?string $warehouseId = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?CreateSalesOrderRequestPriceSource $priceSource = null, ?CreateSalesOrderRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?CreateSalesOrderRequestLineChannel $channel = null)
     {
         $this->quantity = $quantity;
         $this->productId = $productId;
@@ -252,5 +299,10 @@ class CreateSalesOrderRequestLine
         $this->priceSemantics = $priceSemantics;
         $this->priceAdjustmentTotal = $priceAdjustmentTotal;
         $this->optionAdjustmentsAbsorbed = $optionAdjustmentsAbsorbed;
+        $this->promotionUuidSnapshot = $promotionUuidSnapshot;
+        $this->promotionNameSnapshot = $promotionNameSnapshot;
+        $this->regularUnitPrice = $regularUnitPrice;
+        $this->soldOn = $soldOn;
+        $this->channel = $channel;
     }
 }

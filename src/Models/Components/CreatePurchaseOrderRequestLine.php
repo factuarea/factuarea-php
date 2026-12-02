@@ -28,7 +28,7 @@ class CreatePurchaseOrderRequestLine
     public float $quantity;
 
     /**
-     * Public ID of the variant, when the line orders a specific one.
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line orders or moves. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.product_variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `product_variant_id` when you add a single line). Exception: these lines only move stock, so the variant may be omitted when the shared stock of the product is in use (the product manages stock and at least one active variant has no stock of its own) and the line then goes to the shared balance of the product. If every active variant has its own stock, or the product does not manage stock, the variant is mandatory. Omit it for a product without active variants.
      *
      * @var ?string $productVariantId
      */
@@ -46,13 +46,22 @@ class CreatePurchaseOrderRequestLine
     public ?string $offerId = null;
 
     /**
-     * Concept of the line, up to 255 characters. Omitting it composes it from the product name, its variant and the supplier reference.
+     * Concept of the line, up to 255 characters. Omitting it composes it from the product name and its variant (`Name (Variant)`); the supplier reference is not repeated in it, because it travels in `supplier_sku` of the line.
      *
      * @var ?string $description
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('description')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $description = null;
+
+    /**
+     * Additional description of the line: free text of up to 5000 characters, printed under the concept. Optional; a blank text is the same as none, and the line then publishes `null`.
+     *
+     * @var ?string $additionalDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('additional_description')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $additionalDescription = null;
 
     /**
      * Agreed unit cost, per PURCHASE unit, with at most four decimals. Omitting it takes the cost of the chosen offer. The line amount and the taxes derived from it have their own, narrower limit than the one of this field.
@@ -73,7 +82,7 @@ class CreatePurchaseOrderRequestLine
     public ?float $taxRate = null;
 
     /**
-     * Withholding percentage of the line, between 0 and 100. The sign the tax catalog publishes is accepted and the magnitude is what gets stored.
+     * Withholding percentage of the line, between 0 and 100, sent as a magnitude: a negative value (the sign the tax catalog stores some withholdings with) is rejected with 422.
      *
      * @var ?float $retentionRate
      */
@@ -105,6 +114,7 @@ class CreatePurchaseOrderRequestLine
      * @param  ?string  $productVariantId
      * @param  ?string  $offerId
      * @param  ?string  $description
+     * @param  ?string  $additionalDescription
      * @param  ?float  $unitPrice
      * @param  ?float  $taxRate
      * @param  ?float  $retentionRate
@@ -112,13 +122,14 @@ class CreatePurchaseOrderRequestLine
      * @param  ?string  $warehouseId
      * @phpstan-pure
      */
-    public function __construct(string $productId, float $quantity, ?string $productVariantId = null, ?string $offerId = null, ?string $description = null, ?float $unitPrice = null, ?float $taxRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $warehouseId = null)
+    public function __construct(string $productId, float $quantity, ?string $productVariantId = null, ?string $offerId = null, ?string $description = null, ?string $additionalDescription = null, ?float $unitPrice = null, ?float $taxRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $warehouseId = null)
     {
         $this->productId = $productId;
         $this->quantity = $quantity;
         $this->productVariantId = $productVariantId;
         $this->offerId = $offerId;
         $this->description = $description;
+        $this->additionalDescription = $additionalDescription;
         $this->unitPrice = $unitPrice;
         $this->taxRate = $taxRate;
         $this->retentionRate = $retentionRate;

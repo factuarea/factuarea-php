@@ -50,7 +50,7 @@ class Packages
     /**
      * Add a package to a delivery note
      *
-     * Declare one package on the shipment of a delivery note; reference, weight, dimensions, notes and `contents` are all optional.
+     * Declare one package on the shipment of a delivery note; reference, weight, dimensions, notes, `fragile` (false when omitted) and `contents` are all optional.
      * - Weight (kg) and dimensions (cm) are decimal strings with two decimals; a value above the column ceiling is rejected with 422.
      * - `contents` distributes PICKED units of the picking lines of the note: going above what was picked is 422 with `param` `contents`.
      * - Once the shipment is handed over to the carrier it is 422 `fulfilment_already_handed_over`. Returns the package and `Location`.
@@ -283,7 +283,7 @@ class Packages
      * List the packages of a delivery note
      *
      * List the packages declared on the shipment of a delivery note, with their count, total weight and how many have no weight.
-     * - Each package has its public id, position, reference, weight in kg, dimensions in cm, notes and `contents` (picking line, position, description and quantity).
+     * - Each package has its public id, position, reference, weight in kg, dimensions in cm, notes, the `fragile` flag and `contents` (picking line, position, description and quantity).
      * - The total weight is the SUM computed on each read, or `null` when there are no packages or any of them has no weight.
      * - A note of another company answers as not found.
      *
@@ -409,7 +409,7 @@ class Packages
      * Update a package of a delivery note
      *
      * Partially update one package of a delivery note: only the fields present change, and a field sent as null is cleared.
-     * - Reference, weight, dimensions, notes and `contents` are editable; the position is not. `contents` replaces the whole distribution.
+     * - Reference, weight, dimensions, notes, `fragile` (true or false, never null) and `contents` are editable; the position is not. `contents` replaces the whole distribution.
      * - Going above the column ceiling, or distributing more than was picked, is rejected with 422.
      * - Once the shipment is handed over to the carrier it is 422 `fulfilment_already_handed_over`; a package of another company or note answers as not found.
      *

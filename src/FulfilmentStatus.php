@@ -50,7 +50,7 @@ class FulfilmentStatus
      * Transition the fulfilment status of a delivery note
      *
      * Move a delivery note along its PHYSICAL fulfilment axis, naming the target status in the body; a target not reachable from the current status is rejected with 422.
-     * - `delivered` is terminal; moving to prepared needs a complete, non-stale picking list; the failed delivery requires a reason; a cancelled note cannot advance.
+     * - `delivered` is terminal; moving to prepared needs a complete, non-stale picking list; the failed delivery accepts an optional reason; a cancelled note cannot advance.
      * - This axis is not the commercial status of the document and never changes it.
      * - Irreversible as an operation (handing to the carrier, delivery): requires an `Idempotency-Key` when your credential's policy demands it.
      *

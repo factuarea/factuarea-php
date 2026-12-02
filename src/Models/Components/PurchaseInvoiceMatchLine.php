@@ -94,6 +94,32 @@ class PurchaseInvoiceMatchLine
     public array $deviations;
 
     /**
+     * Economic effect of a deviation in euros: the price effect (what is invoiced above or below the agreed cost) plus the quantity effect (what is invoiced beyond what is still invoiceable). Positive when the supplier charges more than agreed. Rounded half-up to two decimal places, the base and the amount with VAT each from the unrounded figure.
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect $effect
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('effect')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect')]
+    public PurchaseInvoiceMatchEffect $effect;
+
+    /**
+     * Positions (1..n) on the invoice of the invoice lines this entry is made of; empty for an order line that is not invoiced.
+     *
+     * @var array<int> $invoiceLinePositions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('invoice_line_positions')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<int>')]
+    public array $invoiceLinePositions;
+
+    /**
+     * Quantity rejected in POSTED goods receipts, in base units with four decimal places. It does not count as received.
+     *
+     * @var string $rejectedBaseQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('rejected_base_quantity')]
+    public string $rejectedBaseQuantity;
+
+    /**
      * Opaque identifier (UUID v7) of the variant, or `null` when the item has none.
      *
      * @var ?string $productVariantId
@@ -126,6 +152,54 @@ class PurchaseInvoiceMatchLine
     public ?string $variantName;
 
     /**
+     * VAT rate of the invoice lines of this entry, in percent as a decimal string, or `null` when they carry none. VAT is not compared: it only turns the effect into an amount with VAT.
+     *
+     * @var ?string $taxRate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_rate')]
+    public ?string $taxRate;
+
+    /**
+     * Change of the invoiced cost against the agreed one, in percent with two decimal places (signed), or `null` when there is no agreed cost, on a line the order does not contain, or on an order line that is not invoiced.
+     *
+     * @var ?string $invoicedPriceChangePercent
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('invoiced_price_change_percent')]
+    public ?string $invoicedPriceChangePercent;
+
+    /**
+     * Purchase unit of the line: the one of the order line, or the one of the invoice line when the order does not contain it.
+     *
+     * @var ?string $purchaseUnitCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_unit_code')]
+    public ?string $purchaseUnitCode;
+
+    /**
+     * Base units per purchase unit, as a decimal string, or `null` when the line declares none.
+     *
+     * @var ?string $conversionFactor
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('conversion_factor')]
+    public ?string $conversionFactor;
+
+    /**
+     * SKU of the article or of its variant, or `null` on a line the order does not contain (the invoice does not store it).
+     *
+     * @var ?string $sku
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sku')]
+    public ?string $sku;
+
+    /**
+     * Supplier reference of the order line, or `null` on a line the order does not contain.
+     *
+     * @var ?string $supplierSku
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supplier_sku')]
+    public ?string $supplierSku;
+
+    /**
      * @param  string  $productId
      * @param  string  $baseUnitCode
      * @param  string  $orderedBaseQuantity
@@ -136,13 +210,22 @@ class PurchaseInvoiceMatchLine
      * @param  string  $agreedCostPerBaseUnit
      * @param  string  $invoicedCostPerBaseUnit
      * @param  array<\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchDeviation>  $deviations
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect  $effect
+     * @param  array<int>  $invoiceLinePositions
+     * @param  string  $rejectedBaseQuantity
      * @param  ?string  $productVariantId
      * @param  ?string  $description
      * @param  ?string  $productName
      * @param  ?string  $variantName
+     * @param  ?string  $taxRate
+     * @param  ?string  $invoicedPriceChangePercent
+     * @param  ?string  $purchaseUnitCode
+     * @param  ?string  $conversionFactor
+     * @param  ?string  $sku
+     * @param  ?string  $supplierSku
      * @phpstan-pure
      */
-    public function __construct(string $productId, string $baseUnitCode, string $orderedBaseQuantity, string $receivedBaseQuantity, string $alreadyInvoicedBaseQuantity, string $invoiceableBaseQuantity, string $invoicedBaseQuantity, string $agreedCostPerBaseUnit, string $invoicedCostPerBaseUnit, array $deviations, ?string $productVariantId = null, ?string $description = null, ?string $productName = null, ?string $variantName = null)
+    public function __construct(string $productId, string $baseUnitCode, string $orderedBaseQuantity, string $receivedBaseQuantity, string $alreadyInvoicedBaseQuantity, string $invoiceableBaseQuantity, string $invoicedBaseQuantity, string $agreedCostPerBaseUnit, string $invoicedCostPerBaseUnit, array $deviations, PurchaseInvoiceMatchEffect $effect, array $invoiceLinePositions, string $rejectedBaseQuantity, ?string $productVariantId = null, ?string $description = null, ?string $productName = null, ?string $variantName = null, ?string $taxRate = null, ?string $invoicedPriceChangePercent = null, ?string $purchaseUnitCode = null, ?string $conversionFactor = null, ?string $sku = null, ?string $supplierSku = null)
     {
         $this->productId = $productId;
         $this->baseUnitCode = $baseUnitCode;
@@ -154,9 +237,18 @@ class PurchaseInvoiceMatchLine
         $this->agreedCostPerBaseUnit = $agreedCostPerBaseUnit;
         $this->invoicedCostPerBaseUnit = $invoicedCostPerBaseUnit;
         $this->deviations = $deviations;
+        $this->effect = $effect;
+        $this->invoiceLinePositions = $invoiceLinePositions;
+        $this->rejectedBaseQuantity = $rejectedBaseQuantity;
         $this->productVariantId = $productVariantId;
         $this->description = $description;
         $this->productName = $productName;
         $this->variantName = $variantName;
+        $this->taxRate = $taxRate;
+        $this->invoicedPriceChangePercent = $invoicedPriceChangePercent;
+        $this->purchaseUnitCode = $purchaseUnitCode;
+        $this->conversionFactor = $conversionFactor;
+        $this->sku = $sku;
+        $this->supplierSku = $supplierSku;
     }
 }

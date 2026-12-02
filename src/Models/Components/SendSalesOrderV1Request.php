@@ -59,19 +59,29 @@ class SendSalesOrderV1Request
     public ?string $body = null;
 
     /**
+     *
+     * @var ?bool $includePublicLink
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('include_public_link')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $includePublicLink = null;
+
+    /**
      * @param  ?array<string>  $to
      * @param  ?array<string>  $cc
      * @param  ?array<string>  $bcc
      * @param  ?string  $subject
      * @param  ?string  $body
+     * @param  ?bool  $includePublicLink
      * @phpstan-pure
      */
-    public function __construct(?array $to = null, ?array $cc = null, ?array $bcc = null, ?string $subject = null, ?string $body = null)
+    public function __construct(?array $to = null, ?array $cc = null, ?array $bcc = null, ?string $subject = null, ?string $body = null, ?bool $includePublicLink = null)
     {
         $this->to = $to;
         $this->cc = $cc;
         $this->bcc = $bcc;
         $this->subject = $subject;
         $this->body = $body;
+        $this->includePublicLink = $includePublicLink;
     }
 }

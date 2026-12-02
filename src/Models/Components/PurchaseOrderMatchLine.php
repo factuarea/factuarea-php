@@ -61,7 +61,7 @@ class PurchaseOrderMatchLine
     public string $receivedBaseQuantity;
 
     /**
-     * Quantity invoiced by the linked supplier invoices, in the base unit, with the same scale. Zero while nothing has been invoiced.
+     * Quantity invoiced on this line, in the base unit, with the same scale. Only the linked supplier invoices whose match is `matched` (not cancelled nor deleted) count: an invoice that is pending, in deviation or rejected adds zero. What was matched for an item is shared among the lines of that item in their order, up to what each line received, and any excess goes to the last line of the item, so the sum over the lines is what was matched. Zero while nothing has been matched.
      *
      * @var string $invoicedBaseQuantity
      */

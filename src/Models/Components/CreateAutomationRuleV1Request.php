@@ -47,7 +47,7 @@ class CreateAutomationRuleV1Request
     public ?array $conditions = null;
 
     /**
-     * Free-form description for whoever maintains the rule. It has no effect on execution.
+     * Free-form description for whoever maintains the rule. It has no effect on execution. At most 16,383 characters.
      *
      * @var ?string $description
      */

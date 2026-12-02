@@ -10,18 +10,22 @@
 * [publicApiV1ReturnsDelete](#publicapiv1returnsdelete) - Delete a return
 * [publicApiV1ReturnsShow](#publicapiv1returnsshow) - Retrieve a return
 * [publicApiV1ReturnsUpdate](#publicapiv1returnsupdate) - Update a return
+* [publicApiV1ReturnsPdf](#publicapiv1returnspdf) - Download return sheet PDF
 * [publicApiV1ReturnsStatuses](#publicapiv1returnsstatuses) - List return statuses
 * [publicApiV1ReturnsReturnableLines](#publicapiv1returnsreturnablelines) - List the returnable lines of a document
+* [publicApiV1ReturnsOrigins](#publicapiv1returnsorigins) - List the returnable origins
+* [publicApiV1ReturnsRefundPreview](#publicapiv1returnsrefundpreview) - Preview the refund of a return
 * [publicApiV1ReturnsReceive](#publicapiv1returnsreceive) - Receive a return
 * [publicApiV1ReturnsRefund](#publicapiv1returnsrefund) - Refund a return
 * [publicApiV1ReturnsReject](#publicapiv1returnsreject) - Reject a return
+* [publicApiV1ReturnsSend](#publicapiv1returnssend) - Send a return sheet
 
 ## publicApiV1ReturnsApprove
 
-Approve a return that is still requested; it takes no body.
-- Irreversible: it STAMPS the definitive number of the return series, which no operation gives back, so an approved return can no longer be deleted.
-- A return not in the requested status is rejected with 422 naming the disallowed transition.
-- Requires an `Idempotency-Key` when your credential policy demands it; repeating the key produces the effect once.
+Approve a requested return; optional body `send_sheet` (default `true`): the customer is emailed with the return sheet attached, and `false` sends no notice.
+- Irreversible: it STAMPS the definitive number of the return series, so an approved return can no longer be deleted.
+- The window and quantities are checked again (`return_window_expired`, `return_exceeds_delivered_quantity`, `return_line_not_returnable`); a return not requested is 422.
+- Requires an `Idempotency-Key` when your credential policy demands it.
 
 ### Example Usage
 
@@ -34,6 +38,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -43,14 +48,18 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
-
-$response = $sdk->returns->publicApiV1ReturnsApprove(
+$request = new Operations\PublicApiV1ReturnsApproveRequest(
     company: '4b4c7f2b-0d42-4ec7-90a7-8286673f0363',
     return: 'a7231e2c-8d94-4737-8224-a792f42cc5c6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ApproveReturnRequest(
+        sendSheet: false,
+    ),
+);
 
+$response = $sdk->returns->publicApiV1ReturnsApprove(
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -60,12 +69,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `return`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the goods return.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                 | [Operations\PublicApiV1ReturnsApproveRequest](../../Models/Operations/PublicApiV1ReturnsApproveRequest.md) | :heavy_check_mark:                                                                                         | The request object to use for the request.                                                                 |
 
 ### Response
 
@@ -81,10 +87,10 @@ if ($response->object !== null) {
 
 ## publicApiV1ReturnsCreate
 
-Request a return against an issued document: origin kind and public id plus at least one line (origin line reference, quantity with four decimals, closed-catalog reason).
+Request a return against an issued document: origin kind and public id plus at least one line (origin line reference, quantity with four decimals, catalog reason).
 - Unit price and tax rate are INHERITED from the origin line; `counted_quantity` only for variable-weight lines sold by count (else 422 `return_line_pieces_not_allowed`).
-- 422 if the return window is closed or a line exceeds what was delivered and is not already covered by another live return.
-- Created as REQUESTED, editable and deletable meanwhile; returns it with a `Location` header.
+- 422 if the origin is not delivered (`return_origin_not_delivered`), the window is closed, a line is a service (`return_line_not_returnable`) or exceeds what is left of the line or of its shipment.
+- Created as REQUESTED; returns it with a `Location` header.
 
 ### Example Usage: api_key_expired
 
@@ -330,9 +336,9 @@ if ($response->object !== null) {
 
 ## publicApiV1ReturnsList
 
-List the returns of your company with cursor-based pagination, with filters, free-text search and sorting by creation, number or request date.
-- Filters include status, origin document (`origin_id` requires `origin_type`, otherwise 422), reason, warehouse, business contact, number and cycle dates; ids of another company return an empty page.
-- `search` matches the number and the name of the business contact, which each return publishes as `business_contact_name`.
+List the returns of your company with cursor-based pagination, filters, free-text search and sorting by creation, number, request date or refundable amount.
+- Filters include status, origin document (`origin_id` requires `origin_type`, otherwise 422), sales order (`sales_order_id`), reason (any line), warehouse, business contact, number and cycle dates; ids of another company return an empty page.
+- `search` matches the return number, the origin number, the business contact name and the line descriptions.
 - A return still requested has NO number: it is stamped on approval.
 
 ### Example Usage
@@ -454,8 +460,8 @@ if ($response->statusCode === 200) {
 
 ## publicApiV1ReturnsShow
 
-Retrieve a return by its `id` with status and label, number once approved, origin document, reason, destination warehouse, contact, refundable and refunded amounts, step timestamps and lines.
-- Lines carry quantity, reason, inherited unit price and tax rate, and line amount; no internal identifiers or origin-line references are published.
+Retrieve a return by its `id` with status, number once approved, origin and its date, buyer, sales order, related documents, return window, warehouse (and where it comes from), totals, refund blocker, step timestamps and lines.
+- Lines carry the origin line reference, SKU, unit, variant and presentation, quantity, reason, inherited price and tax rate, line amount, and delivered, returned elsewhere and still returnable quantities.
 - Rejected returns add the rejection reason and note; refunded ones add the corrective invoice (id and number).
 
 ### Example Usage
@@ -577,6 +583,65 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1ReturnsPdf
+
+Download the return sheet (RMA) of a return as a binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` with `Devolucion_{number}.pdf`; otherwise it is served `inline`. The sheet is an operational document without amounts: what goes back, why and where to deliver it. A return of another company answers 404 `return_not_found`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.pdf" method="get" path="/companies/{company}/returns/{return}/pdf" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->returns->publicApiV1ReturnsPdf(
+    company: 'c39fcd9c-9f0e-4cc1-9169-5f791654b403',
+    return: 'c51985ce-a213-42eb-a320-b4bf969d5197',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `return`                                                                                                                                                                                                                                                                                                                                                                     | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the goods return.                                                                                                                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                                                                              |
+| `download`                                                                                                                                                                                                                                                                                                                                                                   | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Send `1` to get the PDF as an attachment (`Content-Disposition: attachment`) instead of inline.                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1ReturnsPdfResponse](../../Models/Operations/PublicApiV1ReturnsPdfResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1ReturnsStatuses
 
 Returns the closed catalog of return statuses with their public `value` and their localized `label`: requested, approved, received, refunded and rejected. Use it to populate filters and status pickers instead of hard-coding values. The cycle runs requested, approved, received and refunded; a return can be rejected from requested and from approved; and refunded and rejected are both TERMINAL. Only a return that is still requested can be edited. The catalog enumerates STATUSES and not transition targets: a return is born requested and nothing transitions back to it.
@@ -636,9 +701,9 @@ if ($response->object !== null) {
 ## publicApiV1ReturnsReturnableLines
 
 Ask what is still returnable of a document BEFORE requesting a return; the origin kind and public id travel as query parameters.
-- Each line gives the origin line reference to quote, article and variant, description, delivered, already returned and STILL returnable quantities (four decimals), plus the unit price and tax rate a request would inherit.
-- Rejected returns do not count as returned.
-- A document of another company answers as not found; nothing left to return gives an empty list, not an error.
+- Each line gives the origin line reference, article, SKU, unit, delivered, returned on this document and on others of the same shipment, and STILL returnable quantities, plus inherited price and tax rate.
+- Service lines are listed with `non_returnable_reason` `service`; pass `exclude_return_id` to leave the return being edited out.
+- Rejected returns do not count; an origin not delivered answers 422 `return_origin_not_delivered`.
 
 ### Example Usage
 
@@ -661,12 +726,132 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
-
-$response = $sdk->returns->publicApiV1ReturnsReturnableLines(
+$request = new Operations\PublicApiV1ReturnsReturnableLinesRequest(
     company: 'd24694c4-ac8e-4e39-9d35-390368316ab5',
     originType: Operations\PublicApiV1ReturnsReturnableLinesOriginType::DeliveryNote,
     originId: '45bd24b7-0aa1-4c7b-acb0-2e690524a8f2',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->returns->publicApiV1ReturnsReturnableLines(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                  | Type                                                                                                                       | Required                                                                                                                   | Description                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                 | [Operations\PublicApiV1ReturnsReturnableLinesRequest](../../Models/Operations/PublicApiV1ReturnsReturnableLinesRequest.md) | :heavy_check_mark:                                                                                                         | The request object to use for the request.                                                                                 |
+
+### Response
+
+**[?Operations\PublicApiV1ReturnsReturnableLinesResponse](../../Models/Operations/PublicApiV1ReturnsReturnableLinesResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1ReturnsOrigins
+
+List the delivery notes, invoices and sales orders a return can be requested against, newest first, with cursor-based pagination (`limit`, `starting_after`, `ending_before`).
+- Each origin gives number, customer, date, return deadline and days left, lines, units already in live returns, warehouse and, for an invoice, the delivery note it covers.
+- `state` is `ok`, `expired`, `all_returned` or `not_delivered`; filter by `origin_type` and search by number or customer.
+- Documents of another company never appear; a cursor of another company is rejected with 422.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.origins" method="get" path="/companies/{company}/returns/origins" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ReturnsOriginsRequest(
+    company: 'bf75a9ce-88d9-44e5-bee7-400a75314691',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->returns->publicApiV1ReturnsOrigins(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                 | [Operations\PublicApiV1ReturnsOriginsRequest](../../Models/Operations/PublicApiV1ReturnsOriginsRequest.md) | :heavy_check_mark:                                                                                         | The request object to use for the request.                                                                 |
+
+### Response
+
+**[?Operations\PublicApiV1ReturnsOriginsResponse](../../Models/Operations/PublicApiV1ReturnsOriginsResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1ReturnsRefundPreview
+
+Preview, without issuing it, the corrective invoice a refund of a received return would issue: invoice, scope, totals and received lines.
+- Optional `target_invoice_id`; without it the refund rule applies (the saved invoice while still a candidate, else the only one).
+- Reserves no series number and changes nothing; refunding against that invoice issues exactly this.
+- Rejected with the 422 of the refund; a return of another company answers as not found.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.refund_preview" method="get" path="/companies/{company}/returns/{return}/refund-preview" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->returns->publicApiV1ReturnsRefundPreview(
+    company: '7e9dc996-22ec-4162-9609-9063cc3a7770',
+    return: '6f4abba4-4671-435b-bd67-1f3b0a4cdfd5',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -681,13 +866,13 @@ if ($response->object !== null) {
 | Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
-| `originType`                                                                                                                                                                                                                                                                                                                                                                 | [Operations\PublicApiV1ReturnsReturnableLinesOriginType](../../Models/Operations/PublicApiV1ReturnsReturnableLinesOriginType.md)                                                                                                                                                                                                                                             | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Kind of document the goods went out on: `delivery_note`, `invoice` or `sales_order`. Required.                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                              |
-| `originId`                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public ID of the origin document of that kind. Required; a document of another company answers like one that does not exist.                                                                                                                                                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                              |
+| `return`                                                                                                                                                                                                                                                                                                                                                                     | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the goods return.                                                                                                                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                                                                              |
+| `targetInvoiceId`                                                                                                                                                                                                                                                                                                                                                            | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Public ID of the invoice to correct. Optional: without it, the refund rule applies (the invoice saved on the return if still a candidate, else the only candidate)                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Response
 
-**[?Operations\PublicApiV1ReturnsReturnableLinesResponse](../../Models/Operations/PublicApiV1ReturnsReturnableLinesResponse.md)**
+**[?Operations\PublicApiV1ReturnsRefundPreviewResponse](../../Models/Operations/PublicApiV1ReturnsRefundPreviewResponse.md)**
 
 ### Errors
 
@@ -699,9 +884,10 @@ if ($response->object !== null) {
 
 ## publicApiV1ReturnsReceive
 
-Record the physical reception of an approved return; the optional body takes only the destination warehouse (public id) and the moment of reception, never a quantity.
-- It DOES move stock: an INCOMING movement per line is written into the destination warehouse.
-- Irreversible: no published operation takes that movement back; requires an `Idempotency-Key` when your credential's policy demands it.
+Record the physical reception of an approved return: optional destination warehouse, moment of reception and `lines` (received quantity and `condition` of each line; without it everything arrives sellable).
+- Only sellable goods move stock; the response adds `covered_targets`, the goods an open delivery note already covered (`register_covered_adjustment` books them).
+- 422 `return_reception_empty` if nothing arrives and `return_received_exceeds_authorized` above what was authorised.
+- Irreversible: requires an `Idempotency-Key` when your credential's policy demands it.
 
 ### Example Usage
 
@@ -732,6 +918,19 @@ $request = new Operations\PublicApiV1ReturnsReceiveRequest(
     body: new Components\ReceiveReturnRequest(
         warehouseId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8e10',
         receivedAt: LocalDate::parse('2026-01-22'),
+        lines: [
+            new Components\ReceiveReturnRequestLine(
+                id: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8e31',
+                receivedQuantity: 2,
+                condition: Components\ReceiveReturnRequestCondition::Sellable,
+            ),
+            new Components\ReceiveReturnRequestLine(
+                id: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8e32',
+                receivedQuantity: 0.5,
+                condition: Components\ReceiveReturnRequestCondition::Defective,
+            ),
+        ],
+        registerCoveredAdjustment: false,
     ),
 );
 
@@ -764,10 +963,10 @@ if ($response->object !== null) {
 
 ## publicApiV1ReturnsRefund
 
-Refund a received return by issuing the corrective invoice that returns the money; the optional body carries only the invoice to correct (public id).
-- Omit it when the origin resolves to exactly ONE invoice; rejected if it resolves to none, or to several and you name none (see the corrective-candidates read).
-- Idempotent by the return itself (one corrective invoice) and by `Idempotency-Key`, required when your credential policy demands it.
-- Irreversible: the corrective invoice is a fiscal document (not deleted under VeriFactu) and refunded is terminal.
+Refund a received return by issuing the corrective invoice of what ARRIVED; the optional body carries only the invoice to correct (public id).
+- Omit it when the origin resolves to exactly ONE invoice; rejected if it resolves to none, to several and you name none, or the chosen one does not hold the goods while another does (`corrective_target_invoice_not_covering`).
+- Idempotent by the return itself and by `Idempotency-Key`, required when your credential policy demands it.
+- Irreversible: the corrective invoice is a fiscal document.
 
 ### Example Usage
 
@@ -829,10 +1028,10 @@ if ($response->object !== null) {
 
 ## publicApiV1ReturnsReject
 
-Reject a return, from requested or from approved, with a REASON from the closed catalog of rejection reasons (window expired, quantity above what was delivered, manual decision).
-- Only the manual decision accepts a note; a note on any other reason is rejected with 422 naming the parameter.
-- Rejected is TERMINAL: the goods become returnable again, and the return can still be deleted.
-- Irreversible: requires an `Idempotency-Key` when the policy of your credential demands it.
+Reject a requested or approved return with a REASON from the closed catalog; `rejection_reasons` on the return says which apply.
+- A reason that does not apply is 422 `return_rejection_reason_not_applicable`; only the manual decision accepts a note, which never reaches the customer.
+- `notify_buyer` (default `false`) emails the customer the reason.
+- Rejected is TERMINAL: the goods become returnable again. Irreversible: requires an `Idempotency-Key` when your credential policy demands it.
 
 ### Example Usage: api_key_expired
 
@@ -1039,6 +1238,78 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1ReturnsRejectResponse](../../Models/Operations/PublicApiV1ReturnsRejectResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1ReturnsSend
+
+Email the return sheet (PDF attached) of an approved, received or refunded return.
+- Body: optional `to`, `cc`, `bcc`, `subject` and `message`; without `to` it goes to the customer of the return, and with no address at all it is 422 `missing_required_param`.
+- A requested or rejected return is 422 `return_not_sendable`.
+- Returns `202`: the email is queued, not delivered. Irreversible: requires an `Idempotency-Key` when your credential policy demands it.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.send" method="post" path="/companies/{company}/returns/{return}/send" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ReturnsSendRequest(
+    company: '07d1d7de-c949-490e-bd4b-eab286b15698',
+    return: '643f8291-43ed-4cd8-9abc-591605be735a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SendReturnRequest(
+        to: [
+            'compras@distribucioneshernandez.es',
+        ],
+        cc: [
+            'administracion@distribucioneshernandez.es',
+        ],
+        subject: 'Hoja de tu devolución DEV-2026-00007',
+        message: 'Adjuntamos la hoja de la devolución para que la lleves con el paquete.',
+    ),
+);
+
+$response = $sdk->returns->publicApiV1ReturnsSend(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                           | [Operations\PublicApiV1ReturnsSendRequest](../../Models/Operations/PublicApiV1ReturnsSendRequest.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
+
+### Response
+
+**[?Operations\PublicApiV1ReturnsSendResponse](../../Models/Operations/PublicApiV1ReturnsSendResponse.md)**
 
 ### Errors
 

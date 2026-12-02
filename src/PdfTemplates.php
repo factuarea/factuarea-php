@@ -468,7 +468,7 @@ class PdfTemplates
     /**
      * Retrieve a contact PDF template preference
      *
-     * Retrieve the template that your company prefers for one contact, document type (`invoice`, `quote`, `proforma`, `delivery-note`) and purpose. A merged contact is resolved to its surviving contact. When nothing is stored the response is virtual (version 1, `template_id` null) and nothing is written. An unknown or foreign contact returns 404. Requires `pdf_templates:read`.
+     * Retrieve the template that your company prefers for one contact, document type (`invoice`, `quote`, `proforma`, `delivery-note`, `sales-order` or `purchase-order`) and purpose. A merged contact is resolved to its surviving contact. When nothing is stored the response is virtual (version 1, `template_id` null) and nothing is written. An unknown or foreign contact returns 404. Requires `pdf_templates:read`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesContactDefaultGetRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesContactDefaultGetResponse
@@ -584,7 +584,7 @@ class PdfTemplates
     /**
      * Set a contact PDF template preference
      *
-     * Set or clear (`template_id: null`) the template used by default for one contact, document type and purpose. The template must be active and compatible with that type and purpose, and the contact must be a customer. Send the current `expected_version` in the body or the strong `ETag` of this preference in `If-Match`. Omitting `template_id` keeps the stored value. Requires `pdf_templates:write` and supports `Idempotency-Key`.
+     * Set or clear (`template_id: null`) the template used by default for one contact, document type and purpose. The template must be active and compatible with that type and purpose, and the contact must be a customer (a supplier for `purchase-order`). Send the current `expected_version` in the body or the strong `ETag` of this preference in `If-Match`. Omitting `template_id` keeps the stored value. Requires `pdf_templates:write` and supports `Idempotency-Key`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesContactDefaultSetResponse
@@ -706,7 +706,7 @@ class PdfTemplates
      * Create a PDF template
      *
      * Create a template with its first revision; only `name` is required (optional `id` and `revision_id`, UUID v7). Returns 201.
-     * - `document_kind` is `commercial` by default or `transport-document` for a transport control document (DeCA) template; it never changes, and a DeCA template accepts only `branding`, `typography` and `colors`.
+     * - `document_kind` is `commercial` by default, `transport-document` for a DeCA template or `logistic-sheet` for a warehouse sheets template; it never changes, and those two kinds accept only `branding`, `typography` and `colors`.
      * - A logo or brand image needs an effective brand; HTML, CSS, scripts, URLs and legal or bank data are rejected.
      * - Company administrators only, with `pdf_templates:write`; supports `Idempotency-Key`.
      *
@@ -960,7 +960,7 @@ class PdfTemplates
      * Update the PDF template defaults
      *
      * Set the company default template and brand and the per-type defaults. Omitted fields are kept, `null` clears a value and `type_defaults`, when sent, replaces the whole list.
-     * - `type_defaults` admits `transport-document` with `complete` and an active A4 template of kind `transport-document`.
+     * - `type_defaults` admits `sales-order` and `purchase-order` with `complete` and an active A4 commercial template, and `transport-document` or `logistic-sheet` with `complete` and an active A4 template of that same kind.
      * - Send the current `expected_version` in the body or the strong `ETag` of the defaults in `If-Match`.
      * - Company administrators only, with `pdf_templates:write`; supports `Idempotency-Key`.
      *
@@ -1084,9 +1084,9 @@ class PdfTemplates
      * Duplicate a PDF template
      *
      * Create a new active template from the current configuration of a source template, which may be archived. Returns 201.
-     * - Send `name` and the `expected_version` of the source in the body; `If-Match` is not accepted.
-     * - `document_kind` keeps the kind of the source; `transport-document` on a commercial source creates a DeCA template with only its preset, layout, branding, typography (8-11 pt), colors and brand.
-     * - The copy starts at version 1 without defaults, series or contact preferences. Requires `pdf_templates:write`; supports `Idempotency-Key`.
+     * - Send `name` and the source `expected_version` in the body; `If-Match` is not accepted.
+     * - `document_kind` keeps the kind of the source; `transport-document` or `logistic-sheet` on a commercial source creates a DeCA or warehouse sheets template with only its branding, typography, colors and brand (a DeCA also preset, layout, 8-11 pt).
+     * - The copy starts at version 1 with no defaults, series or contact preferences. Requires `pdf_templates:write`; supports `Idempotency-Key`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesDuplicateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesDuplicateResponse
@@ -1330,7 +1330,10 @@ class PdfTemplates
     /**
      * Inspect the impact of a PDF template change
      *
-     * Read-only preview of what publishing a new revision (`action=publish`) or archiving (`action=archive`) would affect: company and per-type defaults, series, recurring invoices and contact preferences. `action` is required and any other value returns 422. The response carries the `impact_fingerprint` that the publish and archive operations must echo as `expected_impact_fingerprint`. It does not modify anything. Requires `pdf_templates:read`, not write.
+     * Read-only preview of what publishing a new revision (`action=publish`) or archiving (`action=archive`) would affect: company and per-type defaults, series, recurring invoices and contact preferences.
+     * - `action` is required; any other value returns 422.
+     * - Each `contact_default` association names its contact (`contact_id`) and role (`contact_role`), so the affected contacts can be counted per role.
+     * - Publish and archive must echo the returned `impact_fingerprint` as `expected_impact_fingerprint`. Requires `pdf_templates:read`, not write.
      *
      * @param  string  $company
      * @param  string  $template
@@ -1459,7 +1462,7 @@ class PdfTemplates
      * List PDF templates
      *
      * List the PDF templates of your company, paginated by `page` and `per_page` (up to 100) and ordered by name, then id.
-     * - Filters: `q` (name), `state` (`active` by default, `archived` or `all`), `document_kind` (`commercial` or `transport-document`), `document_type`, `purpose` and `format`.
+     * - Filters: `q` (name), `state` (`active` by default, `archived` or `all`), `document_kind` (`commercial`, `transport-document` or `logistic-sheet`), `document_type`, `purpose` and `format`.
      * - A filter or page value out of range returns 422 instead of being trimmed silently.
      * - Requires `pdf_templates:read`; employees are not allowed.
      *

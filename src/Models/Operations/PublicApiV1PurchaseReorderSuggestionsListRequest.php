@@ -29,7 +29,7 @@ class PublicApiV1PurchaseReorderSuggestionsListRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
-     * Public ID of the supplier whose preferred offers narrow the report. The only parameter: the report is not paginated.
+     * Public ID of the supplier whose preferred offers narrow the report. The report is not paginated: it is returned complete.
      *
      * @var ?string $supplierId
      */
@@ -37,15 +37,25 @@ class PublicApiV1PurchaseReorderSuggestionsListRequest
     public ?string $supplierId = null;
 
     /**
+     * Optional blocks per line, comma-separated: `stock`, `incoming`, `demand` (needs `sales_orders:read`), `offers`, `coverage`. A block not asked for is `null`; an unknown one returns 422.
+     *
+     * @var ?string $include
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=include')]
+    public ?string $include = null;
+
+    /**
      * @param  string  $company
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?string  $supplierId
+     * @param  ?string  $include
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?string $supplierId = null)
+    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?string $supplierId = null, ?string $include = null)
     {
         $this->company = $company;
         $this->factuareaVersion = $factuareaVersion;
         $this->supplierId = $supplierId;
+        $this->include = $include;
     }
 }

@@ -222,11 +222,11 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1PriceListsShow
 
@@ -383,11 +383,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1PriceListsOptions
 
@@ -449,9 +449,10 @@ if ($response->object !== null) {
 
 ## publicApiV1PriceListsResolve
 
-Resolve the effective catalog price of a complete selection (product, variant, presentation, combination, `option_value_ids`) under an optional price list.
-- No amount is ever accepted in the payload; prices come from the catalog.
-- The response carries the breakdown (`source_amount`, `option_adjustment_total`) to detect double charges.
+Resolve the catalog price of a complete selection (product, variant, presentation, combination, `option_value_ids`); no amount is accepted in the payload.
+- Returns `source_amount` and `option_adjustment_total` to detect double charges, and `regular_unit_price`, `regular_source` and `promotion` (`null` if none).
+- `date` and `channel` (`documents` or `web`) apply the running promotions; `client_id` picks the price list as a document does (`price_list_id` wins, `null` = none).
+- Promotion `gross` uses the item VAT and company regime: for the exact amount use `taxes/calculate-totals`.
 
 ### Example Usage: missing_api_key
 
@@ -546,9 +547,10 @@ if ($response->object !== null) {
 
 ## publicApiV1PriceListsResolveMany
 
-Reprice a whole document in one request: resolve up to 100 catalog selections and compare each with the line's `current_unit_price`.
-- A read that persists nothing; POST only because the selections do not fit in a query string.
-- An unresolvable target is reported under its own index (`targets.<n>`) instead of failing the batch.
+Reprice a document: resolve up to 100 selections and compare each with the line's `current_unit_price`. Persists nothing.
+- An unresolvable target is reported under `targets.<n>` instead of failing the batch.
+- `date` and `channel` (`documents` or `web`) apply to every target with the running promotions; `client_id` picks the price list as a document does (`price_list_id` wins, `null` = none).
+- Each price carries `regular_unit_price`, `regular_source` and `promotion`; its `gross` uses the item VAT and company regime (exact amount: `taxes/calculate-totals`).
 
 ### Example Usage: missing_api_key
 

@@ -201,12 +201,11 @@ class Sessions
      *
      * @param  string  $company
      * @param  string  $session
-     * @param  ?string  $idempotencyKey
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontSessionsRevalidateResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StorefrontSessionsRevalidate(string $company, string $session, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StorefrontSessionsRevalidateResponse
+    public function publicApiV1StorefrontSessionsRevalidate(string $company, string $session, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StorefrontSessionsRevalidateResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -236,7 +235,6 @@ class Sessions
         $request = new Operations\PublicApiV1StorefrontSessionsRevalidateRequest(
             company: $company,
             session: $session,
-            idempotencyKey: $idempotencyKey,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
@@ -452,11 +450,14 @@ class Sessions
      * - Amounts are NEVER taken from the body: a unit price sent is ignored and the server resolves every line price again.
      * - An EXPIRED, already ordered or ABANDONED session each rejects the call with its own business-rule error; a session of another company answers as not found. Returns the session with server amounts.
      *
-     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontSessionsUpdateRequest  $request
+     * @param  string  $company
+     * @param  string  $session
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateStorefrontSessionRequest  $body
+     * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontSessionsUpdateResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StorefrontSessionsUpdate(Operations\PublicApiV1StorefrontSessionsUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1StorefrontSessionsUpdateResponse
+    public function publicApiV1StorefrontSessionsUpdate(string $company, string $session, ?Components\UpdateStorefrontSessionRequest $body = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StorefrontSessionsUpdateResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -483,6 +484,12 @@ class Sessions
                 '5xx',
             ];
         }
+        $request = new Operations\PublicApiV1StorefrontSessionsUpdateRequest(
+            company: $company,
+            session: $session,
+            factuareaVersion: $factuareaVersion,
+            body: $body,
+        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/storefront/sessions/{session}', Operations\PublicApiV1StorefrontSessionsUpdateRequest::class, $request);
         $urlOverride = null;

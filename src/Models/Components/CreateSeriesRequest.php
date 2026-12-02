@@ -13,6 +13,7 @@ namespace Factuarea\Sdk\Models\Components;
 class CreateSeriesRequest
 {
     /**
+     * Series prefix (1-10 characters: letters, digits, `-` and `_`). It goes before the number of every document of the series, so spaces and symbols are rejected, as in the edit.
      *
      * @var string $code
      */
@@ -78,6 +79,7 @@ class CreateSeriesRequest
     public ?string $numberFormat = null;
 
     /**
+     * Number the counter starts from (1 to 2147483647, the maximum of the integer column). Defaults to 1.
      *
      * @var ?int $initialNumber
      */

@@ -62,6 +62,16 @@ class PdfTemplateConfigurationColors
     public string $alternateRow;
 
     /**
+     * Schema_version 2 only, optional (default `brand`). Ink of the rule, labels and plates of the warehouse sheets: `brand` uses the brand color and `black` prints them in black. It is only used by a warehouse sheets template.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationInk $ink
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('ink')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationInk|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PdfTemplateConfigurationInk $ink = null;
+
+    /**
      * Schema_version 2 only. Color of the decorative surface of the design, `null` by default: the side strip of `premium` (`null` follows `colors.primary`) and the dark frame of `corporative` (`null` uses its dark `#0c111d`). The other designs ignore it. Secondary texts always use the neutral gray `colors.secondary`. Layout option: it requires the advanced editor.
      *
      * @var ?string $surface
@@ -78,10 +88,11 @@ class PdfTemplateConfigurationColors
      * @param  string  $tableHeaderBg
      * @param  string  $tableBorder
      * @param  string  $alternateRow
+     * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationInk  $ink
      * @param  ?string  $surface
      * @phpstan-pure
      */
-    public function __construct(string $text, string $line, string $primary, string $secondary, string $tableHeaderBg, string $tableBorder, string $alternateRow, ?string $surface = null)
+    public function __construct(string $text, string $line, string $primary, string $secondary, string $tableHeaderBg, string $tableBorder, string $alternateRow, ?PdfTemplateConfigurationInk $ink = null, ?string $surface = null)
     {
         $this->text = $text;
         $this->line = $line;
@@ -90,6 +101,7 @@ class PdfTemplateConfigurationColors
         $this->tableHeaderBg = $tableHeaderBg;
         $this->tableBorder = $tableBorder;
         $this->alternateRow = $alternateRow;
+        $this->ink = $ink;
         $this->surface = $surface;
     }
 }

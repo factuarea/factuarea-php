@@ -149,6 +149,38 @@ class PublicApiV1GoodsReceiptsListRequest
     public ?bool $hasRejections = null;
 
     /**
+     * Delivery note number the SUPPLIER printed on the goods, as registered on the receipt; one without it never matches. Exact match on `supplier_delivery_note`.
+     *
+     * @var ?string $supplierDeliveryNote
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=supplier_delivery_note')]
+    public ?string $supplierDeliveryNote = null;
+
+    /**
+     * Delivery note number the SUPPLIER printed on the goods, as registered on the receipt; one without it never matches. Partial case-insensitive match (`LIKE %term%`) on `supplier_delivery_note`.
+     *
+     * @var ?string $supplierDeliveryNoteContains
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=supplier_delivery_note[contains]')]
+    public ?string $supplierDeliveryNoteContains = null;
+
+    /**
+     * Reference the supplier uses for the PURCHASE ORDER of the receipt (`supplier_order_reference` of the order). Exact match on `purchase_order_reference`.
+     *
+     * @var ?string $purchaseOrderReference
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=purchase_order_reference')]
+    public ?string $purchaseOrderReference = null;
+
+    /**
+     * Reference the supplier uses for the PURCHASE ORDER of the receipt (`supplier_order_reference` of the order). Partial case-insensitive match (`LIKE %term%`) on `purchase_order_reference`.
+     *
+     * @var ?string $purchaseOrderReferenceContains
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=purchase_order_reference[contains]')]
+    public ?string $purchaseOrderReferenceContains = null;
+
+    /**
      * Sort order: `received_on`, `number` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1GoodsReceiptsListSort $sort
@@ -199,12 +231,16 @@ class PublicApiV1GoodsReceiptsListRequest
      * @param  ?LocalDate  $receivedOnGt
      * @param  ?LocalDate  $receivedOnLt
      * @param  ?bool  $hasRejections
+     * @param  ?string  $supplierDeliveryNote
+     * @param  ?string  $supplierDeliveryNoteContains
+     * @param  ?string  $purchaseOrderReference
+     * @param  ?string  $purchaseOrderReferenceContains
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1GoodsReceiptsListSort  $sort
      * @param  ?string  $search
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1GoodsReceiptsListStatus $status = null, ?string $statusIn = null, ?string $purchaseOrderId = null, ?string $supplierId = null, ?string $warehouseId = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?LocalDate $receivedOn = null, ?LocalDate $receivedOnGte = null, ?LocalDate $receivedOnLte = null, ?LocalDate $receivedOnGt = null, ?LocalDate $receivedOnLt = null, ?bool $hasRejections = null, ?PublicApiV1GoodsReceiptsListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1GoodsReceiptsListStatus $status = null, ?string $statusIn = null, ?string $purchaseOrderId = null, ?string $supplierId = null, ?string $warehouseId = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?LocalDate $receivedOn = null, ?LocalDate $receivedOnGte = null, ?LocalDate $receivedOnLte = null, ?LocalDate $receivedOnGt = null, ?LocalDate $receivedOnLt = null, ?bool $hasRejections = null, ?string $supplierDeliveryNote = null, ?string $supplierDeliveryNoteContains = null, ?string $purchaseOrderReference = null, ?string $purchaseOrderReferenceContains = null, ?PublicApiV1GoodsReceiptsListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -223,6 +259,10 @@ class PublicApiV1GoodsReceiptsListRequest
         $this->receivedOnGt = $receivedOnGt;
         $this->receivedOnLt = $receivedOnLt;
         $this->hasRejections = $hasRejections;
+        $this->supplierDeliveryNote = $supplierDeliveryNote;
+        $this->supplierDeliveryNoteContains = $supplierDeliveryNoteContains;
+        $this->purchaseOrderReference = $purchaseOrderReference;
+        $this->purchaseOrderReferenceContains = $purchaseOrderReferenceContains;
         $this->sort = $sort;
         $this->search = $search;
         $this->factuareaVersion = $factuareaVersion;

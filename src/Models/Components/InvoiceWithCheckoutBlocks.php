@@ -69,6 +69,7 @@ class InvoiceWithCheckoutBlocks
     public InvoiceWithCheckoutBlocksStatus $status;
 
     /**
+     * Issue date. A draft carries the date it was prepared with; when the invoice is issued it takes the date of the day of issue (Europe/Madrid), whatever the draft held, and it is immutable from then on. If the series already has an issued invoice with a later date, issuing is rejected with 422 `issue_date_before_series_last_issue_date`.
      *
      * @var LocalDate $issuedOn
      */
@@ -131,7 +132,7 @@ class InvoiceWithCheckoutBlocks
     public string $totalDisbursements;
 
     /**
-     * Amount the client actually has to pay: `total + total_disbursements`. DERIVED, never stored — one single formula computes it — and equal to `total` on an invoice without disbursements. Worked example: a 1,000.00 service line at 21% plus a 150.00 `SUPLIDO` line yields `subtotal` 1000.00, `taxes_total` 210.00, `total` 1210.00, `total_disbursements` 150.00 and `total_to_pay` 1360.00. Note that `paid_amount`/`pending_amount` are measured against `total`, not against `total_to_pay`.
+     * Amount the client actually has to pay: `total + total_disbursements`. DERIVED, never stored — one single formula computes it — and equal to `total` on an invoice without disbursements. Worked example: a 1,000.00 service line at 21% plus a 150.00 `SUPLIDO` line yields `subtotal` 1000.00, `taxes_total` 210.00, `total` 1210.00, `total_disbursements` 150.00 and `total_to_pay` 1360.00. Note that `pending_amount` is measured against `total_to_pay`, not against `total` (see `credited_amount` and `paid_amount`).
      *
      * @var string $totalToPay
      */
@@ -207,7 +208,7 @@ class InvoiceWithCheckoutBlocks
     public string $verifactuStatus;
 
     /**
-     * Amount already collected for this invoice (derived from the payment ledger). Satisfies the invariant `paid_amount + pending_amount === total`.
+     * Amount collected for this invoice along its rectification chain, derived from the payment ledger. Without corrective invoices it is the sum of the payments registered on the invoice. A corrective invoice that replaces the original also counts the payments registered on that original (`inherited_paid_amount`), and an original replaced by a corrective invoice publishes `0.00`.
      *
      * @var string $paidAmount
      */
@@ -215,12 +216,28 @@ class InvoiceWithCheckoutBlocks
     public string $paidAmount;
 
     /**
-     * Outstanding balance pending collection for this invoice (derived from the payment ledger).
+     * Outstanding balance pending collection along the rectification chain, derived from the payment ledger. On a live invoice, `pending_amount = total_to_pay - credited_amount - paid_amount`. An original replaced by a corrective invoice (see `superseded_by`) and an applied credit note publish `0.00`, not a negative amount.
      *
      * @var string $pendingAmount
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('pending_amount')]
     public string $pendingAmount;
+
+    /**
+     * Amount that the credit notes of the rectification chain (corrective invoices by differences with a negative amount) deduct from what this invoice demands, as a two-decimal string. `0.00` when none applies. Credit notes issued before a replacement corrective invoice are not deducted from it.
+     *
+     * @var string $creditedAmount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('credited_amount')]
+    public string $creditedAmount;
+
+    /**
+     * Payments registered on the original invoice that count towards this corrective invoice by substitution, as a two-decimal string. `0.00` when none applies. It is included in `paid_amount`; the payments themselves stay listed on the original invoice.
+     *
+     * @var string $inheritedPaidAmount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('inherited_paid_amount')]
+    public string $inheritedPaidAmount;
 
     /**
      * Payment ledger summary, ALWAYS present (never `null`). `total` mirrors `paid_amount`, `pending` mirrors `pending_amount`. `detail` lists the individual payments and is materialized ONLY on the show endpoint (`GET /v1/companies/{company}/invoices/{invoice}`); in list responses `detail` is `[]` (by cost) while `total`/`pending` stay populated. The detail is also available via `GET /v1/companies/{company}/invoices/{invoice}/payments`.
@@ -257,6 +274,15 @@ class InvoiceWithCheckoutBlocks
     public InvoiceWithCheckoutBlocksOrigin $origin;
 
     /**
+     * Safe summary of the retained PDF output for a document. This is not artifact metadata: it never exposes snapshots, proofs, or storage paths. `download_url` is present only for a ready artifact.
+     *
+     * @var \Factuarea\Sdk\Models\Components\DocumentPdfOutputState $pdfOutputState
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pdf_output_state')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentPdfOutputState')]
+    public DocumentPdfOutputState $pdfOutputState;
+
+    /**
      *
      * @var \DateTime $createdAt
      */
@@ -271,12 +297,63 @@ class InvoiceWithCheckoutBlocks
     public \DateTime $updatedAt;
 
     /**
+     * Ordered legal text supplied by the business. Each item has at most 250 Unicode characters. Order and duplicate items are preserved; null or [] clears the list. This is independent of calculated fiscal legal_mentions.
+     *
+     * @var array<string> $legalLiterals
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('legal_literals')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string>')]
+    public array $legalLiterals;
+
+    /**
+     *
+     * @var int $administrativeVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('administrative_version')]
+    public int $administrativeVersion;
+
+    /**
+     * $structuredSourceSnapshots
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\InvoiceStructuredFiscalSourceSnapshot|\Factuarea\Sdk\Models\Components\InvoiceStructuredVisualSourceSnapshot> $structuredSourceSnapshots
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('structured_source_snapshots')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\InvoiceStructuredFiscalSourceSnapshot|\Factuarea\Sdk\Models\Components\InvoiceStructuredVisualSourceSnapshot>')]
+    public array $structuredSourceSnapshots;
+
+    /**
+     * 0 means no component row; a persisted row starts at 1. Calendar CAS is independent of administrative and visual versions.
+     *
+     * @var int $paymentTermsVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms_version')]
+    public int $paymentTermsVersion;
+
+    /**
+     * none unknown; explicit business intent (including []); legacy an observed adaptation, not historical evidence.
+     *
+     * @var \Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksPaymentTermsSource $paymentTermsSource
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms_source')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksPaymentTermsSource')]
+    public InvoiceWithCheckoutBlocksPaymentTermsSource $paymentTermsSource;
+
+    /**
      * Definitive invoice number, or `null` for drafts (where `is_number_assigned` is `false`).
      *
      * @var ?string $number
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('number')]
     public ?string $number;
+
+    /**
+     * Recipient of a complete invoice issued WITHOUT the recipient's tax ID (article 6.1.d of Royal Decree 1619/2012): name, address and country only, copied onto the invoice when it was issued. When it is present the invoice has no contact, so `client.id` is `null` and `client.name` repeats `recipient.name`. `null` on every invoice that has a client, which is the common case. Only the account's automatic invoicing creates this kind of invoice, and its VeriFactu record is `F2` (`R5` for its corrective).
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksRecipient|null')]
+    public ?InvoiceWithCheckoutBlocksRecipient $recipient;
 
     /**
      * UUID of the price list selected for this document.
@@ -302,7 +379,7 @@ class InvoiceWithCheckoutBlocks
     public ?LocalDate $dueOn;
 
     /**
-     * Date the operation took place when it differs from `issued_on` (arts. 6.1.f and 7.1.c of Royal Decree 1619/2012), or `null` when both coincide. It cannot be later than `issued_on` unless the first line that declares a `regime_key` uses 14 or 15 (otherwise 422 `operation_date_after_issue_date`), and it is immutable once the invoice is issued. A corrective invoice inherits the date of the original. It is printed on the PDF and reported in the VeriFactu record (`FechaOperacion`).
+     * Date the operation took place when it differs from `issued_on` (arts. 6.1.i and 7.1.c of Royal Decree 1619/2012), or `null` when both coincide. It cannot be later than `issued_on` unless the first line that declares a `regime_key` uses 14 or 15 (otherwise 422 `operation_date_after_issue_date`), and it is immutable once the invoice is issued. A corrective invoice inherits the date of the original. When a draft is issued with no `operation_on` and an `issued_on` earlier than the day of issue, that earlier date becomes `operation_on` (a scheduled issue does not do it). It is printed on the PDF and reported in the VeriFactu record (`FechaOperacion`).
      *
      * @var ?LocalDate $operationOn
      */
@@ -375,6 +452,14 @@ class InvoiceWithCheckoutBlocks
     #[\Speakeasy\Serializer\Annotation\SerializedName('substituted_by')]
     #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceSubstitutedBy|null')]
     public ?InvoiceSubstitutedBy $substitutedBy;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceSupersededBy $supersededBy
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('superseded_by')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceSupersededBy|null')]
+    public ?InvoiceSupersededBy $supersededBy;
 
     /**
      *
@@ -482,6 +567,97 @@ class InvoiceWithCheckoutBlocks
     public ?InvoiceWithCheckoutBlocksSalesOrder $salesOrder;
 
     /**
+     * Own language of the invoice (`es`, `en` or `ca`): fixed when the account's automatic invoicing creates it and read-only, so no write operation accepts it. `null` when the invoice has no language of its own, which is the common case: its PDF and its email then come out in the company's issuing language.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksDocumentLanguage $documentLanguage
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_language')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksDocumentLanguage|null')]
+    public ?InvoiceWithCheckoutBlocksDocumentLanguage $documentLanguage;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DocumentPresentationState $presentation
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentPresentationState|null')]
+    public ?DocumentPresentationState $presentation;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceHeaderReferences $businessReferences
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('business_references')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceHeaderReferences|null')]
+    public ?InvoiceHeaderReferences $businessReferences;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceInvoicingPeriod $invoicingPeriod
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('invoicing_period')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceInvoicingPeriod|null')]
+    public ?InvoiceInvoicingPeriod $invoicingPeriod;
+
+    /**
+     * $administrativeSnapshot
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre> $administrativeSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('administrative_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre>|null')]
+    public ?array $administrativeSnapshot;
+
+    /**
+     * $administrativeOverride
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre> $administrativeOverride
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('administrative_override')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre>|null')]
+    public ?array $administrativeOverride;
+
+    /**
+     * $administrativeCentres
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre> $administrativeCentres
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('administrative_centres')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre>|null')]
+    public ?array $administrativeCentres;
+
+    /**
+     *
+     * @var ?string $administrativeRevisionId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('administrative_revision_id')]
+    public ?string $administrativeRevisionId;
+
+    /**
+     * Contractual instalments, independent of payments and collection status. Order and persisted identities are preserved. Reading never captures legacy data or queries live bank accounts.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\InvoiceInstalment> $paymentTerms
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\InvoiceInstalment>|null')]
+    public ?array $paymentTerms;
+
+    /**
+     *
+     * @var ?\DateTime $paymentTermsCapturedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms_captured_at')]
+    public ?\DateTime $paymentTermsCapturedAt;
+
+    /**
+     * Frozen once before issuance or internal legacy capture; no change on collection/reversal. Unknown none is not frozen or adapted automatically on issue.
+     *
+     * @var ?\DateTime $paymentTermsFrozenAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms_frozen_at')]
+    public ?\DateTime $paymentTermsFrozenAt;
+
+    /**
      * State of the VeriFactu registration (alta) generated by the issuance, ready to print on the receipt. `null` when the alta was not requested and the invoice has no record (an `F2` or a payment without `options.register_verifactu`): the terminal tells "no alta" apart from "alta failed". The alta is generated BEFORE responding; its transmission to AEAT follows its course in batches afterwards.
      *
      * @var ?\Factuarea\Sdk\Models\Components\Verifactu $verifactu
@@ -492,7 +668,7 @@ class InvoiceWithCheckoutBlocks
     public ?Verifactu $verifactu = null;
 
     /**
-     * The A4 PDF of the invoice. `null` while the invoice is still a draft (it has no PDF yet). For another paper — 80 or 58 mm tickets — call `GET /v1/companies/{company}/invoices/{invoice}/pdf?format=ticket_80|ticket_58`, which renders in the request.
+     * The PDF of the invoice. `null` while the invoice is still a draft (it has no PDF yet). Without revisioned document templates it is the A4 PDF; for another paper — 80 or 58 mm tickets — call `GET /v1/companies/{company}/invoices/{invoice}/pdf?format=ticket_80|ticket_58`, which renders in the request. With revisioned document templates it is the output retained for the presentation captured at issuance, in that presentation's paper (a simplified invoice may be retained as an 80 mm ticket), and `url` serves that paper.
      *
      * @var ?\Factuarea\Sdk\Models\Components\Pdf $pdf
      */
@@ -509,6 +685,13 @@ class InvoiceWithCheckoutBlocks
     #[\Speakeasy\Serializer\Annotation\SerializedName('public_url')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $publicUrl = null;
+
+    /**
+     *
+     * @var string $paymentTermsCurrency
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms_currency')]
+    public string $paymentTermsCurrency;
 
     /**
      * @param  string  $id
@@ -537,13 +720,23 @@ class InvoiceWithCheckoutBlocks
      * @param  string  $verifactuStatus
      * @param  string  $paidAmount
      * @param  string  $pendingAmount
+     * @param  string  $creditedAmount
+     * @param  string  $inheritedPaidAmount
      * @param  \Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksPayments  $payments
      * @param  bool  $isCorrective
      * @param  bool  $isSent
      * @param  \Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksOrigin  $origin
+     * @param  \Factuarea\Sdk\Models\Components\DocumentPdfOutputState  $pdfOutputState
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
+     * @param  array<string>  $legalLiterals
+     * @param  int  $administrativeVersion
+     * @param  array<\Factuarea\Sdk\Models\Components\InvoiceStructuredFiscalSourceSnapshot|\Factuarea\Sdk\Models\Components\InvoiceStructuredVisualSourceSnapshot>  $structuredSourceSnapshots
+     * @param  int  $paymentTermsVersion
+     * @param  \Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksPaymentTermsSource  $paymentTermsSource
+     * @param  string  $paymentTermsCurrency
      * @param  ?string  $number
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksRecipient  $recipient
      * @param  ?string  $priceListId
      * @param  ?string  $priceListName
      * @param  ?LocalDate  $dueOn
@@ -556,6 +749,7 @@ class InvoiceWithCheckoutBlocks
      * @param  ?\Factuarea\Sdk\Models\Components\InvoicePayment  $payment
      * @param  ?\Factuarea\Sdk\Models\Components\PublicLink  $publicLink
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceSubstitutedBy  $substitutedBy
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceSupersededBy  $supersededBy
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceRecurring  $recurring
      * @param  ?\DateTime  $paidRecordedAt
      * @param  ?LocalDate  $paidDate
@@ -569,12 +763,23 @@ class InvoiceWithCheckoutBlocks
      * @param  ?string  $channel
      * @param  ?string  $sourceStoreId
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksSalesOrder  $salesOrder
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceWithCheckoutBlocksDocumentLanguage  $documentLanguage
+     * @param  ?\Factuarea\Sdk\Models\Components\DocumentPresentationState  $presentation
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceHeaderReferences  $businessReferences
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceInvoicingPeriod  $invoicingPeriod
+     * @param  ?array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre>  $administrativeSnapshot
+     * @param  ?array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre>  $administrativeOverride
+     * @param  ?array<\Factuarea\Sdk\Models\Components\InvoiceAdministrativeCentre>  $administrativeCentres
+     * @param  ?string  $administrativeRevisionId
+     * @param  ?array<\Factuarea\Sdk\Models\Components\InvoiceInstalment>  $paymentTerms
+     * @param  ?\DateTime  $paymentTermsCapturedAt
+     * @param  ?\DateTime  $paymentTermsFrozenAt
      * @param  ?\Factuarea\Sdk\Models\Components\Verifactu  $verifactu
      * @param  ?\Factuarea\Sdk\Models\Components\Pdf  $pdf
      * @param  ?string  $publicUrl
      * @phpstan-pure
      */
-    public function __construct(string $id, InvoiceWithCheckoutBlocksObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceWithCheckoutBlocksStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, InvoiceWithCheckoutBlocksPayments $payments, bool $isCorrective, bool $isSent, InvoiceWithCheckoutBlocksOrigin $origin, \DateTime $createdAt, \DateTime $updatedAt, ?string $number = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceWithCheckoutBlocksSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceWithCheckoutBlocksScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceWithCheckoutBlocksSalesOrder $salesOrder = null, ?Verifactu $verifactu = null, ?Pdf $pdf = null, ?string $publicUrl = null)
+    public function __construct(string $id, InvoiceWithCheckoutBlocksObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceWithCheckoutBlocksStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoiceWithCheckoutBlocksPayments $payments, bool $isCorrective, bool $isSent, InvoiceWithCheckoutBlocksOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoiceWithCheckoutBlocksPaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceWithCheckoutBlocksRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceWithCheckoutBlocksSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceWithCheckoutBlocksScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceWithCheckoutBlocksSalesOrder $salesOrder = null, ?InvoiceWithCheckoutBlocksDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, ?Verifactu $verifactu = null, ?Pdf $pdf = null, ?string $publicUrl = null, string $paymentTermsCurrency = 'EUR')
     {
         $this->id = $id;
         $this->object = $object;
@@ -602,13 +807,22 @@ class InvoiceWithCheckoutBlocks
         $this->verifactuStatus = $verifactuStatus;
         $this->paidAmount = $paidAmount;
         $this->pendingAmount = $pendingAmount;
+        $this->creditedAmount = $creditedAmount;
+        $this->inheritedPaidAmount = $inheritedPaidAmount;
         $this->payments = $payments;
         $this->isCorrective = $isCorrective;
         $this->isSent = $isSent;
         $this->origin = $origin;
+        $this->pdfOutputState = $pdfOutputState;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
+        $this->legalLiterals = $legalLiterals;
+        $this->administrativeVersion = $administrativeVersion;
+        $this->structuredSourceSnapshots = $structuredSourceSnapshots;
+        $this->paymentTermsVersion = $paymentTermsVersion;
+        $this->paymentTermsSource = $paymentTermsSource;
         $this->number = $number;
+        $this->recipient = $recipient;
         $this->priceListId = $priceListId;
         $this->priceListName = $priceListName;
         $this->dueOn = $dueOn;
@@ -621,6 +835,7 @@ class InvoiceWithCheckoutBlocks
         $this->payment = $payment;
         $this->publicLink = $publicLink;
         $this->substitutedBy = $substitutedBy;
+        $this->supersededBy = $supersededBy;
         $this->recurring = $recurring;
         $this->paidRecordedAt = $paidRecordedAt;
         $this->paidDate = $paidDate;
@@ -634,8 +849,20 @@ class InvoiceWithCheckoutBlocks
         $this->channel = $channel;
         $this->sourceStoreId = $sourceStoreId;
         $this->salesOrder = $salesOrder;
+        $this->documentLanguage = $documentLanguage;
+        $this->presentation = $presentation;
+        $this->businessReferences = $businessReferences;
+        $this->invoicingPeriod = $invoicingPeriod;
+        $this->administrativeSnapshot = $administrativeSnapshot;
+        $this->administrativeOverride = $administrativeOverride;
+        $this->administrativeCentres = $administrativeCentres;
+        $this->administrativeRevisionId = $administrativeRevisionId;
+        $this->paymentTerms = $paymentTerms;
+        $this->paymentTermsCapturedAt = $paymentTermsCapturedAt;
+        $this->paymentTermsFrozenAt = $paymentTermsFrozenAt;
         $this->verifactu = $verifactu;
         $this->pdf = $pdf;
         $this->publicUrl = $publicUrl;
+        $this->paymentTermsCurrency = $paymentTermsCurrency;
     }
 }

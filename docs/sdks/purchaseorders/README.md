@@ -4,6 +4,8 @@
 
 ### Available Operations
 
+* [publicApiV1PurchaseOrdersAssignPresentation](#publicapiv1purchaseordersassignpresentation) - Assign the purchase-order visual template
+* [publicApiV1PurchaseOrdersGetPresentation](#publicapiv1purchaseordersgetpresentation) - Get the purchase-order presentation
 * [publicApiV1PurchaseOrdersBulkCreate](#publicapiv1purchaseordersbulkcreate) - Bulk create purchase orders
 * [publicApiV1PurchaseOrdersBulkDelete](#publicapiv1purchaseordersbulkdelete) - Bulk delete purchase orders
 * [publicApiV1PurchaseOrdersBulkStatus](#publicapiv1purchaseordersbulkstatus) - Bulk change purchase order status
@@ -19,17 +21,216 @@
 * [publicApiV1PurchaseOrdersPdf](#publicapiv1purchaseorderspdf) - Download purchase order PDF
 * [publicApiV1PurchaseOrdersFindBySupplierReference](#publicapiv1purchaseordersfindbysupplierreference) - Find a purchase order by supplier reference
 * [publicApiV1PurchaseOrdersMatch](#publicapiv1purchaseordersmatch) - Retrieve the three-way match of a purchase order
+* [publicApiV1PurchaseOrdersReceivingPlan](#publicapiv1purchaseordersreceivingplan) - Retrieve the receiving plan of a purchase order
 * [publicApiV1PurchaseOrdersStats](#publicapiv1purchaseordersstats) - Retrieve purchase order stats
 * [publicApiV1PurchaseOrdersImport](#publicapiv1purchaseordersimport) - Import purchase orders
+* [publicApiV1PurchaseOrdersListPresentations](#publicapiv1purchaseorderslistpresentations) - List retained purchase-order presentations
+* [publicApiV1PurchaseOrdersActivities](#publicapiv1purchaseordersactivities) - List purchase order activity
 * [publicApiV1PurchaseOrdersStatuses](#publicapiv1purchaseordersstatuses) - List purchase order statuses
 * [publicApiV1PurchaseOrdersMarkAsSent](#publicapiv1purchaseordersmarkassent) - Mark a purchase order as sent
 * [publicApiV1PurchaseOrdersPreviewImport](#publicapiv1purchaseorderspreviewimport) - Preview an import of purchase orders
+* [publicApiV1PurchaseOrdersRevisePresentation](#publicapiv1purchaseordersrevisepresentation) - Create a purchase-order presentation revision
 * [publicApiV1PurchaseOrdersSend](#publicapiv1purchaseorderssend) - Send a purchase order to its supplier
+
+## publicApiV1PurchaseOrdersAssignPresentation
+
+Set an explicit tenant template or null inheritance without changing numbering, totals, references or the existing capture. The presentation is retained when the purchase order is first sent. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
+
+### Example Usage: inherit
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.assign_presentation" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="inherit" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest(
+    company: 'b9a93b7c-d50e-45a6-80fc-d946e142f4df',
+    purchaseOrder: 'cff81161-3063-4c43-a90e-8d5da5e92e45',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.assign_presentation" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest(
+    company: 'a7fa77be-8d63-4f2a-8640-49e52d0726ec',
+    purchaseOrder: 'c030708c-99f0-462f-bd8b-579fd17f5655',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                      | Type                                                                                                                                           | Required                                                                                                                                       | Description                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                                     | [Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest](../../Models/Operations/PublicApiV1PurchaseOrdersAssignPresentationRequest.md) | :heavy_check_mark:                                                                                                                             | The request object to use for the request.                                                                                                     |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseOrdersAssignPresentationResponse](../../Models/Operations/PublicApiV1PurchaseOrdersAssignPresentationResponse.md)**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 403, 404, 409, 412, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500                                         | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
+
+## publicApiV1PurchaseOrdersGetPresentation
+
+Inspect the current visual selection and retained capture independently. Returns a virtual state before the first visual action. Reads never initialize templates, capture, publish or render a PDF.
+
+### Example Usage: retained_capture
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.get_presentation" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="retained_capture" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersGetPresentation(
+    company: 'd1bba39a-2df6-4668-8e54-c93c789e4e0d',
+    purchaseOrder: '3efb7962-9e90-4fc1-9db8-b52ec8b60160',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: virtual_legacy_head
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.get_presentation" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="virtual_legacy_head" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersGetPresentation(
+    company: 'd60112d1-e363-493a-9d20-b01d0e9c1f8b',
+    purchaseOrder: 'e060d9ee-c73a-4703-b981-d7f26341284f',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `purchaseOrder`                                                                                                                                                                                                                                                                                                                                                              | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the purchase order.                                                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseOrdersGetPresentationResponse](../../Models/Operations/PublicApiV1PurchaseOrdersGetPresentationResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1PurchaseOrdersBulkCreate
 
-Create up to 100 purchase orders in one request: a `purchase_orders` array of payloads identical to the single create, with the same offer and VAT rules per line.
-- Partial success: `total`, `successful`, `failed` and a `failures` list (`error_code` + Spanish `error_message`), e.g. a duplicate supplier reference or a line whose VAT cannot be derived; the orders that go through are created.
+Create up to 100 purchase orders in one request: a `purchase_orders` array of payloads identical to the single create, with the same offer, description and VAT rules per line.
+- Partial success: the valid orders are created and each failed row comes back in `failures[]` by its `index`, with `error_code` and a Spanish `error_message`.
+- A supplier order reference already used in your company, also by an earlier row of the batch, fails its row with the `subcode`, `param` and `details.purchase_order` of the 409 of the single create.
 - Supports `Idempotency-Key` for safe retries.
 
 ### Example Usage: all_created
@@ -288,6 +489,44 @@ $body = new Components\BulkCreatePurchaseOrdersRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkCreate(
     company: '6675a128-1df8-420e-b095-77031814a4ab',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: supplier_reference_already_used
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_create" method="post" path="/companies/{company}/purchase-orders/bulk-create" example="supplier_reference_already_used" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreatePurchaseOrdersRequest(
+    purchaseOrders: [
+        new Components\BulkCreatePurchaseOrdersRequestPurchaseOrder(),
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkCreate(
+    company: 'aa2e19af-de56-4946-8319-7518ff35563d',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -757,11 +996,11 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseOrdersCancel
 
-Cancel a purchase order. It takes no body: the reason is not part of the published contract. An order that the three-way match already left as billed cannot be cancelled and returns 422 with the code that names that condition, and neither can one that already has a posted goods receipt — cancel the receipt first. Cancelled is terminal and no published operation reopens the order, so this transition is irreversible and requires an `Idempotency-Key` when the policy of your credential demands it.
+Cancel a purchase order. Optional body `reason` (up to 500 characters), published in `lifecycle.cancelled.reason` with who cancelled it and when; without a body the reason is `null`. An order that the three-way match already left as billed cannot be cancelled and returns 422 with the code that names that condition, and neither can one that already has a posted goods receipt — cancel the receipt first. Cancelled is terminal and no published operation reopens the order, so this transition is irreversible and requires an `Idempotency-Key` when the policy of your credential demands it.
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.cancel" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/cancel" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.cancel" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/cancel" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -770,6 +1009,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -779,14 +1019,15 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
+$request = new Operations\PublicApiV1PurchaseOrdersCancelRequest(
+    company: '165af268-b485-479f-a047-9890e67605d9',
+    purchaseOrder: '568cdac2-824d-4b5c-9c0c-94bbcd4f995d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersCancel(
-    company: 'b3165af2-68b4-4857-b9f0-479890e67605',
-    purchaseOrder: '9a568cda-c282-44db-95cc-0c94bbcd4f99',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -796,12 +1037,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `purchaseOrder`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the purchase order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Parameter                                                                                                              | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                             | [Operations\PublicApiV1PurchaseOrdersCancelRequest](../../Models/Operations/PublicApiV1PurchaseOrdersCancelRequest.md) | :heavy_check_mark:                                                                                                     | The request object to use for the request.                                                                             |
 
 ### Response
 
@@ -914,11 +1152,13 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseOrdersConfirm
 
-Confirm a purchase order: the buyer commits to it and the order becomes the reference against which goods are received and supplier invoices are matched. It takes no body and it keeps the number the order already had, because in this family the number is stamped when the order is CREATED. That is why, unlike the confirmation of a sales order, this one is not published as irreversible: it consumes no numbering, issues no document, produces no external effect and is not terminal — a confirmed order can still be received, billed or cancelled.
+Confirm a purchase order: the buyer commits to it and it becomes the reference for receipts and the supplier-invoice match. It keeps its number (stamped at creation), so it is not irreversible: a confirmed order can still be received, billed or cancelled.
+- Optional `expected_date` (`YYYY-MM-DD`), the date the supplier gave; earlier than the order date is 422 with `subcode` `purchase_order_expected_date_invalid`.
+- Who confirmed it and when is published in `lifecycle.confirmed`.
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.confirm" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/confirm" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.confirm" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/confirm" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -927,6 +1167,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -936,14 +1177,15 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
+$request = new Operations\PublicApiV1PurchaseOrdersConfirmRequest(
+    company: 'c24958f5-11cf-4176-a802-552109268199',
+    purchaseOrder: '5512ac4e-7cb2-423e-9831-12729e65d293',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersConfirm(
-    company: '0c24958f-511c-4f17-a680-255210926819',
-    purchaseOrder: '95512ac4-e7cb-4223-8e83-112729e65d29',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -953,12 +1195,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `purchaseOrder`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the purchase order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *?string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                               | [Operations\PublicApiV1PurchaseOrdersConfirmRequest](../../Models/Operations/PublicApiV1PurchaseOrdersConfirmRequest.md) | :heavy_check_mark:                                                                                                       | The request object to use for the request.                                                                               |
 
 ### Response
 
@@ -974,10 +1213,10 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseOrdersCreate
 
-Create a purchase order in `draft` with its supplier, destination warehouse, expected date and at least one line; the number is stamped at creation and is not dense.
+Create a `draft` purchase order with its supplier, warehouse, expected date and lines (kept in the order sent); numbered at creation (not dense).
 - `supplier_order_reference` is unique per company: a repeated one returns 409.
-- Each line uses an offer of the ORDER'S supplier: omit `offer_id` to take its preferred (or only) active offer.
-- A line without `tax_rate` takes the VAT of the product or else the default purchase VAT of the company; `0` keeps it exempt, and with neither it is 422 `purchase_line_tax_required`.
+- Each line uses an offer of the ORDER'S supplier (omit `offer_id` for its preferred one); else 422 `supplier_offer_not_found` or `supplier_offer_ambiguous` naming the line (`param`, `details.lines[]`).
+- A line without `description` takes the product name; without `tax_rate`, the product VAT or the company's default purchase VAT (else 422 `purchase_line_tax_required`).
 
 ### Example Usage: api_key_expired
 
@@ -1192,7 +1431,7 @@ List your purchase orders with cursor-based pagination. Filter by `status`, `sup
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.list" method="get" path="/companies/{company}/purchase-orders" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.list" method="get" path="/companies/{company}/purchase-orders" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -1212,7 +1451,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PurchaseOrdersListRequest(
-    company: '999a007c-4359-4e50-a1b1-1f17702c019f',
+    company: '9a007c43-59e5-401b-b11f-17702c019fac',
     sort: Operations\PublicApiV1PurchaseOrdersListSort::MinusCreated,
     factuareaVersion: LocalDate::parse('2026-06-01'),
 );
@@ -1310,7 +1549,7 @@ Retrieve a purchase order by its `id`, with its supplier, its destination wareho
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.show" method="get" path="/companies/{company}/purchase-orders/{purchase_order}" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.show" method="get" path="/companies/{company}/purchase-orders/{purchase_order}" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -1364,13 +1603,14 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseOrdersUpdate
 
-Partially update the header of a purchase order in `draft` (supplier, supplier reference, warehouse, expected date, notes); omitted fields keep their value and lines have their own sub-resource.
-- Changing `supplier_id` re-resolves the offer of EVERY line among the active offers of the new supplier, all or nothing: a line without one is 422 with `subcode` `purchase_order_supplier_offers_missing`. It cannot be cleared with `null`.
-- An order no longer in draft rejects the change with 422, never 403.
+Partially update a `draft` purchase order (header and, optionally, its lines) atomically; omitted fields keep their value.
+- `lines` replaces the set and its order: with `id` it edits that line (product, variant and offer are fixed: 422 `purchase_order_line_identity_changed`), without `id` it adds one; missing ones are removed.
+- A new `supplier_id` re-resolves every line's offer, all or nothing (422 `purchase_order_supplier_offers_missing`); `adjust_quantity: true` keeps base quantities (422 `purchase_order_supplier_quantity_not_divisible`).
+- An order no longer in draft is 422, never 403.
 
-### Example Usage
+### Example Usage: header_only
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.update" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.update" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}" example="header_only" -->
 ```php
 declare(strict_types=1);
 
@@ -1397,6 +1637,97 @@ $request = new Operations\PublicApiV1PurchaseOrdersUpdateRequest(
     body: new Components\UpdatePurchaseOrderRequest(
         expectedDate: LocalDate::parse('2026-03-27'),
         notes: 'El proveedor adelanta la mitad del pedido a la semana 12.',
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: lines_replaced
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.update" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}" example="lines_replaced" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersUpdateRequest(
+    company: '12836b6b-09d2-44a9-84f2-9cb04130d408',
+    purchaseOrder: '1a322b31-f4de-49de-a817-6333c4932df7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdatePurchaseOrderRequest(
+        lines: [
+            new Components\UpdatePurchaseOrderRequestLine(
+                id: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c81',
+                productId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c23',
+                quantity: 6,
+            ),
+            new Components\UpdatePurchaseOrderRequestLine(
+                productId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c25',
+                productVariantId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c26',
+                additionalDescription: 'Mismo lote que el pedido anterior: el acabado tiene que coincidir.',
+                quantity: 10,
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: supplier_changed_adjusting_quantity
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.update" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}" example="supplier_changed_adjusting_quantity" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersUpdateRequest(
+    company: '6bbe42a9-4885-4f79-8ef1-e7fde545c11f',
+    purchaseOrder: 'e818d3c5-08c8-4ee5-9dff-8fd6e781104a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdatePurchaseOrderRequest(
+        supplierId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c03',
+        adjustQuantity: true,
     ),
 );
 
@@ -1442,6 +1773,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -1455,6 +1787,7 @@ $sdk = Sdk\Factuarea::builder()
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImportTemplate(
     company: '2f17fe5a-cf09-45b0-ba11-a355e27b1a7d',
+    format: Operations\PublicApiV1PurchaseOrdersImportTemplateFormat::Csv,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -1469,6 +1802,7 @@ if ($response->res !== null) {
 | Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `format`                                                                                                                                                                                                                                                                                                                                                                     | [?Operations\PublicApiV1PurchaseOrdersImportTemplateFormat](../../Models/Operations/PublicApiV1PurchaseOrdersImportTemplateFormat.md)                                                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Template format of the purchase order import. `csv` (default) returns only the headers; `xlsx` returns a workbook with the Data, Instructions, Examples and Allowed values sheets.                                                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Response
@@ -1477,15 +1811,15 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1PurchaseOrdersPdf
 
-Download the PDF representation of a purchase order. Returns the binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` (file download); otherwise it is served `inline`. The document is the order you place on your supplier: it carries your company as the buyer, the supplier as the recipient, the delivery address of the destination warehouse and the lines with their purchase units.
+Download the PDF representation of a purchase order. Returns the binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` (file download); otherwise it is served `inline`. The document is the order you place on your supplier: it carries your company as the buyer, the supplier as the recipient, the delivery address of the destination warehouse and the lines with their purchase units. Read with `pdfs:read`, but the plan must include purchase orders (else 403 `feature_not_available_in_plan`).
 
 ### Example Usage
 
@@ -1536,11 +1870,11 @@ if ($response->bytes !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1PurchaseOrdersFindBySupplierReference
 
@@ -1750,7 +2084,7 @@ Read the three-way match of a purchase order: per line, quantity ordered, receiv
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.match" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/match" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.match" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/match" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -1802,13 +2136,109 @@ if ($response->object !== null) {
 | Errors\Error            | 500                     | application/json        |
 | Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
+## publicApiV1PurchaseOrdersReceivingPlan
+
+Read what is left to receive of a purchase order in ONE warehouse: per line ordered, received and pending, what open receipts declare (`in_progress_quantity`, `open_receipts`), the active locations and a suggested one. Read only.
+- `warehouse_id` is a warehouse id or `none`; omitted, the server picks one (the default among several) and answers `ambiguous_warehouse: true`.
+- `receipt_id` names the receipt you are counting, so it is not counted as another one.
+- A foreign order, warehouse or receipt returns its 404, like one that does not exist.
+
+### Example Usage: ambiguous_default_warehouse
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.receiving_plan" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/receiving-plan" example="ambiguous_default_warehouse" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest(
+    company: 'a0822c46-e21d-4d6b-9ad9-8b48c9221a49',
+    purchaseOrder: '3c2d3e83-f0e3-413c-94b0-ec1f5fff6243',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersReceivingPlan(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: lines_without_warehouse
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.receiving_plan" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/receiving-plan" example="lines_without_warehouse" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest(
+    company: 'ca04e9dc-453a-42e2-9c09-e9350536bf81',
+    purchaseOrder: 'eaf1ffe4-ed5a-4295-99fe-3ac788518d29',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersReceivingPlan(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                            | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                                           | [Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest](../../Models/Operations/PublicApiV1PurchaseOrdersReceivingPlanRequest.md) | :heavy_check_mark:                                                                                                                   | The request object to use for the request.                                                                                           |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseOrdersReceivingPlanResponse](../../Models/Operations/PublicApiV1PurchaseOrdersReceivingPlanResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1PurchaseOrdersStats
 
 Aggregated KPIs for the authenticated company: the total number of purchase orders and their amount, the count per status with the zeros included, the amount still pending to receive and the amount still pending to be billed. Returned as `{ "data": PurchaseOrderStats }`.
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.stats" method="get" path="/companies/{company}/purchase-orders/stats" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.stats" method="get" path="/companies/{company}/purchase-orders/stats" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -1844,6 +2274,8 @@ if ($response->object !== null) {
 | Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `dateFrom`                                                                                                                                                                                                                                                                                                                                                                   | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | First order date (`YYYY-MM-DD`, included) of the period every figure is computed over, `portfolio` included. Optional. An invalid date returns 400 `parameter_invalid_iso8601`.                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `dateTo`                                                                                                                                                                                                                                                                                                                                                                     | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Last order date (`YYYY-MM-DD`, included) of the period. Optional. An invalid date returns 400 `parameter_invalid_iso8601`; one before `date_from`, 400 `parameter_invalid_range`.                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Response
@@ -1860,10 +2292,11 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseOrdersImport
 
-Import purchase orders from a file of up to 10 MB with a column `mapping`; invalid rows go to the error report, the batch goes on. Creates exactly the purchase orders the preview announced.
-- 201 when run in the request (up to 200 rows), 202 when queued; both return the `erp_import` and `Location`.
+Import purchase orders from a file (up to 10 MB) with a column `mapping`, as previewed; invalid rows go to the error report.
+- 201 in the request (up to 200 rows), 202 queued; both return the `erp_import` and `Location`.
 - Irreversible: requires `Idempotency-Key` (422 `idempotency_key_required`) and `purchase_orders:write` (403 `insufficient_scope`).
-- One import per company and entity at a time (409 `import_in_progress`); no row allowance left: 429 `import_row_quota_exceeded`.
+- One import per entity at a time (409 `import_in_progress`); no rows left: 429 `import_row_quota_exceeded`.
+- A `supplier_order_reference` in use skips the order (`already_exists`, `target_uuid`); twice in the file: `duplicate_in_file`.
 
 ### Example Usage: api_key_expired
 
@@ -2112,6 +2545,125 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
 | Errors\Error                      | 500                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
+## publicApiV1PurchaseOrdersListPresentations
+
+Return page-based capture history in descending number. Each summary retains its own purpose, format and availability; capture metadata does not prove prepared PDF bytes. Privacy-erased rows remain metadata tombstones.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.list_presentations" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-history" example="retained_history" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersListPresentationsRequest(
+    company: 'a60a2a2d-694a-44eb-93ac-b14abc44f96e',
+    purchaseOrder: 'a32e2aa7-0a12-45fb-8fa1-a07d25ac03b4',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersListPresentations(
+    request: $request
+);
+
+if ($response->documentPresentationHistoryEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                    | Type                                                                                                                                         | Required                                                                                                                                     | Description                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                                   | [Operations\PublicApiV1PurchaseOrdersListPresentationsRequest](../../Models/Operations/PublicApiV1PurchaseOrdersListPresentationsRequest.md) | :heavy_check_mark:                                                                                                                           | The request object to use for the request.                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseOrdersListPresentationsResponse](../../Models/Operations/PublicApiV1PurchaseOrdersListPresentationsResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1PurchaseOrdersActivities
+
+Return the cursor-paginated activity of a purchase order, newest first: its own events plus those of its goods receipts and of the supplier invoices linked to it, with the actor (person or API key) and the date.
+- `metadata` of each type follows the `PurchaseOrderActivity` schema and never carries internal ids; documents are named by public id and number, deleted invoices keep theirs.
+- `limit` 1 to 100 (default 25); `starting_after` takes the `next_cursor` of the previous page as is.
+- An order of another company answers like one that does not exist.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.activities" method="get" path="/companies/{company}/purchase-orders/{purchase_order}/activities" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersActivitiesRequest(
+    company: '58f625ce-79c4-482f-9d68-8e6c75a12cc1',
+    purchaseOrder: '602f1f4e-f534-4505-918c-780c6c38bbb0',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersActivities(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                      | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                                     | [Operations\PublicApiV1PurchaseOrdersActivitiesRequest](../../Models/Operations/PublicApiV1PurchaseOrdersActivitiesRequest.md) | :heavy_check_mark:                                                                                                             | The request object to use for the request.                                                                                     |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseOrdersActivitiesResponse](../../Models/Operations/PublicApiV1PurchaseOrdersActivitiesResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1PurchaseOrdersStatuses
 
 Return the closed catalog of purchase order statuses with `value`, localized `label` and UI `color`, plus whether an order can still be edited, deleted or converted.
@@ -2172,11 +2724,13 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseOrdersMarkAsSent
 
-Mark a purchase order as sent to the supplier. It takes no body and it changes the STATUS only: no email is delivered and nothing reaches the supplier. Sending the document to the supplier is a different capability, with its own operation, and this version does not publish it — this call records that you sent it, by whatever means you used.
+Mark a purchase order as sent to the supplier. It changes the STATUS only: no email is delivered and nothing reaches the supplier. Sending the document by email is a different operation (`send`); this call records that you sent it, by whatever means you used.
+- Optional body: `note` (up to 200 characters, for example how it was sent) and `sent_on` (`YYYY-MM-DD`, the day it was sent, never later than today; without it the milestone carries today). An empty body is valid.
+- Both are published in `lifecycle.sent` (`note`, `on`) with `via` `manual`, who marked it and when.
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.mark_as_sent" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/mark-as-sent" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.mark_as_sent" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/mark-as-sent" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -2185,6 +2739,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -2194,14 +2749,15 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
+$request = new Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest(
+    company: 'd08ebfd3-62f7-4105-9b33-f1d1c1bf7a8d',
+    purchaseOrder: '0fd0cd88-e40a-477a-b5f6-917480799ac2',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersMarkAsSent(
-    company: '9dd08ebf-d362-4f71-a05b-33f1d1c1bf7a',
-    purchaseOrder: 'd60fd0cd-88e4-40a7-b7a5-f6917480799a',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -2211,12 +2767,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `purchaseOrder`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the purchase order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *?string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Parameter                                                                                                                      | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                                     | [Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest](../../Models/Operations/PublicApiV1PurchaseOrdersMarkAsSentRequest.md) | :heavy_check_mark:                                                                                                             | The request object to use for the request.                                                                                     |
 
 ### Response
 
@@ -2224,17 +2777,18 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1PurchaseOrdersPreviewImport
 
-Validate a file of purchase orders (one or more rows per order) with a column `mapping` and report, without writing anything, exactly what the execution would do: rows to create, skipped rows and failed rows with `param`, `code` and Spanish `message`.
-- Same rules as the application importer. Rows naming a supplier or product the company does not have fail with their `param`.
+Validate a file of purchase orders (one or more rows per order) with a column `mapping` and report, without writing anything, what the execution would do: rows to create, skipped and failed rows with `param`, `code` and Spanish `message`.
+- Same rules as the application importer; a supplier or product the company does not have fails with its `param`.
 - CSV, TXT, XLSX, XLS or ODS up to 10 MB. Requires `purchase_orders:write` (403 `insufficient_scope`).
+- A `supplier_order_reference` in use skips the order (`already_exists`, named in `target_id`); repeated in the file: `duplicate_in_file`.
 
 ### Example Usage: api_key_expired
 
@@ -2483,16 +3037,135 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1PurchaseOrdersRevisePresentation
+
+Append a derived capture using the authentic presentation_revision preview of the exact parent, target, policy and current source. Send the source token and preview fingerprint; a delivery or illustrative preview cannot authorize this action. Existing document state, numbering, references and totals remain intact. This action does not render, publish or send a PDF. Personal-data erasure is terminal.
+
+### Example Usage: captured_visual_revision
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.revise_presentation" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions" example="captured_visual_revision" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest(
+    company: 'aae352c6-e821-457a-b0a4-e9591a0f20d2',
+    purchaseOrder: '057c9925-80c2-40ef-9581-7d72c487f320',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.revise_presentation" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest(
+    company: '7e646c24-2bee-4c89-b7da-1972644d8bca',
+    purchaseOrder: 'abf80c86-941d-4719-9d20-8a70758abe0e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                      | Type                                                                                                                                           | Required                                                                                                                                       | Description                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                                     | [Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest](../../Models/Operations/PublicApiV1PurchaseOrdersRevisePresentationRequest.md) | :heavy_check_mark:                                                                                                                             | The request object to use for the request.                                                                                                     |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseOrdersRevisePresentationResponse](../../Models/Operations/PublicApiV1PurchaseOrdersRevisePresentationResponse.md)**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 403, 404, 409, 410, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500, 503                                    | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
+
 ## publicApiV1PurchaseOrdersSend
 
-Send a purchase order to its supplier by email with the document attached and move it to `sent`; the answer is `202`, meaning the email was queued, never delivered.
-- Body: `to`, optional `cc`/`bcc`, and `subject`/`body` overrides; the language is sealed from the issuing company and not accepted.
-- Irreversible: requires an `Idempotency-Key` when the policy of your credential demands it; this is not the same as marking the order as sent.
-- A non-sendable order or one with no lines returns 422 `purchase_order_not_sendable`.
+Send a purchase order to its supplier by email with the document attached and move it to `sent`; `202` means queued, never delivered.
+- Body: `to`, optional `cc`/`bcc` and `subject`/`body` overrides; `save_send_to_contact: true` saves `to` on a supplier contact with no email (needs `contacts:write`, else 403 `insufficient_scope`).
+- Irreversible: requires an `Idempotency-Key` when your credential policy demands it.
+- A non-sendable order or one without lines is 422 `purchase_order_not_sendable`; the sending is published in `lifecycle.sent`.
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.send" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/send" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.send" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/send" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -2512,20 +3185,10 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PurchaseOrdersSendRequest(
-    company: 'd4905833-f944-4b11-83ce-0610020d2d04',
-    purchaseOrder: '073278f7-9055-43d2-a810-13d94a91d4e5',
+    company: '4905833f-944b-4113-8ce0-610020d2d043',
+    purchaseOrder: '73278f79-0553-4d28-9101-3d94a91d4e5b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\SendPurchaseOrderV1Request(
-        to: [
-            'pedidos@suministrosdelsur.example',
-        ],
-        cc: [
-            'compras@aurora.example',
-        ],
-        subject: 'Pedido de compra PC-2026-0042',
-        body: 'Adjuntamos el pedido de compra. Confirmad por favor la fecha de entrega prevista.',
-    ),
 );
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersSend(
@@ -2551,6 +3214,7 @@ if ($response->object !== null) {
 
 | Error Type                   | Status Code                  | Content Type                 |
 | ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\ConflictException     | 409                          | application/json             |
 | Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |

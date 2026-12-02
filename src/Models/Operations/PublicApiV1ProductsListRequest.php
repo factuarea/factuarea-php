@@ -149,7 +149,7 @@ class PublicApiV1ProductsListRequest
     public ?float $priceLt = null;
 
     /**
-     * Filter by products with available stock (`true` → stock > 0) or out of stock (`false` → stock = 0). Exact match on `in_stock`.
+     * Filter on the AVAILABLE stock that `availability` publishes: `true` → above 0; `false` → 0 or below, so a product whose stock is fully reserved counts as out of stock. Exact match on `in_stock`.
      *
      * @var ?bool $inStock
      */
@@ -157,7 +157,7 @@ class PublicApiV1ProductsListRequest
     public ?bool $inStock = null;
 
     /**
-     * Filter by products with low stock (`true` → 0 < stock ≤ configured threshold) or with ample stock (`false` → stock > threshold). Exact match on `low_stock`.
+     * `true` → the worst stock destination (`stock_summary.state`) is out of stock or at or below its minimum; `false` → the rest. Physical stock, as `is_low_stock`. Exact match on `low_stock`.
      *
      * @var ?bool $lowStock
      */

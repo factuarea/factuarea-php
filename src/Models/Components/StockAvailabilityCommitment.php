@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** StockAvailabilityCommitment - One live commitment that is lowering the availability of an item: which reservation, whose it is, from which warehouse and for how long. It is the only way to answer `why is my available lower than my physical` in a single call. */
+/** StockAvailabilityCommitment - One live commitment that is lowering the availability of an item: a live reservation, or a delivery note of a sales order that is not delivered yet; whose it is, from which warehouse and for how long. It is the only way to answer `why is my available lower than my physical` in a single call: the quantities of the rows add up to the committed figure. Released, consumed and expired reservations, and delivered, cancelled or deleted delivery notes, never appear. */
 class StockAvailabilityCommitment
 {
     /**
@@ -22,7 +22,16 @@ class StockAvailabilityCommitment
     public StockAvailabilityCommitmentObject $object;
 
     /**
-     * Opaque identifier of the reservation holding the goods.
+     * Kind of row: `reservation` for a live reservation, `delivery_note` for a delivery note of a sales order that is not delivered yet.
+     *
+     * @var \Factuarea\Sdk\Models\Components\StockAvailabilityCommitmentKind $kind
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('kind')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StockAvailabilityCommitmentKind')]
+    public StockAvailabilityCommitmentKind $kind;
+
+    /**
+     * Opaque identifier of the reservation holding the goods or, in a `delivery_note` row, of the delivery note.
      *
      * @var string $id
      */
@@ -30,7 +39,7 @@ class StockAvailabilityCommitment
     public string $id;
 
     /**
-     * Who holds them, as the integration declared it.
+     * Who holds them: the holder of the reservation, or the delivery note itself in a `delivery_note` row.
      *
      * @var \Factuarea\Sdk\Models\Components\StockAvailabilityCommitmentHolder $holder
      */
@@ -63,21 +72,33 @@ class StockAvailabilityCommitment
     public ?\DateTime $expiresAt;
 
     /**
+     * Opaque identifier of the variant whose stock destination this commitment lowers, or `null` when the destination is the article itself (also for a variant that does not manage its own stock). A commitment of one variant never lowers the availability of another.
+     *
+     * @var ?string $variantId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('variant_id')]
+    public ?string $variantId;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\StockAvailabilityCommitmentObject  $object
+     * @param  \Factuarea\Sdk\Models\Components\StockAvailabilityCommitmentKind  $kind
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\StockAvailabilityCommitmentHolder  $holder
      * @param  string  $warehouseId
      * @param  string  $quantity
      * @param  ?\DateTime  $expiresAt
+     * @param  ?string  $variantId
      * @phpstan-pure
      */
-    public function __construct(StockAvailabilityCommitmentObject $object, string $id, StockAvailabilityCommitmentHolder $holder, string $warehouseId, string $quantity, ?\DateTime $expiresAt = null)
+    public function __construct(StockAvailabilityCommitmentObject $object, StockAvailabilityCommitmentKind $kind, string $id, StockAvailabilityCommitmentHolder $holder, string $warehouseId, string $quantity, ?\DateTime $expiresAt = null, ?string $variantId = null)
     {
         $this->object = $object;
+        $this->kind = $kind;
         $this->id = $id;
         $this->holder = $holder;
         $this->warehouseId = $warehouseId;
         $this->quantity = $quantity;
         $this->expiresAt = $expiresAt;
+        $this->variantId = $variantId;
     }
 }

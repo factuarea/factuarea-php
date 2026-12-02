@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** UpdatePurchaseOrderLineRequest - Partial update of ONE line of a purchase order in DRAFT. Every field is optional, but the body has to carry AT LEAST ONE of `quantity`, `unit_price`, `tax_rate`, `retention_rate`, `surcharge_rate`, `description` and `warehouse_id`: an empty body is rejected with 422 naming the rule. What you do not send keeps its current value. `quantity`, `unit_price`, the three percentages and `description` do not accept `null` — to leave one as it is, omit it —; `warehouse_id: null` makes the line inherit the warehouse of the order again, and omitting the key leaves the warehouse untouched. The amounts of the line and the totals of the order are recalculated, within the limits of the purchase columns. The line keeps the purchase unit, the conversion factor and the offer it was copied from: changing the product, the variant or the offer is NOT editing a line, it is removing it and adding another, and to buy from another supplier you change the supplier of the order, which re-resolves the offer of every line. That is why `product_id`, `product_variant_id` and `offer_id` are rejected naming the field, instead of being ignored. `unit_cost` — the spelling of the read — is rejected pointing to `unit_price`; the line `id` is the one in the URL, not a field of the body; and the `received_quantity` is never writable on any route. The line amount and the taxes derived from it have their own limit. Lowering the quantity below what has already been received, or editing a line of an order whose status no longer allows changes, is rejected as a business-rule violation and not as a validation error. */
+/** UpdatePurchaseOrderLineRequest - Partial update of ONE line of a purchase order in DRAFT. Every field is optional, but the body has to carry AT LEAST ONE of `quantity`, `unit_price`, `tax_rate`, `retention_rate`, `surcharge_rate`, `description`, `additional_description` and `warehouse_id`: an empty body is rejected with 422 naming the rule. What you do not send keeps its current value. `quantity`, `unit_price`, the three percentages and `description` do not accept `null` — to leave one as it is, omit it —; `additional_description: null` removes the additional description, `warehouse_id: null` makes the line inherit the warehouse of the order again, and omitting either key leaves it untouched. The amounts of the line and the totals of the order are recalculated, within the limits of the purchase columns. The line keeps the purchase unit, the conversion factor and the offer it was copied from: changing the product, the variant or the offer is NOT editing a line, it is removing it and adding another, and to buy from another supplier you change the supplier of the order, which re-resolves the offer of every line. That is why `product_id`, `product_variant_id` and `offer_id` are rejected naming the field, instead of being ignored. `unit_cost` — the spelling of the read — is rejected pointing to `unit_price`; the line `id` is the one in the URL, not a field of the body; and the `received_quantity` is never writable on any route. The line amount and the taxes derived from it have their own limit. Lowering the quantity below what has already been received, or editing a line of an order whose status no longer allows changes, is rejected as a business-rule violation and not as a validation error. */
 class UpdatePurchaseOrderLineRequest
 {
     /**
@@ -94,7 +94,7 @@ class UpdatePurchaseOrderLineRequest
     public ?float $taxRate = null;
 
     /**
-     * New withholding percentage of the line, between 0 and 100 with at most two decimals. It does not accept `null`.
+     * New withholding percentage of the line, between 0 and 100 with at most two decimals, sent as a magnitude (a negative value is rejected with 422). It does not accept `null`.
      *
      * @var ?float $retentionRate
      */
@@ -121,6 +121,15 @@ class UpdatePurchaseOrderLineRequest
     public ?string $receivedQuantity = null;
 
     /**
+     * New additional description of the line, up to 5000 characters. `null` or a blank text removes it; omitting the key keeps it.
+     *
+     * @var ?string $additionalDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('additional_description')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $additionalDescription = null;
+
+    /**
      * Public ID of an ACTIVE warehouse of your company this line enters through, or `null` to make the line inherit the warehouse of the order again. Omit the key to leave the warehouse untouched.
      *
      * @var ?string $warehouseId
@@ -142,10 +151,11 @@ class UpdatePurchaseOrderLineRequest
      * @param  ?float  $retentionRate
      * @param  ?float  $surchargeRate
      * @param  ?string  $receivedQuantity
+     * @param  ?string  $additionalDescription
      * @param  ?string  $warehouseId
      * @phpstan-pure
      */
-    public function __construct(?string $id = null, ?string $productId = null, ?string $productVariantId = null, ?string $offerId = null, ?string $description = null, ?float $quantity = null, ?string $unitCost = null, ?float $unitPrice = null, ?float $taxRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $receivedQuantity = null, ?string $warehouseId = null)
+    public function __construct(?string $id = null, ?string $productId = null, ?string $productVariantId = null, ?string $offerId = null, ?string $description = null, ?float $quantity = null, ?string $unitCost = null, ?float $unitPrice = null, ?float $taxRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $receivedQuantity = null, ?string $additionalDescription = null, ?string $warehouseId = null)
     {
         $this->id = $id;
         $this->productId = $productId;
@@ -159,6 +169,7 @@ class UpdatePurchaseOrderLineRequest
         $this->retentionRate = $retentionRate;
         $this->surchargeRate = $surchargeRate;
         $this->receivedQuantity = $receivedQuantity;
+        $this->additionalDescription = $additionalDescription;
         $this->warehouseId = $warehouseId;
     }
 }

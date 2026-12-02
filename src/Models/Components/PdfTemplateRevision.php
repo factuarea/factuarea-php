@@ -58,7 +58,7 @@ class PdfTemplateRevision
     public SchemaVersion $schemaVersion;
 
     /**
-     * Template kind: `commercial` (invoice, quote, pro forma and delivery note) or `transport-document` (transport control document, DeCA). It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision.
+     * Template kind: `commercial` (invoice, quote, pro forma, delivery note, sales order and purchase order), `transport-document` (transport control document, DeCA) or `logistic-sheet` (warehouse sheets: picking list, packing list, shipping label, transfer note, return sheet and receiving sheet). It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision.
      *
      * @var \Factuarea\Sdk\Models\Components\PdfTemplateRevisionDocumentKind $documentKind
      */
@@ -67,7 +67,7 @@ class PdfTemplateRevision
     public PdfTemplateRevisionDocumentKind $documentKind;
 
     /**
-     * Structured template configuration. A schema_version 1 revision carries only the original keys; a schema_version 2 revision adds `header`, `table`, `legal_footer`, `page.density`, `typography.zone_scale`, `sections.privacy_text`, `sections.general_terms`, `sections.general_terms_placement`, `sections.section_titles`, `sections.show_generic_privacy_notice` and `legal_footer.notices_placement`, plus the `xl` brand size and the `total_with_tax` column. The new keys are absent from a schema_version 1 revision when read. Plain text only; description column remains visible. Fiscal content is enforced by the document renderer.
+     * Structured template configuration. A schema_version 1 revision carries only the original keys; a schema_version 2 revision adds `header`, `table`, `legal_footer`, `page.density`, `typography.zone_scale`, `sections.privacy_text`, `sections.general_terms`, `sections.general_terms_placement`, `sections.section_titles`, `sections.show_generic_privacy_notice` and `legal_footer.notices_placement`, plus the `xl` brand size, the `total_with_tax` and `supplier_sku` columns, `colors.ink` and the `sales-order` and `purchase-order` titles. The new keys are absent from a schema_version 1 revision when read. Plain text only; description column remains visible. Fiscal content is enforced by the document renderer.
      *
      * @var \Factuarea\Sdk\Models\Components\PdfTemplateConfiguration $configuration
      */
@@ -76,7 +76,7 @@ class PdfTemplateRevision
     public PdfTemplateConfiguration $configuration;
 
     /**
-     * $supportedTypes
+     * Commercial document types the template serves. A `transport-document` or `logistic-sheet` template serves none of them: the list is empty and its only compatibility is the A4 format.
      *
      * @var array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionSupportedType> $supportedTypes
      */

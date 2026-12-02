@@ -58,10 +58,254 @@ class PurchaseOrders
     }
 
     /**
+     * List purchase order activity
+     *
+     * Return the cursor-paginated activity of a purchase order, newest first: its own events plus those of its goods receipts and of the supplier invoices linked to it, with the actor (person or API key) and the date.
+     * - `metadata` of each type follows the `PurchaseOrderActivity` schema and never carries internal ids; documents are named by public id and number, deleted invoices keep theirs.
+     * - `limit` 1 to 100 (default 25); `starting_after` takes the `next_cursor` of the previous page as is.
+     * - An order of another company answers like one that does not exist.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersActivitiesRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersActivitiesResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseOrdersActivities(Operations\PublicApiV1PurchaseOrdersActivitiesRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersActivitiesResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/activities', Operations\PublicApiV1PurchaseOrdersActivitiesRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseOrdersActivitiesRequest::class, $request, $urlOverride);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.activities', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersActivitiesPaginatedList', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseOrdersActivitiesResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    paginatedList: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Assign the purchase-order visual template
+     *
+     * Set an explicit tenant template or null inheritance without changing numbering, totals, references or the existing capture. The presentation is retained when the purchase order is first sent. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersAssignPresentationResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseOrdersAssignPresentation(Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersAssignPresentationResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/presentation', Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body === null) {
+            throw new \Exception('Request body is required');
+        }
+        $httpOptions = array_merge_recursive($httpOptions, $body);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('PATCH', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.assign_presentation', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Components\DocumentPresentationStateEnvelope', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseOrdersAssignPresentationResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    documentPresentationStateEnvelope: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '412', '422', '428', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Bulk create purchase orders
      *
-     * Create up to 100 purchase orders in one request: a `purchase_orders` array of payloads identical to the single create, with the same offer and VAT rules per line.
-     * - Partial success: `total`, `successful`, `failed` and a `failures` list (`error_code` + Spanish `error_message`), e.g. a duplicate supplier reference or a line whose VAT cannot be derived; the orders that go through are created.
+     * Create up to 100 purchase orders in one request: a `purchase_orders` array of payloads identical to the single create, with the same offer, description and VAT rules per line.
+     * - Partial success: the valid orders are created and each failed row comes back in `failures[]` by its `index`, with `error_code` and a Spanish `error_message`.
+     * - A supplier order reference already used in your company, also by an earlier row of the batch, fails its row with the `subcode`, `param` and `details.purchase_order` of the 409 of the single create.
      * - Supports `Idempotency-Key` for safe retries.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkCreatePurchaseOrdersRequest  $body
@@ -455,16 +699,13 @@ class PurchaseOrders
     /**
      * Cancel a purchase order
      *
-     * Cancel a purchase order. It takes no body: the reason is not part of the published contract. An order that the three-way match already left as billed cannot be cancelled and returns 422 with the code that names that condition, and neither can one that already has a posted goods receipt — cancel the receipt first. Cancelled is terminal and no published operation reopens the order, so this transition is irreversible and requires an `Idempotency-Key` when the policy of your credential demands it.
+     * Cancel a purchase order. Optional body `reason` (up to 500 characters), published in `lifecycle.cancelled.reason` with who cancelled it and when; without a body the reason is `null`. An order that the three-way match already left as billed cannot be cancelled and returns 422 with the code that names that condition, and neither can one that already has a posted goods receipt — cancel the receipt first. Cancelled is terminal and no published operation reopens the order, so this transition is irreversible and requires an `Idempotency-Key` when the policy of your credential demands it.
      *
-     * @param  string  $company
-     * @param  string  $purchaseOrder
-     * @param  string  $idempotencyKey
-     * @param  ?LocalDate  $factuareaVersion
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersCancelRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersCancelResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseOrdersCancel(string $company, string $purchaseOrder, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersCancelResponse
+    public function publicApiV1PurchaseOrdersCancel(Operations\PublicApiV1PurchaseOrdersCancelRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersCancelResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -491,16 +732,14 @@ class PurchaseOrders
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1PurchaseOrdersCancelRequest(
-            company: $company,
-            purchaseOrder: $purchaseOrder,
-            idempotencyKey: $idempotencyKey,
-            factuareaVersion: $factuareaVersion,
-        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/cancel', Operations\PublicApiV1PurchaseOrdersCancelRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -702,16 +941,15 @@ class PurchaseOrders
     /**
      * Confirm a purchase order
      *
-     * Confirm a purchase order: the buyer commits to it and the order becomes the reference against which goods are received and supplier invoices are matched. It takes no body and it keeps the number the order already had, because in this family the number is stamped when the order is CREATED. That is why, unlike the confirmation of a sales order, this one is not published as irreversible: it consumes no numbering, issues no document, produces no external effect and is not terminal — a confirmed order can still be received, billed or cancelled.
+     * Confirm a purchase order: the buyer commits to it and it becomes the reference for receipts and the supplier-invoice match. It keeps its number (stamped at creation), so it is not irreversible: a confirmed order can still be received, billed or cancelled.
+     * - Optional `expected_date` (`YYYY-MM-DD`), the date the supplier gave; earlier than the order date is 422 with `subcode` `purchase_order_expected_date_invalid`.
+     * - Who confirmed it and when is published in `lifecycle.confirmed`.
      *
-     * @param  string  $company
-     * @param  string  $purchaseOrder
-     * @param  ?string  $idempotencyKey
-     * @param  ?LocalDate  $factuareaVersion
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersConfirmRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersConfirmResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseOrdersConfirm(string $company, string $purchaseOrder, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersConfirmResponse
+    public function publicApiV1PurchaseOrdersConfirm(Operations\PublicApiV1PurchaseOrdersConfirmRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersConfirmResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -738,16 +976,14 @@ class PurchaseOrders
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1PurchaseOrdersConfirmRequest(
-            company: $company,
-            purchaseOrder: $purchaseOrder,
-            idempotencyKey: $idempotencyKey,
-            factuareaVersion: $factuareaVersion,
-        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/confirm', Operations\PublicApiV1PurchaseOrdersConfirmRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -827,10 +1063,10 @@ class PurchaseOrders
     /**
      * Create a purchase order
      *
-     * Create a purchase order in `draft` with its supplier, destination warehouse, expected date and at least one line; the number is stamped at creation and is not dense.
+     * Create a `draft` purchase order with its supplier, warehouse, expected date and lines (kept in the order sent); numbered at creation (not dense).
      * - `supplier_order_reference` is unique per company: a repeated one returns 409.
-     * - Each line uses an offer of the ORDER'S supplier: omit `offer_id` to take its preferred (or only) active offer.
-     * - A line without `tax_rate` takes the VAT of the product or else the default purchase VAT of the company; `0` keeps it exempt, and with neither it is 422 `purchase_line_tax_required`.
+     * - Each line uses an offer of the ORDER'S supplier (omit `offer_id` for its preferred one); else 422 `supplier_offer_not_found` or `supplier_offer_ambiguous` naming the line (`param`, `details.lines[]`).
+     * - A line without `description` takes the product name; without `tax_rate`, the product VAT or the company's default purchase VAT (else 422 `purchase_line_tax_required`).
      *
      * @param  \Factuarea\Sdk\Models\Components\CreatePurchaseOrderRequest  $body
      * @param  string  $company
@@ -1201,12 +1437,136 @@ class PurchaseOrders
     }
 
     /**
+     * Get the purchase-order presentation
+     *
+     * Inspect the current visual selection and retained capture independently. Returns a virtual state before the first visual action. Reads never initialize templates, capture, publish or render a PDF.
+     *
+     * @param  string  $company
+     * @param  string  $purchaseOrder
+     * @param  ?LocalDate  $factuareaVersion
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersGetPresentationResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseOrdersGetPresentation(string $company, string $purchaseOrder, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersGetPresentationResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $request = new Operations\PublicApiV1PurchaseOrdersGetPresentationRequest(
+            company: $company,
+            purchaseOrder: $purchaseOrder,
+            factuareaVersion: $factuareaVersion,
+        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/presentation', Operations\PublicApiV1PurchaseOrdersGetPresentationRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.get_presentation', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Components\DocumentPresentationStateEnvelope', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseOrdersGetPresentationResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    documentPresentationStateEnvelope: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Import purchase orders
      *
-     * Import purchase orders from a file of up to 10 MB with a column `mapping`; invalid rows go to the error report, the batch goes on. Creates exactly the purchase orders the preview announced.
-     * - 201 when run in the request (up to 200 rows), 202 when queued; both return the `erp_import` and `Location`.
+     * Import purchase orders from a file (up to 10 MB) with a column `mapping`, as previewed; invalid rows go to the error report.
+     * - 201 in the request (up to 200 rows), 202 queued; both return the `erp_import` and `Location`.
      * - Irreversible: requires `Idempotency-Key` (422 `idempotency_key_required`) and `purchase_orders:write` (403 `insufficient_scope`).
-     * - One import per company and entity at a time (409 `import_in_progress`); no row allowance left: 429 `import_row_quota_exceeded`.
+     * - One import per entity at a time (409 `import_in_progress`); no rows left: 429 `import_row_quota_exceeded`.
+     * - A `supplier_order_reference` in use skips the order (`already_exists`, `target_uuid`); twice in the file: `duplicate_in_file`.
      *
      * @param  \Factuarea\Sdk\Models\Components\ImportPurchaseOrdersV1Request  $body
      * @param  string  $company
@@ -1357,11 +1717,12 @@ class PurchaseOrders
      * Download the template accepted by `POST /companies/{company}/purchase-orders/import`, generated from the importer column descriptors. `?format=csv` (default) is a UTF-8 CSV with only the headers; `?format=xlsx` a workbook with the Data, Instructions, Examples and Allowed values sheets. It contains no company data. Requires `purchase_orders:read`.
      *
      * @param  string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersImportTemplateFormat  $format
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersImportTemplateResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseOrdersImportTemplate(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersImportTemplateResponse
+    public function publicApiV1PurchaseOrdersImportTemplate(string $company, ?Operations\PublicApiV1PurchaseOrdersImportTemplateFormat $format = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersImportTemplateResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -1390,12 +1751,15 @@ class PurchaseOrders
         }
         $request = new Operations\PublicApiV1PurchaseOrdersImportTemplateRequest(
             company: $company,
+            format: $format,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/import/template', Operations\PublicApiV1PurchaseOrdersImportTemplateRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseOrdersImportTemplateRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -1405,6 +1769,7 @@ class PurchaseOrders
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.import_template', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -1447,7 +1812,7 @@ class PurchaseOrders
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -1600,18 +1965,15 @@ class PurchaseOrders
     }
 
     /**
-     * Mark a purchase order as sent
+     * List retained purchase-order presentations
      *
-     * Mark a purchase order as sent to the supplier. It takes no body and it changes the STATUS only: no email is delivered and nothing reaches the supplier. Sending the document to the supplier is a different capability, with its own operation, and this version does not publish it — this call records that you sent it, by whatever means you used.
+     * Return page-based capture history in descending number. Each summary retains its own purpose, format and availability; capture metadata does not prove prepared PDF bytes. Privacy-erased rows remain metadata tombstones.
      *
-     * @param  string  $company
-     * @param  string  $purchaseOrder
-     * @param  ?string  $idempotencyKey
-     * @param  ?LocalDate  $factuareaVersion
-     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersMarkAsSentResponse
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListPresentationsRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListPresentationsResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseOrdersMarkAsSent(string $company, string $purchaseOrder, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersMarkAsSentResponse
+    public function publicApiV1PurchaseOrdersListPresentations(Operations\PublicApiV1PurchaseOrdersListPresentationsRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersListPresentationsResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -1638,16 +2000,135 @@ class PurchaseOrders
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest(
-            company: $company,
-            purchaseOrder: $purchaseOrder,
-            idempotencyKey: $idempotencyKey,
-            factuareaVersion: $factuareaVersion,
-        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/presentation-history', Operations\PublicApiV1PurchaseOrdersListPresentationsRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseOrdersListPresentationsRequest::class, $request, $urlOverride);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.list_presentations', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Components\DocumentPresentationHistoryEnvelope', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseOrdersListPresentationsResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    documentPresentationHistoryEnvelope: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Mark a purchase order as sent
+     *
+     * Mark a purchase order as sent to the supplier. It changes the STATUS only: no email is delivered and nothing reaches the supplier. Sending the document by email is a different operation (`send`); this call records that you sent it, by whatever means you used.
+     * - Optional body: `note` (up to 200 characters, for example how it was sent) and `sent_on` (`YYYY-MM-DD`, the day it was sent, never later than today; without it the milestone carries today). An empty body is valid.
+     * - Both are published in `lifecycle.sent` (`note`, `on`) with `via` `manual`, who marked it and when.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersMarkAsSentResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseOrdersMarkAsSent(Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersMarkAsSentResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/mark-as-sent', Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -1691,7 +2172,7 @@ class PurchaseOrders
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -1852,7 +2333,7 @@ class PurchaseOrders
     /**
      * Download purchase order PDF
      *
-     * Download the PDF representation of a purchase order. Returns the binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` (file download); otherwise it is served `inline`. The document is the order you place on your supplier: it carries your company as the buyer, the supplier as the recipient, the delivery address of the destination warehouse and the lines with their purchase units.
+     * Download the PDF representation of a purchase order. Returns the binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` (file download); otherwise it is served `inline`. The document is the order you place on your supplier: it carries your company as the buyer, the supplier as the recipient, the delivery address of the destination warehouse and the lines with their purchase units. Read with `pdfs:read`, but the plan must include purchase orders (else 403 `feature_not_available_in_plan`).
      *
      * @param  string  $company
      * @param  string  $purchaseOrder
@@ -1941,7 +2422,7 @@ class PurchaseOrders
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -1977,9 +2458,10 @@ class PurchaseOrders
     /**
      * Preview an import of purchase orders
      *
-     * Validate a file of purchase orders (one or more rows per order) with a column `mapping` and report, without writing anything, exactly what the execution would do: rows to create, skipped rows and failed rows with `param`, `code` and Spanish `message`.
-     * - Same rules as the application importer. Rows naming a supplier or product the company does not have fail with their `param`.
+     * Validate a file of purchase orders (one or more rows per order) with a column `mapping` and report, without writing anything, what the execution would do: rows to create, skipped and failed rows with `param`, `code` and Spanish `message`.
+     * - Same rules as the application importer; a supplier or product the company does not have fails with its `param`.
      * - CSV, TXT, XLSX, XLS or ODS up to 10 MB. Requires `purchase_orders:write` (403 `insufficient_scope`).
+     * - A `supplier_order_reference` in use skips the order (`already_exists`, named in `target_id`); repeated in the file: `duplicate_in_file`.
      *
      * @param  \Factuarea\Sdk\Models\Components\ImportPurchaseOrdersV1Request  $body
      * @param  string  $company
@@ -2107,12 +2589,255 @@ class PurchaseOrders
     }
 
     /**
+     * Retrieve the receiving plan of a purchase order
+     *
+     * Read what is left to receive of a purchase order in ONE warehouse: per line ordered, received and pending, what open receipts declare (`in_progress_quantity`, `open_receipts`), the active locations and a suggested one. Read only.
+     * - `warehouse_id` is a warehouse id or `none`; omitted, the server picks one (the default among several) and answers `ambiguous_warehouse: true`.
+     * - `receipt_id` names the receipt you are counting, so it is not counted as another one.
+     * - A foreign order, warehouse or receipt returns its 404, like one that does not exist.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersReceivingPlanResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseOrdersReceivingPlan(Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersReceivingPlanResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/receiving-plan', Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest::class, $request, $urlOverride);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.receiving_plan', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersReceivingPlanResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseOrdersReceivingPlanResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Create a purchase-order presentation revision
+     *
+     * Append a derived capture using the authentic presentation_revision preview of the exact parent, target, policy and current source. Send the source token and preview fingerprint; a delivery or illustrative preview cannot authorize this action. Existing document state, numbering, references and totals remain intact. This action does not render, publish or send a PDF. Personal-data erasure is terminal.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersRevisePresentationResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseOrdersRevisePresentation(Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersRevisePresentationResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions', Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body === null) {
+            throw new \Exception('Request body is required');
+        }
+        $httpOptions = array_merge_recursive($httpOptions, $body);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.revise_presentation', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['201'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Components\DocumentPresentationRevisionEnvelope', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseOrdersRevisePresentationResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    documentPresentationRevisionEnvelope: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '410', '422', '428', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500', '503'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Send a purchase order to its supplier
      *
-     * Send a purchase order to its supplier by email with the document attached and move it to `sent`; the answer is `202`, meaning the email was queued, never delivered.
-     * - Body: `to`, optional `cc`/`bcc`, and `subject`/`body` overrides; the language is sealed from the issuing company and not accepted.
-     * - Irreversible: requires an `Idempotency-Key` when the policy of your credential demands it; this is not the same as marking the order as sent.
-     * - A non-sendable order or one with no lines returns 422 `purchase_order_not_sendable`.
+     * Send a purchase order to its supplier by email with the document attached and move it to `sent`; `202` means queued, never delivered.
+     * - Body: `to`, optional `cc`/`bcc` and `subject`/`body` overrides; `save_send_to_contact: true` saves `to` on a supplier contact with no email (needs `contacts:write`, else 403 `insufficient_scope`).
+     * - Irreversible: requires an `Idempotency-Key` when your credential policy demands it.
+     * - A non-sendable order or one without lines is 422 `purchase_order_not_sendable`; the sending is published in `lifecycle.sent`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersSendRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersSendResponse
@@ -2193,6 +2918,18 @@ class PurchaseOrders
                     object: $obj);
 
                 return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['409'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\ConflictException', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
@@ -2358,11 +3095,13 @@ class PurchaseOrders
      * Aggregated KPIs for the authenticated company: the total number of purchase orders and their amount, the count per status with the zeros included, the amount still pending to receive and the amount still pending to be billed. Returned as `{ "data": PurchaseOrderStats }`.
      *
      * @param  string  $company
+     * @param  ?LocalDate  $dateFrom
+     * @param  ?LocalDate  $dateTo
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersStatsResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseOrdersStats(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersStatsResponse
+    public function publicApiV1PurchaseOrdersStats(string $company, ?LocalDate $dateFrom = null, ?LocalDate $dateTo = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersStatsResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -2391,12 +3130,16 @@ class PurchaseOrders
         }
         $request = new Operations\PublicApiV1PurchaseOrdersStatsRequest(
             company: $company,
+            dateFrom: $dateFrom,
+            dateTo: $dateTo,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-orders/stats', Operations\PublicApiV1PurchaseOrdersStatsRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseOrdersStatsRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -2406,6 +3149,7 @@ class PurchaseOrders
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_orders.stats', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -2599,9 +3343,10 @@ class PurchaseOrders
     /**
      * Update a purchase order
      *
-     * Partially update the header of a purchase order in `draft` (supplier, supplier reference, warehouse, expected date, notes); omitted fields keep their value and lines have their own sub-resource.
-     * - Changing `supplier_id` re-resolves the offer of EVERY line among the active offers of the new supplier, all or nothing: a line without one is 422 with `subcode` `purchase_order_supplier_offers_missing`. It cannot be cleared with `null`.
-     * - An order no longer in draft rejects the change with 422, never 403.
+     * Partially update a `draft` purchase order (header and, optionally, its lines) atomically; omitted fields keep their value.
+     * - `lines` replaces the set and its order: with `id` it edits that line (product, variant and offer are fixed: 422 `purchase_order_line_identity_changed`), without `id` it adds one; missing ones are removed.
+     * - A new `supplier_id` re-resolves every line's offer, all or nothing (422 `purchase_order_supplier_offers_missing`); `adjust_quantity: true` keeps base quantities (422 `purchase_order_supplier_quantity_not_divisible`).
+     * - An order no longer in draft is 422, never 403.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersUpdateResponse

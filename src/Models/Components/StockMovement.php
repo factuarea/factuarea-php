@@ -44,7 +44,7 @@ class StockMovement
     public string $stockAfter;
 
     /**
-     * Why the movement happened. Closed catalog of nineteen reasons: `invoice_sent`, `invoice_annulled`, `invoice_unsent`, `corrective_created`, `delivery_note_delivered`, `delivery_note_cancelled`, `purchase_invoice_registered`, `purchase_invoice_reverted`, `manual_adjustment`, `initial`, `base_unit_replacement_out`, `base_unit_replacement_in`, `goods_receipt_posted`, `goods_receipt_reverted`, `stock_transfer_dispatched`, `stock_transfer_received`, `return_received`, `return_reverted` and `stock_transfer_cancelled`. `base_unit_replacement_out`/`_in` are the pair a base unit replacement writes: `_out` empties the old product (in its unit) and `_in` fills the new one (in its unit). A stock transfer writes `stock_transfer_dispatched` at the origin when it is dispatched, `stock_transfer_received` at the destination on every reception (partial ones included), and `stock_transfer_cancelled` at the origin when a dispatched transfer is cancelled: it gives back what was dispatched and never received.
+     * Why the movement happened. Closed catalog of twenty-one reasons: `invoice_sent`, `invoice_annulled`, `invoice_unsent`, `corrective_created`, `delivery_note_delivered`, `delivery_note_cancelled`, `purchase_invoice_registered`, `purchase_invoice_reverted`, `manual_adjustment`, `initial`, `base_unit_replacement_out`, `base_unit_replacement_in`, `goods_receipt_posted`, `goods_receipt_reverted`, `stock_transfer_dispatched`, `stock_transfer_received`, `return_received`, `return_reverted`, `stock_transfer_cancelled`, `customer_return_adjustment` and `initial_split`. `initial_split` is the exit from the default warehouse when the opening stock of another warehouse is recorded from goods the default warehouse already held; it belongs to the opening group together with `initial`. `customer_return_adjustment` is the entry a return writes, when its reception asks for it, for goods an open delivery note already covers: without it those goods do not re-enter stock, because the delivery note never took them out. `base_unit_replacement_out`/`_in` are the pair a base unit replacement writes: `_out` empties the old product (in its unit) and `_in` fills the new one (in its unit). A stock transfer writes `stock_transfer_dispatched` at the origin when it is dispatched, `stock_transfer_received` at the destination on every reception (partial ones included), and `stock_transfer_cancelled` at the origin when a dispatched transfer is cancelled: it gives back what was dispatched and never received.
      *
      * @var string $reason
      */
@@ -76,7 +76,15 @@ class StockMovement
     public string $baseUnitCode;
 
     /**
-     * Id of the source document, `null` for a manual adjustment or when the document is no longer reachable. For `base_unit_replacement` it is the id of the OTHER product of the replacement: the new one on the `_out` row and the old one on the `_in` row.
+     * `true` when this manual adjustment has already been undone by a later reversing adjustment (which appears as its own row). Always `false` for any other movement.
+     *
+     * @var bool $undone
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('undone')]
+    public bool $undone;
+
+    /**
+     * Id of the source document: the invoice, delivery note, purchase invoice, goods receipt, stock transfer or return that moved the stock (for `goods_receipt`, the posted goods receipt the goods came in with). `null` for a manual adjustment or when the document is no longer reachable; a document of another company is never resolved. For `base_unit_replacement` it is the id of the OTHER product of the replacement: the new one on the `_out` row and the old one on the `_in` row.
      *
      * @var ?string $sourceId
      */
@@ -84,7 +92,7 @@ class StockMovement
     public ?string $sourceId;
 
     /**
-     * Human-readable number of the source document. For `base_unit_replacement`, the name of the other product.
+     * Human-readable number of the source document, `null` whenever `source_id` is: the invoice, delivery note, purchase invoice or stock transfer number, the goods receipt number (`REC-2026-00031`) for `goods_receipt`, or the return number, which is also `null` while the return has none yet. For `base_unit_replacement`, the name of the other product.
      *
      * @var ?string $sourceLabel
      */
@@ -155,6 +163,39 @@ class StockMovement
     public ?string $warehouseName;
 
     /**
+     * Code of that warehouse as the master has it, `null` when the movement has no warehouse.
+     *
+     * @var ?string $warehouseCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_code')]
+    public ?string $warehouseCode;
+
+    /**
+     * Balance left in the warehouse of this row right after the movement, decimal string with scale 4: the stock of that warehouse alone, while `stock_after` is the total of the product or variant. `null` when the movement has no warehouse.
+     *
+     * @var ?string $warehouseStockAfter
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_stock_after')]
+    public ?string $warehouseStockAfter;
+
+    /**
+     * Reason declared for a manual adjustment: `count` (stock count), `breakage`, `expired`, `loss`, `own_use`, `entry_error` (correction of an earlier entry), `goods_in` (goods received without a purchase document) or `other`. `null` for any other movement and for a manual adjustment recorded without a reason.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\StockMovementAdjustmentReason $adjustmentReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('adjustment_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StockMovementAdjustmentReason|null')]
+    public ?StockMovementAdjustmentReason $adjustmentReason;
+
+    /**
+     * Free note of a manual adjustment, up to 255 characters, `null` when it has none. An adjustment that undoes another one carries a note naming the date of the adjustment it reverses.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    public ?string $note;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\StockMovementObject  $object
      * @param  string  $id
      * @param  string  $delta
@@ -163,6 +204,7 @@ class StockMovement
      * @param  \Factuarea\Sdk\Models\Components\StockMovementSourceType  $sourceType
      * @param  \DateTime  $occurredAt
      * @param  string  $baseUnitCode
+     * @param  bool  $undone
      * @param  ?string  $sourceId
      * @param  ?string  $sourceLabel
      * @param  ?string  $performedBy
@@ -173,9 +215,13 @@ class StockMovement
      * @param  ?string  $variantName
      * @param  ?string  $warehouseId
      * @param  ?string  $warehouseName
+     * @param  ?string  $warehouseCode
+     * @param  ?string  $warehouseStockAfter
+     * @param  ?\Factuarea\Sdk\Models\Components\StockMovementAdjustmentReason  $adjustmentReason
+     * @param  ?string  $note
      * @phpstan-pure
      */
-    public function __construct(StockMovementObject $object, string $id, string $delta, string $stockAfter, string $reason, StockMovementSourceType $sourceType, \DateTime $occurredAt, string $baseUnitCode, ?string $sourceId = null, ?string $sourceLabel = null, ?string $performedBy = null, ?string $commercialQuantity = null, ?string $commercialUnitCode = null, ?string $conversionFactor = null, ?string $variantId = null, ?string $variantName = null, ?string $warehouseId = null, ?string $warehouseName = null)
+    public function __construct(StockMovementObject $object, string $id, string $delta, string $stockAfter, string $reason, StockMovementSourceType $sourceType, \DateTime $occurredAt, string $baseUnitCode, bool $undone, ?string $sourceId = null, ?string $sourceLabel = null, ?string $performedBy = null, ?string $commercialQuantity = null, ?string $commercialUnitCode = null, ?string $conversionFactor = null, ?string $variantId = null, ?string $variantName = null, ?string $warehouseId = null, ?string $warehouseName = null, ?string $warehouseCode = null, ?string $warehouseStockAfter = null, ?StockMovementAdjustmentReason $adjustmentReason = null, ?string $note = null)
     {
         $this->object = $object;
         $this->id = $id;
@@ -185,6 +231,7 @@ class StockMovement
         $this->sourceType = $sourceType;
         $this->occurredAt = $occurredAt;
         $this->baseUnitCode = $baseUnitCode;
+        $this->undone = $undone;
         $this->sourceId = $sourceId;
         $this->sourceLabel = $sourceLabel;
         $this->performedBy = $performedBy;
@@ -195,5 +242,9 @@ class StockMovement
         $this->variantName = $variantName;
         $this->warehouseId = $warehouseId;
         $this->warehouseName = $warehouseName;
+        $this->warehouseCode = $warehouseCode;
+        $this->warehouseStockAfter = $warehouseStockAfter;
+        $this->adjustmentReason = $adjustmentReason;
+        $this->note = $note;
     }
 }

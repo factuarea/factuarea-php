@@ -56,14 +56,14 @@ class Error2
     public ?array $errors = null;
 
     /**
-     * Structured details about the error, present only on some errors and with a shape that depends on the case. On 409 duplication conflicts (subcodes `tax_id_already_exists`, `external_id_already_exists`, `sku_already_exists`) it carries `existing_resource_id`, the UUID of the resource that already exists. On 402 `payment_required_error` responses caused by a missing payment method it carries `payment_setup_url`, the Billing Portal link that unblocks the operation. On the 422 subcodes raised inside the domain it carries the hint of that case: `allowed_values` (rejected value outside a closed catalog), `offending_field` (field a disbursement line may not carry) or `expected` + `received` (line total checksum mismatch).
+     * Structured details about the error, present only on some errors and with a shape that depends on the case. On 409 duplication conflicts (subcodes `tax_id_already_exists`, `external_id_already_exists`, `sku_already_exists`) it carries `existing_resource_id`, the UUID of the resource that already exists. On 402 `payment_required_error` responses caused by a missing payment method it carries `payment_setup_url`, the Billing Portal link that unblocks the operation. On the 422 subcodes raised inside the domain it carries the hint of that case: `allowed_values` (rejected value outside a closed catalog), `offending_field` (field a disbursement line may not carry), `expected` + `received` (line total checksum mismatch), `line_id` + `pending` + `requested_quantity` (conversion quantity above what is pending, with `group_index` when serving from several warehouses), `warehouse_id` + `physical_quantity` + `requested_quantity` (stock adjustment that would leave a named warehouse below zero), `months` (invoice mixing calendar months), `current_tax_id` + `requested_tax_id` (tax id conflict, masked) or `recurring_invoice` (overlap with a recurring invoice).
      *
-     * @var ?\Factuarea\Sdk\Models\Components\Details $details
+     * @var ?\Factuarea\Sdk\Models\Components\ErrorDetails $details
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('details')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Details|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ErrorDetails|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?Details $details = null;
+    public ?ErrorDetails $details = null;
 
     /**
      * Sub-code detailing the subtype within `code`. Present only on some errors, and only where `code` alone is ambiguous: on 409 duplication conflicts it pins the duplicate key (`code=resource_already_exists`, `subcode=tax_id_already_exists`), and on 402 payment errors it pins which gate rejected the call (`code=additional_nif_charge_failed`, `subcode=additional_nif_charge_failed`; `code=addon_required`, `subcode=webhooks_addon_required`). Like `code`, it is stable and invariant across locales and API versions.
@@ -107,14 +107,14 @@ class Error2
      * @param  string  $message
      * @param  ?int  $lineIndex
      * @param  ?array<\Factuarea\Sdk\Models\Components\Error1>  $errors
-     * @param  ?\Factuarea\Sdk\Models\Components\Details  $details
+     * @param  ?\Factuarea\Sdk\Models\Components\ErrorDetails  $details
      * @param  ?string  $subcode
      * @param  ?string  $param
      * @param  ?string  $docUrl
      * @param  ?string  $requestId
      * @phpstan-pure
      */
-    public function __construct(ErrorType $type, string $code, string $message, ?int $lineIndex = null, ?array $errors = null, ?Details $details = null, ?string $subcode = null, ?string $param = null, ?string $docUrl = null, ?string $requestId = null)
+    public function __construct(ErrorType $type, string $code, string $message, ?int $lineIndex = null, ?array $errors = null, ?ErrorDetails $details = null, ?string $subcode = null, ?string $param = null, ?string $docUrl = null, ?string $requestId = null)
     {
         $this->type = $type;
         $this->code = $code;

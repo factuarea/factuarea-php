@@ -430,9 +430,9 @@ class Rules
     /**
      * Dry-run an automation rule
      *
-     * Simulate what a rule would do against a sample event: condition match and what each action would resolve to. Executes nothing.
-     * - No email, change, quota use or run record; it takes the read scope.
-     * - For document rules pass `event_aggregate_id` of a real document, or no step would run.
+     * Simulate what a rule would do against a sample event, without executing anything; read scope.
+     * - `event_payload` or `event_aggregate_id` (a real company document); with both, `event_payload` wins.
+     * - Only `event_aggregate_id` reads the document, so it also needs `automation_runs:read`.
      * - An unevaluable condition returns 200 with `condition_error`.
      *
      * @param  \Factuarea\Sdk\Models\Components\DryRunAutomationRuleV1Request  $body
@@ -564,7 +564,8 @@ class Rules
      * List your automation rules
      *
      * List the company’s automation rules with cursor-based pagination, ordered by `id` ascending.
-     * - Filter by `status`, `trigger_type`, creation window (`created[gte]`, `created[lte]`) and search by name with `search`.
+     * - Filter by `status`, `trigger_type`, `scope` (`empresa` or `cartera`), `module` (module key of the rule’s trigger), creation window (`created[gte]`, `created[lte]`) and search by name with `search`.
+     * - An unknown `module` key returns 400; a real module the plan no longer includes still filters, so rules kept after a downgrade stay findable.
      * - A cursor issued for another company yields an empty page.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1AutomationsRulesListRequest  $request

@@ -54,6 +54,15 @@ class AutomationUsage
     public int $thresholdPercent;
 
     /**
+     * How the runs of the current period split by automation, largest first (ties: the older automation first). At most five automations are named; when there are more, a last entry with `rule_id` and `name` set to `null` groups the rest. It is computed from the run history, which keeps 30 days, so on a long period its total can be lower than `consumed`. An empty array when the period has no runs. Always present.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ByRule> $byRule
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('by_rule')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ByRule>')]
+    public array $byRule;
+
+    /**
      * Current active rules and the cap enforced when activating a rule. Draft, paused and deleted rules do not consume this cap.
      *
      * @var \Factuarea\Sdk\Models\Components\ActiveRules $activeRules
@@ -71,23 +80,36 @@ class AutomationUsage
     public ?int $limit;
 
     /**
+     * Consumption of the previous period, from the same counter as `consumed`, so the pace of this period can be compared with the last one. `null` when the previous period had no counter (no run was admitted). Always present.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PreviousPeriod $previousPeriod
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('previous_period')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PreviousPeriod|null')]
+    public ?PreviousPeriod $previousPeriod;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\AutomationUsageObject  $object
      * @param  int  $consumed
      * @param  \DateTime  $resetAt
      * @param  string  $period
      * @param  int  $thresholdPercent
+     * @param  array<\Factuarea\Sdk\Models\Components\ByRule>  $byRule
      * @param  \Factuarea\Sdk\Models\Components\ActiveRules  $activeRules
      * @param  ?int  $limit
+     * @param  ?\Factuarea\Sdk\Models\Components\PreviousPeriod  $previousPeriod
      * @phpstan-pure
      */
-    public function __construct(AutomationUsageObject $object, int $consumed, \DateTime $resetAt, string $period, int $thresholdPercent, ActiveRules $activeRules, ?int $limit = null)
+    public function __construct(AutomationUsageObject $object, int $consumed, \DateTime $resetAt, string $period, int $thresholdPercent, array $byRule, ActiveRules $activeRules, ?int $limit = null, ?PreviousPeriod $previousPeriod = null)
     {
         $this->object = $object;
         $this->consumed = $consumed;
         $this->resetAt = $resetAt;
         $this->period = $period;
         $this->thresholdPercent = $thresholdPercent;
+        $this->byRule = $byRule;
         $this->activeRules = $activeRules;
         $this->limit = $limit;
+        $this->previousPeriod = $previousPeriod;
     }
 }

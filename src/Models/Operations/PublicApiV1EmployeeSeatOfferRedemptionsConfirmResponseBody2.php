@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 use Factuarea\Sdk\Models\Components;
-/** PublicApiV1EmployeeSeatOfferRedemptionsConfirmResponseBody2 - Accepted; retrieve this operation until terminal. */
+/** PublicApiV1EmployeeSeatOfferRedemptionsConfirmResponseBody2 - Current durable operation. */
 class PublicApiV1EmployeeSeatOfferRedemptionsConfirmResponseBody2
 {
     /**

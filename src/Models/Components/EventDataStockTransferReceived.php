@@ -22,6 +22,15 @@ class EventDataStockTransferReceived
     public StockTransfer $object;
 
     /**
+     * What THIS reception booked into the destination warehouse, line by line, and what is still pending afterwards. A partial reception lists only the lines it received.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ReceivedLine> $receivedLines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('received_lines')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ReceivedLine>')]
+    public array $receivedLines;
+
+    /**
      *
      * @var string $type
      */
@@ -31,11 +40,13 @@ class EventDataStockTransferReceived
     /**
      * @param  string  $type
      * @param  \Factuarea\Sdk\Models\Components\StockTransfer  $object
+     * @param  array<\Factuarea\Sdk\Models\Components\ReceivedLine>  $receivedLines
      * @phpstan-pure
      */
-    public function __construct(StockTransfer $object, string $type = 'stock_transfer.received')
+    public function __construct(StockTransfer $object, array $receivedLines, string $type = 'stock_transfer.received')
     {
         $this->object = $object;
+        $this->receivedLines = $receivedLines;
         $this->type = $type;
     }
 }

@@ -119,6 +119,38 @@ class GoodsReceiptLine
     public ?string $rejectionNote;
 
     /**
+     * Quantity ORDERED on the purchase order line, in the purchase unit, as a decimal string with four decimal places; `null` if it was not computed.
+     *
+     * @var ?string $orderedQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('ordered_quantity')]
+    public ?string $orderedQuantity;
+
+    /**
+     * Quantity that was still pending on the order line BEFORE this receipt — ordered minus what OTHER posted receipts consumed —, in the purchase unit with four decimal places; `null` if it was not computed.
+     *
+     * @var ?string $pendingBeforeQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pending_before_quantity')]
+    public ?string $pendingBeforeQuantity;
+
+    /**
+     * When this line was last counted (ISO 8601).
+     *
+     * @var ?\DateTime $countedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('counted_at')]
+    public ?\DateTime $countedAt;
+
+    /**
+     * Opaque identifier (UUID v7) of the location of the receiving warehouse where the goods of the line were left, or `null` when none was declared. It is informative: it does not move stock.
+     *
+     * @var ?string $locationId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('location_id')]
+    public ?string $locationId;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\GoodsReceiptLineObject  $object
      * @param  string  $id
      * @param  string  $purchaseOrderLineId
@@ -132,9 +164,13 @@ class GoodsReceiptLine
      * @param  ?string  $productVariantId
      * @param  ?\Factuarea\Sdk\Models\Components\GoodsReceiptLineRejectionReason  $rejectionReason
      * @param  ?string  $rejectionNote
+     * @param  ?string  $orderedQuantity
+     * @param  ?string  $pendingBeforeQuantity
+     * @param  ?\DateTime  $countedAt
+     * @param  ?string  $locationId
      * @phpstan-pure
      */
-    public function __construct(GoodsReceiptLineObject $object, string $id, string $purchaseOrderLineId, string $productId, string $description, string $purchaseUnitCode, string $receivedQuantity, string $receivedBaseQuantity, string $rejectedQuantity, string $rejectedBaseQuantity, ?string $productVariantId = null, ?GoodsReceiptLineRejectionReason $rejectionReason = null, ?string $rejectionNote = null)
+    public function __construct(GoodsReceiptLineObject $object, string $id, string $purchaseOrderLineId, string $productId, string $description, string $purchaseUnitCode, string $receivedQuantity, string $receivedBaseQuantity, string $rejectedQuantity, string $rejectedBaseQuantity, ?string $productVariantId = null, ?GoodsReceiptLineRejectionReason $rejectionReason = null, ?string $rejectionNote = null, ?string $orderedQuantity = null, ?string $pendingBeforeQuantity = null, ?\DateTime $countedAt = null, ?string $locationId = null)
     {
         $this->object = $object;
         $this->id = $id;
@@ -149,5 +185,9 @@ class GoodsReceiptLine
         $this->productVariantId = $productVariantId;
         $this->rejectionReason = $rejectionReason;
         $this->rejectionNote = $rejectionNote;
+        $this->orderedQuantity = $orderedQuantity;
+        $this->pendingBeforeQuantity = $pendingBeforeQuantity;
+        $this->countedAt = $countedAt;
+        $this->locationId = $locationId;
     }
 }

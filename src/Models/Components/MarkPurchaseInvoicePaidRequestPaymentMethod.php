@@ -13,9 +13,11 @@ enum MarkPurchaseInvoicePaidRequestPaymentMethod: string
 {
     case BankTransfer = 'bank_transfer';
     case DirectDebit = 'direct_debit';
+    case SepaDirectDebit = 'sepa_direct_debit';
     case Cash = 'cash';
     case CreditCard = 'credit_card';
     case Check = 'check';
     case Paypal = 'paypal';
+    case Bizum = 'bizum';
     case Other = 'other';
 }

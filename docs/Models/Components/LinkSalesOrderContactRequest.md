@@ -1,0 +1,9 @@
+# LinkSalesOrderContactRequest
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `mode`                                                                                                     | [Components\LinkSalesOrderContactRequestMode](../../Models/Components/LinkSalesOrderContactRequestMode.md) | :heavy_check_mark:                                                                                         | `existing` links a contact of the company; `create` creates one from the order buyer                       |
+| `businessContactId`                                                                                        | *?string*                                                                                                  | :heavy_minus_sign:                                                                                         | Public id of the contact; required with `existing`, forbidden with `create`                                |

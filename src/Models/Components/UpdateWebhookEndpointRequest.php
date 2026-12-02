@@ -42,6 +42,7 @@ class UpdateWebhookEndpointRequest
     public ?UpdateWebhookEndpointRequestStatus $status = null;
 
     /**
+     * New HTTPS URL that receives the signed events (up to 2048 characters). Omit the field to keep the current one.
      *
      * @var ?string $url
      */

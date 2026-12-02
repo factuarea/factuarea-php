@@ -8,17 +8,16 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
+use Brick\DateTime\LocalDate;
 class UpdateSalesOrderRequestLine
 {
     /**
      * ORDERED quantity: greater than zero and with at most four decimals. The served, invoiced and returned quantities are never sent — they move on their own as the documents of the order consume it.
      *
-     * @var ?float $quantity
+     * @var float $quantity
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('quantity')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?float $quantity = null;
+    public float $quantity;
 
     /**
      * Public ID of the order line you want to KEEP — the same identifier the order returns on read. Without it, the entry is created as a new line.
@@ -84,7 +83,7 @@ class UpdateSalesOrderRequestLine
     public ?float $vatRate = null;
 
     /**
-     * Withholding percentage of the line, between 0 and 100. The sign the tax catalog publishes is accepted and the magnitude is what gets stored.
+     * Withholding percentage of the line, between 0 and 100, sent as a magnitude: a negative value (the sign the tax catalog stores some withholdings with) is rejected with 422.
      *
      * @var ?float $retentionRate
      */
@@ -214,7 +213,48 @@ class UpdateSalesOrderRequestLine
     public ?bool $optionAdjustmentsAbsorbed = null;
 
     /**
-     * @param  ?float  $quantity
+     *
+     * @var ?string $promotionUuidSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('promotion_uuid_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $promotionUuidSnapshot = null;
+
+    /**
+     *
+     * @var ?string $promotionNameSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('promotion_name_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $promotionNameSnapshot = null;
+
+    /**
+     *
+     * @var ?float $regularUnitPrice
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('regular_unit_price')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $regularUnitPrice = null;
+
+    /**
+     *
+     * @var ?LocalDate $soldOn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sold_on')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?LocalDate $soldOn = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateSalesOrderRequestChannel $channel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('channel')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateSalesOrderRequestChannel|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateSalesOrderRequestChannel $channel = null;
+
+    /**
+     * @param  float  $quantity
      * @param  ?string  $id
      * @param  ?string  $productId
      * @param  ?string  $description
@@ -237,9 +277,14 @@ class UpdateSalesOrderRequestLine
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateSalesOrderRequestPriceSemantics  $priceSemantics
      * @param  ?float  $priceAdjustmentTotal
      * @param  ?bool  $optionAdjustmentsAbsorbed
+     * @param  ?string  $promotionUuidSnapshot
+     * @param  ?string  $promotionNameSnapshot
+     * @param  ?float  $regularUnitPrice
+     * @param  ?LocalDate  $soldOn
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateSalesOrderRequestChannel  $channel
      * @phpstan-pure
      */
-    public function __construct(?float $quantity = null, ?string $id = null, ?string $productId = null, ?string $description = null, ?string $additionalDescription = null, ?float $unitPrice = null, ?float $discount = null, ?float $vatRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $vatId = null, ?string $retentionId = null, ?string $surchargeId = null, ?string $warehouseId = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?UpdateSalesOrderRequestPriceSource $priceSource = null, ?UpdateSalesOrderRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null)
+    public function __construct(float $quantity, ?string $id = null, ?string $productId = null, ?string $description = null, ?string $additionalDescription = null, ?float $unitPrice = null, ?float $discount = null, ?float $vatRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $vatId = null, ?string $retentionId = null, ?string $surchargeId = null, ?string $warehouseId = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?UpdateSalesOrderRequestPriceSource $priceSource = null, ?UpdateSalesOrderRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?UpdateSalesOrderRequestChannel $channel = null)
     {
         $this->quantity = $quantity;
         $this->id = $id;
@@ -264,5 +309,10 @@ class UpdateSalesOrderRequestLine
         $this->priceSemantics = $priceSemantics;
         $this->priceAdjustmentTotal = $priceAdjustmentTotal;
         $this->optionAdjustmentsAbsorbed = $optionAdjustmentsAbsorbed;
+        $this->promotionUuidSnapshot = $promotionUuidSnapshot;
+        $this->promotionNameSnapshot = $promotionNameSnapshot;
+        $this->regularUnitPrice = $regularUnitPrice;
+        $this->soldOn = $soldOn;
+        $this->channel = $channel;
     }
 }

@@ -53,19 +53,54 @@ class Update
     public ?string $warehouseId = null;
 
     /**
+     * Reason of this adjustment, from the same catalog as the common one, which it overrides. Recorded on the stock movement as `adjustment_reason`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateAdjustmentReason $adjustmentReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('adjustment_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateAdjustmentReason|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateAdjustmentReason $adjustmentReason = null;
+
+    /**
+     * Note of this adjustment, up to 255 characters; it overrides the common one. Recorded on the stock movement as `note`.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $note = null;
+
+    /**
+     * Scope of this adjustment, `total` or `warehouse`; it overrides the common one. With `warehouse`, `stock` is the final balance (`set`) or the amount to add or subtract in the `warehouse_id` of the entry. An entry that names a warehouse and would leave it below zero rejects the whole batch with 422 `business_rule_violation` (subcode `warehouse_stock_cannot_be_negative`): nothing is applied.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateQuantityScope $quantityScope
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity_scope')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateQuantityScope|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateQuantityScope $quantityScope = null;
+
+    /**
      * @param  string  $productId
      * @param  float  $stock
      * @param  ?\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestOperation  $operation
      * @param  ?string  $variantId
      * @param  ?string  $warehouseId
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateAdjustmentReason  $adjustmentReason
+     * @param  ?string  $note
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateQuantityScope  $quantityScope
      * @phpstan-pure
      */
-    public function __construct(string $productId, float $stock, ?BulkUpdateProductStockRequestOperation $operation = null, ?string $variantId = null, ?string $warehouseId = null)
+    public function __construct(string $productId, float $stock, ?BulkUpdateProductStockRequestOperation $operation = null, ?string $variantId = null, ?string $warehouseId = null, ?UpdateAdjustmentReason $adjustmentReason = null, ?string $note = null, ?UpdateQuantityScope $quantityScope = null)
     {
         $this->productId = $productId;
         $this->stock = $stock;
         $this->operation = $operation;
         $this->variantId = $variantId;
         $this->warehouseId = $warehouseId;
+        $this->adjustmentReason = $adjustmentReason;
+        $this->note = $note;
+        $this->quantityScope = $quantityScope;
     }
 }

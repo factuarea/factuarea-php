@@ -29,13 +29,23 @@ class PublicApiV1PurchaseOrdersImportTemplateRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Template format of the purchase order import. `csv` (default) returns only the headers; `xlsx` returns a workbook with the Data, Instructions, Examples and Allowed values sheets.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersImportTemplateFormat $format
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=format')]
+    public ?PublicApiV1PurchaseOrdersImportTemplateFormat $format = null;
+
+    /**
      * @param  string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersImportTemplateFormat  $format
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?PublicApiV1PurchaseOrdersImportTemplateFormat $format = PublicApiV1PurchaseOrdersImportTemplateFormat::Csv)
     {
         $this->company = $company;
         $this->factuareaVersion = $factuareaVersion;
+        $this->format = $format;
     }
 }

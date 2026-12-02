@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Match status of the SET of linked invoices: `not_applicable` when there is none, `deviation` as soon as ONE of them deviates (a deviation is not compensated by an invoice that adds up), the shared status when all of them agree, and `pending` on any other mix — the match of the order is not settled while one of its invoices is not. */
+/** Match status of the SET of LIVE linked invoices (a cancelled invoice does not weigh): `not_applicable` when there is none, `deviation` as soon as ONE of them deviates or was rejected (a deviation is not compensated by an invoice that adds up), `matched` when all of them are matched, and `pending` on any other mix — the match of the order is not settled while one of its invoices is not. */
 enum PurchaseOrderMatchMatchStatus: string
 {
     case NotApplicable = 'not_applicable';

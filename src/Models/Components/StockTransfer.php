@@ -63,6 +63,23 @@ class StockTransfer
     public string $destinationWarehouseId;
 
     /**
+     * Planned transport of the transfer. It is ALWAYS an object with its nine keys, each one `null` when there is no data. Editable while the transfer is a draft; once dispatched only `tracking_number` and `planned_arrival_on` can still change, and a received or cancelled transfer locks it whole (422 `stock_transfer_transport_locked`).
+     *
+     * @var \Factuarea\Sdk\Models\Components\StockTransferTransport $transport
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('transport')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StockTransferTransport')]
+    public StockTransferTransport $transport;
+
+    /**
+     * Number of lines whose gross weight is unknown (services or items without a catalog weight), and therefore left out of `total_gross_weight_kg`.
+     *
+     * @var int $linesWithoutWeightCount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lines_without_weight_count')]
+    public int $linesWithoutWeightCount;
+
+    /**
      * Lines of the transfer, each one with its three quantities. A draft with no lines cannot be dispatched.
      *
      * @var array<\Factuarea\Sdk\Models\Components\StockTransferLine> $lines
@@ -138,12 +155,54 @@ class StockTransfer
     public ?string $notes;
 
     /**
+     * When the transfer was cancelled (ISO 8601), or `null` while it is not cancelled.
+     *
+     * @var ?\DateTime $cancelledAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cancelled_at')]
+    public ?\DateTime $cancelledAt;
+
+    /**
+     * Free-text reason given when the transfer was cancelled (up to 500 characters), or `null` when none was given or it is not cancelled.
+     *
+     * @var ?string $cancelReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cancel_reason')]
+    public ?string $cancelReason;
+
+    /**
+     * Email address the transfer note was last sent to, or `null` when it has never been sent.
+     *
+     * @var ?string $noteSentTo
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note_sent_to')]
+    public ?string $noteSentTo;
+
+    /**
+     * When the transfer note was last sent by email (ISO 8601), or `null` when it has never been sent.
+     *
+     * @var ?\DateTime $noteSentAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note_sent_at')]
+    public ?\DateTime $noteSentAt;
+
+    /**
+     * Gross weight of the whole transfer in kg, as a decimal string with four decimal places: the sum of the lines that have a known weight, or `null` when none has one. `lines_without_weight_count` says how many lines it leaves out.
+     *
+     * @var ?string $totalGrossWeightKg
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('total_gross_weight_kg')]
+    public ?string $totalGrossWeightKg;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\StockTransferObject  $object
      * @param  string  $number
      * @param  \Factuarea\Sdk\Models\Components\StockTransferStatus  $status
      * @param  string  $originWarehouseId
      * @param  string  $destinationWarehouseId
+     * @param  \Factuarea\Sdk\Models\Components\StockTransferTransport  $transport
+     * @param  int  $linesWithoutWeightCount
      * @param  array<\Factuarea\Sdk\Models\Components\StockTransferLine>  $lines
      * @param  ?string  $statusLabel
      * @param  ?string  $originWarehouseName
@@ -153,9 +212,14 @@ class StockTransfer
      * @param  ?\DateTime  $dispatchedAt
      * @param  ?\DateTime  $receivedAt
      * @param  ?string  $notes
+     * @param  ?\DateTime  $cancelledAt
+     * @param  ?string  $cancelReason
+     * @param  ?string  $noteSentTo
+     * @param  ?\DateTime  $noteSentAt
+     * @param  ?string  $totalGrossWeightKg
      * @phpstan-pure
      */
-    public function __construct(string $id, StockTransferObject $object, string $number, StockTransferStatus $status, string $originWarehouseId, string $destinationWarehouseId, array $lines, ?string $statusLabel = null, ?string $originWarehouseName = null, ?string $originWarehouseCode = null, ?string $destinationWarehouseName = null, ?string $destinationWarehouseCode = null, ?\DateTime $dispatchedAt = null, ?\DateTime $receivedAt = null, ?string $notes = null)
+    public function __construct(string $id, StockTransferObject $object, string $number, StockTransferStatus $status, string $originWarehouseId, string $destinationWarehouseId, StockTransferTransport $transport, int $linesWithoutWeightCount, array $lines, ?string $statusLabel = null, ?string $originWarehouseName = null, ?string $originWarehouseCode = null, ?string $destinationWarehouseName = null, ?string $destinationWarehouseCode = null, ?\DateTime $dispatchedAt = null, ?\DateTime $receivedAt = null, ?string $notes = null, ?\DateTime $cancelledAt = null, ?string $cancelReason = null, ?string $noteSentTo = null, ?\DateTime $noteSentAt = null, ?string $totalGrossWeightKg = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -163,6 +227,8 @@ class StockTransfer
         $this->status = $status;
         $this->originWarehouseId = $originWarehouseId;
         $this->destinationWarehouseId = $destinationWarehouseId;
+        $this->transport = $transport;
+        $this->linesWithoutWeightCount = $linesWithoutWeightCount;
         $this->lines = $lines;
         $this->statusLabel = $statusLabel;
         $this->originWarehouseName = $originWarehouseName;
@@ -172,5 +238,10 @@ class StockTransfer
         $this->dispatchedAt = $dispatchedAt;
         $this->receivedAt = $receivedAt;
         $this->notes = $notes;
+        $this->cancelledAt = $cancelledAt;
+        $this->cancelReason = $cancelReason;
+        $this->noteSentTo = $noteSentTo;
+        $this->noteSentAt = $noteSentAt;
+        $this->totalGrossWeightKg = $totalGrossWeightKg;
     }
 }

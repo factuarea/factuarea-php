@@ -48,17 +48,52 @@ class UpdateProductStockRequest
     public ?string $warehouseId = null;
 
     /**
+     * Optional reason of the manual adjustment, recorded on its stock movement and published there as `adjustment_reason`: `count` (stock count), `breakage`, `expired`, `loss`, `own_use`, `entry_error` (correction of an earlier entry), `goods_in` (goods received without a purchase document) or `other`. Omitted or `null`, the movement is recorded without a reason, as before. Any other value is rejected with 422.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateProductStockRequestAdjustmentReason $adjustmentReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('adjustment_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateProductStockRequestAdjustmentReason|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateProductStockRequestAdjustmentReason $adjustmentReason = null;
+
+    /**
+     * Optional free note of the adjustment, up to 255 characters, recorded on its stock movement and published there as `note`. An empty value is stored as `null`.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $note = null;
+
+    /**
+     * What `stock` refers to. `total` (default) applies the operation to the total balance of the product or variant, as before. `warehouse` applies it to the balance of the warehouse in `warehouse_id`, which becomes required: with `set`, `stock` is the final balance of that warehouse; with `increase` or `decrease`, the amount added to or subtracted from it; the total moves by the same amount. Whenever `warehouse_id` is sent, an adjustment that would leave that warehouse below zero is rejected with 422 `business_rule_violation` (subcode `warehouse_stock_cannot_be_negative`).
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateProductStockRequestQuantityScope $quantityScope
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity_scope')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateProductStockRequestQuantityScope|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateProductStockRequestQuantityScope $quantityScope = null;
+
+    /**
      * @param  float  $stock
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductStockRequestOperation  $operation
      * @param  ?string  $variantId
      * @param  ?string  $warehouseId
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductStockRequestAdjustmentReason  $adjustmentReason
+     * @param  ?string  $note
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductStockRequestQuantityScope  $quantityScope
      * @phpstan-pure
      */
-    public function __construct(float $stock, ?UpdateProductStockRequestOperation $operation = null, ?string $variantId = null, ?string $warehouseId = null)
+    public function __construct(float $stock, ?UpdateProductStockRequestOperation $operation = null, ?string $variantId = null, ?string $warehouseId = null, ?UpdateProductStockRequestAdjustmentReason $adjustmentReason = null, ?string $note = null, ?UpdateProductStockRequestQuantityScope $quantityScope = null)
     {
         $this->stock = $stock;
         $this->operation = $operation;
         $this->variantId = $variantId;
         $this->warehouseId = $warehouseId;
+        $this->adjustmentReason = $adjustmentReason;
+        $this->note = $note;
+        $this->quantityScope = $quantityScope;
     }
 }

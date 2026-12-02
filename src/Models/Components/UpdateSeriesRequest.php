@@ -68,7 +68,7 @@ class UpdateSeriesRequest
     public ?string $numberFormat = null;
 
     /**
-     * Initial counter number (>= 1). With documents in the current year it cannot leave a gap (`series_initial_number_creates_gap`).
+     * Initial counter number (1 to 2147483647, the maximum of the integer column). With documents in the current year it cannot leave a gap (`series_initial_number_creates_gap`).
      *
      * @var ?int $initialNumber
      */

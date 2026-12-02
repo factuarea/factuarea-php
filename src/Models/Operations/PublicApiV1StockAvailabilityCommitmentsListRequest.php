@@ -37,15 +37,25 @@ class PublicApiV1StockAvailabilityCommitmentsListRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Public ID (UUID v7) of one variant of the article: only the commitments of its stock destination. An ID that is not a variant of this article yields an empty list.
+     *
+     * @var ?string $variantId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=variant_id')]
+    public ?string $variantId = null;
+
+    /**
      * @param  string  $company
      * @param  string  $product
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?string  $variantId
      * @phpstan-pure
      */
-    public function __construct(string $company, string $product, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $product, ?LocalDate $factuareaVersion = null, ?string $variantId = null)
     {
         $this->company = $company;
         $this->product = $product;
         $this->factuareaVersion = $factuareaVersion;
+        $this->variantId = $variantId;
     }
 }

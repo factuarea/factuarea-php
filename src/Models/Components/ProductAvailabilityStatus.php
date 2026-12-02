@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** `untracked`: the product does not manage stock (`manage_stock: false` or a service). `out_of_stock`: stock of 0 or negative. `low`: stock at or below the minimum threshold. `in_stock`: the rest. */
+/** `untracked`: the product does not manage stock (`manage_stock: false` or a service). `out_of_stock`: available stock of 0 or negative. `low`: available stock at or below the minimum threshold. `in_stock`: the rest. */
 enum ProductAvailabilityStatus: string
 {
     case InStock = 'in_stock';

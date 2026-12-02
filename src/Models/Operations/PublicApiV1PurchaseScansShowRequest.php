@@ -29,6 +29,14 @@ class PublicApiV1PurchaseScansShowRequest
     public string $purchaseScan;
 
     /**
+     * Send `order_preview` to add the match preview (`preview`) to up to five eligible purchase order candidates of `order_matching`. Unknown values are ignored.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseScansShowInclude $include
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=include')]
+    public ?PublicApiV1PurchaseScansShowInclude $include = null;
+
+    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -39,13 +47,15 @@ class PublicApiV1PurchaseScansShowRequest
     /**
      * @param  string  $company
      * @param  string  $purchaseScan
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseScansShowInclude  $include
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, string $purchaseScan, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $purchaseScan, ?PublicApiV1PurchaseScansShowInclude $include = null, ?LocalDate $factuareaVersion = null)
     {
         $this->company = $company;
         $this->purchaseScan = $purchaseScan;
+        $this->include = $include;
         $this->factuareaVersion = $factuareaVersion;
     }
 }

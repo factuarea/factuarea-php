@@ -127,6 +127,14 @@ class ReturnLine
     public ?string $productVariantId;
 
     /**
+     * Additional description of the ORIGIN line (sales order, delivery note or invoice) the goods come from, inherited as text; `null` when that line has none or the origin document can no longer be read.
+     *
+     * @var ?string $additionalDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('additional_description')]
+    public ?string $additionalDescription;
+
+    /**
      * Conversion factor INHERITED from the origin line between its commercial unit and the base unit of the item, as a decimal string with six decimal places, or `null` when the origin line carries none and `quantity` is already in the base unit. It is not accepted on write.
      *
      * @var ?string $conversionFactor
@@ -159,6 +167,103 @@ class ReturnLine
     public ?string $countedUnit;
 
     /**
+     * Reference of the line of the origin document this line returns, the same value `returnable-lines` publishes and the request echoes.
+     *
+     * @var ?int $originLineId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('origin_line_id')]
+    public ?int $originLineId;
+
+    /**
+     * SKU of the variant, or of the item when the line pins no variant; `null` on a free-text line.
+     *
+     * @var ?string $sku
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sku')]
+    public ?string $sku;
+
+    /**
+     * Unit (UN/ECE code) of `quantity`: the commercial unit of the origin line or, when the line carries none, the base unit of the item; `null` on a free-text line.
+     *
+     * @var ?string $unitCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('unit_code')]
+    public ?string $unitCode;
+
+    /**
+     * Name of the variant, or `null`.
+     *
+     * @var ?string $variantName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('variant_name')]
+    public ?string $variantName;
+
+    /**
+     * Name of the presentation the origin line was sold in, or `null`.
+     *
+     * @var ?string $presentationName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation_name')]
+    public ?string $presentationName;
+
+    /**
+     * Quantity delivered on the origin line, as a decimal string with four decimal places, or `null` when the origin can no longer be read.
+     *
+     * @var ?string $deliveredQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivered_quantity')]
+    public ?string $deliveredQuantity;
+
+    /**
+     * Quantity of the same origin line coming back on OTHER live returns (rejected ones do not count), with the same scale.
+     *
+     * @var ?string $returnedInOtherReturns
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('returned_in_other_returns')]
+    public ?string $returnedInOtherReturns;
+
+    /**
+     * What is still returnable of the origin line after this return and the others, never below zero, with the same scale.
+     *
+     * @var ?string $returnableQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('returnable_quantity')]
+    public ?string $returnableQuantity;
+
+    /**
+     * Quantity of this line that physically arrived, in the unit of `quantity`, as a decimal string with four decimal places. It can be `"0.0000"` (the line did not arrive). `null` until the return is received, and on a return received before the reception was declared line by line, which counts as received in full. Once received, `line_amount` and the corrective invoice are computed from this quantity.
+     *
+     * @var ?string $receivedQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('received_quantity')]
+    public ?string $receivedQuantity;
+
+    /**
+     * State the goods of this line arrived in, out of a closed catalog. Only `sellable` goes back into stock. `null` until the return is received, and on a return received before the reception was declared line by line, which counts as sellable.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReturnLineCondition $condition
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('condition')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnLineCondition|null')]
+    public ?ReturnLineCondition $condition;
+
+    /**
+     * Label of `condition` in Spanish, ready to display, or `null` exactly when `condition` is `null`.
+     *
+     * @var ?string $conditionLabel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('condition_label')]
+    public ?string $conditionLabel;
+
+    /**
+     * Quantity of this line that went back into sellable stock, in the BASE unit of the item, as a decimal string with four decimal places: zero when the goods arrived defective, damaged or expired. `null` until the return is received, and on a return received before the reception was declared line by line, where everything returned went back into stock.
+     *
+     * @var ?string $restockedQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('restocked_quantity')]
+    public ?string $restockedQuantity;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ReturnLineObject  $object
      * @param  string  $description
@@ -173,13 +278,26 @@ class ReturnLine
      * @param  string  $lineAmount
      * @param  ?string  $productId
      * @param  ?string  $productVariantId
+     * @param  ?string  $additionalDescription
      * @param  ?string  $conversionFactor
      * @param  ?string  $baseQuantity
      * @param  ?string  $countedQuantity
      * @param  ?string  $countedUnit
+     * @param  ?int  $originLineId
+     * @param  ?string  $sku
+     * @param  ?string  $unitCode
+     * @param  ?string  $variantName
+     * @param  ?string  $presentationName
+     * @param  ?string  $deliveredQuantity
+     * @param  ?string  $returnedInOtherReturns
+     * @param  ?string  $returnableQuantity
+     * @param  ?string  $receivedQuantity
+     * @param  ?\Factuarea\Sdk\Models\Components\ReturnLineCondition  $condition
+     * @param  ?string  $conditionLabel
+     * @param  ?string  $restockedQuantity
      * @phpstan-pure
      */
-    public function __construct(string $id, ReturnLineObject $object, string $description, string $quantity, ReturnLineReason $reason, string $reasonLabel, string $unitPrice, float $taxRate, float $discount, float $surchargeRate, float $retentionRate, string $lineAmount, ?string $productId = null, ?string $productVariantId = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $countedQuantity = null, ?string $countedUnit = null)
+    public function __construct(string $id, ReturnLineObject $object, string $description, string $quantity, ReturnLineReason $reason, string $reasonLabel, string $unitPrice, float $taxRate, float $discount, float $surchargeRate, float $retentionRate, string $lineAmount, ?string $productId = null, ?string $productVariantId = null, ?string $additionalDescription = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $countedQuantity = null, ?string $countedUnit = null, ?int $originLineId = null, ?string $sku = null, ?string $unitCode = null, ?string $variantName = null, ?string $presentationName = null, ?string $deliveredQuantity = null, ?string $returnedInOtherReturns = null, ?string $returnableQuantity = null, ?string $receivedQuantity = null, ?ReturnLineCondition $condition = null, ?string $conditionLabel = null, ?string $restockedQuantity = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -195,9 +313,22 @@ class ReturnLine
         $this->lineAmount = $lineAmount;
         $this->productId = $productId;
         $this->productVariantId = $productVariantId;
+        $this->additionalDescription = $additionalDescription;
         $this->conversionFactor = $conversionFactor;
         $this->baseQuantity = $baseQuantity;
         $this->countedQuantity = $countedQuantity;
         $this->countedUnit = $countedUnit;
+        $this->originLineId = $originLineId;
+        $this->sku = $sku;
+        $this->unitCode = $unitCode;
+        $this->variantName = $variantName;
+        $this->presentationName = $presentationName;
+        $this->deliveredQuantity = $deliveredQuantity;
+        $this->returnedInOtherReturns = $returnedInOtherReturns;
+        $this->returnableQuantity = $returnableQuantity;
+        $this->receivedQuantity = $receivedQuantity;
+        $this->condition = $condition;
+        $this->conditionLabel = $conditionLabel;
+        $this->restockedQuantity = $restockedQuantity;
     }
 }

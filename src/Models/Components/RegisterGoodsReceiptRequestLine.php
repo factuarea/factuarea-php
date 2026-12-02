@@ -56,19 +56,30 @@ class RegisterGoodsReceiptRequestLine
     public ?string $rejectionNote = null;
 
     /**
+     * Optional ID (UUID v7) of the location of the receiving warehouse where the goods of the line are left. It is informative: it does not move stock. One of another company answers 404; one of another warehouse, archived or in a receipt with no effective warehouse, 422 with subcode `goods_receipt_location_invalid`.
+     *
+     * @var ?string $locationId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('location_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $locationId = null;
+
+    /**
      * @param  string  $purchaseOrderLineId
      * @param  float  $quantity
      * @param  ?float  $rejectedQuantity
      * @param  ?\Factuarea\Sdk\Models\Components\RegisterGoodsReceiptRequestRejectionReason  $rejectionReason
      * @param  ?string  $rejectionNote
+     * @param  ?string  $locationId
      * @phpstan-pure
      */
-    public function __construct(string $purchaseOrderLineId, float $quantity, ?float $rejectedQuantity = null, ?RegisterGoodsReceiptRequestRejectionReason $rejectionReason = null, ?string $rejectionNote = null)
+    public function __construct(string $purchaseOrderLineId, float $quantity, ?float $rejectedQuantity = null, ?RegisterGoodsReceiptRequestRejectionReason $rejectionReason = null, ?string $rejectionNote = null, ?string $locationId = null)
     {
         $this->purchaseOrderLineId = $purchaseOrderLineId;
         $this->quantity = $quantity;
         $this->rejectedQuantity = $rejectedQuantity;
         $this->rejectionReason = $rejectionReason;
         $this->rejectionNote = $rejectionNote;
+        $this->locationId = $locationId;
     }
 }

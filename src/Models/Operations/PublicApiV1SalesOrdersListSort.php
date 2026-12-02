@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 
-/** Sort order: `created`, `number`, `expected_delivery_date` ascending, or with a `-` prefix for descending (default `-created`). */
+/** Sort order: `created`, `number`, `expected_delivery_date`, `buyer_name` ascending, or with a `-` prefix for descending (default `-created`). */
 enum PublicApiV1SalesOrdersListSort: string
 {
     case Created = 'created';
@@ -18,4 +18,6 @@ enum PublicApiV1SalesOrdersListSort: string
     case MinusNumber = '-number';
     case ExpectedDeliveryDate = 'expected_delivery_date';
     case MinusExpectedDeliveryDate = '-expected_delivery_date';
+    case BuyerName = 'buyer_name';
+    case MinusBuyerName = '-buyer_name';
 }

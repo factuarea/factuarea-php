@@ -106,6 +106,23 @@ class DeliveryNotePickingList
     public ?string $salesOrderId = null;
 
     /**
+     * What changed in the delivery note since the list was opened, line by line, or `null` while the list is up to date (`is_stale` is `false`). It is a reading aid for whoever decides to reopen the picking: the list itself is never rewritten.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Stale $stale
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stale')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Stale|null')]
+    public ?Stale $stale;
+
+    /**
+     * Only in the response of OPENING the list: how many entries of package contents the reopening emptied (`0` when there were none). Reopening the picking empties, in the same transaction, what had been distributed into the packages of the shipment, because it pointed to the lines of the replaced snapshot; the packages themselves are kept. `null` in every other response.
+     *
+     * @var ?int $clearedPackageContents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cleared_package_contents')]
+    public ?int $clearedPackageContents;
+
+    /**
      * @param  string  $deliveryNoteId
      * @param  \Factuarea\Sdk\Models\Components\DeliveryNotePickingListObject  $object
      * @param  \Factuarea\Sdk\Models\Components\DeliveryNotePickingListFulfilmentStatus  $fulfilmentStatus
@@ -117,9 +134,11 @@ class DeliveryNotePickingList
      * @param  ?string  $deliveryNoteNumber
      * @param  ?string  $warehouseId
      * @param  ?string  $salesOrderId
+     * @param  ?\Factuarea\Sdk\Models\Components\Stale  $stale
+     * @param  ?int  $clearedPackageContents
      * @phpstan-pure
      */
-    public function __construct(string $deliveryNoteId, DeliveryNotePickingListObject $object, DeliveryNotePickingListFulfilmentStatus $fulfilmentStatus, string $fulfilmentStatusLabel, bool $isStale, int $lineCount, int $pendingLineCount, array $lines, ?string $deliveryNoteNumber = null, ?string $warehouseId = null, ?string $salesOrderId = null)
+    public function __construct(string $deliveryNoteId, DeliveryNotePickingListObject $object, DeliveryNotePickingListFulfilmentStatus $fulfilmentStatus, string $fulfilmentStatusLabel, bool $isStale, int $lineCount, int $pendingLineCount, array $lines, ?string $deliveryNoteNumber = null, ?string $warehouseId = null, ?string $salesOrderId = null, ?Stale $stale = null, ?int $clearedPackageContents = null)
     {
         $this->deliveryNoteId = $deliveryNoteId;
         $this->object = $object;
@@ -132,5 +151,7 @@ class DeliveryNotePickingList
         $this->deliveryNoteNumber = $deliveryNoteNumber;
         $this->warehouseId = $warehouseId;
         $this->salesOrderId = $salesOrderId;
+        $this->stale = $stale;
+        $this->clearedPackageContents = $clearedPackageContents;
     }
 }

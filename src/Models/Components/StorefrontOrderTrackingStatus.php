@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Status of the shipment out of the closed catalog of the physical cycle, or `null` when there is no shipment. */
+/** Status of the most recent shipment out of the closed catalog of the physical cycle, or `null` when there is no shipment. */
 enum StorefrontOrderTrackingStatus: string
 {
     case Pending = 'pending';

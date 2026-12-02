@@ -73,6 +73,40 @@ class UpdateProductRequest
 
     /**
      *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateProductRequestChannels $channels
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('channels')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateProductRequestChannels|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateProductRequestChannels $channels = null;
+
+    /**
+     *
+     * @var ?string $slug
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('slug')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $slug = null;
+
+    /**
+     *
+     * @var ?string $summary
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('summary')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $summary = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateProductRequestSeo $seo
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('seo')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateProductRequestSeo|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateProductRequestSeo $seo = null;
+
+    /**
+     *
      * @var ?string $sku
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('sku')]
@@ -122,6 +156,24 @@ class UpdateProductRequest
     #[\Speakeasy\Serializer\Annotation\SerializedName('low_stock_threshold')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?float $lowStockThreshold = null;
+
+    /**
+     * Reorder point in BASE units: when the physical stock is at or below it, the article enters the reorder suggestion. Partial update: absent leaves it untouched and `null` removes it. Non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_point`.
+     *
+     * @var ?float $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderPoint = null;
+
+    /**
+     * Quantity to replenish, in BASE units, when the reorder point is crossed. Partial update: absent leaves it untouched and `null` removes it. Non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_quantity`.
+     *
+     * @var ?float $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderQuantity = null;
 
     /**
      *
@@ -216,12 +268,18 @@ class UpdateProductRequest
      * @param  ?bool  $manageStock
      * @param  ?bool  $isActive
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductRequestCatalogAvailabilityMode  $catalogAvailabilityMode
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductRequestChannels  $channels
+     * @param  ?string  $slug
+     * @param  ?string  $summary
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductRequestSeo  $seo
      * @param  ?string  $sku
      * @param  ?string  $description
      * @param  ?array<string>  $tags
      * @param  ?array<?string>  $specifications
      * @param  ?float  $stock
      * @param  ?float  $lowStockThreshold
+     * @param  ?float  $reorderPoint
+     * @param  ?float  $reorderQuantity
      * @param  ?float  $grossWeightKg
      * @param  ?string  $defaultWarehouseId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductRequestCurrency  $currency
@@ -233,7 +291,7 @@ class UpdateProductRequest
      * @param  ?string  $impactToken
      * @phpstan-pure
      */
-    public function __construct(?string $name = null, ?string $price = null, ?UpdateProductRequestItemKind $itemKind = null, ?UpdateProductRequestBaseUnit $baseUnit = null, ?bool $manageStock = null, ?bool $isActive = null, ?UpdateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?UpdateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
+    public function __construct(?string $name = null, ?string $price = null, ?UpdateProductRequestItemKind $itemKind = null, ?UpdateProductRequestBaseUnit $baseUnit = null, ?bool $manageStock = null, ?bool $isActive = null, ?UpdateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?UpdateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?UpdateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?UpdateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
     {
         $this->name = $name;
         $this->price = $price;
@@ -242,12 +300,18 @@ class UpdateProductRequest
         $this->manageStock = $manageStock;
         $this->isActive = $isActive;
         $this->catalogAvailabilityMode = $catalogAvailabilityMode;
+        $this->channels = $channels;
+        $this->slug = $slug;
+        $this->summary = $summary;
+        $this->seo = $seo;
         $this->sku = $sku;
         $this->description = $description;
         $this->tags = $tags;
         $this->specifications = $specifications;
         $this->stock = $stock;
         $this->lowStockThreshold = $lowStockThreshold;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
         $this->grossWeightKg = $grossWeightKg;
         $this->defaultWarehouseId = $defaultWarehouseId;
         $this->currency = $currency;

@@ -115,42 +115,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.find_by_period" method="post" path="/companies/{company}/tax-reports/find-by-period" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindTaxReportByPeriodV1Request(
-    type: Components\FindTaxReportByPeriodV1RequestType::Modelo347,
-    year: 401435,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsFindByPeriod(
-    company: '67794f2f-c53a-49c7-9018-06b2371d5106',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.find_by_period" method="post" path="/companies/{company}/tax-reports/find-by-period" example="invalid_api_key" -->
@@ -223,42 +187,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.find_by_period" method="post" path="/companies/{company}/tax-reports/find-by-period" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindTaxReportByPeriodV1Request(
-    type: Components\FindTaxReportByPeriodV1RequestType::Modelo347,
-    year: 401435,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsFindByPeriod(
-    company: 'f641d79c-2c36-4dbe-b110-b32148a0ecb5',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.find_by_period" method="post" path="/companies/{company}/tax-reports/find-by-period" example="success" -->
@@ -286,42 +214,6 @@ $body = new Components\FindTaxReportByPeriodV1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsFindByPeriod(
     company: 'Kreiger, Monahan and Schoen',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.find_by_period" method="post" path="/companies/{company}/tax-reports/find-by-period" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindTaxReportByPeriodV1Request(
-    type: Components\FindTaxReportByPeriodV1RequestType::Modelo347,
-    year: 401435,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsFindByPeriod(
-    company: '7c4d02e9-5bb5-4ec2-bc93-f0b5b1778995',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -383,43 +275,6 @@ $body = new Components\GenerateModelo130V1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsGenerate130(
     company: 'bcc9fa77-e20d-435e-83d1-36e64637b297',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_130" method="post" path="/companies/{company}/tax-reports/130" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo130V1Request(
-    year: 705122,
-    format: Components\GenerateModelo130V1RequestFormat::Excel,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate130(
-    company: 'aa4bdf94-4e4c-4197-9bb9-4a691394ddff',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -504,43 +359,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_130" method="post" path="/companies/{company}/tax-reports/130" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo130V1Request(
-    year: 705122,
-    format: Components\GenerateModelo130V1RequestFormat::Excel,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate130(
-    company: 'bcc9fa77-e20d-435e-83d1-36e64637b297',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_130" method="post" path="/companies/{company}/tax-reports/130" example="success" -->
@@ -568,43 +386,6 @@ $body = new Components\GenerateModelo130V1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsGenerate130(
     company: 'Sanford, Schneider and McGlynn',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_130" method="post" path="/companies/{company}/tax-reports/130" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo130V1Request(
-    year: 705122,
-    format: Components\GenerateModelo130V1RequestFormat::Excel,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate130(
-    company: 'c2e0a5c3-e4d0-442f-9286-3cffd77c16f3',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -668,43 +449,6 @@ $body = new Components\GenerateModelo303V1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsGenerate303(
     company: 'bb613295-909f-4775-9f57-dd7b394e7a65',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_303" method="post" path="/companies/{company}/tax-reports/303" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo303V1Request(
-    year: 745633,
-    format: Components\GenerateModelo303V1RequestFormat::Excel,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate303(
-    company: '8d6e174c-49a6-448e-ab80-67dc83f58db0',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -789,43 +533,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_303" method="post" path="/companies/{company}/tax-reports/303" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo303V1Request(
-    year: 745633,
-    format: Components\GenerateModelo303V1RequestFormat::Excel,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate303(
-    company: 'bb613295-909f-4775-9f57-dd7b394e7a65',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_303" method="post" path="/companies/{company}/tax-reports/303" example="success" -->
@@ -853,43 +560,6 @@ $body = new Components\GenerateModelo303V1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsGenerate303(
     company: 'Collins - Moen',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_303" method="post" path="/companies/{company}/tax-reports/303" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo303V1Request(
-    year: 745633,
-    format: Components\GenerateModelo303V1RequestFormat::Excel,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate303(
-    company: '03098394-db45-4cf3-9519-0d086ffe9ad6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -953,43 +623,6 @@ $body = new Components\GenerateModelo347V1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsGenerate347(
     company: '6005f321-7dc0-4c63-851b-a18019f319c8',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_347" method="post" path="/companies/{company}/tax-reports/347" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo347V1Request(
-    year: 376706,
-    format: Components\GenerateModelo347V1RequestFormat::TxtAeat,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate347(
-    company: 'c17545fa-da29-45d9-bd87-d4d9ecac0ef8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1074,43 +707,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_347" method="post" path="/companies/{company}/tax-reports/347" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo347V1Request(
-    year: 376706,
-    format: Components\GenerateModelo347V1RequestFormat::TxtAeat,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate347(
-    company: '6005f321-7dc0-4c63-851b-a18019f319c8',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_347" method="post" path="/companies/{company}/tax-reports/347" example="success" -->
@@ -1138,43 +734,6 @@ $body = new Components\GenerateModelo347V1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsGenerate347(
     company: 'Wisozk Group',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.generate_347" method="post" path="/companies/{company}/tax-reports/347" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\GenerateModelo347V1Request(
-    year: 376706,
-    format: Components\GenerateModelo347V1RequestFormat::TxtAeat,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsGenerate347(
-    company: 'b4bd28d2-076c-4780-8dc1-a2d212690c06',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1455,9 +1014,85 @@ Record that the Modelo 130 of a quarter has been filed with the AEAT: the mark i
 - It fixes the amortization quotas of the investment assets up to that quarter. Reopening the quarter undoes it.
 - Responds 201 with the mark and a `Location` header to the list of marks of that period.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\MarkTaxReportFiledV1Request(
+    year: 594314,
+    quarter: 101562,
+    filedOn: LocalDate::parse('2025-02-11'),
+);
+
+$response = $sdk->taxReports->publicApiV1TaxReportsMarkFiled(
+    company: 'd35538e2-579b-4b83-9ead-54dc7256e008',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\MarkTaxReportFiledV1Request(
+    year: 594314,
+    quarter: 101562,
+    filedOn: LocalDate::parse('2025-02-11'),
+);
+
+$response = $sdk->taxReports->publicApiV1TaxReportsMarkFiled(
+    company: '4a73ed1f-96e7-4a5c-94fc-c4368a4b594f',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1493,9 +1128,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\MarkTaxReportFiledV1Request(
+    year: 594314,
+    quarter: 101562,
+    filedOn: LocalDate::parse('2025-02-11'),
+);
+
+$response = $sdk->taxReports->publicApiV1TaxReportsMarkFiled(
+    company: 'ee08cdec-78c4-4bc7-ab08-8e088de0678a',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1569,44 +1242,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.mark_filed" method="post" path="/companies/{company}/tax-reports/130/filing" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\MarkTaxReportFiledV1Request(
-    year: 594314,
-    quarter: 101562,
-    filedOn: LocalDate::parse('2025-02-11'),
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsMarkFiled(
-    company: '4a73ed1f-96e7-4a5c-94fc-c4368a4b594f',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -1660,42 +1295,6 @@ $body = new Components\PreviewTaxReportV1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsPreview(
     company: '7751acf2-d50d-4748-b7a7-b760e50758e5',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.preview" method="post" path="/companies/{company}/tax-reports/preview" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreviewTaxReportV1Request(
-    type: Components\PreviewTaxReportV1RequestType::Modelo303,
-    year: 455020,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsPreview(
-    company: 'f80fe3ff-66f1-45e4-84b0-d58e83782796',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -1777,42 +1376,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.preview" method="post" path="/companies/{company}/tax-reports/preview" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreviewTaxReportV1Request(
-    type: Components\PreviewTaxReportV1RequestType::Modelo303,
-    year: 455020,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsPreview(
-    company: '7751acf2-d50d-4748-b7a7-b760e50758e5',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.preview" method="post" path="/companies/{company}/tax-reports/preview" example="success" -->
@@ -1840,42 +1403,6 @@ $body = new Components\PreviewTaxReportV1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsPreview(
     company: 'O\'Connell - Schneider',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.preview" method="post" path="/companies/{company}/tax-reports/preview" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreviewTaxReportV1Request(
-    type: Components\PreviewTaxReportV1RequestType::Modelo303,
-    year: 455020,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsPreview(
-    company: '934029c9-1071-47f9-848c-44d942959291',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -1913,9 +1440,83 @@ Remove the filing mark of a quarter, so the Modelo 130 of that quarter is no lon
 - A quarter without a mark answers 404 `tax_report_filing_not_found`, the same as the mark of another company.
 - Marking the quarter again restores it. Responds 204 without a body.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ReopenTaxReportV1Request(
+    year: 452455,
+    quarter: 279568,
+);
+
+$response = $sdk->taxReports->publicApiV1TaxReportsReopenFiled(
+    company: 'de7b88e0-98a6-4e90-a0bf-22ce8f39efb1',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->statusCode === 200) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ReopenTaxReportV1Request(
+    year: 452455,
+    quarter: 279568,
+);
+
+$response = $sdk->taxReports->publicApiV1TaxReportsReopenFiled(
+    company: 'cdae8b49-bd31-4e66-947d-da22b9334938',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->statusCode === 200) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1950,9 +1551,46 @@ if ($response->statusCode === 200) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ReopenTaxReportV1Request(
+    year: 452455,
+    quarter: 279568,
+);
+
+$response = $sdk->taxReports->publicApiV1TaxReportsReopenFiled(
+    company: '070cde52-7f6a-42ed-a49e-0a73d99c0162',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->statusCode === 200) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1977,43 +1615,6 @@ $body = new Components\ReopenTaxReportV1Request(
 
 $response = $sdk->taxReports->publicApiV1TaxReportsReopenFiled(
     company: '19d550f0-a2b8-4a05-8123-ddaebe3d925e',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->statusCode === 200) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tax_reports.reopen_filed" method="post" path="/companies/{company}/tax-reports/130/filing/reopen" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ReopenTaxReportV1Request(
-    year: 452455,
-    quarter: 279568,
-);
-
-$response = $sdk->taxReports->publicApiV1TaxReportsReopenFiled(
-    company: 'cdae8b49-bd31-4e66-947d-da22b9334938',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

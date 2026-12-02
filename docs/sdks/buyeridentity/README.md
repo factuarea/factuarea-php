@@ -24,7 +24,6 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -34,24 +33,22 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-$request = new Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest(
-    company: '4e0cb7dd-fcbc-47aa-8ab9-d3c153a32881',
-    order: 'faa7c42d-66c5-4d08-9a87-10a3873be16e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateStorefrontBuyerIdentityRequest(
-        buyerTaxId: 'B12345674',
-        billingAddressLine: 'Calle Mayor 12, 3º B',
-        billingCity: 'Alicante',
-        billingProvince: 'Alicante',
-        billingPostalCode: '03001',
-        billingCountry: 'ES',
-        fullInvoiceRequested: true,
-    ),
+$body = new Components\UpdateStorefrontBuyerIdentityRequest(
+    buyerTaxId: 'B12345674',
+    billingAddressLine: 'Calle Mayor 12, 3º B',
+    billingCity: 'Alicante',
+    billingProvince: 'Alicante',
+    billingPostalCode: '03001',
+    billingCountry: 'ES',
+    fullInvoiceRequested: true,
 );
 
 $response = $sdk->storefront->orders->buyerIdentity->publicApiV1StorefrontOrdersBuyerIdentityUpdate(
-    request: $request
+    company: '4e0cb7dd-fcbc-47aa-8ab9-d3c153a32881',
+    order: 'faa7c42d-66c5-4d08-9a87-10a3873be16e',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: $body
+
 );
 
 if ($response->object !== null) {
@@ -69,7 +66,6 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -79,18 +75,16 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-$request = new Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest(
-    company: '05232895-4db7-4342-b32f-72ef0bfecc16',
-    order: '4b18b715-865c-4ee5-a5a6-2f3cfc29f408',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateStorefrontBuyerIdentityRequest(
-        buyerTaxId: 'B12345674',
-    ),
+$body = new Components\UpdateStorefrontBuyerIdentityRequest(
+    buyerTaxId: 'B12345674',
 );
 
 $response = $sdk->storefront->orders->buyerIdentity->publicApiV1StorefrontOrdersBuyerIdentityUpdate(
-    request: $request
+    company: '05232895-4db7-4342-b32f-72ef0bfecc16',
+    order: '4b18b715-865c-4ee5-a5a6-2f3cfc29f408',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: $body
+
 );
 
 if ($response->object !== null) {
@@ -100,9 +94,12 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                            | Type                                                                                                                                                 | Required                                                                                                                                             | Description                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$request`                                                                                                                                           | [Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest](../../Models/Operations/PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest.md) | :heavy_check_mark:                                                                                                                                   | The request object to use for the request.                                                                                                           |
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `order`                                                                                                                                                                                                                                                                                                                                                                      | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the storefront order.                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+| `body`                                                                                                                                                                                                                                                                                                                                                                       | [?Components\UpdateStorefrontBuyerIdentityRequest](../../Models/Components/UpdateStorefrontBuyerIdentityRequest.md)                                                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | N/A                                                                                                                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Response
 

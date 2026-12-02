@@ -33,7 +33,9 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
+$body = new Components\ReissueManagedAccountClaimV1Request(
+    sendEmail: true,
+);
 
 $response = $sdk->managedAccounts->claimTokens->publicApiV1ManagedAccountsClaimTokensCreate(
     account: '34113074',

@@ -780,8 +780,8 @@ if ($response->object !== null) {
 * [publicApiV1DeliveryNotesFindByExternalId](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesfindbyexternalid) - Find a delivery note by external ID
 * [publicApiV1DeliveryNotesStats](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesstats) - Retrieve delivery note stats
 * [publicApiV1DeliveryNotesStatuses](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesstatuses) - List delivery note statuses
-* [publicApiV1DeliveryNotesFulfilmentStatuses](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesfulfilmentstatuses) - List delivery note fulfilment statuses
 * [publicApiV1DeliveryNotesListPresentations](docs/sdks/deliverynotes/README.md#publicapiv1deliverynoteslistpresentations) - List retained delivery-note presentations
+* [publicApiV1DeliveryNotesFulfilmentStatuses](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesfulfilmentstatuses) - List delivery note fulfilment statuses
 * [publicApiV1DeliveryNotesMarkDelivered](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesmarkdelivered) - Mark delivery note as delivered
 * [publicApiV1DeliveryNotesRevisePresentation](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesrevisepresentation) - Create a delivery-note presentation revision
 * [publicApiV1DeliveryNotesSend](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotessend) - Send a delivery note
@@ -812,10 +812,10 @@ if ($response->object !== null) {
 
 * [publicApiV1DeliveryNotesPickingQueueList](docs/sdks/pickingqueue/README.md#publicapiv1deliverynotespickingqueuelist) - List the delivery note picking queue
 
-#### [DeliveryNotes.PublicLink](docs/sdks/publiclink/README.md)
+#### [DeliveryNotes.PublicLink](docs/sdks/deliverynotespubliclink/README.md)
 
-* [publicApiV1DeliveryNotesPublicLinkGet](docs/sdks/publiclink/README.md#publicapiv1deliverynotespubliclinkget) - Retrieve a delivery note public link
-* [publicApiV1DeliveryNotesPublicLinkUpdate](docs/sdks/publiclink/README.md#publicapiv1deliverynotespubliclinkupdate) - Update a delivery note public link
+* [publicApiV1DeliveryNotesPublicLinkGet](docs/sdks/deliverynotespubliclink/README.md#publicapiv1deliverynotespubliclinkget) - Retrieve a delivery note public link
+* [publicApiV1DeliveryNotesPublicLinkUpdate](docs/sdks/deliverynotespubliclink/README.md#publicapiv1deliverynotespubliclinkupdate) - Update a delivery note public link
 
 #### [DeliveryNotes.Shipment](docs/sdks/shipment/README.md)
 
@@ -909,20 +909,6 @@ if ($response->object !== null) {
 
 * [publicApiV1GestoriaWorkforceSummary](docs/sdks/gestoria/README.md#publicapiv1gestoriaworkforcesummary) - Retrieve the consolidated workforce compliance overview
 
-### [GoodsReceipts](docs/sdks/goodsreceipts/README.md)
-
-* [publicApiV1GoodsReceiptsBulkStatus](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsbulkstatus) - Bulk change goods receipt status
-* [publicApiV1GoodsReceiptsCancel](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptscancel) - Cancel a goods receipt
-* [publicApiV1GoodsReceiptsStats](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsstats) - Retrieve goods receipt stats
-* [publicApiV1GoodsReceiptsStatuses](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsstatuses) - List goods receipt statuses
-* [publicApiV1GoodsReceiptsList](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptslist) - List all goods receipts
-* [publicApiV1GoodsReceiptsCreate](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptscreate) - Register a goods receipt
-* [publicApiV1GoodsReceiptsPost](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptspost) - Post a goods receipt
-* [publicApiV1GoodsReceiptsShow](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsshow) - Retrieve a goods receipt
-
-#### [GoodsReceipts.Lines](docs/sdks/goodsreceiptslines/README.md)
-
-* [publicApiV1GoodsReceiptsLinesList](docs/sdks/goodsreceiptslines/README.md#publicapiv1goodsreceiptslineslist) - List the lines of a goods receipt
 ### [GestoriaSeatOfferRedemptions](docs/sdks/gestoriaseatofferredemptions/README.md)
 
 * [publicApiV1GestoriaSeatOfferRedemptionsCancel](docs/sdks/gestoriaseatofferredemptions/README.md#publicapiv1gestoriaseatofferredemptionscancel) - Cancel a managed-company-seat offer redemption
@@ -931,6 +917,23 @@ if ($response->object !== null) {
 * [publicApiV1GestoriaSeatOfferRedemptionsPrepare](docs/sdks/gestoriaseatofferredemptions/README.md#publicapiv1gestoriaseatofferredemptionsprepare) - Prepare a managed-company-seat offer redemption
 * [publicApiV1GestoriaSeatOfferRedemptionsRefreshQuote](docs/sdks/gestoriaseatofferredemptions/README.md#publicapiv1gestoriaseatofferredemptionsrefreshquote) - Refresh the quote for a managed-company-seat offer redemption
 * [publicApiV1GestoriaSeatOfferRedemptionsShow](docs/sdks/gestoriaseatofferredemptions/README.md#publicapiv1gestoriaseatofferredemptionsshow) - Retrieve a managed-company-seat offer redemption
+
+### [GoodsReceipts](docs/sdks/goodsreceipts/README.md)
+
+* [publicApiV1GoodsReceiptsBulkStatus](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsbulkstatus) - Bulk change goods receipt status
+* [publicApiV1GoodsReceiptsCancel](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptscancel) - Cancel a goods receipt
+* [publicApiV1GoodsReceiptsSheet](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptssheet) - Download goods receipt sheet
+* [publicApiV1GoodsReceiptsStats](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsstats) - Retrieve goods receipt stats
+* [publicApiV1GoodsReceiptsStatuses](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsstatuses) - List goods receipt statuses
+* [publicApiV1GoodsReceiptsList](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptslist) - List all goods receipts
+* [publicApiV1GoodsReceiptsCreate](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptscreate) - Register a goods receipt
+* [publicApiV1GoodsReceiptsPost](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptspost) - Post a goods receipt
+* [publicApiV1GoodsReceiptsUpdate](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsupdate) - Update a goods receipt
+* [publicApiV1GoodsReceiptsShow](docs/sdks/goodsreceipts/README.md#publicapiv1goodsreceiptsshow) - Retrieve a goods receipt
+
+#### [GoodsReceipts.Lines](docs/sdks/goodsreceiptslines/README.md)
+
+* [publicApiV1GoodsReceiptsLinesList](docs/sdks/goodsreceiptslines/README.md#publicapiv1goodsreceiptslineslist) - List the lines of a goods receipt
 
 ### [Holidays](docs/sdks/holidays/README.md)
 
@@ -1074,11 +1077,11 @@ if ($response->object !== null) {
 * [publicApiV1PacksPriceBreakdown](docs/sdks/packs/README.md#publicapiv1packspricebreakdown) - Get the price breakdown of a pack
 * [publicApiV1PacksRestore](docs/sdks/packs/README.md#publicapiv1packsrestore) - Restore a pack
 
-#### [Packs.Images](docs/sdks/images/README.md)
+#### [Packs.Images](docs/sdks/packsimages/README.md)
 
-* [publicApiV1PacksImagesDelete](docs/sdks/images/README.md#publicapiv1packsimagesdelete) - Remove a pack image
-* [publicApiV1PacksImagesUpdate](docs/sdks/images/README.md#publicapiv1packsimagesupdate) - Update a pack image
-* [publicApiV1PacksImagesUpload](docs/sdks/images/README.md#publicapiv1packsimagesupload) - Upload an image to a pack
+* [publicApiV1PacksImagesDelete](docs/sdks/packsimages/README.md#publicapiv1packsimagesdelete) - Remove a pack image
+* [publicApiV1PacksImagesUpdate](docs/sdks/packsimages/README.md#publicapiv1packsimagesupdate) - Update a pack image
+* [publicApiV1PacksImagesUpload](docs/sdks/packsimages/README.md#publicapiv1packsimagesupload) - Upload an image to a pack
 
 ### [PaymentMethods](docs/sdks/paymentmethods/README.md)
 
@@ -1332,15 +1335,28 @@ if ($response->object !== null) {
 * [publicApiV1PurchaseInvoicesListPayments](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoiceslistpayments) - List expense payments
 * [publicApiV1PurchaseInvoicesRegisterPayment](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesregisterpayment) - Register an expense payment
 * [publicApiV1PurchaseInvoicesMarkPaid](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesmarkpaid) - Mark expense as paid
+* [publicApiV1PurchaseInvoicesUpdatePayment](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesupdatepayment) - Edit an expense payment
+
+#### [PurchaseInvoices.ExpenseCategories](docs/sdks/expensecategories/README.md)
+
+* [publicApiV1PurchaseInvoicesExpenseCategoriesArchive](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesarchive) - Archive an expense category
+* [publicApiV1PurchaseInvoicesExpenseCategoriesCreate](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriescreate) - Create an expense category
+* [publicApiV1PurchaseInvoicesExpenseCategoriesRestore](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesrestore) - Restore an expense category
+* [publicApiV1PurchaseInvoicesExpenseCategoriesUpdate](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesupdate) - Rename an expense category
 
 #### [PurchaseInvoices.Match](docs/sdks/match/README.md)
 
 * [publicApiV1PurchaseInvoicesMatchAccept](docs/sdks/match/README.md#publicapiv1purchaseinvoicesmatchaccept) - Accept the deviation of a purchase invoice match
+* [publicApiV1PurchaseInvoicesMatchShow](docs/sdks/match/README.md#publicapiv1purchaseinvoicesmatchshow) - Get the three-way match of a purchase invoice
 * [publicApiV1PurchaseInvoicesMatchLink](docs/sdks/match/README.md#publicapiv1purchaseinvoicesmatchlink) - Link a purchase invoice to a purchase order
+* [publicApiV1PurchaseInvoicesMatchCandidates](docs/sdks/match/README.md#publicapiv1purchaseinvoicesmatchcandidates) - List purchase orders a purchase invoice can be linked to
 * [publicApiV1PurchaseInvoicesMatchReject](docs/sdks/match/README.md#publicapiv1purchaseinvoicesmatchreject) - Reject a purchase invoice match
+* [publicApiV1PurchaseInvoicesMatchUnlink](docs/sdks/match/README.md#publicapiv1purchaseinvoicesmatchunlink) - Unlink a purchase invoice from its purchase order
 
 ### [PurchaseOrders](docs/sdks/purchaseorders/README.md)
 
+* [publicApiV1PurchaseOrdersAssignPresentation](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersassignpresentation) - Assign the purchase-order visual template
+* [publicApiV1PurchaseOrdersGetPresentation](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersgetpresentation) - Get the purchase-order presentation
 * [publicApiV1PurchaseOrdersBulkCreate](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersbulkcreate) - Bulk create purchase orders
 * [publicApiV1PurchaseOrdersBulkDelete](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersbulkdelete) - Bulk delete purchase orders
 * [publicApiV1PurchaseOrdersBulkStatus](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersbulkstatus) - Bulk change purchase order status
@@ -1356,11 +1372,15 @@ if ($response->object !== null) {
 * [publicApiV1PurchaseOrdersPdf](docs/sdks/purchaseorders/README.md#publicapiv1purchaseorderspdf) - Download purchase order PDF
 * [publicApiV1PurchaseOrdersFindBySupplierReference](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersfindbysupplierreference) - Find a purchase order by supplier reference
 * [publicApiV1PurchaseOrdersMatch](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersmatch) - Retrieve the three-way match of a purchase order
+* [publicApiV1PurchaseOrdersReceivingPlan](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersreceivingplan) - Retrieve the receiving plan of a purchase order
 * [publicApiV1PurchaseOrdersStats](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersstats) - Retrieve purchase order stats
 * [publicApiV1PurchaseOrdersImport](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersimport) - Import purchase orders
+* [publicApiV1PurchaseOrdersListPresentations](docs/sdks/purchaseorders/README.md#publicapiv1purchaseorderslistpresentations) - List retained purchase-order presentations
+* [publicApiV1PurchaseOrdersActivities](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersactivities) - List purchase order activity
 * [publicApiV1PurchaseOrdersStatuses](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersstatuses) - List purchase order statuses
 * [publicApiV1PurchaseOrdersMarkAsSent](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersmarkassent) - Mark a purchase order as sent
 * [publicApiV1PurchaseOrdersPreviewImport](docs/sdks/purchaseorders/README.md#publicapiv1purchaseorderspreviewimport) - Preview an import of purchase orders
+* [publicApiV1PurchaseOrdersRevisePresentation](docs/sdks/purchaseorders/README.md#publicapiv1purchaseordersrevisepresentation) - Create a purchase-order presentation revision
 * [publicApiV1PurchaseOrdersSend](docs/sdks/purchaseorders/README.md#publicapiv1purchaseorderssend) - Send a purchase order to its supplier
 
 #### [PurchaseOrders.Imports](docs/sdks/purchaseordersimports/README.md)
@@ -1384,12 +1404,7 @@ if ($response->object !== null) {
 
 * [publicApiV1PurchaseReorderSuggestionsAccept](docs/sdks/purchasereordersuggestions/README.md#publicapiv1purchasereordersuggestionsaccept) - Accept a reorder suggestion
 * [publicApiV1PurchaseReorderSuggestionsList](docs/sdks/purchasereordersuggestions/README.md#publicapiv1purchasereordersuggestionslist) - List reorder suggestions
-#### [PurchaseInvoices.ExpenseCategories](docs/sdks/expensecategories/README.md)
-
-* [publicApiV1PurchaseInvoicesExpenseCategoriesArchive](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesarchive) - Archive an expense category
-* [publicApiV1PurchaseInvoicesExpenseCategoriesCreate](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriescreate) - Create an expense category
-* [publicApiV1PurchaseInvoicesExpenseCategoriesRestore](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesrestore) - Restore an expense category
-* [publicApiV1PurchaseInvoicesExpenseCategoriesUpdate](docs/sdks/expensecategories/README.md#publicapiv1purchaseinvoicesexpensecategoriesupdate) - Rename an expense category
+* [publicApiV1PurchaseReorderSuggestionsPreview](docs/sdks/purchasereordersuggestions/README.md#publicapiv1purchasereordersuggestionspreview) - Preview the drafts of a reorder acceptance
 
 ### [PurchaseScanEmails](docs/sdks/purchasescanemails/README.md)
 
@@ -1457,6 +1472,7 @@ if ($response->object !== null) {
 * [publicApiV1RecurringInvoicesPreview](docs/sdks/recurringinvoices/README.md#publicapiv1recurringinvoicespreview) - Preview upcoming recurring invoice dates
 * [publicApiV1RecurringInvoicesResume](docs/sdks/recurringinvoices/README.md#publicapiv1recurringinvoicesresume) - Resume recurring invoice
 * [publicApiV1RecurringInvoicesSkip](docs/sdks/recurringinvoices/README.md#publicapiv1recurringinvoicesskip) - Skip the next recurring invoice generation
+* [publicApiV1RecurringInvoicesUnskip](docs/sdks/recurringinvoices/README.md#publicapiv1recurringinvoicesunskip) - Undo the skip of a recurring invoice generation
 
 ### [Returns](docs/sdks/returns/README.md)
 
@@ -1466,11 +1482,15 @@ if ($response->object !== null) {
 * [publicApiV1ReturnsDelete](docs/sdks/returns/README.md#publicapiv1returnsdelete) - Delete a return
 * [publicApiV1ReturnsShow](docs/sdks/returns/README.md#publicapiv1returnsshow) - Retrieve a return
 * [publicApiV1ReturnsUpdate](docs/sdks/returns/README.md#publicapiv1returnsupdate) - Update a return
+* [publicApiV1ReturnsPdf](docs/sdks/returns/README.md#publicapiv1returnspdf) - Download return sheet PDF
 * [publicApiV1ReturnsStatuses](docs/sdks/returns/README.md#publicapiv1returnsstatuses) - List return statuses
 * [publicApiV1ReturnsReturnableLines](docs/sdks/returns/README.md#publicapiv1returnsreturnablelines) - List the returnable lines of a document
+* [publicApiV1ReturnsOrigins](docs/sdks/returns/README.md#publicapiv1returnsorigins) - List the returnable origins
+* [publicApiV1ReturnsRefundPreview](docs/sdks/returns/README.md#publicapiv1returnsrefundpreview) - Preview the refund of a return
 * [publicApiV1ReturnsReceive](docs/sdks/returns/README.md#publicapiv1returnsreceive) - Receive a return
 * [publicApiV1ReturnsRefund](docs/sdks/returns/README.md#publicapiv1returnsrefund) - Refund a return
 * [publicApiV1ReturnsReject](docs/sdks/returns/README.md#publicapiv1returnsreject) - Reject a return
+* [publicApiV1ReturnsSend](docs/sdks/returns/README.md#publicapiv1returnssend) - Send a return sheet
 
 #### [Returns.CorrectiveCandidates](docs/sdks/correctivecandidates/README.md)
 
@@ -1478,6 +1498,8 @@ if ($response->object !== null) {
 
 ### [SalesOrders](docs/sdks/salesorders/README.md)
 
+* [publicApiV1SalesOrdersAssignPresentation](docs/sdks/salesorders/README.md#publicapiv1salesordersassignpresentation) - Assign the sales-order visual template
+* [publicApiV1SalesOrdersGetPresentation](docs/sdks/salesorders/README.md#publicapiv1salesordersgetpresentation) - Get the sales-order presentation
 * [publicApiV1SalesOrdersBulkCreate](docs/sdks/salesorders/README.md#publicapiv1salesordersbulkcreate) - Bulk create sales orders
 * [publicApiV1SalesOrdersBulkDelete](docs/sdks/salesorders/README.md#publicapiv1salesordersbulkdelete) - Bulk delete sales orders
 * [publicApiV1SalesOrdersBulkStatus](docs/sdks/salesorders/README.md#publicapiv1salesordersbulkstatus) - Bulk change sales order status
@@ -1485,6 +1507,7 @@ if ($response->object !== null) {
 * [publicApiV1SalesOrdersClose](docs/sdks/salesorders/README.md#publicapiv1salesordersclose) - Close a sales order
 * [publicApiV1SalesOrdersConfirm](docs/sdks/salesorders/README.md#publicapiv1salesordersconfirm) - Confirm a sales order
 * [publicApiV1SalesOrdersConvertToDeliveryNote](docs/sdks/salesorders/README.md#publicapiv1salesordersconverttodeliverynote) - Convert a sales order to a delivery note
+* [publicApiV1SalesOrdersConvertToDeliveryNotes](docs/sdks/salesorders/README.md#publicapiv1salesordersconverttodeliverynotes) - Serve a sales order from several warehouses
 * [publicApiV1SalesOrdersConvertToInvoice](docs/sdks/salesorders/README.md#publicapiv1salesordersconverttoinvoice) - Convert a sales order to an invoice
 * [publicApiV1SalesOrdersCreate](docs/sdks/salesorders/README.md#publicapiv1salesorderscreate) - Create a sales order
 * [publicApiV1SalesOrdersList](docs/sdks/salesorders/README.md#publicapiv1salesorderslist) - List all sales orders
@@ -1494,10 +1517,15 @@ if ($response->object !== null) {
 * [publicApiV1SalesOrdersImportTemplate](docs/sdks/salesorders/README.md#publicapiv1salesordersimporttemplate) - Download the sales order import template
 * [publicApiV1SalesOrdersPdf](docs/sdks/salesorders/README.md#publicapiv1salesorderspdf) - Download sales order PDF
 * [publicApiV1SalesOrdersFindByExternalId](docs/sdks/salesorders/README.md#publicapiv1salesordersfindbyexternalid) - Find a sales order by external id
+* [publicApiV1SalesOrdersServingPlan](docs/sdks/salesorders/README.md#publicapiv1salesordersservingplan) - Retrieve the serving plan of a sales order
 * [publicApiV1SalesOrdersStats](docs/sdks/salesorders/README.md#publicapiv1salesordersstats) - Retrieve sales order stats
 * [publicApiV1SalesOrdersImport](docs/sdks/salesorders/README.md#publicapiv1salesordersimport) - Import sales orders
+* [publicApiV1SalesOrdersLinkContact](docs/sdks/salesorders/README.md#publicapiv1salesorderslinkcontact) - Link a contact to a sales order
+* [publicApiV1SalesOrdersListPresentations](docs/sdks/salesorders/README.md#publicapiv1salesorderslistpresentations) - List retained sales-order presentations
+* [publicApiV1SalesOrdersActivities](docs/sdks/salesorders/README.md#publicapiv1salesordersactivities) - List sales order activity
 * [publicApiV1SalesOrdersStatuses](docs/sdks/salesorders/README.md#publicapiv1salesordersstatuses) - List sales order statuses
 * [publicApiV1SalesOrdersPreviewImport](docs/sdks/salesorders/README.md#publicapiv1salesorderspreviewimport) - Preview an import of sales orders
+* [publicApiV1SalesOrdersRevisePresentation](docs/sdks/salesorders/README.md#publicapiv1salesordersrevisepresentation) - Create a sales-order presentation revision
 * [publicApiV1SalesOrdersSend](docs/sdks/salesorders/README.md#publicapiv1salesorderssend) - Send a sales order
 
 #### [SalesOrders.Buyer](docs/sdks/buyer/README.md)
@@ -1515,6 +1543,11 @@ if ($response->object !== null) {
 * [publicApiV1SalesOrdersLinesList](docs/sdks/salesorderslines/README.md#publicapiv1salesorderslineslist) - List the lines of a sales order
 * [publicApiV1SalesOrdersLinesDelete](docs/sdks/salesorderslines/README.md#publicapiv1salesorderslinesdelete) - Delete a line of a sales order
 * [publicApiV1SalesOrdersLinesUpdate](docs/sdks/salesorderslines/README.md#publicapiv1salesorderslinesupdate) - Update a line of a sales order
+
+#### [SalesOrders.PublicLink](docs/sdks/salesorderspubliclink/README.md)
+
+* [publicApiV1SalesOrdersPublicLinkGet](docs/sdks/salesorderspubliclink/README.md#publicapiv1salesorderspubliclinkget) - Retrieve a sales order public link
+* [publicApiV1SalesOrdersPublicLinkUpdate](docs/sdks/salesorderspubliclink/README.md#publicapiv1salesorderspubliclinkupdate) - Update a sales order public link
 
 #### [SalesOrders.ShippingAddress](docs/sdks/shippingaddress/README.md)
 
@@ -1577,12 +1610,18 @@ if ($response->object !== null) {
 * [publicApiV1StockTransfersReceive](docs/sdks/stocktransfers/README.md#publicapiv1stocktransfersreceive) - Receive a stock transfer
 * [publicApiV1StockTransfersSend](docs/sdks/stocktransfers/README.md#publicapiv1stocktransferssend) - Send a stock transfer note
 * [publicApiV1StockTransfersShow](docs/sdks/stocktransfers/README.md#publicapiv1stocktransfersshow) - Retrieve a stock transfer
+* [publicApiV1StockTransfersUpdate](docs/sdks/stocktransfers/README.md#publicapiv1stocktransfersupdate) - Update a stock transfer
 
 #### [StockTransfers.Lines](docs/sdks/stocktransferslines/README.md)
 
 * [publicApiV1StockTransfersLinesCreate](docs/sdks/stocktransferslines/README.md#publicapiv1stocktransferslinescreate) - Add a line to a stock transfer
 * [publicApiV1StockTransfersLinesList](docs/sdks/stocktransferslines/README.md#publicapiv1stocktransferslineslist) - List the lines of a stock transfer
 * [publicApiV1StockTransfersLinesDelete](docs/sdks/stocktransferslines/README.md#publicapiv1stocktransferslinesdelete) - Remove a line from a stock transfer
+* [publicApiV1StockTransfersLinesUpdate](docs/sdks/stocktransferslines/README.md#publicapiv1stocktransferslinesupdate) - Update a line of a stock transfer
+
+#### [StockTransfers.Preparation](docs/sdks/preparation/README.md)
+
+* [publicApiV1StockTransfersPreparationUpdate](docs/sdks/preparation/README.md#publicapiv1stocktransferspreparationupdate) - Save the preparation of a stock transfer
 
 ### [Storefront.Availability](docs/sdks/availability/README.md)
 
@@ -1620,9 +1659,9 @@ if ($response->object !== null) {
 * [publicApiV1StorefrontProductsSearch](docs/sdks/storefrontproducts/README.md#publicapiv1storefrontproductssearch) - Search storefront products
 * [publicApiV1StorefrontProductsShow](docs/sdks/storefrontproducts/README.md#publicapiv1storefrontproductsshow) - Retrieve a storefront product
 
-#### [Storefront.Products.Images](docs/sdks/images/README.md)
+#### [Storefront.Products.Images](docs/sdks/productsimages/README.md)
 
-* [publicApiV1StorefrontProductsImagesList](docs/sdks/images/README.md#publicapiv1storefrontproductsimageslist) - List the images of a storefront product
+* [publicApiV1StorefrontProductsImagesList](docs/sdks/productsimages/README.md#publicapiv1storefrontproductsimageslist) - List the images of a storefront product
 
 #### [Storefront.Products.Presentations](docs/sdks/storefrontpresentations/README.md)
 

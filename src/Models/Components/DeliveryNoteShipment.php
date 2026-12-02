@@ -56,6 +56,15 @@ class DeliveryNoteShipment
     public Packages $packages;
 
     /**
+     * Delivery address recorded on the delivery note. The object is always present; each of its keys is `null` when not set.
+     *
+     * @var \Factuarea\Sdk\Models\Components\DeliveryNoteShipmentDeliveryAddress $deliveryAddress
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_address')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentDeliveryAddress')]
+    public DeliveryNoteShipmentDeliveryAddress $deliveryAddress;
+
+    /**
      * Readable number of the delivery note. `null` when the note has not been numbered yet.
      *
      * @var ?string $deliveryNoteNumber
@@ -123,11 +132,102 @@ class DeliveryNoteShipment
     public ?string $packagesReference;
 
     /**
+     * When the goods were prepared (ISO 8601), or `null` while they were not.
+     *
+     * @var ?\DateTime $preparedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('prepared_at')]
+    public ?\DateTime $preparedAt;
+
+    /**
+     * When the goods were handed over to the carrier (ISO 8601), or `null` while they were not.
+     *
+     * @var ?\DateTime $handedOverAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('handed_over_at')]
+    public ?\DateTime $handedOverAt;
+
+    /**
+     * When the shipment was last put in transit (ISO 8601), or `null` while it never was. A new delivery attempt after a failure moves it.
+     *
+     * @var ?\DateTime $inTransitAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('in_transit_at')]
+    public ?\DateTime $inTransitAt;
+
+    /**
+     * When the goods were delivered (ISO 8601), or `null` while they were not.
+     *
+     * @var ?\DateTime $deliveredAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivered_at')]
+    public ?\DateTime $deliveredAt;
+
+    /**
+     * When the last failed delivery was recorded (ISO 8601), or `null` when no delivery has failed.
+     *
+     * @var ?\DateTime $failedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failed_at')]
+    public ?\DateTime $failedAt;
+
+    /**
+     * Number of the delivery attempt, only once a delivery has failed: the number of failures while the shipment is `failed`, and that number plus one while it is back `in_transit` or `delivered`. `null` when no delivery has failed or the physical status does not number attempts.
+     *
+     * @var ?int $attempt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('attempt')]
+    public ?int $attempt;
+
+    /**
+     * Reason given when the last delivery failed (up to 500 characters). Only while the physical status is `failed`; `null` otherwise, also when the failure was recorded without a reason. Putting the shipment back in transit clears it.
+     *
+     * @var ?string $failureReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('failure_reason')]
+    public ?string $failureReason;
+
+    /**
+     * Who the goods are delivered to: the recipient declared on the delivery note (the buyer of the sales order it serves, when it is not the customer of the delivery note) or, when it declares none, the customer of the delivery note. `null` when neither is known. The delivery note itself publishes only the declared recipient.
+     *
+     * @var ?string $consigneeName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('consignee_name')]
+    public ?string $consigneeName;
+
+    /**
+     * Warehouse the goods come out of, with its code and name so a shipment screen does not need a second read, or `null` when the delivery note does not pin one.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentWarehouse $warehouse
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentWarehouse|null')]
+    public ?DeliveryNoteShipmentWarehouse $warehouse;
+
+    /**
+     * Sales order the delivery note serves, with its number and the channel it came in through, or `null` when there is no order behind the note.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentSalesOrder|null')]
+    public ?DeliveryNoteShipmentSalesOrder $salesOrder;
+
+    /**
+     * Instructions for whoever delivers the shipment — where to leave it, access hours, who to ask for —, as plain text of up to 300 characters, or `null` when there are none. The partial update of the shipment writes it: `null` or a blank text removes it. It is printed in a box on the shipping label when revisioned presentation is enabled for the company. The key ALWAYS travels, `null` on a shipment that never had instructions.
+     *
+     * @var ?string $deliveryInstructions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_instructions')]
+    public ?string $deliveryInstructions;
+
+    /**
      * @param  string  $deliveryNoteId
      * @param  \Factuarea\Sdk\Models\Components\DeliveryNoteShipmentObject  $object
      * @param  \Factuarea\Sdk\Models\Components\DeliveryNoteShipmentFulfilmentStatus  $fulfilmentStatus
      * @param  string  $fulfilmentStatusLabel
      * @param  \Factuarea\Sdk\Models\Components\Packages  $packages
+     * @param  \Factuarea\Sdk\Models\Components\DeliveryNoteShipmentDeliveryAddress  $deliveryAddress
      * @param  ?string  $deliveryNoteNumber
      * @param  ?string  $carrierId
      * @param  ?string  $carrierName
@@ -136,15 +236,27 @@ class DeliveryNoteShipment
      * @param  ?string  $trackingUrl
      * @param  ?LocalDate  $expectedDeliveryDate
      * @param  ?string  $packagesReference
+     * @param  ?\DateTime  $preparedAt
+     * @param  ?\DateTime  $handedOverAt
+     * @param  ?\DateTime  $inTransitAt
+     * @param  ?\DateTime  $deliveredAt
+     * @param  ?\DateTime  $failedAt
+     * @param  ?int  $attempt
+     * @param  ?string  $failureReason
+     * @param  ?string  $consigneeName
+     * @param  ?\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentWarehouse  $warehouse
+     * @param  ?\Factuarea\Sdk\Models\Components\DeliveryNoteShipmentSalesOrder  $salesOrder
+     * @param  ?string  $deliveryInstructions
      * @phpstan-pure
      */
-    public function __construct(string $deliveryNoteId, DeliveryNoteShipmentObject $object, DeliveryNoteShipmentFulfilmentStatus $fulfilmentStatus, string $fulfilmentStatusLabel, Packages $packages, ?string $deliveryNoteNumber = null, ?string $carrierId = null, ?string $carrierName = null, ?string $carrierCompany = null, ?string $trackingNumber = null, ?string $trackingUrl = null, ?LocalDate $expectedDeliveryDate = null, ?string $packagesReference = null)
+    public function __construct(string $deliveryNoteId, DeliveryNoteShipmentObject $object, DeliveryNoteShipmentFulfilmentStatus $fulfilmentStatus, string $fulfilmentStatusLabel, Packages $packages, DeliveryNoteShipmentDeliveryAddress $deliveryAddress, ?string $deliveryNoteNumber = null, ?string $carrierId = null, ?string $carrierName = null, ?string $carrierCompany = null, ?string $trackingNumber = null, ?string $trackingUrl = null, ?LocalDate $expectedDeliveryDate = null, ?string $packagesReference = null, ?\DateTime $preparedAt = null, ?\DateTime $handedOverAt = null, ?\DateTime $inTransitAt = null, ?\DateTime $deliveredAt = null, ?\DateTime $failedAt = null, ?int $attempt = null, ?string $failureReason = null, ?string $consigneeName = null, ?DeliveryNoteShipmentWarehouse $warehouse = null, ?DeliveryNoteShipmentSalesOrder $salesOrder = null, ?string $deliveryInstructions = null)
     {
         $this->deliveryNoteId = $deliveryNoteId;
         $this->object = $object;
         $this->fulfilmentStatus = $fulfilmentStatus;
         $this->fulfilmentStatusLabel = $fulfilmentStatusLabel;
         $this->packages = $packages;
+        $this->deliveryAddress = $deliveryAddress;
         $this->deliveryNoteNumber = $deliveryNoteNumber;
         $this->carrierId = $carrierId;
         $this->carrierName = $carrierName;
@@ -153,5 +265,16 @@ class DeliveryNoteShipment
         $this->trackingUrl = $trackingUrl;
         $this->expectedDeliveryDate = $expectedDeliveryDate;
         $this->packagesReference = $packagesReference;
+        $this->preparedAt = $preparedAt;
+        $this->handedOverAt = $handedOverAt;
+        $this->inTransitAt = $inTransitAt;
+        $this->deliveredAt = $deliveredAt;
+        $this->failedAt = $failedAt;
+        $this->attempt = $attempt;
+        $this->failureReason = $failureReason;
+        $this->consigneeName = $consigneeName;
+        $this->warehouse = $warehouse;
+        $this->salesOrder = $salesOrder;
+        $this->deliveryInstructions = $deliveryInstructions;
     }
 }

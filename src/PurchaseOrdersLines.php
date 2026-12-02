@@ -50,10 +50,10 @@ class PurchaseOrdersLines
     /**
      * Add a line to a purchase order
      *
-     * Add one line to a purchase order (article, variant, supplier offer and quantity in the purchase unit) without resending the others.
-     * - The offer is one of the ORDER'S supplier (omit `offer_id` for its preferred one); cost, conversion factor and purchase unit come from it.
-     * - VAT comes from the product or else the default purchase VAT of the company (422 `purchase_line_tax_required` without either); taxes, cost and description are edited afterwards.
-     * - The received quantity is never writable; an order no longer editable rejects the call with 422.
+     * Add one line to a purchase order without resending the others: article, variant, offer and quantity in the purchase unit.
+     * - The offer is one of the ORDER'S supplier (omit `offer_id` for its preferred one); cost, factor and unit come from it. Otherwise 422 `supplier_offer_not_found` or `supplier_offer_ambiguous`, with `details.lines[]`.
+     * - VAT comes from the product or the company's default purchase VAT (else 422 `purchase_line_tax_required`); `additional_description` is optional.
+     * - An order no longer editable is 422; the received quantity is never writable.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersLinesCreateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersLinesCreateResponse
@@ -414,8 +414,8 @@ class PurchaseOrdersLines
     /**
      * Update a line of a purchase order
      *
-     * Partially update one line of a purchase order in `draft` by its `id`: `quantity`, `unit_price`, `tax_rate`, `retention_rate`, `surcharge_rate`, `description` and `warehouse_id`, at least one (an empty body is 422).
-     * - Only `warehouse_id` accepts `null`, to inherit the warehouse of the order again; `tax_rate` 0 makes the line exempt.
+     * Partially update one line of a purchase order in `draft` by its `id`: `quantity`, `unit_price`, `tax_rate`, `retention_rate`, `surcharge_rate`, `description`, `additional_description` and `warehouse_id`, at least one (an empty body is 422).
+     * - Only `additional_description` (to remove it) and `warehouse_id` (to inherit the warehouse of the order again) accept `null`; `tax_rate` 0 makes the line exempt.
      * - Article, variant and offer are the identity of the line and cannot be swapped; the quantity never drops below what was received.
      * - An order no longer in draft rejects the call with 422.
      *

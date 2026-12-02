@@ -22,6 +22,8 @@ class StockTransfers
     private SDKConfiguration $sdkConfiguration;
     public StockTransfersLines $lines;
 
+    public Preparation $preparation;
+
     /**
      * @param  SDKConfiguration  $sdkConfig
      */
@@ -29,6 +31,7 @@ class StockTransfers
     {
         $this->sdkConfiguration = $sdkConfig;
         $this->lines = new StockTransfersLines($this->sdkConfiguration);
+        $this->preparation = new Preparation($this->sdkConfiguration);
     }
     /**
      * @param  string  $baseUrl
@@ -54,19 +57,16 @@ class StockTransfers
     /**
      * Cancel a stock transfer
      *
-     * Cancel a stock transfer and return it as cancelled; it takes no body.
+     * Cancel a stock transfer and return it as cancelled, with an optional `reason` (up to 500 characters) published as `cancel_reason` and in the `stock_transfer.cancelled` event.
      * - A draft or dispatched transfer can be cancelled; a received one returns 422 with the invalid-transition code.
-     * - Cancelling a DISPATCHED transfer gives back to the origin warehouse what was dispatched and not received yet, while what was already received stays at the destination; cancelling a draft moves nothing.
+     * - Cancelling a DISPATCHED transfer gives back to the origin what was dispatched and not received yet; what was received stays at the destination. A draft moves nothing.
      * - Irreversible (cancelled is terminal): requires an `Idempotency-Key` when the policy of your credential demands it.
      *
-     * @param  string  $company
-     * @param  string  $stockTransfer
-     * @param  string  $idempotencyKey
-     * @param  ?LocalDate  $factuareaVersion
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersCancelRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersCancelResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StockTransfersCancel(string $company, string $stockTransfer, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StockTransfersCancelResponse
+    public function publicApiV1StockTransfersCancel(Operations\PublicApiV1StockTransfersCancelRequest $request, ?Options $options = null): Operations\PublicApiV1StockTransfersCancelResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -93,16 +93,14 @@ class StockTransfers
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1StockTransfersCancelRequest(
-            company: $company,
-            stockTransfer: $stockTransfer,
-            idempotencyKey: $idempotencyKey,
-            factuareaVersion: $factuareaVersion,
-        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/stock-transfers/{stock_transfer}/cancel', Operations\PublicApiV1StockTransfersCancelRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -182,9 +180,9 @@ class StockTransfers
     /**
      * Create a stock transfer
      *
-     * Create a transfer of goods between two of your warehouses in `draft` status, with an optional note and optional lines (article, variant, quantity with four decimals).
-     * - The destination warehouse must be a different one of the same company.
-     * - The number is unique per company and is NOT a fiscal number: it consumes no series, and a transfer that never ships leaves a permanent gap.
+     * Create a transfer of goods between two of your warehouses in `draft` status in ONE atomic step: header, optional planned transport (carrier, departure, arrival, load, tracking number) and up to 100 lines (article, variant, quantity with four decimals, locations and a note).
+     * - The destination must be another warehouse of the same company and neither can be archived (422 `business_rule_violation`, subcode `warehouse_archived`); a rejected line creates nothing.
+     * - The number is unique per company and is NOT fiscal: it consumes no series.
      * - Creating it moves no stock.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateStockTransferRequest  $body
@@ -562,16 +560,14 @@ class StockTransfers
     /**
      * Download stock transfer note PDF
      *
-     * Download the PDF representation of a stock transfer. Returns the binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` (file download); otherwise it is served `inline`. The note carries the origin and destination warehouses, the lines with the dispatched quantity and a BLANK column for the received one, ruled for signing on arrival, and two signature blocks. It carries no amounts: a transfer moves goods between two warehouses of the same company and no money changes hands.
+     * Download the note of a stock transfer as a PDF (`application/pdf`). `?download=1` serves it as an attachment, otherwise `inline`; `?copies=1..3` repeats the note in the same PDF, each copy on its own page.
+     * The note carries both warehouses, the planned transport, the lines with their location, note and dispatched quantity, the received quantity once something has arrived, the weight and two signature blocks. No amounts: a transfer moves goods, not money.
      *
-     * @param  string  $company
-     * @param  string  $stockTransfer
-     * @param  ?string  $download
-     * @param  ?LocalDate  $factuareaVersion
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersPdfRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersPdfResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StockTransfersPdf(string $company, string $stockTransfer, ?string $download = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StockTransfersPdfResponse
+    public function publicApiV1StockTransfersPdf(Operations\PublicApiV1StockTransfersPdfRequest $request, ?Options $options = null): Operations\PublicApiV1StockTransfersPdfResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -598,12 +594,6 @@ class StockTransfers
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1StockTransfersPdfRequest(
-            company: $company,
-            stockTransfer: $stockTransfer,
-            download: $download,
-            factuareaVersion: $factuareaVersion,
-        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/stock-transfers/{stock_transfer}/pdf', Operations\PublicApiV1StockTransfersPdfRequest::class, $request);
         $urlOverride = null;
@@ -651,7 +641,7 @@ class StockTransfers
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -814,7 +804,7 @@ class StockTransfers
      * Send the note of a stock transfer by email with the document attached; the answer is `202`, meaning the email was queued, never delivered.
      * - Body: `to` (REQUIRED here, a warehouse has no email), optional `cc`/`bcc`, and `subject`/`body` overrides; omitting `to` returns 422 with `param: to`; the language is not accepted.
      * - Irreversible: requires an `Idempotency-Key` when the policy of your credential demands it.
-     * - A cancelled transfer returns 422 `stock_transfer_not_sendable`.
+     * - A cancelled transfer returns 422 `stock_transfer_not_sendable`; a delivery failure returns 500 `send_failed`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersSendRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersSendResponse
@@ -935,7 +925,7 @@ class StockTransfers
     /**
      * Retrieve a stock transfer
      *
-     * Retrieve a stock transfer by its `id`, with its number, its status, its origin and destination warehouses, the moment it was dispatched, the moment it was fully received, its notes and its lines. A transfer that is still a draft carries neither moment, and one received in parts carries the dispatch moment only, because the reception moment is the one of the COMPLETE reception. A transfer of another company answers exactly like one that does not exist.
+     * Retrieve a stock transfer by its `id`, with its number, its status, its origin and destination warehouses, the moment it was dispatched, the moment it was fully received, its notes, its planned transport, its weight and its lines. A transfer that is still a draft carries neither moment, and one received in parts carries the dispatch moment only, because the reception moment is the one of the COMPLETE reception. A transfer of another company answers exactly like one that does not exist.
      *
      * @param  string  $company
      * @param  string  $stockTransfer
@@ -1144,6 +1134,129 @@ class StockTransfers
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
         } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Update a stock transfer
+     *
+     * Update the header of a stock transfer: its notes and its planned transport (carrier, departure, arrival, load, tracking number). Partial: what you do not send keeps its value and `null` clears it.
+     * - Notes and transport change while it is a draft; once dispatched only the tracking number and the planned arrival can (422 `stock_transfer_transport_locked`).
+     * - The warehouses are frozen since creation (422 `stock_transfer_warehouses_frozen`).
+     * - Returns the whole transfer.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersUpdateRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersUpdateResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1StockTransfersUpdate(Operations\PublicApiV1StockTransfersUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1StockTransfersUpdateResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/stock-transfers/{stock_transfer}', Operations\PublicApiV1StockTransfersUpdateRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('PATCH', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.stock_transfers.update', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1StockTransfersUpdateResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1StockTransfersUpdateResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

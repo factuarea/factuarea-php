@@ -9,11 +9,11 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** ProductAvailability - Availability of a product, a variant with its own stock or a presentation. In the `all` view `quantity` is always present when stock is tracked. In the `storefront` view it follows the `web_stock_display` setting of the company: `status` shows only `status`; `low_only` (default) adds `quantity` only when `status` is `low`; `exact` adds `quantity` whenever there is one. A presentation counts in its commercial units, `floor(stock / conversion_factor)`. */
+/** ProductAvailability - Availability of a product, a variant with its own stock or a presentation. In the `all` view `quantity` is always present when stock is tracked. In the `storefront` view it follows the `web_stock_display` setting of the company: `status` shows only `status`; `low_only` (default) adds `quantity` only when `status` is `low`; `exact` adds `quantity` whenever there is one. Everything is measured on the AVAILABLE stock, never the physical one: physical stock minus active reservations and undelivered sales-order delivery notes, so an article whose stock is fully reserved is `out_of_stock`. A presentation counts in its commercial units, `floor(available / conversion_factor)`. */
 class ProductAvailability
 {
     /**
-     * `untracked`: the product does not manage stock (`manage_stock: false` or a service). `out_of_stock`: stock of 0 or negative. `low`: stock at or below the minimum threshold. `in_stock`: the rest.
+     * `untracked`: the product does not manage stock (`manage_stock: false` or a service). `out_of_stock`: available stock of 0 or negative. `low`: available stock at or below the minimum threshold. `in_stock`: the rest.
      *
      * @var \Factuarea\Sdk\Models\Components\ProductAvailabilityStatus $status
      */
@@ -22,7 +22,7 @@ class ProductAvailability
     public ProductAvailabilityStatus $status;
 
     /**
-     * Available quantity as a decimal string with the scale of the stock. Omitted when stock is not tracked or when the display setting does not show it.
+     * Available quantity (physical minus committed) as a decimal string with the scale of the stock. Omitted when stock is not tracked or when the display setting does not show it.
      *
      * @var ?string $quantity
      */

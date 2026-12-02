@@ -417,9 +417,9 @@ Partially update a carrier: only the fields present change, and a field sent as 
 - Changing the template changes the tracking URL of EVERY delivery note of this carrier, because it is derived on each read.
 - A deactivated carrier stays readable but can no longer be assigned to a shipment.
 
-### Example Usage
+### Example Usage: deactivate
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.update" method="patch" path="/companies/{company}/carriers/{carrier}" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.update" method="patch" path="/companies/{company}/carriers/{carrier}" example="deactivate" -->
 ```php
 declare(strict_types=1);
 
@@ -445,6 +445,45 @@ $request = new Operations\PublicApiV1CarriersUpdateRequest(
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateCarrierRequest(
         isActive: false,
+    ),
+);
+
+$response = $sdk->carriers->publicApiV1CarriersUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: own_fleet
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.update" method="patch" path="/companies/{company}/carriers/{carrier}" example="own_fleet" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1CarriersUpdateRequest(
+    company: '5d0b73da-82e7-43cb-af20-e924e6c16642',
+    carrier: '65916fc6-0fd8-4e45-a387-3079eb9b1001',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateCarrierRequest(
+        isOwnFleet: true,
     ),
 );
 

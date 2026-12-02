@@ -894,7 +894,7 @@ class Quotes
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -933,7 +933,7 @@ class Quotes
      * Turn an accepted quote into a sales order; the body carries at most the destination series, with no partial line selection, and the response is the created order with its lines.
      * - Needs two scopes: `sales_orders:write` (the route) and `quotes:read` over the source quote.
      * - Irreversible: the quote moves to `converted` and no operation takes it back.
-     * - On the entry plan the monthly sales order cap applies: once reached it returns 402 and nothing is created.
+     * - If the plan of the company caps the monthly number of sales orders, once the cap is reached this returns 402 and nothing is created.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1QuotesConvertToSalesOrderRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1QuotesConvertToSalesOrderResponse
@@ -1017,7 +1017,7 @@ class Quotes
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

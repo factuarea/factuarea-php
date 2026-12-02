@@ -59,11 +59,14 @@ class Orders
      * - The body takes only the RELATIVE return path (max 512 chars) and the full-invoice request. Asking again while valid returns the SAME address, so no idempotency key is needed.
      * - 422 `sales_order_not_payable` or `payment_provider_not_connected`; 404 `sales_order_not_found`.
      *
-     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontOrdersCheckoutRequest  $request
+     * @param  string  $company
+     * @param  string  $order
+     * @param  ?\Factuarea\Sdk\Models\Components\StartStorefrontCheckoutRequest  $body
+     * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontOrdersCheckoutResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StorefrontOrdersCheckout(Operations\PublicApiV1StorefrontOrdersCheckoutRequest $request, ?Options $options = null): Operations\PublicApiV1StorefrontOrdersCheckoutResponse
+    public function publicApiV1StorefrontOrdersCheckout(string $company, string $order, ?Components\StartStorefrontCheckoutRequest $body = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StorefrontOrdersCheckoutResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -90,6 +93,12 @@ class Orders
                 '5xx',
             ];
         }
+        $request = new Operations\PublicApiV1StorefrontOrdersCheckoutRequest(
+            company: $company,
+            order: $order,
+            factuareaVersion: $factuareaVersion,
+            body: $body,
+        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/storefront/orders/{order}/checkout', Operations\PublicApiV1StorefrontOrdersCheckoutRequest::class, $request);
         $urlOverride = null;

@@ -1,0 +1,11 @@
+# PurchaseInvoiceMatchCandidatesPendingToReceive
+
+
+## Fields
+
+| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `productId`                                                                           | *string*                                                                              | :heavy_check_mark:                                                                    | Opaque identifier (UUID v7) of the article.                                           |
+| `productName`                                                                         | *string*                                                                              | :heavy_check_mark:                                                                    | Name of the article.                                                                  |
+| `quantity`                                                                            | *string*                                                                              | :heavy_check_mark:                                                                    | Quantity pending, in the purchase unit, as a decimal string with four decimal places. |
+| `purchaseUnitCode`                                                                    | *string*                                                                              | :heavy_check_mark:                                                                    | Code of the purchase unit, or `null` when the line declares none.                     |

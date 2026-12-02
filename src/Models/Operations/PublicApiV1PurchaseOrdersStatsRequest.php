@@ -21,6 +21,22 @@ class PublicApiV1PurchaseOrdersStatsRequest
     public string $company;
 
     /**
+     * First order date (`YYYY-MM-DD`, included) of the period every figure is computed over, `portfolio` included. Optional. An invalid date returns 400 `parameter_invalid_iso8601`.
+     *
+     * @var ?LocalDate $dateFrom
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=date_from,dateTimeFormat=Y-m-d')]
+    public ?LocalDate $dateFrom = null;
+
+    /**
+     * Last order date (`YYYY-MM-DD`, included) of the period. Optional. An invalid date returns 400 `parameter_invalid_iso8601`; one before `date_from`, 400 `parameter_invalid_range`.
+     *
+     * @var ?LocalDate $dateTo
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=date_to,dateTimeFormat=Y-m-d')]
+    public ?LocalDate $dateTo = null;
+
+    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -30,12 +46,16 @@ class PublicApiV1PurchaseOrdersStatsRequest
 
     /**
      * @param  string  $company
+     * @param  ?LocalDate  $dateFrom
+     * @param  ?LocalDate  $dateTo
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, ?LocalDate $dateFrom = null, ?LocalDate $dateTo = null, ?LocalDate $factuareaVersion = null)
     {
         $this->company = $company;
+        $this->dateFrom = $dateFrom;
+        $this->dateTo = $dateTo;
         $this->factuareaVersion = $factuareaVersion;
     }
 }

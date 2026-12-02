@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** ReorderSuggestionAcceptance - Result of accepting a replenishment suggestion: the partial-success counters shared by every bulk endpoint of this API, plus the purchase orders that were created — one per SUPPLIER, grouped server-side. Returned by `POST /v1/companies/{company}/purchase-reorder-suggestions/accept`. The orders are created as complete DRAFTS (default warehouse, expected date and VAT filled in), so nothing was sent to any supplier and the operation is not irreversible. Accepting the same suggestion again does NOT create a second set of drafts for what is already ordered: the article is left out in `failures` with `code` `already_on_order` and the order that covers it, and a new set is only created once that order is received, billed or cancelled. Send an `Idempotency-Key` when you retry; it is optional and honoured when present. */
+/** ReorderSuggestionAcceptance - Result of accepting a replenishment suggestion: the partial-success counters shared by every bulk endpoint of this API, plus the purchase orders that were created — one per SUPPLIER and destination warehouse, grouped server-side. Returned by `POST /v1/companies/{company}/purchase-reorder-suggestions/accept`. The orders are created as complete DRAFTS (destination warehouse, expected date and VAT filled in), so nothing was sent to any supplier and the operation is not irreversible. Accepting the same suggestion again does NOT create a second set of drafts for what is already ordered: the article is left out in `failures` with `code` `already_on_order` and the order that covers it, and a new set is only created once that order is received, billed or cancelled. Send an `Idempotency-Key` when you retry; it is optional and honoured when present. */
 class ReorderSuggestionAcceptance
 {
     /**
@@ -46,7 +46,7 @@ class ReorderSuggestionAcceptance
     public array $failures;
 
     /**
-     * Purchase orders created by this acceptance, one per supplier. Empty when every accepted item failed.
+     * Purchase orders created by this acceptance, one per supplier and destination warehouse. Empty when every accepted item failed.
      *
      * @var array<\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrder> $purchaseOrders
      */

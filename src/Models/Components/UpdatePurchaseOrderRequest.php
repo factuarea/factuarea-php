@@ -9,17 +9,36 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** UpdatePurchaseOrderRequest - Partial update of the HEADER of a purchase order in DRAFT. Every field is optional and an empty body is valid: it changes nothing and is not an error. What you do not send keeps its current value and what you send as `null` is CLEARED, which is how you remove the expected date or the destination warehouse without touching anything else — except `supplier_id`, which cannot be cleared. Writable: `supplier_id`, `supplier_order_reference`, `warehouse_id`, `expected_date` and `notes`. Changing the SUPPLIER re-resolves the offer of EVERY line among the active offers of the new supplier for the same product and variant — its preferred one, or its only active one — and copies again its supplier reference, purchase unit, conversion factor, cost and minimum quantity, keeping the product, the variant, the quantity, the description, the tax percentages and the warehouse of the line. It is all or nothing: if any line has no active offer of the new supplier, or only an ambiguous one, the change is rejected with 422 `business_rule_violation` and subcode `purchase_order_supplier_offers_missing`, naming those lines, and the order keeps its supplier and its lines. A `supplier_id` of another company is rejected exactly like a non-existent one, and a contact of your company that does not hold the supplier role answers not found. What is not writable here: the LINES, which have their own sub-resource, so adding, changing or removing one does not mean resending the rest; the NUMBER, stamped at creation; and the STATUS, which the transition operations move. Reusing a `supplier_order_reference` another order of your company already holds is rejected with a conflict, exactly like at creation. An order whose status no longer admits editing rejects this operation as a business-rule violation, with 422 and never 403. */
+/** UpdatePurchaseOrderRequest - Partial update of a purchase order in DRAFT: its header and, optionally, its LINES, saved together in one atomic step. Every field is optional and an empty body is valid: it changes nothing and is not an error. What you do not send keeps its current value and what you send as `null` is CLEARED, which is how you remove the expected date or the destination warehouse without touching anything else — except `supplier_id`, which cannot be cleared. Header fields: `supplier_id`, `supplier_order_reference`, `warehouse_id`, `expected_date` and `notes`. `lines`, when present, REPLACES the set of lines: an entry with `id` edits that line of this order, an entry without `id` adds a new one, and every stored line the array does not mention is removed — `[]` removes them all; without `lines` the lines do not change. The order of the array becomes the order of the lines: a kept line moves without changing its `id`, and a new one stays where it was sent. A line with `id` keeps its product, variant and offer: sending a different one is rejected with 422 `business_rule_violation`, subcode `purchase_order_line_identity_changed` and `param` `lines.N.<field>` — to buy something else, add a new line; an `id` of a line of ANOTHER order is not found. Changing the SUPPLIER re-resolves the offer of EVERY remaining line among the active offers of the new supplier for the same product and variant — its preferred one, or its only active one — and copies again its supplier reference, purchase unit, conversion factor, cost and minimum quantity. With `adjust_quantity: true` and no `lines`, each line keeps the quantity it had in BASE units, recomputed in the purchase unit of the new offer; when that quantity is not a whole number of the new purchase unit, the change is rejected with 422 `business_rule_violation` and subcode `purchase_order_supplier_quantity_not_divisible`, with `details.lines[]` naming each line with its base quantity and the new conversion factor. With `adjust_quantity` `false` (the default) the quantity in the purchase unit is kept, and when `lines` is sent the quantity of each entry is the one that applies. It is all or nothing: a line with no active offer of the new supplier, or only ambiguous ones, rejects the whole change with 422 `business_rule_violation` and subcode `purchase_order_supplier_offers_missing`, `param` `lines.N.product_id` of the first one and `details.lines[]` with `line_id`, `index`, `product_id` and `reason` (`missing` or `ambiguous`) for each; the order keeps its supplier, its header and its lines. Every reference — supplier, warehouse, line, product, variant and offer — must belong to the company in the path: one from another company is rejected exactly like a non-existent one, and a contact of your company that does not hold the supplier role answers not found. The NUMBER, stamped at creation, and the STATUS, which the transition operations move, are not writable here. Reusing a `supplier_order_reference` another order of your company already holds is rejected with a conflict, exactly like at creation. An order whose status no longer admits editing rejects this operation as a business-rule violation, with 422 and never 403. */
 class UpdatePurchaseOrderRequest
 {
     /**
-     * Public ID of a business contact of your company holding the SUPPLIER role, to reassign this draft to. It does not accept `null`: omit it to keep the supplier. Every line takes the active offer of the new supplier for its product and variant, all or nothing: a line without one is rejected with 422 `purchase_order_supplier_offers_missing` and nothing changes.
+     * Public ID of a business contact of your company holding the SUPPLIER role, to reassign this draft to. It does not accept `null`: omit it to keep the supplier. Every line takes the active offer of the new supplier for its product and variant, all or nothing: a line without one, or with several and none preferred, is rejected with 422 `purchase_order_supplier_offers_missing` naming that line, and nothing changes.
      *
      * @var ?string $supplierId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('supplier_id')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $supplierId = null;
+
+    /**
+     * Only with a new `supplier_id` and no `lines`: `true` keeps the quantity of every line in BASE units and recomputes it in the purchase unit of the offer of the new supplier; when it is not a whole number of that unit the change is rejected with 422 `purchase_order_supplier_quantity_not_divisible` and `details.lines[]` (`line_id`, `base_quantity`, `conversion_factor`). `false`, the default, keeps the quantity in the purchase unit.
+     *
+     * @var ?bool $adjustQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('adjust_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $adjustQuantity = null;
+
+    /**
+     * Lines of the order. When present they REPLACE the set: an entry with `id` edits that line, an entry without `id` adds a new one, and a stored line the array does not mention is removed (`[]` removes them all). When absent, the lines do not change. Everything is saved together with the header, or nothing is.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\UpdatePurchaseOrderRequestLine> $lines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lines')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\UpdatePurchaseOrderRequestLine>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $lines = null;
 
     /**
      * Reference the supplier uses for this order in its own system, up to 120 characters. `null` clears it, and reusing one that another order of your company already holds is rejected with a conflict.
@@ -31,7 +50,7 @@ class UpdatePurchaseOrderRequest
     public ?string $supplierOrderReference = null;
 
     /**
-     * Public ID of an ACTIVE warehouse of your company the goods are expected at. `null` removes it.
+     * Public ID of an ACTIVE warehouse of your company. On the order it is the warehouse the goods are expected at, and `null` removes it; on a line it overrides that choice for that line alone, and `null` makes the line inherit the warehouse of the order again.
      *
      * @var ?string $warehouseId
      */
@@ -59,15 +78,19 @@ class UpdatePurchaseOrderRequest
 
     /**
      * @param  ?string  $supplierId
+     * @param  ?bool  $adjustQuantity
+     * @param  ?array<\Factuarea\Sdk\Models\Components\UpdatePurchaseOrderRequestLine>  $lines
      * @param  ?string  $supplierOrderReference
      * @param  ?string  $warehouseId
      * @param  ?LocalDate  $expectedDate
      * @param  ?string  $notes
      * @phpstan-pure
      */
-    public function __construct(?string $supplierId = null, ?string $supplierOrderReference = null, ?string $warehouseId = null, ?LocalDate $expectedDate = null, ?string $notes = null)
+    public function __construct(?string $supplierId = null, ?bool $adjustQuantity = null, ?array $lines = null, ?string $supplierOrderReference = null, ?string $warehouseId = null, ?LocalDate $expectedDate = null, ?string $notes = null)
     {
         $this->supplierId = $supplierId;
+        $this->adjustQuantity = $adjustQuantity;
+        $this->lines = $lines;
         $this->supplierOrderReference = $supplierOrderReference;
         $this->warehouseId = $warehouseId;
         $this->expectedDate = $expectedDate;

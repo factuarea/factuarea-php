@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** RegisterGoodsReceiptRequest - Register a goods receipt against a purchase order. A receipt is born as `created`: it is a written declaration with no effect yet — it consumes no pending quantity and does not move the order status; posting it is a separate operation. `purchase_order_id` is required when registering through the goods receipt resource and must be omitted — or repeated identically — when registering under the purchase order, where the order comes from the path. `lines` is required and needs at least one entry: an empty receipt is not a document. Each line names the purchase order line it consumes and the quantity received IN THE PURCHASE UNIT of that line; its base-unit equivalent is derived with the conversion factor the ORDER froze when the line was added, never with the one the catalogue holds today. A line may also declare, optionally and additively, goods that arrived and are NOT accepted: `rejected_quantity` with its `rejection_reason` (`damaged`, `wrong_item`, `expired` or `other`) and, with `other`, its `rejection_note`. What is rejected never enters the stock, never counts as received and never reduces what is still pending on the order, so the order keeps waiting for it; posting a receipt with rejections records the incident in the activity of the order, and cancelling it reverts only what was accepted. With a rejection `quantity` may be 0 — a receipt that only records rejected goods —; without one it must be greater than zero, and a line with both quantities at zero is rejected. A client that never sends the rejection fields gets exactly the previous behaviour. Rejections answered with 422: a missing or unknown `rejection_reason`, an `other` reason without `rejection_note`, a `rejected_quantity` that is zero, negative, not numeric or above the column limit — all of them validation errors naming the field of the line, such as `lines.0.rejection_reason` —; rejecting in one receipt more than the ORDERED quantity of the line, which is `business_rule_violation` with subcode `goods_receipt_rejection_invalid`; and ACCEPTING more than what is still pending, which is still `goods_receipt_exceeds_ordered_quantity` whatever is rejected next to it. In every one of those cases no receipt is created. */
+/** RegisterGoodsReceiptRequest - Register a goods receipt against a purchase order. A receipt is born as `created`: it is a written declaration with no effect yet — it consumes no pending quantity and does not move the order status; posting it is a separate operation. `purchase_order_id` is required when registering through the goods receipt resource and must be omitted — or repeated identically — when registering under the purchase order, where the order comes from the path. `lines` is required but MAY be empty: the receipt is then saved as an empty draft, and the rule of at least one line is enforced when it is POSTED (422 `goods_receipt_without_lines`). An optional `id` (UUID v7) chosen by the client makes the call idempotent: repeating it with the same order returns the existing receipt with 200 and creates nothing; an `id` already used by a receipt of another order — or of another company — answers 409 `resource_already_exists` with subcode `goods_receipt_already_exists` and `param` `id`, revealing nothing about it. `supplier_delivery_note` records the delivery note of the supplier. Without `warehouse_id`, lines of the order bound for different warehouses answer 422 with subcode `goods_receipt_warehouse_ambiguous` and `param` `warehouse_id`. Each line names the purchase order line it consumes and the quantity received IN THE PURCHASE UNIT of that line; its base-unit equivalent is derived with the conversion factor the ORDER froze when the line was added, never with the one the catalogue holds today. A line may also declare, optionally and additively, goods that arrived and are NOT accepted: `rejected_quantity` with its `rejection_reason` (`damaged`, `wrong_item`, `expired` or `other`) and, with `other`, its `rejection_note`. What is rejected never enters the stock, never counts as received and never reduces what is still pending on the order, so the order keeps waiting for it; posting a receipt with rejections records the incident in the activity of the order, and cancelling it reverts only what was accepted. With a rejection `quantity` may be 0 — a receipt that only records rejected goods —; without one it must be greater than zero, and a line with both quantities at zero is rejected. A client that never sends the rejection fields gets exactly the previous behaviour. Rejections answered with 422: a missing or unknown `rejection_reason`, an `other` reason without `rejection_note`, a `rejected_quantity` that is zero, negative, not numeric or above the column limit — all of them validation errors naming the field of the line, such as `lines.0.rejection_reason` —; rejecting in one receipt more than the ORDERED quantity of the line, which is `business_rule_violation` with subcode `goods_receipt_rejection_invalid`; and ACCEPTING more than what is still pending, which is still `goods_receipt_exceeds_ordered_quantity` whatever is rejected next to it. In every one of those cases no receipt is created. A line may name an optional `location_id` of the receiving warehouse: one of another company or that does not exist answers 404, and one of another warehouse or archived, 422 with subcode `goods_receipt_location_invalid` and `param` `lines.N.location_id`. */
 class RegisterGoodsReceiptRequest
 {
     /**
@@ -21,13 +21,22 @@ class RegisterGoodsReceiptRequest
     public LocalDate $receivedOn;
 
     /**
-     * Lines received. Required and never empty: a receipt with no lines is not a document. Each line declares what was accepted and, optionally, what arrived and was rejected; at least one of the two quantities must be greater than zero.
+     * Lines received. Required, but it may be an empty list: the receipt is then an empty draft that cannot be posted until it has a line. Each line declares what was accepted and, optionally, what arrived and was rejected; at least one of the two quantities must be greater than zero.
      *
      * @var array<\Factuarea\Sdk\Models\Components\RegisterGoodsReceiptRequestLine> $lines
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('lines')]
     #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\RegisterGoodsReceiptRequestLine>')]
     public array $lines;
+
+    /**
+     * Optional ID (UUID v7) the CLIENT chooses for the new receipt, so a retry after a cut does not duplicate it: repeated with the same purchase order it returns the existing receipt with 200; already used by a receipt of another order or of another company, 409 `resource_already_exists` with subcode `goods_receipt_already_exists` and `param` `id`. Without it the server assigns one.
+     *
+     * @var ?string $id
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $id = null;
 
     /**
      * Purchase order ID (UUID v7) the goods are received against. Required through the goods receipt resource; under the purchase order the path carries it and the body must either omit it or repeat the SAME value — any other one is rejected naming the field, because a document cannot have two parent orders depending on where you look.
@@ -39,7 +48,7 @@ class RegisterGoodsReceiptRequest
     public ?string $purchaseOrderId = null;
 
     /**
-     * Receiving warehouse ID (UUID v7), active and belonging to the company in the path. Optional: when it is absent the receipt does not publish it and resolving the effective warehouse does not belong to this surface.
+     * Receiving warehouse ID (UUID v7), active and belonging to the company in the path. Optional: without it, the lines of the order with their own warehouse decide it when they all agree; when they point to different warehouses the call answers 422 with subcode `goods_receipt_warehouse_ambiguous`.
      *
      * @var ?string $warehouseId
      */
@@ -57,19 +66,32 @@ class RegisterGoodsReceiptRequest
     public ?string $notes = null;
 
     /**
+     * Delivery note number of the supplier that came with the goods, up to 60 characters; surrounding whitespace is trimmed and a blank text is the same as none.
+     *
+     * @var ?string $supplierDeliveryNote
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supplier_delivery_note')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $supplierDeliveryNote = null;
+
+    /**
      * @param  LocalDate  $receivedOn
      * @param  array<\Factuarea\Sdk\Models\Components\RegisterGoodsReceiptRequestLine>  $lines
+     * @param  ?string  $id
      * @param  ?string  $purchaseOrderId
      * @param  ?string  $warehouseId
      * @param  ?string  $notes
+     * @param  ?string  $supplierDeliveryNote
      * @phpstan-pure
      */
-    public function __construct(LocalDate $receivedOn, array $lines, ?string $purchaseOrderId = null, ?string $warehouseId = null, ?string $notes = null)
+    public function __construct(LocalDate $receivedOn, array $lines, ?string $id = null, ?string $purchaseOrderId = null, ?string $warehouseId = null, ?string $notes = null, ?string $supplierDeliveryNote = null)
     {
         $this->receivedOn = $receivedOn;
         $this->lines = $lines;
+        $this->id = $id;
         $this->purchaseOrderId = $purchaseOrderId;
         $this->warehouseId = $warehouseId;
         $this->notes = $notes;
+        $this->supplierDeliveryNote = $supplierDeliveryNote;
     }
 }

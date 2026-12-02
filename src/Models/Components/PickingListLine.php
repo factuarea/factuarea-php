@@ -122,6 +122,38 @@ class PickingListLine
     public ?string $unassignedQuantity;
 
     /**
+     * UN/ECE code of the unit the quantity of the line is expressed in (for example `C62` for one unit or `KGM` for a kilogram), SNAPSHOT taken when the list was opened, or `null` on a line without one.
+     *
+     * @var ?string $unitCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('unit_code')]
+    public ?string $unitCode;
+
+    /**
+     * Label of the presentation the item is sold in (for example "Box of 12"), snapshot taken when the list was opened, or `null` when the line has none.
+     *
+     * @var ?string $presentationLabel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation_label')]
+    public ?string $presentationLabel;
+
+    /**
+     * Note of the line of the delivery note for whoever picks it, snapshot taken when the list was opened, or `null`. Editing the note afterwards does not make the list stale.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    public ?string $note;
+
+    /**
+     * Catalog gross weight of the quantity to pick, in kilograms, as a decimal string with four decimal places: the unit weight copied when the list was opened times `quantity_to_pick`. `null` when the item has no weight on record. It is a hint for packing and not the weighed weight of any package.
+     *
+     * @var ?string $grossWeightKg
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('gross_weight_kg')]
+    public ?string $grossWeightKg;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\PickingListLineObject  $object
      * @param  int  $position
@@ -135,9 +167,13 @@ class PickingListLine
      * @param  ?string  $catalogName
      * @param  ?\Factuarea\Sdk\Models\Components\PickingListLineLocation  $location
      * @param  ?string  $unassignedQuantity
+     * @param  ?string  $unitCode
+     * @param  ?string  $presentationLabel
+     * @param  ?string  $note
+     * @param  ?string  $grossWeightKg
      * @phpstan-pure
      */
-    public function __construct(string $id, PickingListLineObject $object, int $position, string $description, string $quantityToPick, bool $isFullyPicked, ?string $productId = null, ?string $pickedQuantity = null, ?\DateTime $pickedAt = null, ?string $sku = null, ?string $catalogName = null, ?PickingListLineLocation $location = null, ?string $unassignedQuantity = null)
+    public function __construct(string $id, PickingListLineObject $object, int $position, string $description, string $quantityToPick, bool $isFullyPicked, ?string $productId = null, ?string $pickedQuantity = null, ?\DateTime $pickedAt = null, ?string $sku = null, ?string $catalogName = null, ?PickingListLineLocation $location = null, ?string $unassignedQuantity = null, ?string $unitCode = null, ?string $presentationLabel = null, ?string $note = null, ?string $grossWeightKg = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -152,5 +188,9 @@ class PickingListLine
         $this->catalogName = $catalogName;
         $this->location = $location;
         $this->unassignedQuantity = $unassignedQuantity;
+        $this->unitCode = $unitCode;
+        $this->presentationLabel = $presentationLabel;
+        $this->note = $note;
+        $this->grossWeightKg = $grossWeightKg;
     }
 }

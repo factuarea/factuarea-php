@@ -54,7 +54,7 @@ class Availability
      * Resolve the availability of a whole cart in ONE request, up to 50 selections, with the same selection shape as price resolution.
      * - Authenticated with the publishable storefront key used from an anonymous shopper's browser.
      * - Each entry returns its index and either availability or an error code; more than 50 selections is rejected with a validation error.
-     * - Figures are physical minus live reservations, with no per-warehouse breakdown. A read sent as POST; no idempotency key needed.
+     * - Figures are physical minus committed (live reservations and undelivered sales-order delivery notes), with no per-warehouse breakdown. A read sent as POST; no idempotency key needed.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkResolveStorefrontAvailabilityRequest  $body
      * @param  string  $company
@@ -182,7 +182,7 @@ class Availability
     /**
      * Retrieve storefront availability
      *
-     * Get the units of an article a shopper can still buy: physical quantity MINUS the quantity committed by live reservations (expired ones commit nothing).
+     * Get the units of an article a shopper can still buy: physical quantity MINUS what is committed by live reservations (expired ones commit nothing) and by delivery notes of a sales order not delivered yet.
      * - Authenticated with the publishable storefront key; the answer has only four fields: article, variant, available total and whether stock is tracked.
      * - No per-warehouse breakdown, cost or supplier is exposed; an untracked article returns an empty total, which is not a selling limit.
      *

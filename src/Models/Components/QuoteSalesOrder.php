@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** QuoteSalesOrder - Sales order this quote was converted into, as `{id, number}`, or `null` when it was not converted into one. A quote converted into a sales order is in the `converted` status. */
+/** QuoteSalesOrder - Sales order this quote was converted into, as `{id, number, status, status_label, created_at}`, or `null` when it was not converted into one. A quote converted into a sales order is in the `converted` status. */
 class QuoteSalesOrder
 {
     /**
@@ -29,13 +29,43 @@ class QuoteSalesOrder
     public ?string $number;
 
     /**
+     * Current lifecycle status of the sales order, with the same values as `SalesOrder.status`.
+     *
+     * @var ?string $status
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
+    public ?string $status;
+
+    /**
+     * Label of that status in Spanish, ready to display.
+     *
+     * @var ?string $statusLabel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('status_label')]
+    public ?string $statusLabel;
+
+    /**
+     * Moment the sales order was created (ISO 8601 with offset), so a client can show when the converted order was born without fetching it.
+     *
+     * @var ?\DateTime $createdAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('created_at')]
+    public ?\DateTime $createdAt;
+
+    /**
      * @param  string  $id
      * @param  ?string  $number
+     * @param  ?string  $status
+     * @param  ?string  $statusLabel
+     * @param  ?\DateTime  $createdAt
      * @phpstan-pure
      */
-    public function __construct(string $id, ?string $number = null)
+    public function __construct(string $id, ?string $number = null, ?string $status = null, ?string $statusLabel = null, ?\DateTime $createdAt = null)
     {
         $this->id = $id;
         $this->number = $number;
+        $this->status = $status;
+        $this->statusLabel = $statusLabel;
+        $this->createdAt = $createdAt;
     }
 }

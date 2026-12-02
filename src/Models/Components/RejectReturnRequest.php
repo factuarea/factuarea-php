@@ -39,6 +39,13 @@ namespace Factuarea\Sdk\Models\Components;
  * reconstruct afterwards why the return was turned down. A blank note is read
  * as no note at all, never as an error.
  *
+ * ## `notify_buyer`
+ *
+ * Optional. When true, the customer receives an email with the reason of the
+ * rejection (never the internal note). It defaults to FALSE on this API: a
+ * missing or `null` value sends nothing. Only a return that was requested or
+ * authorized can notify.
+ *
  * ## What this body does not settle
  *
  * Whether the return can be rejected at this point is not decided here. A
@@ -77,13 +84,24 @@ class RejectReturnRequest
     public ?string $rejectionNote = null;
 
     /**
+     * Whether the customer is emailed the reason of the rejection (never the note); defaults to false
+     *
+     * @var ?bool $notifyBuyer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('notify_buyer')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $notifyBuyer = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\RejectReturnRequestRejectionReason  $rejectionReason
      * @param  ?string  $rejectionNote
+     * @param  ?bool  $notifyBuyer
      * @phpstan-pure
      */
-    public function __construct(RejectReturnRequestRejectionReason $rejectionReason, ?string $rejectionNote = null)
+    public function __construct(RejectReturnRequestRejectionReason $rejectionReason, ?string $rejectionNote = null, ?bool $notifyBuyer = null)
     {
         $this->rejectionReason = $rejectionReason;
         $this->rejectionNote = $rejectionNote;
+        $this->notifyBuyer = $notifyBuyer;
     }
 }

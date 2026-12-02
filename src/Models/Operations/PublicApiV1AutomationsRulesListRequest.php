@@ -61,6 +61,14 @@ class PublicApiV1AutomationsRulesListRequest
     public ?PublicApiV1AutomationsRulesListScope $scope = null;
 
     /**
+     * Module key of the rule’s trigger, as the catalogue publishes it (e.g. `invoices`, `sales_orders`). A module outside your plan returns no rules; an unknown key is rejected. Exact match on `module`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\Module $module
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=module')]
+    public ?Module $module = null;
+
+    /**
      * Creation date (ISO 8601). Greater than or equal to the given value.
      *
      * @var ?\DateTime $createdGte
@@ -124,6 +132,7 @@ class PublicApiV1AutomationsRulesListRequest
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1AutomationsRulesListStatus  $status
      * @param  ?string  $triggerType
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1AutomationsRulesListScope  $scope
+     * @param  ?\Factuarea\Sdk\Models\Operations\Module  $module
      * @param  ?\DateTime  $createdGte
      * @param  ?\DateTime  $createdLte
      * @param  ?\DateTime  $createdGt
@@ -132,7 +141,7 @@ class PublicApiV1AutomationsRulesListRequest
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1AutomationsRulesListStatus $status = null, ?string $triggerType = null, ?PublicApiV1AutomationsRulesListScope $scope = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1AutomationsRulesListStatus $status = null, ?string $triggerType = null, ?PublicApiV1AutomationsRulesListScope $scope = null, ?Module $module = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -140,6 +149,7 @@ class PublicApiV1AutomationsRulesListRequest
         $this->status = $status;
         $this->triggerType = $triggerType;
         $this->scope = $scope;
+        $this->module = $module;
         $this->createdGte = $createdGte;
         $this->createdLte = $createdLte;
         $this->createdGt = $createdGt;

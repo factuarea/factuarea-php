@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Models\Components;
 use Factuarea\Sdk\Utils\SpeakeasyMetadata;
 class PublicApiV1PurchaseOrdersCancelRequest
 {
@@ -45,17 +46,26 @@ class PublicApiV1PurchaseOrdersCancelRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CancelPurchaseOrderRequest $body
+     */
+    #[SpeakeasyMetadata('request:mediaType=application/json')]
+    public ?Components\CancelPurchaseOrderRequest $body = null;
+
+    /**
      * @param  string  $company
      * @param  string  $purchaseOrder
      * @param  string  $idempotencyKey
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?\Factuarea\Sdk\Models\Components\CancelPurchaseOrderRequest  $body
      * @phpstan-pure
      */
-    public function __construct(string $company, string $purchaseOrder, string $idempotencyKey, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $purchaseOrder, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Components\CancelPurchaseOrderRequest $body = null)
     {
         $this->company = $company;
         $this->purchaseOrder = $purchaseOrder;
         $this->idempotencyKey = $idempotencyKey;
         $this->factuareaVersion = $factuareaVersion;
+        $this->body = $body;
     }
 }

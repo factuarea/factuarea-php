@@ -45,17 +45,27 @@ class PublicApiV1ReturnsReturnableLinesRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Optional. Public ID of the return being edited, left out of the returned quantities; a return of another company returns 422.
+     *
+     * @var ?string $excludeReturnId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=exclude_return_id')]
+    public ?string $excludeReturnId = null;
+
+    /**
      * @param  string  $company
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsReturnableLinesOriginType  $originType
      * @param  string  $originId
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?string  $excludeReturnId
      * @phpstan-pure
      */
-    public function __construct(string $company, PublicApiV1ReturnsReturnableLinesOriginType $originType, string $originId, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, PublicApiV1ReturnsReturnableLinesOriginType $originType, string $originId, ?LocalDate $factuareaVersion = null, ?string $excludeReturnId = null)
     {
         $this->company = $company;
         $this->originType = $originType;
         $this->originId = $originId;
         $this->factuareaVersion = $factuareaVersion;
+        $this->excludeReturnId = $excludeReturnId;
     }
 }

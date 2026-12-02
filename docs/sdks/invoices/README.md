@@ -5,6 +5,8 @@
 ### Available Operations
 
 * [publicApiV1InvoicesAnnul](#publicapiv1invoicesannul) - Annul an invoice
+* [publicApiV1InvoicesAssignPresentation](#publicapiv1invoicesassignpresentation) - Assign the invoice visual template
+* [publicApiV1InvoicesGetPresentation](#publicapiv1invoicesgetpresentation) - Get the invoice presentation
 * [publicApiV1InvoicesAssignRealNumber](#publicapiv1invoicesassignrealnumber) - Assign a real invoice number
 * [publicApiV1InvoicesBulkCreate](#publicapiv1invoicesbulkcreate) - Bulk create invoices
 * [publicApiV1InvoicesBulkDelete](#publicapiv1invoicesbulkdelete) - Bulk delete invoices
@@ -22,7 +24,7 @@
 * [publicApiV1InvoicesDelete](#publicapiv1invoicesdelete) - Delete an invoice
 * [publicApiV1InvoicesShow](#publicapiv1invoicesshow) - Retrieve an invoice
 * [publicApiV1InvoicesUpdate](#publicapiv1invoicesupdate) - Update an invoice
-* [publicApiV1InvoicesFacturae](#publicapiv1invoicesfacturae) - Download FacturaE XML
+* [publicApiV1InvoicesFacturae](#publicapiv1invoicesfacturae) - Download current or retained Facturae XML
 * [publicApiV1InvoicesPdf](#publicapiv1invoicespdf) - Download invoice PDF
 * [publicApiV1InvoicesDuplicate](#publicapiv1invoicesduplicate) - Duplicate an invoice
 * [publicApiV1InvoicesExportExcel](#publicapiv1invoicesexportexcel) - Export invoices to a spreadsheet
@@ -33,6 +35,7 @@
 * [publicApiV1InvoicesPublicLinkUpdate](#publicapiv1invoicespubliclinkupdate) - Update invoice public link
 * [publicApiV1InvoicesStats](#publicapiv1invoicesstats) - Get invoice statistics
 * [publicApiV1InvoicesIssue](#publicapiv1invoicesissue) - Issue an invoice
+* [publicApiV1InvoicesListPresentations](#publicapiv1invoiceslistpresentations) - List retained invoice presentations
 * [publicApiV1InvoicesActivities](#publicapiv1invoicesactivities) - List invoice activity
 * [publicApiV1InvoicesCorrectives](#publicapiv1invoicescorrectives) - List corrective invoices
 * [publicApiV1InvoicesPaymentsList](#publicapiv1invoicespaymentslist) - List invoice payments
@@ -45,6 +48,7 @@
 * [publicApiV1InvoicesPaymentReceipt](#publicapiv1invoicespaymentreceipt) - Download the receipt PDF of a payment
 * [publicApiV1InvoicesReschedule](#publicapiv1invoicesreschedule) - Reschedule an invoice
 * [publicApiV1InvoicesPaymentsRevert](#publicapiv1invoicespaymentsrevert) - Revert an invoice payment
+* [publicApiV1InvoicesRevisePresentation](#publicapiv1invoicesrevisepresentation) - Create an invoice presentation revision
 * [publicApiV1InvoicesSchedule](#publicapiv1invoicesschedule) - Schedule an invoice
 * [publicApiV1InvoicesSend](#publicapiv1invoicessend) - Send invoice by email
 * [publicApiV1InvoicesSendReminder](#publicapiv1invoicessendreminder) - Send a payment reminder
@@ -236,6 +240,266 @@ if ($response->object !== null) {
 | Errors\Error                      | 500                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
+## publicApiV1InvoicesAssignPresentation
+
+Set an explicit tenant template or null inheritance without changing numbering, totals, references, payment terms or the existing capture. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
+
+### Example Usage: inherit
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.assign_presentation" method="patch" path="/companies/{company}/invoices/{invoice}/presentation" example="inherit" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesAssignPresentationRequest(
+    company: '37647b72-70b6-40c6-93b5-57fc3e4337bb',
+    invoice: 'f6ad863b-793c-4487-8989-55506e108c7a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.assign_presentation" method="patch" path="/companies/{company}/invoices/{invoice}/presentation" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesAssignPresentationRequest(
+    company: 'f116aac9-929e-4f44-bb68-aedd620da264',
+    invoice: '0ae4437f-8d97-43c5-a61c-be44d4b77433',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                          | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                         | [Operations\PublicApiV1InvoicesAssignPresentationRequest](../../Models/Operations/PublicApiV1InvoicesAssignPresentationRequest.md) | :heavy_check_mark:                                                                                                                 | The request object to use for the request.                                                                                         |
+
+### Response
+
+**[?Operations\PublicApiV1InvoicesAssignPresentationResponse](../../Models/Operations/PublicApiV1InvoicesAssignPresentationResponse.md)**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 403, 404, 409, 412, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500                                         | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
+
+## publicApiV1InvoicesGetPresentation
+
+Inspect the current visual selection and retained capture independently. Returns a virtual state before the first visual action. Reads never initialize templates, capture, publish, render or refresh legal content.
+
+### Example Usage: legal_source_changed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.get_presentation" method="get" path="/companies/{company}/invoices/{invoice}/presentation" example="legal_source_changed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesGetPresentation(
+    company: 'd4c55ee9-5061-4fca-9443-00befa3502a0',
+    invoice: '50b4e5f9-e0cb-48c5-a7c8-264043d10240',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: retained_capture
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.get_presentation" method="get" path="/companies/{company}/invoices/{invoice}/presentation" example="retained_capture" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesGetPresentation(
+    company: 'a858755e-a2a7-4ec9-9520-adaf76a6e155',
+    invoice: '6be96059-d1e9-441c-ac1c-7adf71c942d8',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: series_candidate_requires_confirmation
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.get_presentation" method="get" path="/companies/{company}/invoices/{invoice}/presentation" example="series_candidate_requires_confirmation" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesGetPresentation(
+    company: '54e5ea60-52f1-44d5-86b8-167f0799fbfe',
+    invoice: '063b4a69-7fa4-4992-8aa8-85e42d81584f',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: virtual_legacy_head
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.get_presentation" method="get" path="/companies/{company}/invoices/{invoice}/presentation" example="virtual_legacy_head" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesGetPresentation(
+    company: '9cf893ad-2cc6-461b-8330-20045008cf4a',
+    invoice: 'dc230cda-a8d2-463d-8ed0-752faae89111',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `invoice`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the invoice.                                                                                                                                                                                                                                                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1InvoicesGetPresentationResponse](../../Models/Operations/PublicApiV1InvoicesGetPresentationResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1InvoicesAssignRealNumber
 
 Promotes a draft to a definitive invoice by assigning its real series number. In VeriFactu-enabled companies the same happens automatically on send.
@@ -301,6 +565,8 @@ if ($response->object !== null) {
 Create up to 100 invoices in one call, each a full invoice payload; returns a `BulkCreateResult`.
 - `dry_run=true` validates every row without persisting and classifies each in `results[]`.
 - `dry_run=false` creates only the valid rows and reports the rest in `failures[]`.
+- Rows may carry `payment_terms`; bulk never upserts, and `invalid_invoice_payment_terms` is reported per row.
+- Rows are drafts, never issued here: `issued_on` is the draft date, and an issued invoice takes the date of the day of issue.
 
 ### Example Usage: api_key_revoked
 
@@ -328,6 +594,74 @@ $body = new Components\BulkCreateInvoicesV1Request(
 
 $response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
     company: '3cd8f73d-dcc1-4f70-8e27-c6cd7316e5f8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: default_example
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="default_example" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreateInvoicesV1Request(
+    invoices: [
+        new Components\BulkCreateInvoicesV1RequestCreateInvoiceRequest(
+            lines: [
+                new Components\BulkCreateInvoicesV1RequestLine(
+                    description: 'Servicio de consultoria',
+                    quantity: 2,
+                    unitPrice: 150,
+                    taxRateId: '019e5584-7a7f-70fd-b9cb-9466c3ee12a8',
+                ),
+            ],
+            clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+            seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+            issuedOn: LocalDate::parse('2026-06-01'),
+            dueOn: LocalDate::parse('2026-07-01'),
+            externalId: 'ERP-2026-0042',
+        ),
+        new Components\BulkCreateInvoicesV1RequestCreateInvoiceRequest(
+            lines: [
+                new Components\BulkCreateInvoicesV1RequestLine(
+                    description: 'Mantenimiento mensual',
+                    quantity: 1,
+                    unitPrice: 320.5,
+                    taxRateId: '019e5584-7a7f-70fd-b9cb-9466c3ee12a8',
+                ),
+            ],
+            clientId: '019e5584-7a6d-7239-9a1e-1d32be7a8c44',
+            seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+            issuedOn: LocalDate::parse('2026-06-01'),
+            dueOn: LocalDate::parse('2026-07-01'),
+            externalId: 'ERP-2026-0043',
+        ),
+    ],
+    dryRun: false,
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
+    company: 'b6006f7a-236f-478f-8de0-2f8fd4708c3e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -410,6 +744,78 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: invalid_payment_terms_create
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="invalid_payment_terms_create" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreateInvoicesV1Request(
+    invoices: [],
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
+    company: 'ac10ee26-7016-4863-8507-202012426e5f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_payment_terms_dry_run
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="invalid_payment_terms_dry_run" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreateInvoicesV1Request(
+    invoices: [],
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
+    company: '07fac90f-5a9b-4bbd-8cd0-5e7d9b7b93a8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="missing_api_key" -->
@@ -446,6 +852,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: row_tax_rate_mismatch
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="row_tax_rate_mismatch" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreateInvoicesV1Request(
+    invoices: [],
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
+    company: '381a5f10-ba2c-4886-9cad-bcd94b798cff',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="success" -->
@@ -472,6 +914,85 @@ $body = new Components\BulkCreateInvoicesV1Request(
 
 $response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
     company: 'Wisozk Inc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: three_instalments_per_row
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_create" method="post" path="/companies/{company}/invoices/bulk-create" example="three_instalments_per_row" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreateInvoicesV1Request(
+    invoices: [
+        new Components\BulkCreateInvoicesV1RequestCreateInvoiceRequest(
+            lines: [
+                new Components\BulkCreateInvoicesV1RequestLine(
+                    description: 'Servicio de consultoria',
+                    quantity: 2,
+                    unitPrice: 150,
+                    taxRateId: '019e5584-7a7f-70fd-b9cb-9466c3ee12a8',
+                ),
+            ],
+            paymentTerms: [
+                new Components\InvoiceInstalmentInput(
+                    dueDate: LocalDate::parse('2026-02-15'),
+                    amount: '40.00',
+                    paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::One,
+                    account: null,
+                ),
+                new Components\InvoiceInstalmentInput(
+                    dueDate: LocalDate::parse('2026-03-15'),
+                    amount: '30.00',
+                    paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::Two,
+                    account: new Components\InvoicePaymentAccountInput(
+                        iban: 'GB82WEST12345698765432',
+                        bic: 'NWBKGB2L',
+                    ),
+                ),
+                new Components\InvoiceInstalmentInput(
+                    dueDate: LocalDate::parse('2026-04-15'),
+                    amount: '51.00',
+                    paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::Four,
+                    account: new Components\InvoicePaymentAccountInput(
+                        iban: 'ES9121000418450200051332',
+                        bic: 'CAIXESBBXXX',
+                    ),
+                ),
+            ],
+            clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+            seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+            issuedOn: LocalDate::parse('2026-06-01'),
+            dueOn: LocalDate::parse('2026-04-15'),
+            externalId: 'ERP-2026-0042',
+        ),
+    ],
+    dryRun: true,
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkCreate(
+    company: '3cd8f73d-dcc1-4f70-8e27-c6cd7316e5f8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -868,7 +1389,7 @@ if ($response->bytes !== null) {
 
 ## publicApiV1InvoicesBulkSend
 
-Sends up to 200 invoices by email (queued) in one call, reusing the single-send path per id. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`) for each invoice that could not be sent (not found, terminal status or no resolvable recipient).
+Sends up to 200 invoices by email (queued) in one call, reusing the single-send path per id. Returns a `BulkPartialSuccessResult` with `total`, `successful`, `failed` and a `failures` list (`id` + `error_code` + Spanish `error_message`) for each invoice not sent (not found, terminal status, no resolvable recipient, or a draft the series date order rejects: `business_rule_violation`). Drafts are issued first, oldest first, not in `ids` order, dated the day of issue; with revisioned presentation disabled, that rejection aborts the call with 422 `issue_date_before_series_last_issue_date`.
 
 ### Example Usage: api_key_revoked
 
@@ -990,6 +1511,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: pdf_engine_unreachable_row
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_send" method="post" path="/companies/{company}/invoices/bulk-send" example="pdf_engine_unreachable_row" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkSendInvoicesV1Request(
+    ids: [
+        '8eafd323-ce40-4e4e-90d1-54fcb534b509',
+        '096cc252-19e9-4eae-872f-21c9954301b2',
+        'fd36c089-a475-4c6a-92d8-536c6f15dbb7',
+    ],
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkSend(
+    company: '6096cc25-219e-49ea-8e72-f21c9954301b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_send" method="post" path="/companies/{company}/invoices/bulk-send" example="success" -->
@@ -1037,7 +1598,7 @@ if ($response->object !== null) {
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `body`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | [Components\BulkSendInvoicesV1Request](../../Models/Components/BulkSendInvoicesV1Request.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `body`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | [Components\BulkSendInvoicesV1Request](../../Models/Components/BulkSendInvoicesV1Request.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Bulk invoice send accepts an optional UUID-keyed map of complete seven-field presentation preconditions. When revisioned presentation is enabled for the company, every DRAFT row must carry its precondition because sending issues it: a draft row without one is not issued or sent and is reported in `failures[]` with 428 `pdf_presentation_precondition_required`, while the other rows continue. Rows that are not drafts are re-sent as they are. With revisioned presentation disabled the precondition fields are ignored.                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Response
@@ -1056,7 +1617,8 @@ if ($response->object !== null) {
 
 Move up to 50 invoices to `issued`, `sent` (alias of `issued`) or `paid` in one call, with partial success.
 - `paid` requires `payment_date` (not in the future), applied to every invoice.
-- Failures are `resource_not_found` or `invalid_status_transition`, in a `BulkPartialSuccessResult`.
+- Issuing goes oldest date first, not in `ids` order; each invoice takes the date of the day of issue (an earlier `issued_on` moves to an empty `operation_on`).
+- Failures, in a `BulkPartialSuccessResult`, are `resource_not_found`, `invalid_status_transition` or `business_rule_violation` (a later issued invoice in the series: no number consumed, no row subcode).
 
 ### Example Usage: api_key_revoked
 
@@ -1162,15 +1724,56 @@ $sdk = Sdk\Factuarea::builder()
 
 $body = new Components\BulkStatusInvoicesV1Request(
     ids: [
-        'e4478cc0-aaa8-4f63-8be5-9ced0c92e495',
-        '7ca46b65-ff09-41df-8c9b-a70033872b89',
-        '6649a205-fa3a-4693-9c44-8d44c464fe06',
+        '4478cc0a-aa8f-463b-9e59-ced0c92e4953',
+        'ca46b65f-f091-4dfc-99ba-70033872b892',
+        '649a205f-a3a6-493c-9448-d44c464fe067',
     ],
-    newStatus: Components\BulkStatusInvoicesV1RequestNewStatus::Sent,
+    newStatus: Components\BulkStatusInvoicesV1RequestNewStatus::Paid,
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesBulkStatus(
     company: 'Lesch and Sons',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: pdf_engine_unreachable_row
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.bulk_status" method="post" path="/companies/{company}/invoices/bulk-status" example="pdf_engine_unreachable_row" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusInvoicesV1Request(
+    ids: [
+        '4478cc0a-aa8f-463b-9e59-ced0c92e4953',
+        'ca46b65f-f091-4dfc-99ba-70033872b892',
+        '649a205f-a3a6-493c-9448-d44c464fe067',
+    ],
+    newStatus: Components\BulkStatusInvoicesV1RequestNewStatus::Paid,
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesBulkStatus(
+    company: '37ca46b6-5ff0-491d-afc9-ba70033872b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1203,11 +1806,11 @@ $sdk = Sdk\Factuarea::builder()
 
 $body = new Components\BulkStatusInvoicesV1Request(
     ids: [
-        'e4478cc0-aaa8-4f63-8be5-9ced0c92e495',
-        '7ca46b65-ff09-41df-8c9b-a70033872b89',
-        '6649a205-fa3a-4693-9c44-8d44c464fe06',
+        '4478cc0a-aa8f-463b-9e59-ced0c92e4953',
+        'ca46b65f-f091-4dfc-99ba-70033872b892',
+        '649a205f-a3a6-493c-9448-d44c464fe067',
     ],
-    newStatus: Components\BulkStatusInvoicesV1RequestNewStatus::Sent,
+    newStatus: Components\BulkStatusInvoicesV1RequestNewStatus::Paid,
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesBulkStatus(
@@ -1229,7 +1832,7 @@ if ($response->object !== null) {
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `body`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | [Components\BulkStatusInvoicesV1Request](../../Models/Components/BulkStatusInvoicesV1Request.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `body`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | [Components\BulkStatusInvoicesV1Request](../../Models/Components/BulkStatusInvoicesV1Request.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Bulk invoice status changes accept an optional UUID-keyed map of complete seven-field presentation preconditions. When revisioned presentation is enabled for the company and the change issues invoices (`issued` or the legacy `sent`), every draft row must carry its precondition: a draft row without one is not issued and is reported in `failures[]` with 428 `pdf_presentation_precondition_required`, while the other rows continue. With revisioned presentation disabled the precondition fields are ignored.                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Response
@@ -1507,6 +2110,7 @@ if ($response->object !== null) {
 Issue a corrective invoice amending an issued one; returns 201 with the new invoice.
 - Born issued; the original is never modified; AEAT alta is asynchronous.
 - 422 `series_invoice_kind_mismatch`.
+- `payment_terms` defaults to `[]`; negative instalments must add up exactly to a negative `total_to_pay`.
 
 **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
 
@@ -1617,8 +2221,17 @@ $request = new Operations\PublicApiV1InvoicesCorrectiveRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CreateCorrectiveInvoiceRequest(
-        correctionReason: Components\CorrectionReason::ErrorCliente,
-        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Full,
+        lines: [
+            new Components\CreateCorrectiveInvoiceRequestLine(
+                sourceLineId: '019e0000-0000-7000-8000-0000000000b1',
+                description: 'Ajuste del servicio',
+                quantity: -1,
+                unitPrice: 10,
+                taxRate: 21,
+            ),
+        ],
+        correctionReason: Components\CorrectionReason::Otras,
+        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Partial,
     ),
 );
 
@@ -1786,11 +2399,6 @@ $request = new Operations\PublicApiV1InvoicesCorrectiveRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CreateCorrectiveInvoiceRequest(
-        correctionReason: Components\CorrectionReason::Descuento,
-        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Partial,
-        correctionCode: Components\CorrectionCode::R4,
-        justification: 'Rectificación parcial por descuento posterior a la emisión sobre una de las líneas de la factura original.',
-        notes: 'Rectificativa parcial por descuento',
         lines: [
             new Components\CreateCorrectiveInvoiceRequestLine(
                 description: 'Descuento comercial posterior sobre el servicio de consultoría',
@@ -1799,6 +2407,11 @@ $request = new Operations\PublicApiV1InvoicesCorrectiveRequest(
                 taxRate: 21,
             ),
         ],
+        correctionReason: Components\CorrectionReason::Descuento,
+        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Partial,
+        correctionCode: Components\CorrectionCode::R4,
+        justification: 'Rectificación parcial por descuento posterior a la emisión sobre una de las líneas de la factura original.',
+        notes: 'Rectificativa parcial por descuento',
     ),
 );
 
@@ -1880,10 +2493,6 @@ $request = new Operations\PublicApiV1InvoicesCorrectiveRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CreateCorrectiveInvoiceRequest(
-        correctionReason: Components\CorrectionReason::ErrorImporte,
-        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Full,
-        correctionNature: Components\CorrectionNature::S,
-        notes: 'Sustituye a la factura original: el precio pactado era 120 €, no 150 €',
         lines: [
             new Components\CreateCorrectiveInvoiceRequestLine(
                 description: 'Servicio de consultoría',
@@ -1892,6 +2501,10 @@ $request = new Operations\PublicApiV1InvoicesCorrectiveRequest(
                 taxRate: 21,
             ),
         ],
+        correctionReason: Components\CorrectionReason::ErrorImporte,
+        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Full,
+        correctionNature: Components\CorrectionNature::S,
+        notes: 'Sustituye a la factura original: el precio pactado era 120 €, no 150 €',
     ),
 );
 
@@ -1930,8 +2543,17 @@ $request = new Operations\PublicApiV1InvoicesCorrectiveRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CreateCorrectiveInvoiceRequest(
-        correctionReason: Components\CorrectionReason::ErrorCliente,
-        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Full,
+        lines: [
+            new Components\CreateCorrectiveInvoiceRequestLine(
+                sourceLineId: '019e0000-0000-7000-8000-0000000000b1',
+                description: 'Ajuste del servicio',
+                quantity: -1,
+                unitPrice: 10,
+                taxRate: 21,
+            ),
+        ],
+        correctionReason: Components\CorrectionReason::Otras,
+        correctionType: Components\CreateCorrectiveInvoiceRequestCorrectionType::Partial,
     ),
 );
 
@@ -1964,9 +2586,10 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesCreate
 
-Create an invoice in `draft`, or issue it at once with `options.issue_directly: true`.
-- Send an `Idempotency-Key`; a duplicate `external_id` upserts. A `201` is not AEAT acceptance.
-- `type: F2`, `payment` or `options.register_verifactu` make it a one-call checkout (paid simplified invoice).
+Create a `draft` invoice, or issue it at once with `options.issue_directly: true`.
+- Send an `Idempotency-Key`; a duplicate `external_id` upserts; `201` is not AEAT acceptance.
+- `type: F2`, `payment` or `options.register_verifactu` make it a paid one-call checkout.
+- Issuing dates it the day of issue, not `issued_on`.
 
 **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
 
@@ -1991,6 +2614,13 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            description: 'cautiously than fooey briefly dial as robust',
+            quantity: 5830.08,
+            unitPrice: 482.34,
+        ),
+    ],
     clientId: '8b4931f3-c449-40ad-ab16-a033daa399fd',
     seriesId: 'fdab8e05-a5ba-4149-b81c-1cbdbd6e4e58',
     issuedOn: LocalDate::parse('2026-09-28'),
@@ -1998,13 +2628,6 @@ $body = new Components\CreateInvoiceRequest(
     metadata: [
         'erp_code' => 'IVA-GEN',
         'ledger_account' => '477000',
-    ],
-    lines: [
-        new Components\CreateInvoiceRequestLine(
-            description: 'cautiously than fooey briefly dial as robust',
-            quantity: 5830.08,
-            unitPrice: 482.34,
-        ),
     ],
 );
 
@@ -2041,14 +2664,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
-    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
-    issuedOn: LocalDate::parse('2026-06-01'),
-    dueOn: LocalDate::parse('2026-07-01'),
-    notes: 'Factura creada via API v1',
-    metadata: [
-        'order_ref' => 'PO-2026-0042',
-    ],
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Servicio de consultoria',
@@ -2057,6 +2672,14 @@ $body = new Components\CreateInvoiceRequest(
             taxRateId: '019e5584-7a7f-70fd-b9cb-9466c3ee12a8',
             discountPercent: 0,
         ),
+    ],
+    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+    issuedOn: LocalDate::parse('2026-06-01'),
+    dueOn: LocalDate::parse('2026-07-01'),
+    notes: 'Factura creada via API v1',
+    metadata: [
+        'order_ref' => 'PO-2026-0042',
     ],
 );
 
@@ -2093,11 +2716,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
-    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
-    issuedOn: LocalDate::parse('2026-06-01'),
-    dueOn: LocalDate::parse('2026-06-01'),
-    notes: 'Venta a consumidor final (factura simplificada cuando aplique)',
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Reparación de electrodoméstico',
@@ -2107,6 +2725,11 @@ $body = new Components\CreateInvoiceRequest(
             regimeKey: Components\CreateInvoiceRequestRegimeKey::One,
         ),
     ],
+    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+    issuedOn: LocalDate::parse('2026-06-01'),
+    dueOn: LocalDate::parse('2026-06-01'),
+    notes: 'Venta a consumidor final (factura simplificada cuando aplique)',
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
@@ -2143,16 +2766,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    type: Components\CreateInvoiceRequestType::F2,
-    pricesIncludeTax: true,
-    payment: new Components\Payment(
-        method: Components\CreateInvoiceRequestMethod::CreditCard,
-        paidAt: Utils\Utils::parseDateTime('2026-06-01T10:42:11+02:00'),
-        reference: 'TPV-8841-000187',
-    ),
-    issuedOn: LocalDate::parse('2026-06-01'),
-    dueOn: LocalDate::parse('2026-06-01'),
-    externalId: 'KIOSK-0042-20260601-000187',
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Lavado exprés',
@@ -2161,6 +2774,16 @@ $body = new Components\CreateInvoiceRequest(
             taxRate: 21,
         ),
     ],
+    type: Components\CreateInvoiceRequestType::F2,
+    pricesIncludeTax: true,
+    payment: new Components\CreateInvoiceRequestPayment(
+        method: Components\CreateInvoiceRequestMethod::CreditCard,
+        paidAt: Utils\Utils::parseDateTime('2026-06-01T10:42:11+02:00'),
+        reference: 'TPV-8841-000187',
+    ),
+    issuedOn: LocalDate::parse('2026-06-01'),
+    dueOn: LocalDate::parse('2026-06-01'),
+    externalId: 'KIOSK-0042-20260601-000187',
     options: new Components\CreateInvoiceRequestOptions(
         waitForPdf: true,
         registerVerifactu: true,
@@ -2200,17 +2823,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    type: Components\CreateInvoiceRequestType::F2,
-    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
-    pricesIncludeTax: true,
-    operationOn: LocalDate::parse('2026-06-01'),
-    payment: new Components\Payment(
-        method: Components\CreateInvoiceRequestMethod::CreditCard,
-        reference: 'TPV-8841-000188',
-    ),
-    issuedOn: LocalDate::parse('2026-06-02'),
-    dueOn: LocalDate::parse('2026-06-02'),
-    externalId: 'KIOSK-0042-20260601-000188',
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Recarga de taquilla',
@@ -2219,6 +2831,17 @@ $body = new Components\CreateInvoiceRequest(
             taxRate: 21,
         ),
     ],
+    type: Components\CreateInvoiceRequestType::F2,
+    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+    pricesIncludeTax: true,
+    operationOn: LocalDate::parse('2026-06-01'),
+    payment: new Components\CreateInvoiceRequestPayment(
+        method: Components\CreateInvoiceRequestMethod::CreditCard,
+        reference: 'TPV-8841-000188',
+    ),
+    issuedOn: LocalDate::parse('2026-06-02'),
+    dueOn: LocalDate::parse('2026-06-02'),
+    externalId: 'KIOSK-0042-20260601-000188',
     options: new Components\CreateInvoiceRequestOptions(
         registerVerifactu: true,
     ),
@@ -2258,16 +2881,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    type: Components\CreateInvoiceRequestType::F2,
-    pricesIncludeTax: true,
-    payment: new Components\Payment(
-        method: Components\CreateInvoiceRequestMethod::CreditCard,
-        paidAt: Utils\Utils::parseDateTime('2026-06-01T10:42:11+02:00'),
-        reference: 'TPV-8841-000187',
-    ),
-    issuedOn: LocalDate::parse('2026-06-01'),
-    dueOn: LocalDate::parse('2026-06-01'),
-    externalId: 'KIOSK-0042-20260601-000187',
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Lavado exprés',
@@ -2276,6 +2889,16 @@ $body = new Components\CreateInvoiceRequest(
             taxRate: 21,
         ),
     ],
+    type: Components\CreateInvoiceRequestType::F2,
+    pricesIncludeTax: true,
+    payment: new Components\CreateInvoiceRequestPayment(
+        method: Components\CreateInvoiceRequestMethod::CreditCard,
+        paidAt: Utils\Utils::parseDateTime('2026-06-01T10:42:11+02:00'),
+        reference: 'TPV-8841-000187',
+    ),
+    issuedOn: LocalDate::parse('2026-06-01'),
+    dueOn: LocalDate::parse('2026-06-01'),
+    externalId: 'KIOSK-0042-20260601-000187',
     options: new Components\CreateInvoiceRequestOptions(
         waitForPdf: true,
         registerVerifactu: true,
@@ -2315,11 +2938,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
-    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
-    issuedOn: LocalDate::parse('2026-06-01'),
-    dueOn: LocalDate::parse('2026-07-01'),
-    notes: 'Factura de profesional con retención IRPF del 15%',
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Servicios profesionales de abogacía',
@@ -2330,6 +2948,11 @@ $body = new Components\CreateInvoiceRequest(
             regimeKey: Components\CreateInvoiceRequestRegimeKey::One,
         ),
     ],
+    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+    issuedOn: LocalDate::parse('2026-06-01'),
+    dueOn: LocalDate::parse('2026-07-01'),
+    notes: 'Factura de profesional con retención IRPF del 15%',
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
@@ -2365,13 +2988,77 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    issuedOn: LocalDate::parse('2025-07-18'),
-    dueOn: LocalDate::parse('2026-03-24'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
+    businessReferences: new Components\InvoiceHeaderReferences(
+        receiverContractReference: 'CON-2026-1',
+        receiverTransactionReference: 'PED-2026-1',
+        fileReference: 'EXP-2026-1',
+    ),
+    invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+        startDate: LocalDate::parse('2026-01-01'),
+        endDate: LocalDate::parse('2026-01-31'),
+    ),
+    legalLiterals: [
+        'Pago sujeto al contrato indicado.',
+        'Conservar el albarán.',
+        'Conservar el albarán.',
     ],
-    lines: [],
+    administrativeCentres: [
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::One,
+            code: 'L01000001',
+            name: 'Oficina contable',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Two,
+            code: 'L01000002',
+            name: 'Órgano gestor',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Three,
+            code: 'L01000003',
+            name: 'Unidad tramitadora',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Four,
+            code: 'L01000004',
+            name: 'Órgano proponente',
+        ),
+    ],
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            businessReferences: new Components\InvoiceLineReferences(
+                issuerContractReference: 'REF-2026-01',
+                issuerContractDate: LocalDate::parse('2026-01-10'),
+                issuerTransactionReference: 'REF-2026-01',
+                issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                receiverContractReference: 'REF-2026-01',
+                receiverContractDate: LocalDate::parse('2026-01-10'),
+                receiverTransactionReference: 'REF-2026-01',
+                receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                fileReference: 'REF-2026-01',
+                fileDate: LocalDate::parse('2026-01-10'),
+            ),
+            deliveryNotesReferences: [
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: LocalDate::parse('2026-01-10'),
+                ),
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: null,
+                ),
+            ],
+            sequenceNumber: 0,
+            description: 'Servicio contratado',
+            quantity: 1,
+            unitPrice: 100,
+            taxRate: 21,
+        ),
+    ],
+    clientId: '019e0000-0000-7000-8000-0000000000f1',
+    seriesId: '019e0000-0000-7000-8000-0000000000f2',
+    issuedOn: LocalDate::parse('2026-01-15'),
+    dueOn: LocalDate::parse('2026-02-15'),
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
@@ -2407,11 +3094,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
-    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
-    issuedOn: LocalDate::parse('2026-06-01'),
-    dueOn: LocalDate::parse('2026-07-01'),
-    notes: 'Entrega intracomunitaria de bienes exenta (art. 25 LIVA)',
     lines: [
         new Components\CreateInvoiceRequestLine(
             description: 'Suministro de maquinaria a cliente UE (DE)',
@@ -2422,6 +3104,11 @@ $body = new Components\CreateInvoiceRequest(
             exemptionReason: Components\CreateInvoiceRequestExemptionReason::E5,
         ),
     ],
+    clientId: 'f58fbf7f-333f-499b-affc-c0d396cbd83f',
+    seriesId: '019e5584-7a72-7038-a8f6-561ed180b699',
+    issuedOn: LocalDate::parse('2026-06-01'),
+    dueOn: LocalDate::parse('2026-07-01'),
+    notes: 'Entrega intracomunitaria de bienes exenta (art. 25 LIVA)',
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
@@ -2457,6 +3144,13 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            description: 'cautiously than fooey briefly dial as robust',
+            quantity: 5830.08,
+            unitPrice: 482.34,
+        ),
+    ],
     clientId: '8b4931f3-c449-40ad-ab16-a033daa399fd',
     seriesId: 'fdab8e05-a5ba-4149-b81c-1cbdbd6e4e58',
     issuedOn: LocalDate::parse('2026-09-28'),
@@ -2464,13 +3158,6 @@ $body = new Components\CreateInvoiceRequest(
     metadata: [
         'erp_code' => 'IVA-GEN',
         'ledger_account' => '477000',
-    ],
-    lines: [
-        new Components\CreateInvoiceRequestLine(
-            description: 'cautiously than fooey briefly dial as robust',
-            quantity: 5830.08,
-            unitPrice: 482.34,
-        ),
     ],
 );
 
@@ -2507,13 +3194,77 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    issuedOn: LocalDate::parse('2025-07-18'),
-    dueOn: LocalDate::parse('2026-03-24'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
+    businessReferences: new Components\InvoiceHeaderReferences(
+        receiverContractReference: 'CON-2026-1',
+        receiverTransactionReference: 'PED-2026-1',
+        fileReference: 'EXP-2026-1',
+    ),
+    invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+        startDate: LocalDate::parse('2026-01-01'),
+        endDate: LocalDate::parse('2026-01-31'),
+    ),
+    legalLiterals: [
+        'Pago sujeto al contrato indicado.',
+        'Conservar el albarán.',
+        'Conservar el albarán.',
     ],
-    lines: [],
+    administrativeCentres: [
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::One,
+            code: 'L01000001',
+            name: 'Oficina contable',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Two,
+            code: 'L01000002',
+            name: 'Órgano gestor',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Three,
+            code: 'L01000003',
+            name: 'Unidad tramitadora',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Four,
+            code: 'L01000004',
+            name: 'Órgano proponente',
+        ),
+    ],
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            businessReferences: new Components\InvoiceLineReferences(
+                issuerContractReference: 'REF-2026-01',
+                issuerContractDate: LocalDate::parse('2026-01-10'),
+                issuerTransactionReference: 'REF-2026-01',
+                issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                receiverContractReference: 'REF-2026-01',
+                receiverContractDate: LocalDate::parse('2026-01-10'),
+                receiverTransactionReference: 'REF-2026-01',
+                receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                fileReference: 'REF-2026-01',
+                fileDate: LocalDate::parse('2026-01-10'),
+            ),
+            deliveryNotesReferences: [
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: LocalDate::parse('2026-01-10'),
+                ),
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: null,
+                ),
+            ],
+            sequenceNumber: 0,
+            description: 'Servicio contratado',
+            quantity: 1,
+            unitPrice: 100,
+            taxRate: 21,
+        ),
+    ],
+    clientId: '019e0000-0000-7000-8000-0000000000f1',
+    seriesId: '019e0000-0000-7000-8000-0000000000f2',
+    issuedOn: LocalDate::parse('2026-01-15'),
+    dueOn: LocalDate::parse('2026-02-15'),
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
@@ -2549,17 +3300,213 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    issuedOn: LocalDate::parse('2025-07-18'),
-    dueOn: LocalDate::parse('2026-03-24'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
+    businessReferences: new Components\InvoiceHeaderReferences(
+        receiverContractReference: 'CON-2026-1',
+        receiverTransactionReference: 'PED-2026-1',
+        fileReference: 'EXP-2026-1',
+    ),
+    invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+        startDate: LocalDate::parse('2026-01-01'),
+        endDate: LocalDate::parse('2026-01-31'),
+    ),
+    legalLiterals: [
+        'Pago sujeto al contrato indicado.',
+        'Conservar el albarán.',
+        'Conservar el albarán.',
     ],
-    lines: [],
+    administrativeCentres: [
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::One,
+            code: 'L01000001',
+            name: 'Oficina contable',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Two,
+            code: 'L01000002',
+            name: 'Órgano gestor',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Three,
+            code: 'L01000003',
+            name: 'Unidad tramitadora',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Four,
+            code: 'L01000004',
+            name: 'Órgano proponente',
+        ),
+    ],
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            businessReferences: new Components\InvoiceLineReferences(
+                issuerContractReference: 'REF-2026-01',
+                issuerContractDate: LocalDate::parse('2026-01-10'),
+                issuerTransactionReference: 'REF-2026-01',
+                issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                receiverContractReference: 'REF-2026-01',
+                receiverContractDate: LocalDate::parse('2026-01-10'),
+                receiverTransactionReference: 'REF-2026-01',
+                receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                fileReference: 'REF-2026-01',
+                fileDate: LocalDate::parse('2026-01-10'),
+            ),
+            deliveryNotesReferences: [
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: LocalDate::parse('2026-01-10'),
+                ),
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: null,
+                ),
+            ],
+            sequenceNumber: 0,
+            description: 'Servicio contratado',
+            quantity: 1,
+            unitPrice: 100,
+            taxRate: 21,
+        ),
+    ],
+    clientId: '019e0000-0000-7000-8000-0000000000f1',
+    seriesId: '019e0000-0000-7000-8000-0000000000f2',
+    issuedOn: LocalDate::parse('2026-01-15'),
+    dueOn: LocalDate::parse('2026-02-15'),
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
     company: 'Morissette and Sons',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: three_instalments
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.create" method="post" path="/companies/{company}/invoices" example="three_instalments" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateInvoiceRequest(
+    businessReferences: new Components\InvoiceHeaderReferences(
+        receiverContractReference: 'CON-2026-1',
+        receiverTransactionReference: 'PED-2026-1',
+        fileReference: 'EXP-2026-1',
+    ),
+    invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+        startDate: LocalDate::parse('2026-01-01'),
+        endDate: LocalDate::parse('2026-01-31'),
+    ),
+    legalLiterals: [
+        'Pago sujeto al contrato indicado.',
+        'Conservar el albarán.',
+        'Conservar el albarán.',
+    ],
+    administrativeCentres: [
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::One,
+            code: 'L01000001',
+            name: 'Oficina contable',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Two,
+            code: 'L01000002',
+            name: 'Órgano gestor',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Three,
+            code: 'L01000003',
+            name: 'Unidad tramitadora',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Four,
+            code: 'L01000004',
+            name: 'Órgano proponente',
+        ),
+    ],
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            businessReferences: new Components\InvoiceLineReferences(
+                issuerContractReference: 'REF-2026-01',
+                issuerContractDate: LocalDate::parse('2026-01-10'),
+                issuerTransactionReference: 'REF-2026-01',
+                issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                receiverContractReference: 'REF-2026-01',
+                receiverContractDate: LocalDate::parse('2026-01-10'),
+                receiverTransactionReference: 'REF-2026-01',
+                receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                fileReference: 'REF-2026-01',
+                fileDate: LocalDate::parse('2026-01-10'),
+            ),
+            deliveryNotesReferences: [
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: LocalDate::parse('2026-01-10'),
+                ),
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: null,
+                ),
+            ],
+            sequenceNumber: 0,
+            description: 'Servicio contratado',
+            quantity: 1,
+            unitPrice: 100,
+            taxRate: 21,
+        ),
+    ],
+    paymentTerms: [
+        new Components\InvoiceInstalmentInput(
+            dueDate: LocalDate::parse('2026-02-15'),
+            amount: '40.00',
+            paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::One,
+            account: null,
+        ),
+        new Components\InvoiceInstalmentInput(
+            dueDate: LocalDate::parse('2026-03-15'),
+            amount: '30.00',
+            paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::Two,
+            account: new Components\InvoicePaymentAccountInput(
+                iban: 'GB82WEST12345698765432',
+                bic: 'NWBKGB2L',
+            ),
+        ),
+        new Components\InvoiceInstalmentInput(
+            dueDate: LocalDate::parse('2026-04-15'),
+            amount: '51.00',
+            paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::Four,
+            account: new Components\InvoicePaymentAccountInput(
+                iban: 'ES9121000418450200051332',
+                bic: 'CAIXESBBXXX',
+            ),
+        ),
+    ],
+    clientId: '019e0000-0000-7000-8000-0000000000f1',
+    seriesId: '019e0000-0000-7000-8000-0000000000f2',
+    issuedOn: LocalDate::parse('2026-01-15'),
+    dueOn: LocalDate::parse('2026-04-15'),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesCreate(
+    company: '8b4931f3-c449-40ad-ab16-a033daa399fd',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2591,13 +3538,77 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateInvoiceRequest(
-    issuedOn: LocalDate::parse('2025-07-18'),
-    dueOn: LocalDate::parse('2026-03-24'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
+    businessReferences: new Components\InvoiceHeaderReferences(
+        receiverContractReference: 'CON-2026-1',
+        receiverTransactionReference: 'PED-2026-1',
+        fileReference: 'EXP-2026-1',
+    ),
+    invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+        startDate: LocalDate::parse('2026-01-01'),
+        endDate: LocalDate::parse('2026-01-31'),
+    ),
+    legalLiterals: [
+        'Pago sujeto al contrato indicado.',
+        'Conservar el albarán.',
+        'Conservar el albarán.',
     ],
-    lines: [],
+    administrativeCentres: [
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::One,
+            code: 'L01000001',
+            name: 'Oficina contable',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Two,
+            code: 'L01000002',
+            name: 'Órgano gestor',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Three,
+            code: 'L01000003',
+            name: 'Unidad tramitadora',
+        ),
+        new Components\InvoiceAdministrativeCentre(
+            roleCode: Components\RoleCode::Four,
+            code: 'L01000004',
+            name: 'Órgano proponente',
+        ),
+    ],
+    lines: [
+        new Components\CreateInvoiceRequestLine(
+            businessReferences: new Components\InvoiceLineReferences(
+                issuerContractReference: 'REF-2026-01',
+                issuerContractDate: LocalDate::parse('2026-01-10'),
+                issuerTransactionReference: 'REF-2026-01',
+                issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                receiverContractReference: 'REF-2026-01',
+                receiverContractDate: LocalDate::parse('2026-01-10'),
+                receiverTransactionReference: 'REF-2026-01',
+                receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                fileReference: 'REF-2026-01',
+                fileDate: LocalDate::parse('2026-01-10'),
+            ),
+            deliveryNotesReferences: [
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: LocalDate::parse('2026-01-10'),
+                ),
+                new Components\InvoiceDeliveryNoteReference(
+                    number: 'ALB-2026-1',
+                    date: null,
+                ),
+            ],
+            sequenceNumber: 0,
+            description: 'Servicio contratado',
+            quantity: 1,
+            unitPrice: 100,
+            taxRate: 21,
+        ),
+    ],
+    clientId: '019e0000-0000-7000-8000-0000000000f1',
+    seriesId: '019e0000-0000-7000-8000-0000000000f2',
+    issuedOn: LocalDate::parse('2026-01-15'),
+    dueOn: LocalDate::parse('2026-02-15'),
 );
 
 $response = $sdk->invoices->publicApiV1InvoicesCreate(
@@ -2615,12 +3626,12 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `body`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [Components\CreateInvoiceRequest](../../Models/Components/CreateInvoiceRequest.md)                                                                                                                                                                                                                                                                                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *?string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `body`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [Components\CreateInvoiceRequest](../../Models/Components/CreateInvoiceRequest.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | N/A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | {<br/>"client_id": "019e0000-0000-7000-8000-0000000000f1",<br/>"series_id": "019e0000-0000-7000-8000-0000000000f2",<br/>"issued_on": "2026-01-15",<br/>"due_on": "2026-02-15",<br/>"business_references": {<br/>"receiver_contract_reference": "CON-2026-1",<br/>"receiver_transaction_reference": "PED-2026-1",<br/>"file_reference": "EXP-2026-1"<br/>},<br/>"invoicing_period": {<br/>"start_date": "2026-01-01",<br/>"end_date": "2026-01-31"<br/>},<br/>"legal_literals": [<br/>"Pago sujeto al contrato indicado.",<br/>"Conservar el albarán.",<br/>"Conservar el albarán."<br/>],<br/>"administrative_centres": [<br/>{<br/>"role_code": "01",<br/>"code": "L01000001",<br/>"name": "Oficina contable"<br/>},<br/>{<br/>"role_code": "02",<br/>"code": "L01000002",<br/>"name": "Órgano gestor"<br/>},<br/>{<br/>"role_code": "03",<br/>"code": "L01000003",<br/>"name": "Unidad tramitadora"<br/>},<br/>{<br/>"role_code": "04",<br/>"code": "L01000004",<br/>"name": "Órgano proponente"<br/>}<br/>],<br/>"lines": [<br/>{<br/>"description": "Servicio contratado",<br/>"quantity": 1,<br/>"unit_price": 100,<br/>"tax_rate": 21,<br/>"business_references": {<br/>"issuer_contract_reference": "REF-2026-01",<br/>"issuer_contract_date": "2026-01-10",<br/>"issuer_transaction_reference": "REF-2026-01",<br/>"issuer_transaction_date": "2026-01-10",<br/>"receiver_contract_reference": "REF-2026-01",<br/>"receiver_contract_date": "2026-01-10",<br/>"receiver_transaction_reference": "REF-2026-01",<br/>"receiver_transaction_date": "2026-01-10",<br/>"file_reference": "REF-2026-01",<br/>"file_date": "2026-01-10"<br/>},<br/>"delivery_notes_references": [<br/>{<br/>"number": "ALB-2026-1",<br/>"date": "2026-01-10"<br/>},<br/>{<br/>"number": "ALB-2026-1",<br/>"date": null<br/>}<br/>],<br/>"sequence_number": 0<br/>}<br/>]<br/>} |
+| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | *?string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ### Response
 
@@ -2628,11 +3639,11 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
-| Errors\Error                           | 500                                    | application/json                       |
-| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 402, 403, 404, 409, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500                                         | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
 
 ## publicApiV1InvoicesList
 
@@ -3071,7 +4082,40 @@ if ($response->statusCode === 200) {
 
 Retrieve a sales invoice by its `id`.
 
-### Example Usage
+### Example Usage: complete_without_recipient_tax_id
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.show" method="get" path="/companies/{company}/invoices/{invoice}" example="complete_without_recipient_tax_id" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesShow(
+    company: '50d2eee9-abdb-44c1-9858-156c40f64924',
+    invoice: 'cf234034-5725-4910-b8a9-069b5d19ea6e',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.show" method="get" path="/companies/{company}/invoices/{invoice}" example="success" -->
 ```php
@@ -3096,6 +4140,72 @@ $sdk = Sdk\Factuarea::builder()
 $response = $sdk->invoices->publicApiV1InvoicesShow(
     company: 'Gorczany - Hane',
     invoice: '<value>',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: superseded_by_corrective
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.show" method="get" path="/companies/{company}/invoices/{invoice}" example="superseded_by_corrective" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesShow(
+    company: '2450b97d-8956-467c-99c8-167e83509301',
+    invoice: '2d4de09b-a8bb-4917-b179-5e661052e883',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: with_applied_credit_note
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.show" method="get" path="/companies/{company}/invoices/{invoice}" example="with_applied_credit_note" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesShow(
+    company: '97739d14-a185-48c2-aaaf-200dbb22079d',
+    invoice: 'a8dafb5a-8f4f-447c-8bf6-414a5e1acbdb',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -3129,8 +4239,8 @@ if ($response->object !== null) {
 
 Update a draft invoice; once issued, most fields are immutable per AEAT.
 - Sending `lines` replaces the whole set; a line without tax takes the default tax or returns 422.
-- `operation_on` cannot be after `issued_on` (422 `operation_date_after_issue_date`).
-- `type` switches a draft between `F1` and `F2`.
+- `operation_on` cannot be after `issued_on` (422 `operation_date_after_issue_date`); `type` switches a draft between `F1` and `F2`.
+- `payment_terms`: omitted keeps it, `null`, `[]` or a list replace it; any calendar write needs `expected_payment_terms_version` (428 missing, 409 stale).
 
 ### Example Usage: api_key_revoked
 
@@ -3163,6 +4273,360 @@ $request = new Operations\PublicApiV1InvoicesUpdateRequest(
             'erp_code' => 'IVA-GEN',
             'ledger_account' => '477000',
         ],
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: clear_to_unknown
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="clear_to_unknown" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: 'd943ec9f-1d82-47bb-b6ea-03c8c699eb6a',
+    invoice: '24507dcf-f555-4010-bf09-f552759000b9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        paymentTerms: null,
+        expectedPaymentTermsVersion: 1,
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: commercial_1
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="commercial_1" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: 'fdf0e156-e141-46af-b0eb-fa6cdac22409',
+    invoice: '3dc94cec-4b9c-4188-9d56-b4e6edbe9e48',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        businessReferences: new Components\InvoiceHeaderReferences(
+            receiverContractReference: 'CON-2026-1',
+            receiverTransactionReference: 'PED-2026-1',
+            fileReference: 'EXP-2026-1',
+        ),
+        invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+            startDate: LocalDate::parse('2026-01-01'),
+            endDate: LocalDate::parse('2026-01-31'),
+        ),
+        legalLiterals: [
+            'Pago sujeto al contrato indicado.',
+            'Conservar el albarán.',
+            'Conservar el albarán.',
+        ],
+        administrativeCentres: [
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::One,
+                code: 'L01000001',
+                name: 'Oficina contable',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Two,
+                code: 'L01000002',
+                name: 'Órgano gestor',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Three,
+                code: 'L01000003',
+                name: 'Unidad tramitadora',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Four,
+                code: 'L01000004',
+                name: 'Órgano proponente',
+            ),
+        ],
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                id: '019e0000-0000-7000-8000-0000000000b1',
+                businessReferences: new Components\InvoiceLineReferences(
+                    issuerContractReference: 'REF-2026-01',
+                    issuerContractDate: LocalDate::parse('2026-01-10'),
+                    issuerTransactionReference: 'REF-2026-01',
+                    issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                    receiverContractReference: 'REF-2026-01',
+                    receiverContractDate: LocalDate::parse('2026-01-10'),
+                    receiverTransactionReference: 'REF-2026-01',
+                    receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                    fileReference: 'REF-2026-01',
+                    fileDate: LocalDate::parse('2026-01-10'),
+                ),
+                deliveryNotesReferences: [
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: LocalDate::parse('2026-01-10'),
+                    ),
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: null,
+                    ),
+                ],
+                sequenceNumber: 0,
+                description: 'Servicio contratado',
+                quantity: 1,
+                unitPrice: 100,
+                taxRate: 21,
+            ),
+        ],
+        clientId: '019e0000-0000-7000-8000-0000000000f1',
+        seriesId: '019e0000-0000-7000-8000-0000000000f2',
+        issuedOn: LocalDate::parse('2026-01-15'),
+        dueOn: LocalDate::parse('2026-02-15'),
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: commercial_2
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="commercial_2" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: '7e2e8533-bc97-4960-9a2c-31dc8d18a171',
+    invoice: '218a46a6-498d-4422-8aec-451815325a98',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        businessReferences: new Components\InvoiceHeaderReferences(
+            fileReference: null,
+        ),
+        invoicingPeriod: null,
+        legalLiterals: [],
+        administrativeCentres: [],
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: default_example
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="default_example" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: 'ccb6323e-7a3a-4ab7-bb10-ad2b3c38b0f6',
+    invoice: '1dd77a51-75e7-4a4c-a16c-4b54bf8f8f10',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                description: 'Servicio de consultoria (revisado)',
+                quantity: 3,
+                unitPrice: 150,
+                taxRateId: '019e5584-7a7f-70fd-b9cb-9466c3ee12a8',
+                discountPercent: 10,
+            ),
+        ],
+        notes: 'Notas actualizadas via API v1',
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: explicit_empty
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="explicit_empty" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: '0c647963-a004-46e2-bf63-f7272719c27f',
+    invoice: '34fc357a-9270-429c-9975-cb1a62d6577e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        businessReferences: new Components\InvoiceHeaderReferences(
+            receiverContractReference: 'CON-2026-1',
+            receiverTransactionReference: 'PED-2026-1',
+            fileReference: 'EXP-2026-1',
+        ),
+        invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+            startDate: LocalDate::parse('2026-01-01'),
+            endDate: LocalDate::parse('2026-01-31'),
+        ),
+        legalLiterals: [
+            'Pago sujeto al contrato indicado.',
+            'Conservar el albarán.',
+            'Conservar el albarán.',
+        ],
+        administrativeCentres: [
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::One,
+                code: 'L01000001',
+                name: 'Oficina contable',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Two,
+                code: 'L01000002',
+                name: 'Órgano gestor',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Three,
+                code: 'L01000003',
+                name: 'Unidad tramitadora',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Four,
+                code: 'L01000004',
+                name: 'Órgano proponente',
+            ),
+        ],
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                id: '019e0000-0000-7000-8000-0000000000b1',
+                businessReferences: new Components\InvoiceLineReferences(
+                    issuerContractReference: 'REF-2026-01',
+                    issuerContractDate: LocalDate::parse('2026-01-10'),
+                    issuerTransactionReference: 'REF-2026-01',
+                    issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                    receiverContractReference: 'REF-2026-01',
+                    receiverContractDate: LocalDate::parse('2026-01-10'),
+                    receiverTransactionReference: 'REF-2026-01',
+                    receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                    fileReference: 'REF-2026-01',
+                    fileDate: LocalDate::parse('2026-01-10'),
+                ),
+                deliveryNotesReferences: [
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: LocalDate::parse('2026-01-10'),
+                    ),
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: null,
+                    ),
+                ],
+                sequenceNumber: 0,
+                description: 'Servicio contratado',
+                quantity: 1,
+                unitPrice: 100,
+                taxRate: 21,
+            ),
+        ],
+        paymentTerms: [],
+        expectedPaymentTermsVersion: 1,
+        clientId: '019e0000-0000-7000-8000-0000000000f1',
+        seriesId: '019e0000-0000-7000-8000-0000000000f2',
+        issuedOn: LocalDate::parse('2026-01-15'),
+        dueOn: LocalDate::parse('2026-02-15'),
     ),
 );
 
@@ -3216,6 +4680,116 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: legacy_unknown
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="legacy_unknown" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: 'f6b61b35-883f-4a1b-996d-da14158bf40d',
+    invoice: 'ae964210-d365-45d3-9558-c4c5b853e64a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        businessReferences: new Components\InvoiceHeaderReferences(
+            receiverContractReference: 'CON-2026-1',
+            receiverTransactionReference: 'PED-2026-1',
+            fileReference: 'EXP-2026-1',
+        ),
+        invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+            startDate: LocalDate::parse('2026-01-01'),
+            endDate: LocalDate::parse('2026-01-31'),
+        ),
+        legalLiterals: [
+            'Pago sujeto al contrato indicado.',
+            'Conservar el albarán.',
+            'Conservar el albarán.',
+        ],
+        administrativeCentres: [
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::One,
+                code: 'L01000001',
+                name: 'Oficina contable',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Two,
+                code: 'L01000002',
+                name: 'Órgano gestor',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Three,
+                code: 'L01000003',
+                name: 'Unidad tramitadora',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Four,
+                code: 'L01000004',
+                name: 'Órgano proponente',
+            ),
+        ],
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                id: '019e0000-0000-7000-8000-0000000000b1',
+                businessReferences: new Components\InvoiceLineReferences(
+                    issuerContractReference: 'REF-2026-01',
+                    issuerContractDate: LocalDate::parse('2026-01-10'),
+                    issuerTransactionReference: 'REF-2026-01',
+                    issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                    receiverContractReference: 'REF-2026-01',
+                    receiverContractDate: LocalDate::parse('2026-01-10'),
+                    receiverTransactionReference: 'REF-2026-01',
+                    receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                    fileReference: 'REF-2026-01',
+                    fileDate: LocalDate::parse('2026-01-10'),
+                ),
+                deliveryNotesReferences: [
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: LocalDate::parse('2026-01-10'),
+                    ),
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: null,
+                    ),
+                ],
+                sequenceNumber: 0,
+                description: 'Servicio contratado',
+                quantity: 1,
+                unitPrice: 100,
+                taxRate: 21,
+            ),
+        ],
+        clientId: '019e0000-0000-7000-8000-0000000000f1',
+        seriesId: '019e0000-0000-7000-8000-0000000000f2',
+        issuedOn: LocalDate::parse('2026-01-15'),
+        dueOn: LocalDate::parse('2026-02-15'),
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="missing_api_key" -->
@@ -3243,10 +4817,78 @@ $request = new Operations\PublicApiV1InvoicesUpdateRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateInvoiceRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
+        businessReferences: new Components\InvoiceHeaderReferences(
+            receiverContractReference: 'CON-2026-1',
+            receiverTransactionReference: 'PED-2026-1',
+            fileReference: 'EXP-2026-1',
+        ),
+        invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+            startDate: LocalDate::parse('2026-01-01'),
+            endDate: LocalDate::parse('2026-01-31'),
+        ),
+        legalLiterals: [
+            'Pago sujeto al contrato indicado.',
+            'Conservar el albarán.',
+            'Conservar el albarán.',
         ],
+        administrativeCentres: [
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::One,
+                code: 'L01000001',
+                name: 'Oficina contable',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Two,
+                code: 'L01000002',
+                name: 'Órgano gestor',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Three,
+                code: 'L01000003',
+                name: 'Unidad tramitadora',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Four,
+                code: 'L01000004',
+                name: 'Órgano proponente',
+            ),
+        ],
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                id: '019e0000-0000-7000-8000-0000000000b1',
+                businessReferences: new Components\InvoiceLineReferences(
+                    issuerContractReference: 'REF-2026-01',
+                    issuerContractDate: LocalDate::parse('2026-01-10'),
+                    issuerTransactionReference: 'REF-2026-01',
+                    issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                    receiverContractReference: 'REF-2026-01',
+                    receiverContractDate: LocalDate::parse('2026-01-10'),
+                    receiverTransactionReference: 'REF-2026-01',
+                    receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                    fileReference: 'REF-2026-01',
+                    fileDate: LocalDate::parse('2026-01-10'),
+                ),
+                deliveryNotesReferences: [
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: LocalDate::parse('2026-01-10'),
+                    ),
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: null,
+                    ),
+                ],
+                sequenceNumber: 0,
+                description: 'Servicio contratado',
+                quantity: 1,
+                unitPrice: 100,
+                taxRate: 21,
+            ),
+        ],
+        clientId: '019e0000-0000-7000-8000-0000000000f1',
+        seriesId: '019e0000-0000-7000-8000-0000000000f2',
+        issuedOn: LocalDate::parse('2026-01-15'),
+        dueOn: LocalDate::parse('2026-02-15'),
     ),
 );
 
@@ -3285,10 +4927,218 @@ $request = new Operations\PublicApiV1InvoicesUpdateRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateInvoiceRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
+        businessReferences: new Components\InvoiceHeaderReferences(
+            receiverContractReference: 'CON-2026-1',
+            receiverTransactionReference: 'PED-2026-1',
+            fileReference: 'EXP-2026-1',
+        ),
+        invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+            startDate: LocalDate::parse('2026-01-01'),
+            endDate: LocalDate::parse('2026-01-31'),
+        ),
+        legalLiterals: [
+            'Pago sujeto al contrato indicado.',
+            'Conservar el albarán.',
+            'Conservar el albarán.',
         ],
+        administrativeCentres: [
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::One,
+                code: 'L01000001',
+                name: 'Oficina contable',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Two,
+                code: 'L01000002',
+                name: 'Órgano gestor',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Three,
+                code: 'L01000003',
+                name: 'Unidad tramitadora',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Four,
+                code: 'L01000004',
+                name: 'Órgano proponente',
+            ),
+        ],
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                id: '019e0000-0000-7000-8000-0000000000b1',
+                businessReferences: new Components\InvoiceLineReferences(
+                    issuerContractReference: 'REF-2026-01',
+                    issuerContractDate: LocalDate::parse('2026-01-10'),
+                    issuerTransactionReference: 'REF-2026-01',
+                    issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                    receiverContractReference: 'REF-2026-01',
+                    receiverContractDate: LocalDate::parse('2026-01-10'),
+                    receiverTransactionReference: 'REF-2026-01',
+                    receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                    fileReference: 'REF-2026-01',
+                    fileDate: LocalDate::parse('2026-01-10'),
+                ),
+                deliveryNotesReferences: [
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: LocalDate::parse('2026-01-10'),
+                    ),
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: null,
+                    ),
+                ],
+                sequenceNumber: 0,
+                description: 'Servicio contratado',
+                quantity: 1,
+                unitPrice: 100,
+                taxRate: 21,
+            ),
+        ],
+        clientId: '019e0000-0000-7000-8000-0000000000f1',
+        seriesId: '019e0000-0000-7000-8000-0000000000f2',
+        issuedOn: LocalDate::parse('2026-01-15'),
+        dueOn: LocalDate::parse('2026-02-15'),
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: three_instalments
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.update" method="patch" path="/companies/{company}/invoices/{invoice}" example="three_instalments" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesUpdateRequest(
+    company: '60971531-1f14-460e-9d3a-dc2ecc1952f7',
+    invoice: '64d1675a-b560-4162-b1e8-26e4868d1636',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateInvoiceRequest(
+        businessReferences: new Components\InvoiceHeaderReferences(
+            receiverContractReference: 'CON-2026-1',
+            receiverTransactionReference: 'PED-2026-1',
+            fileReference: 'EXP-2026-1',
+        ),
+        invoicingPeriod: new Components\InvoiceInvoicingPeriod(
+            startDate: LocalDate::parse('2026-01-01'),
+            endDate: LocalDate::parse('2026-01-31'),
+        ),
+        legalLiterals: [
+            'Pago sujeto al contrato indicado.',
+            'Conservar el albarán.',
+            'Conservar el albarán.',
+        ],
+        administrativeCentres: [
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::One,
+                code: 'L01000001',
+                name: 'Oficina contable',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Two,
+                code: 'L01000002',
+                name: 'Órgano gestor',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Three,
+                code: 'L01000003',
+                name: 'Unidad tramitadora',
+            ),
+            new Components\InvoiceAdministrativeCentre(
+                roleCode: Components\RoleCode::Four,
+                code: 'L01000004',
+                name: 'Órgano proponente',
+            ),
+        ],
+        lines: [
+            new Components\UpdateInvoiceRequestLine(
+                id: '019e0000-0000-7000-8000-0000000000b1',
+                businessReferences: new Components\InvoiceLineReferences(
+                    issuerContractReference: 'REF-2026-01',
+                    issuerContractDate: LocalDate::parse('2026-01-10'),
+                    issuerTransactionReference: 'REF-2026-01',
+                    issuerTransactionDate: LocalDate::parse('2026-01-10'),
+                    receiverContractReference: 'REF-2026-01',
+                    receiverContractDate: LocalDate::parse('2026-01-10'),
+                    receiverTransactionReference: 'REF-2026-01',
+                    receiverTransactionDate: LocalDate::parse('2026-01-10'),
+                    fileReference: 'REF-2026-01',
+                    fileDate: LocalDate::parse('2026-01-10'),
+                ),
+                deliveryNotesReferences: [
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: LocalDate::parse('2026-01-10'),
+                    ),
+                    new Components\InvoiceDeliveryNoteReference(
+                        number: 'ALB-2026-1',
+                        date: null,
+                    ),
+                ],
+                sequenceNumber: 0,
+                description: 'Servicio contratado',
+                quantity: 1,
+                unitPrice: 100,
+                taxRate: 21,
+            ),
+        ],
+        paymentTerms: [
+            new Components\InvoiceInstalmentInput(
+                id: '019e0000-0000-7000-8000-000000000701',
+                dueDate: LocalDate::parse('2026-02-15'),
+                amount: '40.00',
+                paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::One,
+                account: null,
+            ),
+            new Components\InvoiceInstalmentInput(
+                id: '019e0000-0000-7000-8000-000000000702',
+                dueDate: LocalDate::parse('2026-03-15'),
+                amount: '30.00',
+                paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::Two,
+                account: new Components\InvoicePaymentAccountInput(
+                    iban: 'GB82WEST12345698765432',
+                    bic: 'NWBKGB2L',
+                ),
+            ),
+            new Components\InvoiceInstalmentInput(
+                id: '019e0000-0000-7000-8000-000000000703',
+                dueDate: LocalDate::parse('2026-04-15'),
+                amount: '51.00',
+                paymentMeans: Components\InvoiceInstalmentInputPaymentMeans::Four,
+                account: new Components\InvoicePaymentAccountInput(
+                    iban: 'ES9121000418450200051332',
+                    bic: 'CAIXESBBXXX',
+                ),
+            ),
+        ],
+        expectedPaymentTermsVersion: 1,
+        clientId: '019e0000-0000-7000-8000-0000000000f1',
+        seriesId: '019e0000-0000-7000-8000-0000000000f2',
+        issuedOn: LocalDate::parse('2026-01-15'),
+        dueOn: LocalDate::parse('2026-04-15'),
     ),
 );
 
@@ -3313,15 +5163,19 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 403, 404, 409, 422, 428, 429 | application/json                       |
+| Errors\Error                           | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesFacturae
 
-Stream the FacturaE 3.2.2 XML for the invoice (B2G compliance), XSD-conformant with full tax breakdown. With an active signing certificate the body is signed XAdES-EPES and served as `.xsig`; without one it is returned unsigned as `.xml`. The `X-Facturae-Signed` header distinguishes the two. Draft invoices return 422.
+Stream the Facturae 3.2.2 XML of an issued invoice: signed `.xsig` with a signing certificate, otherwise `.xml` (see `X-Facturae-Signed`).
+- Without `submission_id` it exports the current legal source; draft and scheduled invoices return 422 `invoice_not_emittable_for_facturae`.
+- With an own `submission_id` it returns that attempt's exact retained bytes, never regenerated or completed with live data.
+- Hash and `ETag` only accompany a known retained artifact.
+- 422 `facturae_buyer_required` when the invoice has no recipient, or is a complete invoice without recipient tax id.
 
 ### Example Usage
 
@@ -3363,6 +5217,7 @@ if ($response->res !== null) {
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
 | `invoice`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the invoice.                                                                                                                                                                                                                                                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                              |
+| `submissionId`                                                                                                                                                                                                                                                                                                                                                               | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Own FACe attempt to export. Omitted or null exports the current legal source; a UUID returns the exact retained bytes of that attempt, never regenerated or re-signed.                                                                                                                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Response
@@ -3371,21 +5226,22 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1InvoicesPdf
 
 Download the invoice PDF as a binary stream (`application/pdf`).
 - `format` is `a4` (default), `ticket_80` or `ticket_58`; others return 422 `parameter_invalid_enum`.
 - The `ETag` changes with the invoice, VeriFactu alta and format; `If-None-Match` returns 304.
+- With revisioned presentation, a draft returns its `BORRADOR` PDF (or `202` with `Retry-After` while it renders) and is never issued.
 
-### Example Usage
+### Example Usage: failed_render_claimed_again
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.pdf" method="get" path="/companies/{company}/invoices/{invoice}/pdf" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.pdf" method="get" path="/companies/{company}/invoices/{invoice}/pdf" example="failed_render_claimed_again" -->
 ```php
 declare(strict_types=1);
 
@@ -3405,8 +5261,45 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1InvoicesPdfRequest(
-    company: 'Lynch, Heathcote and Schinner',
-    invoice: '<value>',
+    company: 'c885933a-0683-4362-9307-e7dac770f236',
+    invoice: '86d3e1d1-46df-4cef-adcd-1d1bf5f45a7b',
+    ifNoneMatch: '"5d41402abc4b2a76b9719d911017c592"',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesPdf(
+    request: $request
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+### Example Usage: pending
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.pdf" method="get" path="/companies/{company}/invoices/{invoice}/pdf" example="pending" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesPdfRequest(
+    company: 'e85c4ca1-efe2-427d-9267-ad60a8edb606',
+    invoice: '97bfecaf-3cb2-413f-8164-06aae12a5855',
+    ifNoneMatch: '"5d41402abc4b2a76b9719d911017c592"',
     factuareaVersion: LocalDate::parse('2026-06-01'),
 );
 
@@ -3431,17 +5324,18 @@ if ($response->bytes !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 403, 404, 409, 410, 422, 429 | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesDuplicate
 
 Copy the lines, client and metadata of an invoice into a new draft with a fresh `id`.
+- The draft is issued today; each `payment_terms` instalment keeps its amount and moves by the days between both issue dates, and `due_on` is the last moved instalment.
 - A simplified invoice is copied without a series and must still be eligible: 422 `simplified_invoice_not_allowed`.
-- Corrective, annulled and cancelled invoices return 422 `invoice_not_duplicatable_in_current_state`.
+- Corrective, annulled and cancelled invoices, and a complete invoice without recipient tax id (only auto-invoicing creates one), return 422 `invoice_not_duplicatable_in_current_state`.
 
 ### Example Usage
 
@@ -3454,6 +5348,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -3463,14 +5358,15 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
-
-$response = $sdk->invoices->publicApiV1InvoicesDuplicate(
+$request = new Operations\PublicApiV1InvoicesDuplicateRequest(
     company: 'Jacobson Group',
     invoice: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
 
+$response = $sdk->invoices->publicApiV1InvoicesDuplicate(
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -3480,12 +5376,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `invoice`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the invoice.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *?string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Parameter                                                                                                        | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                       | [Operations\PublicApiV1InvoicesDuplicateRequest](../../Models/Operations/PublicApiV1InvoicesDuplicateRequest.md) | :heavy_check_mark:                                                                                               | The request object to use for the request.                                                                       |
 
 ### Response
 
@@ -3493,16 +5386,17 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 402, 403, 404, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
+| Errors\Error                           | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesExportExcel
 
 Export a selection of invoices to `xlsx` or `csv` and stream it back as an attachment.
 - Filter by `invoice_ids`, `client_id`, `series_id`, `status`, dates or `search`; `format` is `SUMMARY` or `ITEMS`.
+- Every row ends with the counterparty country, identification type, identifier and VAT qualification; `xlsx` amounts are numeric cells.
 - Capped at 5,000 invoices: 422 `export_limit_exceeded`.
 
 ### Example Usage
@@ -3516,6 +5410,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Utils;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -3525,7 +5420,13 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
+$body = new Components\ExportInvoicesExcelV1Request(
+    status: Components\ExportInvoicesExcelV1RequestStatus::Issued,
+    dateFrom: Utils\Utils::parseDateTime('2026-01-01T00:00:00Z'),
+    dateTo: Utils\Utils::parseDateTime('2026-03-31T23:59:59Z'),
+    format: Components\ExportInvoicesExcelV1RequestFormat::Summary,
+    fileFormat: Components\ExportInvoicesExcelV1RequestFileFormat::Xlsx,
+);
 
 $response = $sdk->invoices->publicApiV1InvoicesExportExcel(
     company: 'O\'Hara - Nienow',
@@ -3928,7 +5829,7 @@ $response = $sdk->invoices->publicApiV1InvoicesPdfLink(
 
 );
 
-if ($response->twoHundredApplicationJsonObject !== null) {
+if ($response->object !== null) {
     // handle response
 }
 ```
@@ -3948,11 +5849,11 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 403, 404, 409, 410, 422, 429 | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesPublicLinkGet
 
@@ -4292,10 +6193,10 @@ if ($response->object !== null) {
 ## publicApiV1InvoicesIssue
 
 Issue a draft without sending it, assigning its series number.
-- Irreversible; send an `Idempotency-Key`.
-- Only a `draft`: otherwise 422 `invalid_status_transition`.
-
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+- Irreversible; send an `Idempotency-Key`. Only a `draft`, else 422 `invalid_status_transition`.
+- Dated the day of issue (Europe/Madrid); `issued_on` moves to an empty `operation_on`. A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
+- Freezes `payment_terms`; `due_on` must be the last instalment (422 `invoice_due_date_not_last_instalment`).
+- NO VERI*FACTU: without a valid company certificate, 422 `verifactu_not_eligible` (`signing_certificate_unavailable`); nothing is consumed.
 
 ### Example Usage
 
@@ -4308,6 +6209,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -4317,14 +6219,15 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
-
-$response = $sdk->invoices->publicApiV1InvoicesIssue(
+$request = new Operations\PublicApiV1InvoicesIssueRequest(
     company: 'Hickle and Sons',
     invoice: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
 
+$response = $sdk->invoices->publicApiV1InvoicesIssue(
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -4334,12 +6237,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `invoice`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the invoice.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                               | [Operations\PublicApiV1InvoicesIssueRequest](../../Models/Operations/PublicApiV1InvoicesIssueRequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
 
 ### Response
 
@@ -4347,11 +6247,69 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 403, 404, 409, 422, 428, 429 | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
+
+## publicApiV1InvoicesListPresentations
+
+Return page-based capture history in descending number. Each summary retains its own purpose, format and availability; capture metadata does not prove prepared PDF bytes. Privacy-erased rows remain metadata tombstones.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.list_presentations" method="get" path="/companies/{company}/invoices/{invoice}/presentation-history" example="retained_history" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesListPresentationsRequest(
+    company: '6a87b925-57ec-4ed4-ac4b-cbaee3cb74d4',
+    invoice: '12091eae-25fd-4411-a9ae-5fb9a6e8a885',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesListPresentations(
+    request: $request
+);
+
+if ($response->documentPresentationHistoryEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                        | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                       | [Operations\PublicApiV1InvoicesListPresentationsRequest](../../Models/Operations/PublicApiV1InvoicesListPresentationsRequest.md) | :heavy_check_mark:                                                                                                               | The request object to use for the request.                                                                                       |
+
+### Response
+
+**[?Operations\PublicApiV1InvoicesListPresentationsResponse](../../Models/Operations/PublicApiV1InvoicesListPresentationsResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1InvoicesActivities
 
@@ -4533,7 +6491,8 @@ if ($response->object !== null) {
 
 Register a partial or full payment against an invoice.
 - The invoice becomes `partially_paid` until the total is reached, then `paid`.
-- 422 for a status that rejects payments or `paid_on` later than today; an earlier date records an advance payment.
+- 422 `business_rule_violation` for a status that rejects payments (`invoice_not_payable`) and for an original replaced by a corrective invoice (`invoice_superseded_by_corrective`: register the payment on the corrective).
+- 422 for `paid_on` later than today; an earlier date records an advance payment.
 
 ### Example Usage: api_key_revoked
 
@@ -4834,7 +6793,7 @@ if ($response->object !== null) {
 ## publicApiV1InvoicesMarkSent
 
 Record delivery of an invoice; the meaning depends on the API version.
-- Before `2026-10-01` it issues a draft.
+- Before `2026-10-01` it issues a draft, dated the day of issue.
 - From `2026-10-01` it only sets `is_sent`, on `issued`/`overdue`; else 422 `invoice_cannot_be_marked_as_sent`.
 
 **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
@@ -4947,15 +6906,16 @@ if ($response->bytes !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 409, 429 | application/json             |
+| Errors\Error                 | 500, 503                     | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1InvoicesReminderPreview
 
 Renders the HTML, subject, and resolved recipients of the reminder email without sending it. Same override fields as send-reminder.
+- 422 `reminder_not_applicable` when no reminder can be sent: the invoice was replaced by a corrective invoice (remind from the corrective) or nothing is outstanding after its corrective invoices.
 
 ### Example Usage
 
@@ -5078,6 +7038,7 @@ if ($response->bytes !== null) {
 
 Move the issuance date of a scheduled invoice; it stays `scheduled` throughout and never returns to `draft`.
 - Only `scheduled_for` changes (strictly in the future); `scheduled_action` is kept.
+- With instalments, `due_on` must be the last one, else 422 `invoice_due_date_not_last_instalment`.
 - Any other status returns 422.
 
 ### Example Usage: api_key_revoked
@@ -5363,12 +7324,180 @@ if ($response->object !== null) {
 | Errors\Error                      | 500                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
+## publicApiV1InvoicesRevisePresentation
+
+Append a derived capture using the authentic presentation_revision preview of the exact parent, target, policy and current source. Send the source token and preview fingerprint; a delivery or illustrative preview cannot authorize this action. Existing document state, fiscal numbering, references, instalments and totals remain intact. This action does not render, publish or send a PDF. Personal-data erasure is terminal.
+
+### Example Usage: captured_visual_revision
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.revise_presentation" method="post" path="/companies/{company}/invoices/{invoice}/presentation-revisions" example="captured_visual_revision" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesRevisePresentationRequest(
+    company: '8d7e3104-0113-4db1-b322-46e22a283b4d',
+    invoice: '01389fdc-7f3f-4703-887c-4b52f9920509',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: current_legal_revision
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.revise_presentation" method="post" path="/companies/{company}/invoices/{invoice}/presentation-revisions" example="current_legal_revision" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesRevisePresentationRequest(
+    company: '557d6bb6-feb7-47c0-8121-c43225354bd5',
+    invoice: 'bc658362-f25f-41e7-9831-54a180cf38ea',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.revise_presentation" method="post" path="/companies/{company}/invoices/{invoice}/presentation-revisions" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1InvoicesRevisePresentationRequest(
+    company: '3729cd1b-1239-43d3-a337-79cc9dc99f2b',
+    invoice: 'ed643947-66d7-4f03-851a-737cbcce79d7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->invoices->publicApiV1InvoicesRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                          | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                         | [Operations\PublicApiV1InvoicesRevisePresentationRequest](../../Models/Operations/PublicApiV1InvoicesRevisePresentationRequest.md) | :heavy_check_mark:                                                                                                                 | The request object to use for the request.                                                                                         |
+
+### Response
+
+**[?Operations\PublicApiV1InvoicesRevisePresentationResponse](../../Models/Operations/PublicApiV1InvoicesRevisePresentationResponse.md)**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 403, 404, 409, 410, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500, 503                                    | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
+
 ## publicApiV1InvoicesSchedule
 
 Reserve the issuance of a draft invoice for a future instant (`scheduled_for`).
 - The invoice moves to `scheduled` and keeps its `BORRADOR` number; no series number is consumed yet.
 - Only a `draft` can be scheduled and the date must be in the future (422).
-- `issue_and_send` also emails the client if it has an email on file.
+- With instalments, `due_on` must be the last one, else 422 `invoice_due_date_not_last_instalment`.
+- It is issued when it runs, dated that day (not the draft date); if the series then has a later issued invoice it stays `scheduled` and is retried. `issue_and_send` also emails the client.
 
 ### Example Usage: api_key_revoked
 
@@ -5551,7 +7680,9 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesSend
 
-Send an invoice to the client by email. Uses the email on file unless overridden in the payload.
+Send an invoice to the client by email, to the email on file unless the payload overrides it.
+- `attach_facturae: true` attaches the Facturae XML, `submission_id` the exact XML retained for that FACe submission; nothing is submitted to FACe.
+- A draft is issued first, dated the day of issue.
 
 **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
 
@@ -5648,15 +7779,16 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 403, 404, 409, 422, 428, 429 | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesSendReminder
 
 Emails a payment reminder to the customer for this invoice. Accepts optional `email`, `subject`, `message`, `cc`, `bcc` overrides.
+- 422 `reminder_not_applicable` when no reminder can be sent, e.g. the invoice was replaced by a corrective invoice (remind from the corrective) or nothing is outstanding after its corrective invoices.
 
 ### Example Usage
 
@@ -5707,11 +7839,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1InvoicesSubstituteSimplified
 
@@ -5898,7 +8030,7 @@ if ($response->object !== null) {
 | Error Type                             | Status Code                            | Content Type                           |
 | -------------------------------------- | -------------------------------------- | -------------------------------------- |
 | Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
-| Errors\Error                           | 500                                    | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
 | Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesUnschedule

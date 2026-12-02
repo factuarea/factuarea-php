@@ -52,9 +52,25 @@ namespace Factuarea\Sdk\Models\Components;
  * `reference` is the label the carrier prints for THIS package, up to 60
  * characters, and it is the same kind of value as the reference of the shipment
  * as a whole. `notes` is free internal text.
+ *
+ * ## Fragile
+ *
+ * `fragile` is a boolean and is optional: leaving it out creates a package that
+ * is not fragile. A fragile package prints a fragile warning on the shipping
+ * label. Anything other than `true` or `false`, `null` included, is rejected as a
+ * validation error naming the property.
  */
 class AddShipmentPackageRequest
 {
+    /**
+     * Whether the package is fragile. Optional boolean: omitting it creates a package that is not fragile (`false`). A fragile package carries a FRAGILE notice on its shipping label and a mark on the packing list when revisioned presentation is enabled for the company. `null`, or anything that is not `true` or `false`, is rejected with 422 naming this field.
+     *
+     * @var ?bool $fragile
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fragile')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $fragile = null;
+
     /**
      * What goes in THIS package, as a split of the prepared goods of the delivery note: a list of up to 500 entries, each one a picking line and the units of it packed here. Optional: omitting it creates the package with no declared contents, which is still valid. It requires an open picking list (otherwise 422 `business_rule_violation` with `param` `contents` and subcode `package_content_requires_picking_list`), and the units of a line summed over all the packages cannot exceed what is prepared of it (422 `business_rule_violation`, subcode `package_content_exceeds_prepared`). `null` is rejected with 422.
      *
@@ -120,6 +136,7 @@ class AddShipmentPackageRequest
     public ?string $notes = null;
 
     /**
+     * @param  ?bool  $fragile
      * @param  ?array<\Factuarea\Sdk\Models\Components\AddShipmentPackageRequestContent>  $contents
      * @param  ?string  $reference
      * @param  ?float  $weightKg
@@ -129,8 +146,9 @@ class AddShipmentPackageRequest
      * @param  ?string  $notes
      * @phpstan-pure
      */
-    public function __construct(?array $contents = null, ?string $reference = null, ?float $weightKg = null, ?float $lengthCm = null, ?float $widthCm = null, ?float $heightCm = null, ?string $notes = null)
+    public function __construct(?bool $fragile = null, ?array $contents = null, ?string $reference = null, ?float $weightKg = null, ?float $lengthCm = null, ?float $widthCm = null, ?float $heightCm = null, ?string $notes = null)
     {
+        $this->fragile = $fragile;
         $this->contents = $contents;
         $this->reference = $reference;
         $this->weightKg = $weightKg;

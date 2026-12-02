@@ -65,6 +65,58 @@ class PurchaseInvoiceMatch
     public array $excludedLines;
 
     /**
+     * The same invoice lines left OUT of the match as `excluded_lines`, in the order of the invoice, each with its position on the invoice, its description, its net base and its VAT rate, so their amount can be explained next to the match. Additive: `excluded_lines` keeps its shape.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchExcludedLineItem> $excludedLineItems
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('excluded_line_items')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchExcludedLineItem>')]
+    public array $excludedLineItems;
+
+    /**
+     * Economic effect of a deviation in euros: the price effect (what is invoiced above or below the agreed cost) plus the quantity effect (what is invoiced beyond what is still invoiceable). Positive when the supplier charges more than agreed. Rounded half-up to two decimal places, the base and the amount with VAT each from the unrounded figure.
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect $effect
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('effect')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect')]
+    public PurchaseInvoiceMatchEffect $effect;
+
+    /**
+     * Tolerances the match is evaluated with, as configured for the installation: a difference within them is not a deviation.
+     *
+     * @var \Factuarea\Sdk\Models\Components\Tolerance $tolerance
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tolerance')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Tolerance')]
+    public Tolerance $tolerance;
+
+    /**
+     * Whether resolving or recording this invoice leaves its purchase order billed: the order is `received` and this invoice leaves nothing received left to invoice. Moving to billed is irreversible.
+     *
+     * @var bool $closesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('closes_order')]
+    public bool $closesOrder;
+
+    /**
+     * Whether the invoice has a pending deviation that can be accepted or rejected now.
+     *
+     * @var bool $canResolve
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_resolve')]
+    public bool $canResolve;
+
+    /**
+     * What recording the invoice does to stock, and the order it was linked to until it was unlinked.
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchStock $stock
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchStock')]
+    public PurchaseInvoiceMatchStock $stock;
+
+    /**
      * Opaque identifier (UUID v7) of the linked purchase order, or `null` when the invoice is not linked to one.
      *
      * @var ?string $purchaseOrderId
@@ -81,7 +133,7 @@ class PurchaseInvoiceMatch
     public ?string $purchaseOrderNumber;
 
     /**
-     * Who, when and why the deviation was accepted or the match rejected, read from the activity of the invoice; `null` while nobody has decided, when a later evaluation of the match is more recent than the last decision, or when the invoice is not linked.
+     * Who, when, why and with which effect the deviation was accepted or the match rejected, read from the record of decisions of the invoice (and, for decisions taken before that record existed, from the activity of the invoice); `null` while nobody has decided, when a later evaluation of the match is more recent than the last decision, or when the order was unlinked.
      *
      * @var ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchResolution $resolution
      */
@@ -90,18 +142,33 @@ class PurchaseInvoiceMatch
     public ?PurchaseInvoiceMatchResolution $resolution;
 
     /**
+     * Current status of the linked purchase order (`received`, `partially_received`, `billed`, …), or `null` when the invoice is not linked to one.
+     *
+     * @var ?string $purchaseOrderStatus
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_status')]
+    public ?string $purchaseOrderStatus;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchObject  $object
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchMatchStatus  $matchStatus
      * @param  bool  $hasDeviation
      * @param  array<\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchLine>  $lines
      * @param  int  $excludedLineCount
      * @param  array<string>  $excludedLines
+     * @param  array<\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchExcludedLineItem>  $excludedLineItems
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect  $effect
+     * @param  \Factuarea\Sdk\Models\Components\Tolerance  $tolerance
+     * @param  bool  $closesOrder
+     * @param  bool  $canResolve
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchStock  $stock
      * @param  ?string  $purchaseOrderId
      * @param  ?string  $purchaseOrderNumber
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchResolution  $resolution
+     * @param  ?string  $purchaseOrderStatus
      * @phpstan-pure
      */
-    public function __construct(PurchaseInvoiceMatchObject $object, PurchaseInvoiceMatchMatchStatus $matchStatus, bool $hasDeviation, array $lines, int $excludedLineCount, array $excludedLines, ?string $purchaseOrderId = null, ?string $purchaseOrderNumber = null, ?PurchaseInvoiceMatchResolution $resolution = null)
+    public function __construct(PurchaseInvoiceMatchObject $object, PurchaseInvoiceMatchMatchStatus $matchStatus, bool $hasDeviation, array $lines, int $excludedLineCount, array $excludedLines, array $excludedLineItems, PurchaseInvoiceMatchEffect $effect, Tolerance $tolerance, bool $closesOrder, bool $canResolve, PurchaseInvoiceMatchStock $stock, ?string $purchaseOrderId = null, ?string $purchaseOrderNumber = null, ?PurchaseInvoiceMatchResolution $resolution = null, ?string $purchaseOrderStatus = null)
     {
         $this->object = $object;
         $this->matchStatus = $matchStatus;
@@ -109,8 +176,15 @@ class PurchaseInvoiceMatch
         $this->lines = $lines;
         $this->excludedLineCount = $excludedLineCount;
         $this->excludedLines = $excludedLines;
+        $this->excludedLineItems = $excludedLineItems;
+        $this->effect = $effect;
+        $this->tolerance = $tolerance;
+        $this->closesOrder = $closesOrder;
+        $this->canResolve = $canResolve;
+        $this->stock = $stock;
         $this->purchaseOrderId = $purchaseOrderId;
         $this->purchaseOrderNumber = $purchaseOrderNumber;
         $this->resolution = $resolution;
+        $this->purchaseOrderStatus = $purchaseOrderStatus;
     }
 }

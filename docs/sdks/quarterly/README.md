@@ -67,9 +67,7 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesQuarterlyDownloadZip
 
-Build a ZIP with all invoice PDFs of a quarter and return its metadata (path, counts, errors).
-- Unless `include_non_invoiced_charges` is `false`, it adds a CSV of charges left out of invoicing and their refunds.
-- A quarter with only such charges yields a CSV-only ZIP.
+Builds and streams a binary ZIP with all invoice PDFs for the requested quarter. When the company has charges left out of invoicing in that quarter and `include_non_invoiced_charges` is not `false` (default `true`), it also includes the quarterly charges/refunds CSV and per-currency totals; without such charges the file is omitted, and if the quarter has no invoices the ZIP contains only that CSV. The response reports aggregate counts in X-Quarterly-* headers; it never returns a storage path or JSON metadata payload.
 
 ### Example Usage: api_key_revoked
 
@@ -198,11 +196,11 @@ if ($response->bytes !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 403, 404, 413, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 403, 404, 409, 413, 422, 429 | application/json                       |
+| Errors\Error                           | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1InvoicesQuarterlySendEmail
 
@@ -374,8 +372,8 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |

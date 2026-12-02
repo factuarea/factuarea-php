@@ -54,6 +54,40 @@ class CreateProductRequest
     public ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateProductRequestChannels $channels
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('channels')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateProductRequestChannels|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateProductRequestChannels $channels = null;
+
+    /**
+     *
+     * @var ?string $slug
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('slug')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $slug = null;
+
+    /**
+     *
+     * @var ?string $summary
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('summary')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $summary = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateProductRequestSeo $seo
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('seo')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateProductRequestSeo|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateProductRequestSeo $seo = null;
+
+    /**
      * Stock keeping unit (your own product code), unique per company. Optional; up to 100 characters.
      *
      * @var ?string $sku
@@ -106,6 +140,24 @@ class CreateProductRequest
     #[\Speakeasy\Serializer\Annotation\SerializedName('low_stock_threshold')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?float $lowStockThreshold = null;
+
+    /**
+     * Reorder point in BASE units: when the physical stock is at or below it, the article enters the reorder suggestion. Optional and nullable; non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_point`. Independent from `low_stock_threshold`, which only drives the low-stock alert.
+     *
+     * @var ?float $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderPoint = null;
+
+    /**
+     * Quantity to replenish, in BASE units, when the reorder point is crossed; without it the suggestion proposes the missing quantity. Optional and nullable; non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_quantity`.
+     *
+     * @var ?float $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderQuantity = null;
 
     /**
      *
@@ -215,12 +267,18 @@ class CreateProductRequest
      * @param  ?\Factuarea\Sdk\Models\Components\CreateProductRequestItemKind  $itemKind
      * @param  ?\Factuarea\Sdk\Models\Components\CreateProductRequestBaseUnit  $baseUnit
      * @param  ?\Factuarea\Sdk\Models\Components\CreateProductRequestCatalogAvailabilityMode  $catalogAvailabilityMode
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateProductRequestChannels  $channels
+     * @param  ?string  $slug
+     * @param  ?string  $summary
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateProductRequestSeo  $seo
      * @param  ?string  $sku
      * @param  ?string  $description
      * @param  ?array<string>  $tags
      * @param  ?array<?string>  $specifications
      * @param  ?float  $stock
      * @param  ?float  $lowStockThreshold
+     * @param  ?float  $reorderPoint
+     * @param  ?float  $reorderQuantity
      * @param  ?float  $grossWeightKg
      * @param  ?string  $defaultWarehouseId
      * @param  ?bool  $manageStock
@@ -234,19 +292,25 @@ class CreateProductRequest
      * @param  ?string  $impactToken
      * @phpstan-pure
      */
-    public function __construct(string $name, string $price, ?CreateProductRequestItemKind $itemKind = null, ?CreateProductRequestBaseUnit $baseUnit = null, ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?bool $manageStock = null, ?CreateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?bool $isActive = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
+    public function __construct(string $name, string $price, ?CreateProductRequestItemKind $itemKind = null, ?CreateProductRequestBaseUnit $baseUnit = null, ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?CreateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CreateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?bool $manageStock = null, ?CreateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?bool $isActive = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
     {
         $this->name = $name;
         $this->price = $price;
         $this->itemKind = $itemKind;
         $this->baseUnit = $baseUnit;
         $this->catalogAvailabilityMode = $catalogAvailabilityMode;
+        $this->channels = $channels;
+        $this->slug = $slug;
+        $this->summary = $summary;
+        $this->seo = $seo;
         $this->sku = $sku;
         $this->description = $description;
         $this->tags = $tags;
         $this->specifications = $specifications;
         $this->stock = $stock;
         $this->lowStockThreshold = $lowStockThreshold;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
         $this->grossWeightKg = $grossWeightKg;
         $this->defaultWarehouseId = $defaultWarehouseId;
         $this->manageStock = $manageStock;

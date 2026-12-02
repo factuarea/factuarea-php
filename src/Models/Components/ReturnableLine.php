@@ -13,7 +13,7 @@ namespace Factuarea\Sdk\Models\Components;
 class ReturnableLine
 {
     /**
-     * Reference of the line of the ORIGIN document. It is the value the body of the request echoes back to say which line is coming back, and it is the ONLY place the API publishes it: neither the detail nor the listing of a return exposes any origin line reference. It travels as an integer because the lines of a delivery note and of an invoice do not carry a public identifier of their own; a closed round trip within one company, and never an identifier of the return itself.
+     * Reference of the line of the ORIGIN document. It is the value the body of the request echoes back to say which line is coming back, and the one each line of a return publishes as its own `origin_line_id`. It travels as an integer because the lines of a delivery note and of an invoice do not carry a public identifier of their own; a closed round trip within one company, and never an identifier of the return itself.
      *
      * @var int $originLineId
      */
@@ -46,7 +46,7 @@ class ReturnableLine
     public string $deliveredQuantity;
 
     /**
-     * Quantity already coming back on LIVE returns, with the same scale. A rejected return does NOT count here: turning one down gives the quantity back.
+     * Quantity of THIS document already coming back on LIVE returns, with the same scale. A rejected return does NOT count here: turning one down gives the quantity back.
      *
      * @var string $returnedQuantity
      */
@@ -54,7 +54,7 @@ class ReturnableLine
     public string $returnedQuantity;
 
     /**
-     * Quantity that can still be returned: delivered minus already returned, with the same scale. It is DERIVED by the read model and never stored, so there is a single definition of what is left.
+     * Quantity that can still be returned, with the same scale: the lower of what is left of this line (delivered minus `returned_quantity`) and what is left of the same item in the whole SHIPMENT (the sales order, its delivery notes and its invoices, minus what other documents of the shipment already return). Zero on a service line. It is DERIVED by the read model and never stored, so there is a single definition of what is left.
      *
      * @var string $returnableQuantity
      */
@@ -102,6 +102,22 @@ class ReturnableLine
     public float $retentionRate;
 
     /**
+     * Quantity of the same item already coming back on live returns of OTHER documents of the same shipment (a sibling delivery note, the invoice of this delivery note or the sales order), with the same scale. It is what can make `returnable_quantity` lower than what is left of this line alone. Pass `exclude_return_id` to leave the return being edited out of both figures.
+     *
+     * @var string $returnedElsewhereQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('returned_elsewhere_quantity')]
+    public string $returnedElsewhereQuantity;
+
+    /**
+     * Whether the line is of a SERVICE item of the catalog (a shipping charge set up as a service item included). A service is listed but cannot be returned: its `returnable_quantity` is zero. A free-text line is never a service.
+     *
+     * @var bool $isService
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_service')]
+    public bool $isService;
+
+    /**
      * Opaque identifier of the item of the line. `null` on a free-text line.
      *
      * @var ?string $productId
@@ -126,6 +142,31 @@ class ReturnableLine
     public ?string $countedUnit;
 
     /**
+     * SKU of the variant, or of the item when the line pins no variant; `null` on a free-text line.
+     *
+     * @var ?string $sku
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sku')]
+    public ?string $sku;
+
+    /**
+     * Unit (UN/ECE code) of the quantities of the line: its commercial unit or, when it carries none, the base unit of the item; `null` on a free-text line.
+     *
+     * @var ?string $unitCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('unit_code')]
+    public ?string $unitCode;
+
+    /**
+     * Why the line cannot be returned at all, or `null` when it can. `service`: the line is of a service item; asking for it is rejected with `return_line_not_returnable`. A free-text shipping charge line is returnable like any other free-text line.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\NonReturnableReason $nonReturnableReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('non_returnable_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\NonReturnableReason|null')]
+    public ?NonReturnableReason $nonReturnableReason;
+
+    /**
      * @param  int  $originLineId
      * @param  \Factuarea\Sdk\Models\Components\ReturnableLineObject  $object
      * @param  string  $description
@@ -137,12 +178,17 @@ class ReturnableLine
      * @param  float  $discount
      * @param  float  $surchargeRate
      * @param  float  $retentionRate
+     * @param  string  $returnedElsewhereQuantity
+     * @param  bool  $isService
      * @param  ?string  $productId
      * @param  ?string  $productVariantId
      * @param  ?string  $countedUnit
+     * @param  ?string  $sku
+     * @param  ?string  $unitCode
+     * @param  ?\Factuarea\Sdk\Models\Components\NonReturnableReason  $nonReturnableReason
      * @phpstan-pure
      */
-    public function __construct(int $originLineId, ReturnableLineObject $object, string $description, string $deliveredQuantity, string $returnedQuantity, string $returnableQuantity, string $unitPrice, float $taxRate, float $discount, float $surchargeRate, float $retentionRate, ?string $productId = null, ?string $productVariantId = null, ?string $countedUnit = null)
+    public function __construct(int $originLineId, ReturnableLineObject $object, string $description, string $deliveredQuantity, string $returnedQuantity, string $returnableQuantity, string $unitPrice, float $taxRate, float $discount, float $surchargeRate, float $retentionRate, string $returnedElsewhereQuantity, bool $isService, ?string $productId = null, ?string $productVariantId = null, ?string $countedUnit = null, ?string $sku = null, ?string $unitCode = null, ?NonReturnableReason $nonReturnableReason = null)
     {
         $this->originLineId = $originLineId;
         $this->object = $object;
@@ -155,8 +201,13 @@ class ReturnableLine
         $this->discount = $discount;
         $this->surchargeRate = $surchargeRate;
         $this->retentionRate = $retentionRate;
+        $this->returnedElsewhereQuantity = $returnedElsewhereQuantity;
+        $this->isService = $isService;
         $this->productId = $productId;
         $this->productVariantId = $productVariantId;
         $this->countedUnit = $countedUnit;
+        $this->sku = $sku;
+        $this->unitCode = $unitCode;
+        $this->nonReturnableReason = $nonReturnableReason;
     }
 }

@@ -53,8 +53,8 @@ class Companies
      *
      * Reactivate an `inactive` tax ID of the account as an ADDITIONAL tax ID, after the additional tax ID gate.
      * - Gate: 403 `forbidden_action`, 403 `additional_nif_not_in_plan`, 402 `additional_nif_plan_required`.
-     * - Live paid accounts are charged at once (402 `payment_method_required`); `active` only if charged.
-     * - System-suspended: 422 subcode `nif_suspended_by_system`.
+     * - A free seat covers it; with none, the missing seat is bought and charged at once (402 `payment_method_required`); `active` only if charged.
+     * - Send an `Idempotency-Key`. System-suspended: 422 subcode `nif_suspended_by_system`.
      *
      * @param  string  $account
      * @param  string  $company
@@ -194,6 +194,7 @@ class Companies
      * Reactivate several `inactive` tax IDs (`company_ids`) atomically, charged in a single invoice.
      * - One invalid or suspended tax ID rejects the whole batch, with no charge.
      * - Same gate as single activation: 403 `forbidden_action`, 402 `additional_nif_plan_required`.
+     * - Free seats are used first and the missing ones are bought automatically; send an `Idempotency-Key`.
      * - Charge failure (402 `payment_method_required`): nothing is activated.
      *
      * @param  \Factuarea\Sdk\Models\Components\ActivateCompaniesBatchV1Request  $body
@@ -339,6 +340,7 @@ class Companies
      * Register a new tax ID in the account; `name` and `tax_id` are required.
      * - Duplicate `tax_id` returns 409; one owned by another account returns 422 `business_rule_violation`.
      * - Beyond the first active one it is ADDITIONAL: plan, cap and 402 `payment_method_required` apply.
+     * - With no free seat, the missing seat is bought and charged automatically; send an `Idempotency-Key`.
      * - Preview the cost with `GET /v1/accounts/{account}/companies/seat-charge-preview`.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateCompanyV1Request  $body
@@ -698,7 +700,7 @@ class Companies
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -815,7 +817,7 @@ class Companies
                 contentType: $contentType,
                 rawResponse: $httpResponse
             );
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

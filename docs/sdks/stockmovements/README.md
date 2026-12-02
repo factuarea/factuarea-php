@@ -10,7 +10,7 @@
 
 Read the append-only stock ledger of the WHOLE company, newest first, to audit inventory without walking the catalog product by product.
 - Each row is a product ledger row plus `product_id`, `product_name` and `product_sku`.
-- Filters: `product_id` and `warehouse_id` (an id of another company gives an empty page), `reason` and `source_type` (`eq`/`in`), `direction` (`in`/`out`) and `occurred_at[gte|lte]`.
+- Filters: `product_id` and `warehouse_id` (an id of another company gives an empty page), `variant_id` (one variant of `product_id`, so it needs it), `reason` and `source_type` (`eq`/`in`), `source_id` (one document, with a single `source_type`), `direction` (`in`/`out`) and `occurred_at[gte|lte]`.
 - Cursor-paginated (`limit` + `starting_after`).
 
 ### Example Usage

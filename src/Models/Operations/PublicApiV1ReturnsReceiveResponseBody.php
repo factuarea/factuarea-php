@@ -21,11 +21,22 @@ class PublicApiV1ReturnsReceiveResponseBody
     public Components\ReturnT $data;
 
     /**
+     * $coveredTargets
+     *
+     * @var array<\Factuarea\Sdk\Models\Operations\CoveredTarget> $coveredTargets
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('covered_targets')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Operations\CoveredTarget>')]
+    public array $coveredTargets;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ReturnT  $data
+     * @param  array<\Factuarea\Sdk\Models\Operations\CoveredTarget>  $coveredTargets
      * @phpstan-pure
      */
-    public function __construct(Components\ReturnT $data)
+    public function __construct(Components\ReturnT $data, array $coveredTargets)
     {
         $this->data = $data;
+        $this->coveredTargets = $coveredTargets;
     }
 }

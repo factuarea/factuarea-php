@@ -13,7 +13,7 @@ namespace Factuarea\Sdk\Models\Components;
 class StockTransferStatusItemPermissions
 {
     /**
-     * Whether the status admits adding or removing lines. Only `draft` does: once dispatched, what the document says is what left through the door.
+     * Whether the status admits editing the transfer: its notes, its lines and their preparation. Only `draft` does: once dispatched, what the document says is what left through the door, and only the tracking number and the planned arrival of its transport can still change.
      *
      * @var bool $edit
      */

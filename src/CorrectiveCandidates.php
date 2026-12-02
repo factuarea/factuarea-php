@@ -51,8 +51,9 @@ class CorrectiveCandidates
      * List the corrective invoice candidates of a return
      *
      * List the invoices a return could correct, each with its public id, number, total and issue date.
+     * - `covers_returned_lines` says whether it holds all, some or none of what is returned, and `recommended` marks the one to pick when the choice is clear.
      * - Use it before refunding: when the origin resolves to several invoices the refund asks you to name one.
-     * - A return with no candidates answers with an empty list, not an error; a return of another company answers as not found.
+     * - A return with no candidates answers with an empty list; a return of another company answers as not found.
      *
      * @param  string  $company
      * @param  string  $return

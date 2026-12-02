@@ -1,6 +1,6 @@
 # RelatedDocumentType
 
-Type of the related document.
+Type of the related document: a delivery note, an invoice or a return of the order.
 
 
 ## Values
@@ -9,3 +9,4 @@ Type of the related document.
 | -------------- | -------------- |
 | `DeliveryNote` | delivery_note  |
 | `Invoice`      | invoice        |
+| `ReturnOrder`  | return_order   |

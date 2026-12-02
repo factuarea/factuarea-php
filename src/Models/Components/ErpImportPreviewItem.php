@@ -29,7 +29,7 @@ class ErpImportPreviewItem
     public ErpImportPreviewAction $action;
 
     /**
-     * Header fields read from the file, by target field.
+     * Header of the document by field, with normalized values (ISO dates, decimal strings) and the public identifiers it resolved (`*_id`, such as `supplier_id`). A skipped document carries at least its identity as read from the file.
      *
      * @var array<string, mixed> $header
      */
@@ -38,7 +38,7 @@ class ErpImportPreviewItem
     public array $header;
 
     /**
-     * Lines read from the file, by target field. Always empty for warehouse stock.
+     * Lines of the document as the execution will create them, with normalized values and without internal identifiers (a sales line carries `description`, `quantity`, `price`, `discount` and its tax rates; a purchase line, `quantity` plus the description, `unit_price` and rates the file declares and the `offer_id` or `warehouse_id` it resolved). Always empty for warehouses and warehouse stock, and for a skipped document.
      *
      * @var array<array<string, mixed>> $lines
      */
@@ -69,7 +69,7 @@ class ErpImportPreviewItem
     public ?int $row;
 
     /**
-     * Grouping key of the document in the file (its number or code).
+     * Key of the document in the file, also the `group_key` of its outcomes: the order number (`SERIES|number` when the file declares a series), `code#row` for a warehouse and `warehouse|product|variant#row` for a stock balance, without the empty trailing parts. A `|` or `\` inside a value, and a leading `#`, are escaped with `\`.
      *
      * @var ?string $key
      */
@@ -86,7 +86,7 @@ class ErpImportPreviewItem
     public ?ErpImportPreviewReason $reason;
 
     /**
-     * Existing record the skipped document matches, when there is one.
+     * Existing record the skipped document matches, when there is one: for a purchase order skipped with `already_exists`, the order that already uses its `supplier_order_reference`.
      *
      * @var ?string $targetId
      */

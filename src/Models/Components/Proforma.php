@@ -43,12 +43,13 @@ class Proforma
     public SeriesRef $series;
 
     /**
+     * Customer of a quote or a proforma, with what converting the document into a sales order reads from the customer record.
      *
-     * @var \Factuarea\Sdk\Models\Components\ClientRef $client
+     * @var \Factuarea\Sdk\Models\Components\ConvertibleClientRef $client
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('client')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ClientRef')]
-    public ClientRef $client;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ConvertibleClientRef')]
+    public ConvertibleClientRef $client;
 
     /**
      * Proforma lifecycle status (draft, accepted, rejected, cancelled, expired, converted).
@@ -179,6 +180,15 @@ class Proforma
     public bool $linkIsActive;
 
     /**
+     * Safe summary of the retained PDF output for a document. This is not artifact metadata: it never exposes snapshots, proofs, or storage paths. `download_url` is present only for a ready artifact.
+     *
+     * @var \Factuarea\Sdk\Models\Components\DocumentPdfOutputState $pdfOutputState
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pdf_output_state')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentPdfOutputState')]
+    public DocumentPdfOutputState $pdfOutputState;
+
+    /**
      *
      * @var \DateTime $createdAt
      */
@@ -214,6 +224,14 @@ class Proforma
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('valid_until')]
     public ?LocalDate $validUntil;
+
+    /**
+     * Instant of the last change of the proforma while it is accepted (the document keeps no separate acceptance stamp), or `null` in any other status, `converted` included.
+     *
+     * @var ?\DateTime $acceptedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('accepted_at')]
+    public ?\DateTime $acceptedAt;
 
     /**
      * Number of validity days of the proforma since its issuance. `null` if not applicable.
@@ -323,7 +341,7 @@ class Proforma
     public ?\DateTime $linkExpiresAt;
 
     /**
-     * Sales order this proforma was converted into, as `{id, number}`, or `null` when it was not converted into one. A proforma converted into a sales order is in the `converted` status.
+     * Sales order this proforma was converted into, as `{id, number, status, status_label, created_at}`, or `null` when it was not converted into one. A proforma converted into a sales order is in the `converted` status.
      *
      * @var ?\Factuarea\Sdk\Models\Components\ProformaSalesOrder $salesOrder
      */
@@ -332,11 +350,19 @@ class Proforma
     public ?ProformaSalesOrder $salesOrder;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DocumentPresentationState $presentation
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentPresentationState|null')]
+    public ?DocumentPresentationState $presentation;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ProformaObject  $object
      * @param  string  $number
      * @param  \Factuarea\Sdk\Models\Components\SeriesRef  $series
-     * @param  \Factuarea\Sdk\Models\Components\ClientRef  $client
+     * @param  \Factuarea\Sdk\Models\Components\ConvertibleClientRef  $client
      * @param  string  $status
      * @param  LocalDate  $issuedOn
      * @param  string  $operationRegime
@@ -353,11 +379,13 @@ class Proforma
      * @param  array<string>  $tags
      * @param  array<\Factuarea\Sdk\Models\Components\CustomField>  $customFields
      * @param  bool  $linkIsActive
+     * @param  \Factuarea\Sdk\Models\Components\DocumentPdfOutputState  $pdfOutputState
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
      * @param  ?string  $priceListId
      * @param  ?string  $priceListName
      * @param  ?LocalDate  $validUntil
+     * @param  ?\DateTime  $acceptedAt
      * @param  ?int  $validityDays
      * @param  ?string  $reference
      * @param  ?string  $convertedToId
@@ -372,9 +400,10 @@ class Proforma
      * @param  ?array<string, string>  $metadata
      * @param  ?\DateTime  $linkExpiresAt
      * @param  ?\Factuarea\Sdk\Models\Components\ProformaSalesOrder  $salesOrder
+     * @param  ?\Factuarea\Sdk\Models\Components\DocumentPresentationState  $presentation
      * @phpstan-pure
      */
-    public function __construct(string $id, ProformaObject $object, string $number, SeriesRef $series, ClientRef $client, string $status, LocalDate $issuedOn, string $operationRegime, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $shippingCost, string $totalWithShipping, string $currency, array $lines, array $tags, array $customFields, bool $linkIsActive, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?int $validityDays = null, ?string $reference = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?ProformaSalesOrder $salesOrder = null)
+    public function __construct(string $id, ProformaObject $object, string $number, SeriesRef $series, ConvertibleClientRef $client, string $status, LocalDate $issuedOn, string $operationRegime, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $shippingCost, string $totalWithShipping, string $currency, array $lines, array $tags, array $customFields, bool $linkIsActive, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?int $validityDays = null, ?string $reference = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?ProformaSalesOrder $salesOrder = null, ?DocumentPresentationState $presentation = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -397,11 +426,13 @@ class Proforma
         $this->tags = $tags;
         $this->customFields = $customFields;
         $this->linkIsActive = $linkIsActive;
+        $this->pdfOutputState = $pdfOutputState;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
         $this->priceListId = $priceListId;
         $this->priceListName = $priceListName;
         $this->validUntil = $validUntil;
+        $this->acceptedAt = $acceptedAt;
         $this->validityDays = $validityDays;
         $this->reference = $reference;
         $this->convertedToId = $convertedToId;
@@ -416,5 +447,6 @@ class Proforma
         $this->metadata = $metadata;
         $this->linkExpiresAt = $linkExpiresAt;
         $this->salesOrder = $salesOrder;
+        $this->presentation = $presentation;
     }
 }

@@ -18,6 +18,7 @@
 Clock the start of an employee's workday, opening a new work span.
 - `employee_id` and `source` (`web`/`mobile`) are required; `occurred_at` defaults to now.
 - Fails if already clocked in, or outside the employment period: 422 `business_rule_violation` (`clocking_outside_employment_period`).
+- A terminated employee is read-only and cannot clock in, even on their termination day: 422 `business_rule_violation` (`employee_inactive`). Record the days they worked with a manual entry instead.
 - Returns 201 with the `clock_in` entry.
 
 ### Example Usage: api_key_revoked
@@ -884,7 +885,7 @@ $body = new Components\RecordManualTimeEntryRequest(
     endedAt: Utils\Utils::parseDateTime('2026-05-28T17:30:00+02:00'),
     reason: 'El empleado olvidó fichar; jornada confirmada por su responsable.',
     pauses: [
-        new Components\Pause(
+        new Components\RecordManualTimeEntryRequestPause(
             start: Utils\Utils::parseDateTime('2026-05-28T13:30:00+02:00'),
             end: Utils\Utils::parseDateTime('2026-05-28T14:00:00+02:00'),
         ),

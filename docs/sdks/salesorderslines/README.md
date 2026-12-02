@@ -14,6 +14,7 @@
 Add a single line to a sales order (subject, quantity, unit price, discount and taxes, with an optional product, warehouse and catalog selection) without resending the other lines.
 - The catalog selection (variant, presentation, configuration and options) is accepted as the order publishes it.
 - Only a draft admits it: otherwise it is 422 `sales_order_not_editable` with `param` `lines` and `subcode` `section_locked`.
+- A web shop draft awaiting payment does not change its lines: 422 `sales_order_awaiting_payment`.
 
 ### Example Usage: api_key_expired
 
@@ -292,6 +293,7 @@ if ($response->object !== null) {
 Delete one line of a sales order by its `id`; the order stays where it was.
 - A line already served, invoiced or returned cannot be deleted (422 `sales_order_line_already_served`).
 - Only a draft admits it: otherwise it is 422 `sales_order_not_editable` with `param` `lines` and `subcode` `section_locked`.
+- A web shop draft awaiting payment does not change its lines: 422 `sales_order_awaiting_payment`.
 
 ### Example Usage
 
@@ -354,6 +356,7 @@ if ($response->object !== null) {
 Partially update one line of a sales order by its `id`; the other lines are untouched, and a line read and sent back unchanged keeps its catalog selection.
 - The quantity never drops below what the line has served, invoiced or returned (422 `sales_order_line_already_served`).
 - Only a draft admits it: otherwise it is 422 `sales_order_not_editable` with `param` `lines` and `subcode` `section_locked`.
+- A web shop draft awaiting payment does not change its lines: 422 `sales_order_awaiting_payment`.
 
 ### Example Usage
 

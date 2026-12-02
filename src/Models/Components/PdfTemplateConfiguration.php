@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** PdfTemplateConfiguration - Structured template configuration. A schema_version 1 revision carries only the original keys; a schema_version 2 revision adds `header`, `table`, `legal_footer`, `page.density`, `typography.zone_scale`, `sections.privacy_text`, `sections.general_terms`, `sections.general_terms_placement`, `sections.section_titles`, `sections.show_generic_privacy_notice` and `legal_footer.notices_placement`, plus the `xl` brand size and the `total_with_tax` column. The new keys are absent from a schema_version 1 revision when read. Plain text only; description column remains visible. Fiscal content is enforced by the document renderer. */
+/** PdfTemplateConfiguration - Structured template configuration. A schema_version 1 revision carries only the original keys; a schema_version 2 revision adds `header`, `table`, `legal_footer`, `page.density`, `typography.zone_scale`, `sections.privacy_text`, `sections.general_terms`, `sections.general_terms_placement`, `sections.section_titles`, `sections.show_generic_privacy_notice` and `legal_footer.notices_placement`, plus the `xl` brand size, the `total_with_tax` and `supplier_sku` columns, `colors.ink` and the `sales-order` and `purchase-order` titles. The new keys are absent from a schema_version 1 revision when read. Plain text only; description column remains visible. Fiscal content is enforced by the document renderer. */
 class PdfTemplateConfiguration
 {
     /**
@@ -53,7 +53,7 @@ class PdfTemplateConfiguration
     public PdfTemplateConfigurationWatermark $watermark;
 
     /**
-     * Document subtitle per document type and language. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated.
+     * Document subtitle per document type and language. The order types `sales-order` and `purchase-order` (schema_version 2 only) are optional: a revision that does not carry them prints the default subtitle. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated.
      *
      * @var \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationTitles $titles
      */
@@ -62,7 +62,7 @@ class PdfTemplateConfiguration
     public PdfTemplateConfigurationTitles $titles;
 
     /**
-     * Columns of the lines table, in print order; the list is replaced as a whole. `description` cannot be hidden. The `sku` column is only printed on the pro forma (catalog code); on the other documents it is not printed even when visible, and the SKU appears only with `table.concept_mode` `combined`.
+     * Columns of the lines table, in print order; the list is replaced as a whole. `description` cannot be hidden. The `sku` column is only printed on the pro forma (catalog code); on the other documents it is not printed even when visible, and the SKU appears only with `table.concept_mode` `combined`. The `supplier_sku` column (Supplier ref.) is only printed on the purchase order (schema_version 2 only).
      *
      * @var array<\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationColumn> $columns
      */

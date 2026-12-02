@@ -29,6 +29,14 @@ class PublicApiV1StockAvailabilityShowRequest
     public string $product;
 
     /**
+     * Public ID of one of your sales orders: adds the part of the article's commitment that is that order's (`reserved_own_*`, `in_delivery_notes_own_*`). Another company's order is rejected with 422.
+     *
+     * @var ?string $forSalesOrder
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=for_sales_order')]
+    public ?string $forSalesOrder = null;
+
+    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -55,15 +63,17 @@ class PublicApiV1StockAvailabilityShowRequest
     /**
      * @param  string  $company
      * @param  string  $product
+     * @param  ?string  $forSalesOrder
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?string  $variantId
      * @param  ?string  $warehouseId
      * @phpstan-pure
      */
-    public function __construct(string $company, string $product, ?LocalDate $factuareaVersion = null, ?string $variantId = null, ?string $warehouseId = null)
+    public function __construct(string $company, string $product, ?string $forSalesOrder = null, ?LocalDate $factuareaVersion = null, ?string $variantId = null, ?string $warehouseId = null)
     {
         $this->company = $company;
         $this->product = $product;
+        $this->forSalesOrder = $forSalesOrder;
         $this->factuareaVersion = $factuareaVersion;
         $this->variantId = $variantId;
         $this->warehouseId = $warehouseId;

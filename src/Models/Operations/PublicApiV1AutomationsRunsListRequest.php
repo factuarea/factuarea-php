@@ -101,6 +101,14 @@ class PublicApiV1AutomationsRunsListRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Exact number of the document that triggered the run (matched within the 30-day retention of the event).
+     *
+     * @var ?string $document
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=document')]
+    public ?string $document = null;
+
+    /**
      * Number of objects to return, between 1 and 100 (default 25).
      *
      * @var ?int $limit
@@ -121,9 +129,10 @@ class PublicApiV1AutomationsRunsListRequest
      * @param  ?\DateTime  $createdGt
      * @param  ?\DateTime  $createdLt
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?string  $document
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $automationRuleId = null, ?string $subjectCompanyId = null, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1AutomationsRunsListStatus $status = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $automationRuleId = null, ?string $subjectCompanyId = null, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1AutomationsRunsListStatus $status = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $factuareaVersion = null, ?string $document = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->automationRuleId = $automationRuleId;
@@ -136,6 +145,7 @@ class PublicApiV1AutomationsRunsListRequest
         $this->createdGt = $createdGt;
         $this->createdLt = $createdLt;
         $this->factuareaVersion = $factuareaVersion;
+        $this->document = $document;
         $this->limit = $limit;
     }
 }

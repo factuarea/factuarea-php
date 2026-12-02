@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** PdfTemplateConfigurationTitles - Document subtitle per document type and language. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated. */
+/** PdfTemplateConfigurationTitles - Document subtitle per document type and language. The order types `sales-order` and `purchase-order` (schema_version 2 only) are optional: a revision that does not carry them prints the default subtitle. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated. */
 class PdfTemplateConfigurationTitles
 {
     /**
@@ -69,6 +69,24 @@ class PdfTemplateConfigurationTitles
     public PdfTemplateConfigurationDeliveryNote $deliveryNote;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationSalesOrder|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PdfTemplateConfigurationSalesOrder $salesOrder = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationPurchaseOrder $purchaseOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationPurchaseOrder|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PdfTemplateConfigurationPurchaseOrder $purchaseOrder = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationInvoice  $invoice
      * @param  \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationSimplified  $simplified
      * @param  \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationCorrective  $corrective
@@ -76,9 +94,11 @@ class PdfTemplateConfigurationTitles
      * @param  \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationQuote  $quote
      * @param  \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationProforma  $proforma
      * @param  \Factuarea\Sdk\Models\Components\PdfTemplateConfigurationDeliveryNote  $deliveryNote
+     * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationSalesOrder  $salesOrder
+     * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationPurchaseOrder  $purchaseOrder
      * @phpstan-pure
      */
-    public function __construct(PdfTemplateConfigurationInvoice $invoice, PdfTemplateConfigurationSimplified $simplified, PdfTemplateConfigurationCorrective $corrective, PdfTemplateConfigurationF3 $f3, PdfTemplateConfigurationQuote $quote, PdfTemplateConfigurationProforma $proforma, PdfTemplateConfigurationDeliveryNote $deliveryNote)
+    public function __construct(PdfTemplateConfigurationInvoice $invoice, PdfTemplateConfigurationSimplified $simplified, PdfTemplateConfigurationCorrective $corrective, PdfTemplateConfigurationF3 $f3, PdfTemplateConfigurationQuote $quote, PdfTemplateConfigurationProforma $proforma, PdfTemplateConfigurationDeliveryNote $deliveryNote, ?PdfTemplateConfigurationSalesOrder $salesOrder = null, ?PdfTemplateConfigurationPurchaseOrder $purchaseOrder = null)
     {
         $this->invoice = $invoice;
         $this->simplified = $simplified;
@@ -87,5 +107,7 @@ class PdfTemplateConfigurationTitles
         $this->quote = $quote;
         $this->proforma = $proforma;
         $this->deliveryNote = $deliveryNote;
+        $this->salesOrder = $salesOrder;
+        $this->purchaseOrder = $purchaseOrder;
     }
 }

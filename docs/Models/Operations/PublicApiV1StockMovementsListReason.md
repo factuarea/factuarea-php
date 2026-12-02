@@ -26,3 +26,5 @@ Reason of the movement, from the closed catalog published on each movement as `r
 | `ReturnReceived`            | return_received             |
 | `ReturnReverted`            | return_reverted             |
 | `StockTransferCancelled`    | stock_transfer_cancelled    |
+| `CustomerReturnAdjustment`  | customer_return_adjustment  |
+| `InitialSplit`              | initial_split               |

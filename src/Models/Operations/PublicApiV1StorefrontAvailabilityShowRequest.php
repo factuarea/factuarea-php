@@ -21,7 +21,7 @@ class PublicApiV1StorefrontAvailabilityShowRequest
     public string $company;
 
     /**
-     * Public ID of the article asked about. Required. The figure is the physical quantity minus live reservations.
+     * Public ID of the article asked about. Required. The figure is physical stock minus live reservations and undelivered sales-order delivery notes.
      *
      * @var string $productId
      */

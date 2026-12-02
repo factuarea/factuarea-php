@@ -38,6 +38,14 @@ class ShipmentPackage
     public int $position;
 
     /**
+     * Whether the package is fragile. It ALWAYS travels, `false` unless the package was marked: it is written when the package is declared and on its partial update. A fragile package carries a FRAGILE notice on its shipping label and a mark on the packing list when revisioned presentation is enabled for the company.
+     *
+     * @var bool $fragile
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fragile')]
+    public bool $fragile;
+
+    /**
      * What travels in the package: a distribution of what was PICKED among the packages. The sum distributed from one line across all the packages of the delivery note never exceeds its picked quantity. An empty list when nothing was distributed into this package.
      *
      * @var array<\Factuarea\Sdk\Models\Components\ShipmentPackageContent> $contents
@@ -98,6 +106,7 @@ class ShipmentPackage
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ShipmentPackageObject  $object
      * @param  int  $position
+     * @param  bool  $fragile
      * @param  array<\Factuarea\Sdk\Models\Components\ShipmentPackageContent>  $contents
      * @param  ?string  $reference
      * @param  ?string  $weightKg
@@ -107,11 +116,12 @@ class ShipmentPackage
      * @param  ?string  $notes
      * @phpstan-pure
      */
-    public function __construct(string $id, ShipmentPackageObject $object, int $position, array $contents, ?string $reference = null, ?string $weightKg = null, ?string $lengthCm = null, ?string $widthCm = null, ?string $heightCm = null, ?string $notes = null)
+    public function __construct(string $id, ShipmentPackageObject $object, int $position, bool $fragile, array $contents, ?string $reference = null, ?string $weightKg = null, ?string $lengthCm = null, ?string $widthCm = null, ?string $heightCm = null, ?string $notes = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->position = $position;
+        $this->fragile = $fragile;
         $this->contents = $contents;
         $this->reference = $reference;
         $this->weightKg = $weightKg;

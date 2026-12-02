@@ -54,7 +54,7 @@ class PublicApiV1PdfTemplatesPublishRevisionRequestBody
     public ?Components\PdfTemplateConfigurationChanges $configuration = null;
 
     /**
-     * $supportedTypes
+     * Commercial document types the template serves. A `transport-document` or `logistic-sheet` template serves none of them: the list is empty and its only compatibility is the A4 format.
      *
      * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionSupportedType> $supportedTypes
      */

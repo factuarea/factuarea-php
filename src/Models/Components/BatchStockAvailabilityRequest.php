@@ -22,11 +22,21 @@ class BatchStockAvailabilityRequest
     public array $references;
 
     /**
+     *
+     * @var ?string $forSalesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('for_sales_order')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $forSalesOrder = null;
+
+    /**
      * @param  array<string>  $references
+     * @param  ?string  $forSalesOrder
      * @phpstan-pure
      */
-    public function __construct(array $references)
+    public function __construct(array $references, ?string $forSalesOrder = null)
     {
         $this->references = $references;
+        $this->forSalesOrder = $forSalesOrder;
     }
 }

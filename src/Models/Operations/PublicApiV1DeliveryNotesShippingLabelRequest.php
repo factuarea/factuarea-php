@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Models\Components;
 use Factuarea\Sdk\Utils\SpeakeasyMetadata;
 class PublicApiV1DeliveryNotesShippingLabelRequest
 {
@@ -29,6 +30,14 @@ class PublicApiV1DeliveryNotesShippingLabelRequest
     public string $deliveryNote;
 
     /**
+     * UUID v7 of the packages to print (repeated or comma-separated, up to 100); omitted prints all. A foreign package returns 404.
+     *
+     * @var ?array<string> $packageIds
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=package_ids[]')]
+    public ?array $packageIds = null;
+
+    /**
      * Send `1` to get the PDF as an attachment (`Content-Disposition: attachment`) instead of inline.
      *
      * @var ?string $download
@@ -45,17 +54,29 @@ class PublicApiV1DeliveryNotesShippingLabelRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * `thermal` (default): one 100 x 150 mm label per page. `a4`: four labels per A4 sheet.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ShippingLabelPaper $paper
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=paper')]
+    public ?Components\ShippingLabelPaper $paper = null;
+
+    /**
      * @param  string  $company
      * @param  string  $deliveryNote
+     * @param  ?array<string>  $packageIds
      * @param  ?string  $download
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?\Factuarea\Sdk\Models\Components\ShippingLabelPaper  $paper
      * @phpstan-pure
      */
-    public function __construct(string $company, string $deliveryNote, ?string $download = null, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $deliveryNote, ?array $packageIds = null, ?string $download = null, ?LocalDate $factuareaVersion = null, ?Components\ShippingLabelPaper $paper = null)
     {
         $this->company = $company;
         $this->deliveryNote = $deliveryNote;
+        $this->packageIds = $packageIds;
         $this->download = $download;
         $this->factuareaVersion = $factuareaVersion;
+        $this->paper = $paper;
     }
 }

@@ -68,9 +68,9 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1PurchaseOrdersReceiptsCreate
 
-Register a goods receipt against the purchase order of the path, with the same effect, rules and response as the goods receipt resource; it is created and NOT posted.
-- A line may also declare goods NOT accepted (`rejected_quantity`, `rejection_reason`, `rejection_note` for `other`): they never enter the stock nor count as received, and its `quantity` may be 0.
-- Rejecting more than ORDERED is 422 `goods_receipt_rejection_invalid`; accepting more than pending, 422 `goods_receipt_exceeds_ordered_quantity`.
+Register a goods receipt against the purchase order of the path, with the same effect, rules and response as the goods receipt resource; it is created and NOT posted, and `lines` may be empty.
+- Optional `id` (UUID v7): repeated with this order it returns the receipt with 200; already used, 409 `resource_already_exists`.
+- A line may declare goods NOT accepted and a `location_id`; rejecting more than ORDERED is 422 `goods_receipt_rejection_invalid`, accepting more than pending 422 `goods_receipt_exceeds_ordered_quantity`.
 - Needs the WRITE scope of the GOODS RECEIPT.
 
 ### Example Usage: accepted_only

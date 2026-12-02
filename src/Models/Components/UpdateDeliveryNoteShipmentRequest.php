@@ -27,8 +27,9 @@ use Brick\DateTime\LocalDate;
  *
  *  - `carrier_id` — public identifier of a carrier of the same company. `null`
  *    detaches the carrier, and with it the tracking URL that is derived from
- *    its template. A carrier held by another company is rejected exactly like
- *    one that does not exist, with no way to tell the two apart. A carrier that
+ *    its template. A carrier held by another company is not found, exactly like
+ *    one that does not exist: both answer 404 `carrier_not_found`, with no way
+ *    to tell the two apart, and the shipment is left as it was. A carrier that
  *    is no longer active is rejected as a business rule violation, and the
  *    shipment keeps the carrier it already had.
  *  - `expected_delivery_date` — expected delivery date, as `YYYY-MM-DD` with no
@@ -47,6 +48,13 @@ use Brick\DateTime\LocalDate;
  *    update of the delivery note itself keeps writing the same field, with the
  *    same rule, for compatibility.
  *
+ *  - `delivery_instructions` — plain-text instructions for the carrier, up to 300
+ *    characters, printed on the shipping label. `null` removes them. Markup is not
+ *    accepted: a text with an HTML tag, a comment or a processing instruction is
+ *    rejected as a validation error naming the property, like one over 300
+ *    characters, and nothing is saved. They are not the free `notes` of the
+ *    delivery note nor its transport details: those keep their own use.
+ *
  * ## What this body does not accept, and where those values are changed
  *
  * The free carrier text of the delivery note is NOT written here: it keeps a
@@ -62,7 +70,7 @@ use Brick\DateTime\LocalDate;
 class UpdateDeliveryNoteShipmentRequest
 {
     /**
-     * Public ID of the carrier of the shipment, from your carrier master data. Omitting it keeps the current one and `null` DETACHES it. A carrier of another company is rejected exactly like one that does not exist, naming this field, so the rejection never tells you whether it exists.
+     * Public ID of the carrier of the shipment, from your carrier master data. Omitting it keeps the current one and `null` DETACHES it. A carrier of another company is not found exactly like one that does not exist: both answer 404 `carrier_not_found` with the same body, so the response never tells you whether it exists, and the shipment is left as it was.
      *
      * @var ?string $carrierId
      */
@@ -98,17 +106,28 @@ class UpdateDeliveryNoteShipmentRequest
     public ?string $trackingNumber = null;
 
     /**
+     * Instructions for whoever delivers the shipment — where to leave it, access hours, who to ask for —, as plain text of up to 300 characters. Omitting it keeps the current ones; `null` or a blank text removes them. It is printed in a box on the shipping label when revisioned presentation is enabled for the company. A text over 300 characters, a value that is not text or one that contains HTML markup is rejected with 422 naming this field and nothing is saved.
+     *
+     * @var ?string $deliveryInstructions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_instructions')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $deliveryInstructions = null;
+
+    /**
      * @param  ?string  $carrierId
      * @param  ?LocalDate  $expectedDeliveryDate
      * @param  ?string  $packagesReference
      * @param  ?string  $trackingNumber
+     * @param  ?string  $deliveryInstructions
      * @phpstan-pure
      */
-    public function __construct(?string $carrierId = null, ?LocalDate $expectedDeliveryDate = null, ?string $packagesReference = null, ?string $trackingNumber = null)
+    public function __construct(?string $carrierId = null, ?LocalDate $expectedDeliveryDate = null, ?string $packagesReference = null, ?string $trackingNumber = null, ?string $deliveryInstructions = null)
     {
         $this->carrierId = $carrierId;
         $this->expectedDeliveryDate = $expectedDeliveryDate;
         $this->packagesReference = $packagesReference;
         $this->trackingNumber = $trackingNumber;
+        $this->deliveryInstructions = $deliveryInstructions;
     }
 }

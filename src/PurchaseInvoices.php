@@ -22,6 +22,8 @@ class PurchaseInvoices
     private SDKConfiguration $sdkConfiguration;
     public MatchT $match;
 
+    public ExpenseCategories $expenseCategories;
+
     /**
      * @param  SDKConfiguration  $sdkConfig
      */
@@ -29,6 +31,7 @@ class PurchaseInvoices
     {
         $this->sdkConfiguration = $sdkConfig;
         $this->match = new MatchT($this->sdkConfiguration);
+        $this->expenseCategories = new ExpenseCategories($this->sdkConfiguration);
     }
     /**
      * @param  string  $baseUrl
@@ -438,6 +441,8 @@ class PurchaseInvoices
      * Record an invoice received from a supplier.
      * - With `supplier_offer_id`, cost, purchase unit and base conversion are frozen; `unit_price` is optional.
      * - `pending` registers inbound stock once; `draft` leaves stock untouched until marked as paid.
+     * - When `operation_class` is omitted, it is proposed from the supplier's country and tax identification (`operation_class_source` says where it came from).
+     * - A line that is an investment good carries a `fixed_asset` block: the server creates the asset and derives its value from the line.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequest  $body
      * @param  string  $company
@@ -797,14 +802,17 @@ class PurchaseInvoices
     /**
      * List expense categories
      *
-     * List the expense categories available to your company. Use the returned `id` as the scanner review field `expense_category`. The complete catalog is returned in `data`, without pagination.
+     * List the expense categories of your company. Use the returned `id` as the scanner review field `expense_category` or as the `expense_category_id` of an expense.
+     * - By default only the active categories are returned; `status` (`active`, `archived` or `all`) selects the archived ones too. Each category carries `archived_at`, `null` while it is active.
+     * - The complete catalog is returned in `data`, ordered by name, without pagination.
      *
      * @param  string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus  $status
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseInvoicesExpenseCategories(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse
+    public function publicApiV1PurchaseInvoicesExpenseCategories(string $company, ?Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -833,12 +841,15 @@ class PurchaseInvoices
         }
         $request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesRequest(
             company: $company,
+            status: $status,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-invoices/expense-categories', Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -848,6 +859,7 @@ class PurchaseInvoices
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_invoices.expense_categories', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -882,7 +894,7 @@ class PurchaseInvoices
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -2284,7 +2296,9 @@ class PurchaseInvoices
     /**
      * Update an expense
      *
-     * Update an expense.
+     * Update an expense in `draft`, `pending` or `paid` status (a cancelled one returns 422).
+     * - Fiscal fields are locked when the quarter of `issued_on` is filed in modelo 130 (422 `purchase_invoice_fiscal_period_filed`). A total below what is already paid is 422 `purchase_invoice_total_below_paid_amount`.
+     * - Sending `lines` replaces the lines, and so the fixed assets: resend the `fixed_asset` block of an asset WITH its `id` to keep it. Omitting `lines` keeps every asset (the 422 codes of the assets are described on `lines[].fixed_asset`).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdateResponse
@@ -2369,6 +2383,128 @@ class PurchaseInvoices
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
         } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Edit an expense payment
+     *
+     * Correct the `paid_on` date, `payment_method`, `reference` or `notes` of an active payment; the amount cannot be edited (reverse the payment and register another). Partial update: an explicit `null` clears `reference` or `notes`.
+     * - Returns `422` if `paid_on` is future, the payment is reversed (`payment_already_reversed`) or the expense is cancelled.
+     * - When the edited payment is the one that settled a paid expense, its payment date and method follow.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdatePaymentRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdatePaymentResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1PurchaseInvoicesUpdatePayment(Operations\PublicApiV1PurchaseInvoicesUpdatePaymentRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesUpdatePaymentResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-invoices/{purchase_invoice}/payments/{payment}', Operations\PublicApiV1PurchaseInvoicesUpdatePaymentRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('PATCH', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_invoices.update_payment', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdatePaymentResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1PurchaseInvoicesUpdatePaymentResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

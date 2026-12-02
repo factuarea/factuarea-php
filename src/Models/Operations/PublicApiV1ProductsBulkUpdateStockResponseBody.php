@@ -8,22 +8,23 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Operations;
 
-
+use Factuarea\Sdk\Models\Components;
 class PublicApiV1ProductsBulkUpdateStockResponseBody
 {
     /**
+     * Result of a bulk stock adjustment: how many entries were applied, the movement each one recorded in the stock ledger and the entries that were skipped.
      *
-     * @var \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsBulkUpdateStockData $data
+     * @var \Factuarea\Sdk\Models\Components\ProductStockBulkUpdateResult $data
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('data')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Operations\PublicApiV1ProductsBulkUpdateStockData')]
-    public PublicApiV1ProductsBulkUpdateStockData $data;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ProductStockBulkUpdateResult')]
+    public Components\ProductStockBulkUpdateResult $data;
 
     /**
-     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsBulkUpdateStockData  $data
+     * @param  \Factuarea\Sdk\Models\Components\ProductStockBulkUpdateResult  $data
      * @phpstan-pure
      */
-    public function __construct(PublicApiV1ProductsBulkUpdateStockData $data)
+    public function __construct(Components\ProductStockBulkUpdateResult $data)
     {
         $this->data = $data;
     }

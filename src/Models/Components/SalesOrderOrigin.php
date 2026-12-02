@@ -8,18 +8,18 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
-/** SalesOrderOrigin - Where the order came from: the quote or the pro forma it was converted from, or the store it came in through. `null` for an order entered by hand or through this API, and in the listing. */
+use Brick\DateTime\LocalDate;
+/** SalesOrderOrigin - Where the order came from: the quote or the pro forma it was converted from, or the store it came in through. `null` for an order entered by hand or through this API. Published in the listing and on the detail. */
 class SalesOrderOrigin
 {
     /**
      * What the order came from: a converted quote, a converted pro forma or a connected store.
      *
-     * @var \Factuarea\Sdk\Models\Components\OriginType $type
+     * @var \Factuarea\Sdk\Models\Components\SalesOrderOriginType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\OriginType')]
-    public OriginType $type;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderOriginType')]
+    public SalesOrderOriginType $type;
 
     /**
      * Opaque identifier (UUID v7) of the quote, the pro forma or the store.
@@ -62,15 +62,34 @@ class SalesOrderOrigin
     public ?string $externalReference;
 
     /**
-     * @param  \Factuarea\Sdk\Models\Components\OriginType  $type
+     * Date of the quote or the pro forma it was converted from (`YYYY-MM-DD`); for a store, the day the order was linked to it. `null` when it is not recorded.
+     *
+     * @var ?LocalDate $date
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('date')]
+    public ?LocalDate $date;
+
+    /**
+     * How the store feeds Factuarea: `sales_order` (each web order becomes a sales order) or `direct_invoice` (it is invoiced directly). Always `null` for a quote or a pro forma.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\StoreSyncMode $storeSyncMode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('store_sync_mode')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StoreSyncMode|null')]
+    public ?StoreSyncMode $storeSyncMode;
+
+    /**
+     * @param  \Factuarea\Sdk\Models\Components\SalesOrderOriginType  $type
      * @param  string  $id
      * @param  ?string  $number
      * @param  ?string  $label
      * @param  ?string  $provider
      * @param  ?string  $externalReference
+     * @param  ?LocalDate  $date
+     * @param  ?\Factuarea\Sdk\Models\Components\StoreSyncMode  $storeSyncMode
      * @phpstan-pure
      */
-    public function __construct(OriginType $type, string $id, ?string $number = null, ?string $label = null, ?string $provider = null, ?string $externalReference = null)
+    public function __construct(SalesOrderOriginType $type, string $id, ?string $number = null, ?string $label = null, ?string $provider = null, ?string $externalReference = null, ?LocalDate $date = null, ?StoreSyncMode $storeSyncMode = null)
     {
         $this->type = $type;
         $this->id = $id;
@@ -78,5 +97,7 @@ class SalesOrderOrigin
         $this->label = $label;
         $this->provider = $provider;
         $this->externalReference = $externalReference;
+        $this->date = $date;
+        $this->storeSyncMode = $storeSyncMode;
     }
 }

@@ -34,10 +34,10 @@ namespace Factuarea\Sdk\Models\Components;
  * side does not advance at all, which is the only rule that crosses the two
  * axes.
  *
- * `failure_reason` is required when the destination is a failed delivery and
+ * `failure_reason` is optional when the destination is a failed delivery and
  * rejected with any other destination: with a destination that is not a failure
- * it would be a note nobody ever reads back, and a failed delivery with no
- * reason is a dead end for whoever has to decide whether to try again. It is
+ * it would be a note nobody ever reads back, and whoever marks a delivery as
+ * failed does not always know why at that moment. It is
  * free text of up to 500 characters — the length of an operational note, not of
  * a column — and it travels with the event the transition emits.
  *
@@ -66,7 +66,7 @@ class TransitionFulfilmentStatusRequest
     public TargetStatus $targetStatus;
 
     /**
-     * Why the delivery did not succeed. REQUIRED when the destination is `failed` and REJECTED with any other destination: with a destination that is not a failure it would be a note nobody ever reads back, and a failed delivery with no reason leaves whoever has to decide whether to try again with nothing to go on. Free text of up to 500 characters — the length of an operational note — and it travels with the event the transition emits.
+     * Why the delivery did not succeed. OPTIONAL with the destination `failed` and REJECTED with any other destination, where it would be a note nobody ever reads back. A failure is often recorded before anyone knows why, so it may be left out, sent as `null` or sent blank — all three record the failure without a reason. Free text of up to 500 characters — the length of an operational note —, it travels with the event the transition emits and the shipment publishes it while the delivery stays failed: putting the shipment back in transit clears it.
      *
      * @var ?string $failureReason
      */

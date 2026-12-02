@@ -9,10 +9,53 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Why the return was rejected, out of a closed catalog: `window_expired` and `exceeds_delivered` are the two AUTOMATIC ones and `manual_decision` is the one a person takes. `null` while the return has not been rejected. */
-enum ReturnRejectionReason: string
+class ReturnRejectionReason
 {
-    case WindowExpired = 'window_expired';
-    case ExceedsDelivered = 'exceeds_delivered';
-    case ManualDecision = 'manual_decision';
+    /**
+     * Value to send as `rejection_reason` when rejecting.
+     *
+     * @var \Factuarea\Sdk\Models\Components\ReturnCode $code
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('code')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnCode')]
+    public ReturnCode $code;
+
+    /**
+     * Readable label of the reason, in Spanish.
+     *
+     * @var string $label
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('label')]
+    public string $label;
+
+    /**
+     * Whether the reason can be used to reject this return now.
+     *
+     * @var bool $applicable
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('applicable')]
+    public bool $applicable;
+
+    /**
+     * Why the reason does not apply (for example, the return window is still open until a date), in Spanish; `null` when it applies.
+     *
+     * @var ?string $notApplicableReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('not_applicable_reason')]
+    public ?string $notApplicableReason;
+
+    /**
+     * @param  \Factuarea\Sdk\Models\Components\ReturnCode  $code
+     * @param  string  $label
+     * @param  bool  $applicable
+     * @param  ?string  $notApplicableReason
+     * @phpstan-pure
+     */
+    public function __construct(ReturnCode $code, string $label, bool $applicable, ?string $notApplicableReason = null)
+    {
+        $this->code = $code;
+        $this->label = $label;
+        $this->applicable = $applicable;
+        $this->notApplicableReason = $notApplicableReason;
+    }
 }

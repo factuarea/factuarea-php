@@ -1,0 +1,12 @@
+# WarehouseAvailabilityInTransitTransfer
+
+One stock transfer dispatched towards the warehouse and not fully received yet.
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `transfer`                                                                                           | [Components\WarehouseAvailabilityTransfer](../../Models/Components/WarehouseAvailabilityTransfer.md) | :heavy_check_mark:                                                                                   | The stock transfer that carries the goods.                                                           |
+| `quantity`                                                                                           | *string*                                                                                             | :heavy_check_mark:                                                                                   | Quantity still on the way, as a decimal string with four decimal places: dispatched minus received.  |
+| `dispatchedAt`                                                                                       | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                        | :heavy_check_mark:                                                                                   | When the transfer was dispatched (ISO 8601).                                                         |

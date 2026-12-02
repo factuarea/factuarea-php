@@ -4,6 +4,8 @@
 
 ### Available Operations
 
+* [publicApiV1SalesOrdersAssignPresentation](#publicapiv1salesordersassignpresentation) - Assign the sales-order visual template
+* [publicApiV1SalesOrdersGetPresentation](#publicapiv1salesordersgetpresentation) - Get the sales-order presentation
 * [publicApiV1SalesOrdersBulkCreate](#publicapiv1salesordersbulkcreate) - Bulk create sales orders
 * [publicApiV1SalesOrdersBulkDelete](#publicapiv1salesordersbulkdelete) - Bulk delete sales orders
 * [publicApiV1SalesOrdersBulkStatus](#publicapiv1salesordersbulkstatus) - Bulk change sales order status
@@ -11,6 +13,7 @@
 * [publicApiV1SalesOrdersClose](#publicapiv1salesordersclose) - Close a sales order
 * [publicApiV1SalesOrdersConfirm](#publicapiv1salesordersconfirm) - Confirm a sales order
 * [publicApiV1SalesOrdersConvertToDeliveryNote](#publicapiv1salesordersconverttodeliverynote) - Convert a sales order to a delivery note
+* [publicApiV1SalesOrdersConvertToDeliveryNotes](#publicapiv1salesordersconverttodeliverynotes) - Serve a sales order from several warehouses
 * [publicApiV1SalesOrdersConvertToInvoice](#publicapiv1salesordersconverttoinvoice) - Convert a sales order to an invoice
 * [publicApiV1SalesOrdersCreate](#publicapiv1salesorderscreate) - Create a sales order
 * [publicApiV1SalesOrdersList](#publicapiv1salesorderslist) - List all sales orders
@@ -20,17 +23,249 @@
 * [publicApiV1SalesOrdersImportTemplate](#publicapiv1salesordersimporttemplate) - Download the sales order import template
 * [publicApiV1SalesOrdersPdf](#publicapiv1salesorderspdf) - Download sales order PDF
 * [publicApiV1SalesOrdersFindByExternalId](#publicapiv1salesordersfindbyexternalid) - Find a sales order by external id
+* [publicApiV1SalesOrdersServingPlan](#publicapiv1salesordersservingplan) - Retrieve the serving plan of a sales order
 * [publicApiV1SalesOrdersStats](#publicapiv1salesordersstats) - Retrieve sales order stats
 * [publicApiV1SalesOrdersImport](#publicapiv1salesordersimport) - Import sales orders
+* [publicApiV1SalesOrdersLinkContact](#publicapiv1salesorderslinkcontact) - Link a contact to a sales order
+* [publicApiV1SalesOrdersListPresentations](#publicapiv1salesorderslistpresentations) - List retained sales-order presentations
+* [publicApiV1SalesOrdersActivities](#publicapiv1salesordersactivities) - List sales order activity
 * [publicApiV1SalesOrdersStatuses](#publicapiv1salesordersstatuses) - List sales order statuses
 * [publicApiV1SalesOrdersPreviewImport](#publicapiv1salesorderspreviewimport) - Preview an import of sales orders
+* [publicApiV1SalesOrdersRevisePresentation](#publicapiv1salesordersrevisepresentation) - Create a sales-order presentation revision
 * [publicApiV1SalesOrdersSend](#publicapiv1salesorderssend) - Send a sales order
+
+## publicApiV1SalesOrdersAssignPresentation
+
+Set an explicit tenant template or null inheritance without changing numbering, totals, references or the existing capture. The presentation is retained when the sales order is confirmed. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
+
+### Example Usage: inherit
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.assign_presentation" method="patch" path="/companies/{company}/sales-orders/{sales_order}/presentation" example="inherit" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersAssignPresentationRequest(
+    company: 'fb062712-548c-4833-8670-bd499bafa230',
+    salesOrder: '990c1e21-efe8-4847-95c2-e7cac32f66fe',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.assign_presentation" method="patch" path="/companies/{company}/sales-orders/{sales_order}/presentation" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersAssignPresentationRequest(
+    company: '3329b3be-57c9-42a2-801c-a1ecaf3f7a56',
+    salesOrder: '717ef1a4-698d-42ed-b9b1-5278e39bb357',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                | Type                                                                                                                                     | Required                                                                                                                                 | Description                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                               | [Operations\PublicApiV1SalesOrdersAssignPresentationRequest](../../Models/Operations/PublicApiV1SalesOrdersAssignPresentationRequest.md) | :heavy_check_mark:                                                                                                                       | The request object to use for the request.                                                                                               |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersAssignPresentationResponse](../../Models/Operations/PublicApiV1SalesOrdersAssignPresentationResponse.md)**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 403, 404, 409, 412, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500                                         | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
+
+## publicApiV1SalesOrdersGetPresentation
+
+Inspect the current visual selection and retained capture independently. Returns a virtual state before the first visual action. Reads never initialize templates, capture, publish or render a PDF.
+
+### Example Usage: retained_capture
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.get_presentation" method="get" path="/companies/{company}/sales-orders/{sales_order}/presentation" example="retained_capture" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersGetPresentation(
+    company: 'bbed11b6-ffbb-4a96-8228-b01681ad5bb4',
+    salesOrder: '257e171a-c119-49c2-8178-b250847bfb86',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: series_candidate_requires_confirmation
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.get_presentation" method="get" path="/companies/{company}/sales-orders/{sales_order}/presentation" example="series_candidate_requires_confirmation" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersGetPresentation(
+    company: '0f4b9a1a-eab9-49bd-8147-9b70020388d7',
+    salesOrder: '0b3258be-a076-4382-8816-b3015f9144bb',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: virtual_legacy_head
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.get_presentation" method="get" path="/companies/{company}/sales-orders/{sales_order}/presentation" example="virtual_legacy_head" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersGetPresentation(
+    company: '652ddb5d-7652-41da-8b1e-17deeae8b723',
+    salesOrder: '04dcad37-e2d8-43bb-b727-091965f7faee',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `salesOrder`                                                                                                                                                                                                                                                                                                                                                                 | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the sales order.                                                                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersGetPresentationResponse](../../Models/Operations/PublicApiV1SalesOrdersGetPresentationResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1SalesOrdersBulkCreate
 
 Create several sales orders in one request: a `sales_orders` array of up to 100 payloads, each identical to the single create body.
 - Partial success: returns `total`, `successful`, `failed` and a `failures` list (`error_code` + Spanish `error_message`); the orders that go through are created.
-- On the entry plan the monthly cap applies to the batch: an exhausted cap rejects the whole call with 402, and a larger batch creates what fits.
+- If the plan of the company caps the monthly number of sales orders, the cap applies to the batch: an exhausted cap rejects the whole call with 402, and a larger batch creates what fits.
 - Supports `Idempotency-Key`.
 
 ### Example Usage: api_key_expired
@@ -247,7 +482,9 @@ if ($response->object !== null) {
 
 ## publicApiV1SalesOrdersBulkDelete
 
-Delete several sales orders in a single request. The body takes an `ids` array of order ids, up to 100. Returns a partial-success result with `total`, `successful` and `failed` counts and a `failures` list (`id` + `error_code` + Spanish `error_message`) for the ones that could not be deleted, typically because they already consumed a number or already moved goods, or because they are web shop drafts whose payment is already verified. Irreversible: the deleted orders do not come back. Supports `Idempotency-Key` for safe retries.
+Delete several sales orders in a single request: an `ids` array of order ids, up to 100.
+- Partial success: `total`, `successful`, `failed` and a `failures` list (`id` + `error_code` + Spanish `error_message`) for the ones that could not be deleted: they consumed a number, moved goods, or are web shop drafts awaiting payment (`sales_order_awaiting_payment`) or already paid.
+- Irreversible: the deleted orders do not come back. Supports `Idempotency-Key`.
 
 ### Example Usage: api_key_expired
 
@@ -468,7 +705,9 @@ if ($response->object !== null) {
 
 ## publicApiV1SalesOrdersBulkStatus
 
-Move several sales orders to the same status in one request. The body takes an `ids` array of order ids, up to 100, and `new_status`, one of `confirmed`, `cancelled` or `closed`. Returns a partial-success result with `total`, `successful` and `failed` counts and a `failures` list (`id` + `error_code` + Spanish `error_message`) for the orders whose current status does not admit that transition. Irreversible: `confirmed` stamps a series number on every order that reaches it, and `cancelled` and `closed` are terminal. Supports `Idempotency-Key` for safe retries.
+Move several sales orders to the same status: an `ids` array of order ids, up to 100, and `new_status` (`confirmed`, `cancelled` or `closed`).
+- Partial success: `total`, `successful`, `failed` and a `failures` list (`id` + `error_code` + Spanish `error_message`), for instance `sales_order_awaiting_payment` (a web shop draft is confirmed by its payment) or `sales_order_has_invoices`.
+- Irreversible: `confirmed` stamps a series number, and `cancelled` and `closed` are terminal. Supports `Idempotency-Key`.
 
 ### Example Usage: api_key_expired
 
@@ -699,11 +938,13 @@ if ($response->object !== null) {
 
 ## publicApiV1SalesOrdersCancel
 
-Cancel a sales order. It takes no body: the reason is not part of the published contract. The order stops admitting new deliveries or invoices and no published operation brings it back, so this is a terminal, irreversible transition. Whatever was already served or invoiced stays where it is; undoing that is the job of a credit note or a return, not of this call.
+Cancel a sales order. Optional body `reason` (up to 500 characters), published in `lifecycle.cancelled.reason` with who cancelled it and when.
+- An order with a net invoiced amount (invoices minus their corrective invoices) is not cancelled: 422 `sales_order_has_invoices`; issue the corrective invoices first. `can_cancel` and `cancel_blocked_reason` say so beforehand.
+- Irreversible: `cancelled` is terminal and no published operation brings it back.
 
 ### Example Usage
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.cancel" method="post" path="/companies/{company}/sales-orders/{sales_order}/cancel" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.cancel" method="post" path="/companies/{company}/sales-orders/{sales_order}/cancel" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -712,6 +953,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -721,14 +963,15 @@ $sdk = Sdk\Factuarea::builder()
     )
     ->build();
 
-
+$request = new Operations\PublicApiV1SalesOrdersCancelRequest(
+    company: 'b2665aae-3796-4a6b-892f-240b0b1f8203',
+    salesOrder: '04a74f95-d47e-495c-9d09-54cc85149c8c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
 
 $response = $sdk->salesOrders->publicApiV1SalesOrdersCancel(
-    company: '632fe5e8-e024-4d86-a7ad-69408f7cf55a',
-    salesOrder: '73e0b480-bfb3-45b2-b665-aae3796a6b92',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
+    request: $request
 );
 
 if ($response->object !== null) {
@@ -738,12 +981,9 @@ if ($response->object !== null) {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `salesOrder`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the sales order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Parameter                                                                                                        | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                       | [Operations\PublicApiV1SalesOrdersCancelRequest](../../Models/Operations/PublicApiV1SalesOrdersCancelRequest.md) | :heavy_check_mark:                                                                                               | The request object to use for the request.                                                                       |
 
 ### Response
 
@@ -822,7 +1062,10 @@ if ($response->object !== null) {
 
 ## publicApiV1SalesOrdersConfirm
 
-Confirm a draft sales order: it stamps the number of its series and the order becomes the reference against which goods are served, invoiced and returned. It takes no body — set the series with the partial update before calling it, and if the order carries none the default series for sales orders is used. Irreversible: cancelling the order afterwards does not give the consumed number back, and the number consumed is exactly what cannot be recovered.
+Confirm a draft sales order: it stamps the number of its series and the order becomes the reference against which goods are served, invoiced and returned.
+- It takes no body: set the series with the partial update first; without one the default series for sales orders is used.
+- A web shop draft is confirmed by its payment, never by hand: 422 `sales_order_awaiting_payment` (`can_confirm` says so beforehand).
+- Irreversible: cancelling the order afterwards does not give the consumed number back.
 
 ### Example Usage
 
@@ -882,10 +1125,10 @@ if ($response->object !== null) {
 
 ## publicApiV1SalesOrdersConvertToDeliveryNote
 
-Generate a delivery note that SERVES a sales order: send `lines` (order line id and quantity) to serve part of it, or omit them to serve everything pending to serve; more than pending is 422.
-- It serves whatever was invoiced: an order invoiced when it was paid (web shop, connected store) is served without invoicing it again, and the stock moves once.
-- Nothing left to serve is 422 `sales_order_not_convertible`; a web shop or store buyer without contact is served to the channel generic buyer, named in `consignee_name`.
-- Irreversible: quantities are consumed and the note takes a number.
+Generate a delivery note that SERVES a sales order: send `lines` to serve part of it, or omit them to serve all pending; more than pending is 422.
+- It serves whatever was invoiced: an order invoiced when paid (web shop, connected store) is served without invoicing it again; the stock moves once.
+- Nothing left to serve is 422 `sales_order_not_convertible`; a web shop or store buyer without contact goes to the channel generic buyer (`consignee_name`).
+- Irreversible: quantities are consumed; the note is a draft. Needs delivery notes in the plan (else 403 `feature_not_available_in_plan`).
 
 ### Example Usage: api_key_expired
 
@@ -1175,6 +1418,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_note" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-note" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNoteRequest(
+    company: '713c1adf-5f50-4d91-9187-284931b2b3f9',
+    salesOrder: '1e5347af-dfe8-4912-807f-fcd6393e41b7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNoteRequest(
+        lines: [
+            '0199aa00-0000-7000-8000-000000000001' => '3.0000',
+        ],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -1194,9 +1478,373 @@ if ($response->object !== null) {
 | Errors\Error                      | 500                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
+## publicApiV1SalesOrdersConvertToDeliveryNotes
+
+Serve a sales order from several warehouses at once: one delivery note per item of `groups` (`warehouse_id`, optional `series_id` and `lines` with order line id and quantity), all or none.
+- Groups cannot repeat a warehouse and a line cannot exceed its pending quantity across groups: 422 with `param` `groups.N.lines.<id>` and `details`.
+- Serving from another warehouse than the line one releases the reservation of the line.
+- Irreversible: quantities are consumed and each note is born as a draft. Needs delivery notes in the plan (else 403 `feature_not_available_in_plan`).
+
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: '8f080e2c-cdec-428b-a86a-3f1a914e071e',
+    salesOrder: '95eafe6b-616a-4c66-bf5d-29a23baf0613',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: 'cc863248-29c1-448a-beca-b4e5cdfa6156',
+    salesOrder: '014608b0-ddb3-4778-81a7-cdaade2c2697',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: 'b7b0aaac-daa8-47a6-aee3-34da6da4ea9c',
+    salesOrder: 'e6b4377a-061c-4828-8c21-57b1ac8b3683',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: '45d02142-55ad-413c-a273-bef8b835639f',
+    salesOrder: '39f32472-71fc-4e69-8633-bbf3458ff20f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: '6c006326-7418-44d6-b553-1486cb010118',
+    salesOrder: 'e1e45519-80f8-4c7d-a49e-cad7564b7d63',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: one_group_with_series
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="one_group_with_series" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: 'c07249f4-9db0-47ff-8be7-7d2e1756dc27',
+    salesOrder: '9ebe35bd-9d46-4013-a72e-a6afac04163d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [
+            new Components\ConvertSalesOrderToDeliveryNotesRequestGroup(
+                warehouseId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8c10',
+                seriesId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8b40',
+                lines: [
+                    '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8e11' => '6',
+                ],
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: '3b883ee1-d354-4634-86e2-04156792588a',
+    salesOrder: 'c752eb49-1af8-4016-b554-830c4c1d17d4',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+### Example Usage: two_warehouses
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_delivery_notes" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-delivery-notes" example="two_warehouses" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest(
+    company: 'a0e26b09-a3c5-487e-85eb-7c390bd15a9b',
+    salesOrder: 'c2674ab8-eecd-4d86-baa9-7dfb26c65a1f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToDeliveryNotesRequest(
+        groups: [
+            new Components\ConvertSalesOrderToDeliveryNotesRequestGroup(
+                warehouseId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8c10',
+                lines: [
+                    '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8e11' => '4',
+                    '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8e12' => '2',
+                ],
+            ),
+            new Components\ConvertSalesOrderToDeliveryNotesRequestGroup(
+                warehouseId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8c11',
+                lines: [
+                    '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8e11' => '2',
+                ],
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToDeliveryNotes(
+    request: $request
+);
+
+if ($response->salesOrderDeliveryNoteBatch !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                        | Type                                                                                                                                             | Required                                                                                                                                         | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                                                       | [Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesRequest](../../Models/Operations/PublicApiV1SalesOrdersConvertToDeliveryNotesRequest.md) | :heavy_check_mark:                                                                                                                               | The request object to use for the request.                                                                                                       |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersConvertToDeliveryNotesResponse](../../Models/Operations/PublicApiV1SalesOrdersConvertToDeliveryNotesResponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+
 ## publicApiV1SalesOrdersConvertToInvoice
 
-Issue an invoice from a sales order. Send `lines` with the id of each order line and the quantity to invoice to bill part of it, or omit the selection to invoice everything still pending; asking for more than a line has pending returns 422. The response is the invoice that was created. Irreversible: the converted quantities are consumed on the order, the invoice takes a number from its series, and no published operation gives either of the two back.
+Issue an invoice from a sales order: `lines` (order line id and quantity) bills part of it, omitted it bills everything pending; more than pending is 422 with `details`.
+- `date` (today or earlier) dates the draft; issuing dates the invoice the day of issue and an earlier `date` becomes its `operation_on`.
+- Delivery notes of different months are not mixed: 422 `invoice_spans_several_months`.
+- A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
+- Returns `{data: Invoice, meta: {requested_date}}`. Irreversible.
 
 ### Example Usage: api_key_expired
 
@@ -1524,6 +2172,98 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_invoice" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-invoice" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToInvoiceRequest(
+    company: '2785a555-3678-4d7c-9906-5d9856452cfc',
+    salesOrder: '1479c584-5848-48be-b83d-0442de413843',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToInvoiceRequest(
+        lines: [
+            '0199aa00-0000-7000-8000-000000000001' => '3.0000',
+        ],
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToInvoice(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: with_date_and_buyer_identity
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.convert_to_invoice" method="post" path="/companies/{company}/sales-orders/{sales_order}/convert-to-invoice" example="with_date_and_buyer_identity" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersConvertToInvoiceRequest(
+    company: '258c0f8c-72f9-49ea-9f5d-085cebb6a69a',
+    salesOrder: '2e9afca4-4b38-43d6-b0cc-fa6398e41d3f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertSalesOrderToInvoiceRequest(
+        mode: Components\ConvertSalesOrderToInvoiceRequestMode::IssueAndSend,
+        sendTo: 'facturas@talleresbermudez.example',
+        date: LocalDate::parse('2026-03-31'),
+        operationDate: LocalDate::parse('2026-03-28'),
+        buyerTaxId: 'B41234568',
+        billingAddress: new Components\ConvertSalesOrderToInvoiceRequestBillingAddress(
+            line1: 'Carrer de Mallorca 401, 3r 2a',
+            city: 'Barcelona',
+            province: 'Barcelona',
+            postalCode: '08013',
+            country: 'ES',
+        ),
+        saveSendToContact: true,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersConvertToInvoice(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -1548,7 +2288,7 @@ if ($response->object !== null) {
 Create a sales order in `draft` status with its buyer, billing and shipping addresses and lines.
 - `external_id` is your own reference, unique per company: a repeated one returns 409 naming the existing order.
 - A draft has no number; it is stamped when you confirm. Lines report ordered, served, invoiced, returned and pending quantities.
-- On the entry plan the monthly number of sales orders is capped: once reached this returns 402 and nothing is created.
+- If the plan of the company caps the monthly number of sales orders, once the cap is reached this returns 402 and nothing is created.
 - The generic buyer contact of a sales channel is never linked: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
@@ -1790,7 +2530,10 @@ if ($response->object !== null) {
 
 ## publicApiV1SalesOrdersList
 
-List your sales orders with cursor-based pagination. Filter by `status`, `channel`, `business_contact_id`, `series_id`, `warehouse_id`, `number`, `external_id`, `order_date` and `expected_delivery_date`, search free text across the number and the buyer name, and sort by creation, number or expected delivery date. Each order comes back with its lines and their quantities, so a listing already answers what is left to serve.
+List your sales orders with cursor-based pagination, each with its lines and quantities, its `fulfilment` block, its `document_holder` and its `origin`.
+- Filter by `status`, `channel`, `business_contact_id`, `series_id`, `warehouse_id`, `number`, `external_id`, `order_date` and `expected_delivery_date`.
+- Narrow with `pending` (`deliver`, `invoice` or `invoiceable`) and `delivery` (`late` or `week`); search the number, the buyer name and the external reference.
+- Sort by creation, number, expected delivery date or `buyer_name`.
 
 ### Example Usage
 
@@ -1848,7 +2591,10 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1SalesOrdersDelete
 
-Delete a sales order. Only an order that has not consumed a number and has nothing served, invoiced or returned can be deleted; anything else returns 422. A web shop draft whose payment is already verified is not deleted either: 422 `sales_order_not_editable` with `subcode` `storefront_payment_verified`, because it would leave money collected without a visible order — retry its invoice or cancel it instead. Irreversible: the order does not come back, and creating it again produces a different one with a different id.
+Delete a sales order. Only an order that has not consumed a number and has nothing served, invoiced or returned can be deleted; anything else returns 422.
+- A web shop draft awaiting payment is not deleted by hand: 422 `sales_order_awaiting_payment`.
+- One whose payment is verified neither: 422 `sales_order_not_editable` (`subcode` `storefront_payment_verified`); retry its invoice or cancel it.
+- Irreversible: the order does not come back.
 
 ### Example Usage
 
@@ -1908,11 +2654,47 @@ if ($response->statusCode === 200) {
 
 ## publicApiV1SalesOrdersShow
 
-Retrieve a sales order by its `id`, with its buyer, its two addresses, its totals and its lines. An order of another company answers exactly like one that does not exist, so probing ids tells you nothing about them.
+Retrieve a sales order by its `id`, with its buyer, its two addresses, its totals and its lines.
+- `can_confirm`, `can_edit_lines`, `can_delete`, `can_cancel` and `cancel_blocked_reason` say which manual actions it admits now.
+- `lifecycle` says who created, confirmed, cancelled (with its reason) and closed it, and when.
+- An order of another company answers exactly like one that does not exist, so probing ids tells you nothing about them.
 
-### Example Usage
+### Example Usage: marketing_consent_in_force
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.show" method="get" path="/companies/{company}/sales-orders/{sales_order}" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.show" method="get" path="/companies/{company}/sales-orders/{sales_order}" example="marketing_consent_in_force" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersShow(
+    company: '06c4851d-11f1-426a-ba53-b217dbb1e95d',
+    salesOrder: '130502a9-60f1-489f-ac44-da7bfc731c7a',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.show" method="get" path="/companies/{company}/sales-orders/{sales_order}" example="success" -->
 ```php
 declare(strict_types=1);
 
@@ -1967,9 +2749,9 @@ if ($response->object !== null) {
 ## publicApiV1SalesOrdersUpdate
 
 Partially update a sales order: only the fields present change; `lines` replaces the whole set (the line sub-resource touches one).
-- A draft admits every change; a confirmed order admits the linked business contact, expected delivery date and warehouses while something is pending to serve, and notes until closed or cancelled.
-- A locked section is 422 `sales_order_not_editable` (section in `param`, `subcode` `section_locked` or `nothing_pending_to_serve`); `editable_sections` lists the open ones.
-- The generic buyer contact of a sales channel is never linked: 422 `contact_is_channel_holder`.
+- A draft admits every change, `buyer_*`, `billing_*` and `shipping_*` included; a confirmed order, the contact, delivery date and warehouses while something is pending to serve, and notes until closed or cancelled.
+- A locked section is 422 `sales_order_not_editable` (section in `param`); a web shop draft awaiting payment keeps its lines: 422 `sales_order_awaiting_payment`.
+- A channel generic buyer contact is never linked: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -2045,6 +2827,7 @@ require 'vendor/autoload.php';
 use Brick\DateTime\LocalDate;
 use Factuarea\Sdk;
 use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
 
 $sdk = Sdk\Factuarea::builder()
     ->setSecurity(
@@ -2058,6 +2841,7 @@ $sdk = Sdk\Factuarea::builder()
 
 $response = $sdk->salesOrders->publicApiV1SalesOrdersImportTemplate(
     company: '704ff28d-8685-4750-a65c-8add50ae2d0e',
+    format: Operations\PublicApiV1SalesOrdersImportTemplateFormat::Csv,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -2072,6 +2856,7 @@ if ($response->res !== null) {
 | Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `format`                                                                                                                                                                                                                                                                                                                                                                     | [?Operations\PublicApiV1SalesOrdersImportTemplateFormat](../../Models/Operations/PublicApiV1SalesOrdersImportTemplateFormat.md)                                                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Template format of the sales order import. `csv` (default) returns only the headers; `xlsx` returns a workbook with the Data, Instructions, Examples and Allowed values sheets.                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Response
@@ -2080,11 +2865,11 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1SalesOrdersPdf
 
@@ -2139,11 +2924,11 @@ if ($response->bytes !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1SalesOrdersFindByExternalId
 
@@ -2336,6 +3121,70 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1SalesOrdersFindByExternalIdResponse](../../Models/Operations/PublicApiV1SalesOrdersFindByExternalIdResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1SalesOrdersServingPlan
+
+Return what serving and invoicing a sales order needs: per line, what is pending, the reservation, availability per warehouse, incoming purchases, suggested sources and a purchase suggestion; plus the holder of the delivery notes and `invoice_preview`.
+- `invoice_lines`, `invoice_series_id`, `invoice_date` and `buyer_tax_id` simulate the invoice; nothing is reserved, numbered or written.
+- `invoice_preview.type` is `F1`, `F2` or `blocked` with `blocked_reason` (`months` always present) and `pending_by_month`.
+- A series not for invoices or of another company is 404 `series_not_found`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.serving_plan" method="get" path="/companies/{company}/sales-orders/{sales_order}/serving-plan" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersServingPlanRequest(
+    company: 'b162e99b-f4e9-4ec1-a108-57a1f75324a1',
+    salesOrder: '2d2292f4-9788-446c-bb21-fe5ba41508bf',
+    invoiceLines: [
+        '0199aa00-0000-7000-8000-000000000001' => '3.0000',
+    ],
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersServingPlan(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                  | Type                                                                                                                       | Required                                                                                                                   | Description                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                 | [Operations\PublicApiV1SalesOrdersServingPlanRequest](../../Models/Operations/PublicApiV1SalesOrdersServingPlanRequest.md) | :heavy_check_mark:                                                                                                         | The request object to use for the request.                                                                                 |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersServingPlanResponse](../../Models/Operations/PublicApiV1SalesOrdersServingPlanResponse.md)**
 
 ### Errors
 
@@ -2665,6 +3514,424 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
 | Errors\Error                      | 500                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
+## publicApiV1SalesOrdersLinkContact
+
+Link a sales order to a contact record in one transaction, without changing the buyer identity on the order.
+- `mode` `existing` links a customer contact of the company named in `business_contact_id`; `create` creates it from the order buyer (no tax id: an unregistered person) and forbids `business_contact_id`.
+- `create` on an order with a contact is 422 `contact_already_linked`; a tax id already in the company is 409: link that contact with `existing`.
+- A cancelled or fully served order is 422 `sales_order_not_editable`; a sales channel generic buyer is 422 `contact_is_channel_holder`.
+
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: '6086992b-3dec-4113-ab27-927a4ec69565',
+    salesOrder: '29759aef-736e-4b3a-8edc-766ac06c8125',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Create,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: '2946fe3d-6b97-402a-961c-e970632d9a82',
+    salesOrder: '150652c4-8096-45fb-acb5-3611687a19c8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Create,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: create_from_buyer
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="create_from_buyer" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: '92168c1b-253a-4939-9561-40e3b58c8390',
+    salesOrder: '9485a3ae-822d-4c35-8bb4-a8219c1aab7d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Create,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: existing_contact
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="existing_contact" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: '6223862b-406a-4427-9fcf-d7745f28a77d',
+    salesOrder: 'ba921bea-84e9-42cc-bc08-92cbbf1a0412',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Existing,
+        businessContactId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8d21',
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: '4e0cc733-df54-4253-99cb-647406f92447',
+    salesOrder: '2a7ab520-c6f5-4cd6-bca5-29b417b8ca1d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Create,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: '07662fc3-0a7b-416f-b4f8-4453dc72997a',
+    salesOrder: 'e8076c03-f364-4eb5-ae11-f34f6a96eb7c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Create,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.link_contact" method="post" path="/companies/{company}/sales-orders/{sales_order}/link-contact" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinkContactRequest(
+    company: 'acd1c675-02c6-44d3-ae2f-00b447c8eede',
+    salesOrder: 'f95232f3-0c43-4abc-bbc0-b4f7edd0d69b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkSalesOrderContactRequest(
+        mode: Components\LinkSalesOrderContactRequestMode::Create,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersLinkContact(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                  | Type                                                                                                                       | Required                                                                                                                   | Description                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                 | [Operations\PublicApiV1SalesOrdersLinkContactRequest](../../Models/Operations/PublicApiV1SalesOrdersLinkContactRequest.md) | :heavy_check_mark:                                                                                                         | The request object to use for the request.                                                                                 |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersLinkContactResponse](../../Models/Operations/PublicApiV1SalesOrdersLinkContactResponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+
+## publicApiV1SalesOrdersListPresentations
+
+Return page-based capture history in descending number. Each summary retains its own purpose, format and availability; capture metadata does not prove prepared PDF bytes. Privacy-erased rows remain metadata tombstones.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.list_presentations" method="get" path="/companies/{company}/sales-orders/{sales_order}/presentation-history" example="retained_history" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersListPresentationsRequest(
+    company: 'b35ed888-f162-4f23-95a4-1e500d207284',
+    salesOrder: '0b9bd3a4-6dc8-4050-a135-e2a2fdd22c3a',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersListPresentations(
+    request: $request
+);
+
+if ($response->documentPresentationHistoryEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                              | Type                                                                                                                                   | Required                                                                                                                               | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                             | [Operations\PublicApiV1SalesOrdersListPresentationsRequest](../../Models/Operations/PublicApiV1SalesOrdersListPresentationsRequest.md) | :heavy_check_mark:                                                                                                                     | The request object to use for the request.                                                                                             |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersListPresentationsResponse](../../Models/Operations/PublicApiV1SalesOrdersListPresentationsResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1SalesOrdersActivities
+
+Return the cursor-paginated activity of a sales order, newest first: its own events plus those of its delivery notes, invoices, returns and stock reservations.
+- `metadata` of each type follows the `SalesOrderActivity` schema and never carries internal ids; deleted documents keep their number.
+- `limit` 1 to 100 (default 25); `starting_after` takes the `next_cursor` of the previous page as is.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.activities" method="get" path="/companies/{company}/sales-orders/{sales_order}/activities" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersActivitiesRequest(
+    company: 'c22e478b-5d87-49fe-a00a-5c58d2a8579a',
+    salesOrder: 'c1f32f39-1ad5-409b-bdf2-ca4e50ed398b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersActivities(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                               | [Operations\PublicApiV1SalesOrdersActivitiesRequest](../../Models/Operations/PublicApiV1SalesOrdersActivitiesRequest.md) | :heavy_check_mark:                                                                                                       | The request object to use for the request.                                                                               |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersActivitiesResponse](../../Models/Operations/PublicApiV1SalesOrdersActivitiesResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1SalesOrdersStatuses
 
 Returns the closed catalog of sales order statuses with `value`, localized `label` and UI `color`, plus whether each status admits editing, deleting, invoicing (`can_convert`) or serving with a delivery note (`can_serve`).
@@ -2987,10 +4254,130 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1SalesOrdersRevisePresentation
+
+Append a derived capture using the authentic presentation_revision preview of the exact parent, target, policy and current source. Send the source token and preview fingerprint; a delivery or illustrative preview cannot authorize this action. Existing document state, numbering, references and totals remain intact. This action does not render, publish or send a PDF. Personal-data erasure is terminal.
+
+### Example Usage: captured_visual_revision
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.revise_presentation" method="post" path="/companies/{company}/sales-orders/{sales_order}/presentation-revisions" example="captured_visual_revision" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersRevisePresentationRequest(
+    company: 'c74479a3-bced-4548-a1ce-dfe70213f059',
+    salesOrder: '9204c86c-3c85-4d4b-ab71-a5856df76d35',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.revise_presentation" method="post" path="/companies/{company}/sales-orders/{sales_order}/presentation-revisions" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersRevisePresentationRequest(
+    company: '4a9fefeb-57f1-41de-98a2-d61bcfde28f3',
+    salesOrder: '66048005-5e93-4e31-8311-70ee548a12b4',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                | Type                                                                                                                                     | Required                                                                                                                                 | Description                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                               | [Operations\PublicApiV1SalesOrdersRevisePresentationRequest](../../Models/Operations/PublicApiV1SalesOrdersRevisePresentationRequest.md) | :heavy_check_mark:                                                                                                                       | The request object to use for the request.                                                                                               |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersRevisePresentationResponse](../../Models/Operations/PublicApiV1SalesOrdersRevisePresentationResponse.md)**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| Errors\Error                                | 400, 401, 403, 404, 409, 410, 422, 428, 429 | application/json                            |
+| Errors\Error                                | 500, 503                                    | application/json                            |
+| Errors\APIException                         | 4XX, 5XX                                    | \*/\*                                       |
+
 ## publicApiV1SalesOrdersSend
 
 Send the confirmation of a sales order to its buyer by email with the printable document attached.
-- Body: `to`, optional `cc`/`bcc`, and `subject`/`body` overriding the template; the language is not accepted and comes from the issuing company.
+- Body: `to`, optional `cc`/`bcc`, and `subject`/`body` overriding the template; the language comes from the issuing company.
+- `include_public_link` (default `true`): `false` sends the PDF without the public link and its button.
 - Returns `202`: the email is queued, not delivered; observe delivery on the email deliveries surface.
 - Irreversible: requires an `Idempotency-Key` when your credential's policy demands it; a non-sendable status is 422 `sales_order_not_sendable`.
 

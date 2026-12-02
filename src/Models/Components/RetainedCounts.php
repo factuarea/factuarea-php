@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
+/** RetainedCounts - What the documents of your company retain with this template. Each figure is `null` when it could not be read; a template of another company or one nobody used reads as zeros. Only templates have figures: for a commercial identity all of them are `null`. */
 class RetainedCounts
 {
     /**
+     * Documents already issued whose retained presentation uses this template. Publishing a revision does not change their PDF.
      *
      * @var ?int $presentations
      */
@@ -19,6 +21,7 @@ class RetainedCounts
     public ?int $presentations;
 
     /**
+     * Open drafts that keep their design with this template.
      *
      * @var ?int $prepared
      */
@@ -26,6 +29,7 @@ class RetainedCounts
     public ?int $prepared;
 
     /**
+     * Distinct revisions of this template pinned by those drafts.
      *
      * @var ?int $pinned
      */
@@ -33,15 +37,27 @@ class RetainedCounts
     public ?int $pinned;
 
     /**
+     * Of the issued documents counted in `presentations`, the sales orders (confirmed) and purchase orders (sent) that retain their PDF with this template; the two figures together never exceed `presentations`. `null` when unknown.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Orders $orders
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('orders')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Orders|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?Orders $orders = null;
+
+    /**
      * @param  ?int  $presentations
      * @param  ?int  $prepared
      * @param  ?int  $pinned
+     * @param  ?\Factuarea\Sdk\Models\Components\Orders  $orders
      * @phpstan-pure
      */
-    public function __construct(?int $presentations = null, ?int $prepared = null, ?int $pinned = null)
+    public function __construct(?int $presentations = null, ?int $prepared = null, ?int $pinned = null, ?Orders $orders = null)
     {
         $this->presentations = $presentations;
         $this->prepared = $prepared;
         $this->pinned = $pinned;
+        $this->orders = $orders;
     }
 }

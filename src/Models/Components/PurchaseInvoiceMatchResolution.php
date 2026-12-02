@@ -47,7 +47,7 @@ class PurchaseInvoiceMatchResolution
     public ?ResolvedBy $resolvedBy;
 
     /**
-     * The API key of the public API or the agent channel that decided, by its name, or `null` when a person decided.
+     * The API key of the public API or the agent channel that decided, by its name as it was when deciding (a revoked key keeps it), or `null` when a person decided.
      *
      * @var ?\Factuarea\Sdk\Models\Components\ResolvedByApiKey $resolvedByApiKey
      */
@@ -56,19 +56,30 @@ class PurchaseInvoiceMatchResolution
     public ?ResolvedByApiKey $resolvedByApiKey;
 
     /**
+     * Effect of the deviation at the moment of the decision, without and with VAT, frozen; `null` for decisions taken before the record of decisions existed.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect $effect
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('effect')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect|null')]
+    public ?PurchaseInvoiceMatchEffect $effect;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchResolutionDecision  $decision
      * @param  string  $reason
      * @param  \DateTime  $resolvedAt
      * @param  ?\Factuarea\Sdk\Models\Components\ResolvedBy  $resolvedBy
      * @param  ?\Factuarea\Sdk\Models\Components\ResolvedByApiKey  $resolvedByApiKey
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchEffect  $effect
      * @phpstan-pure
      */
-    public function __construct(PurchaseInvoiceMatchResolutionDecision $decision, string $reason, \DateTime $resolvedAt, ?ResolvedBy $resolvedBy = null, ?ResolvedByApiKey $resolvedByApiKey = null)
+    public function __construct(PurchaseInvoiceMatchResolutionDecision $decision, string $reason, \DateTime $resolvedAt, ?ResolvedBy $resolvedBy = null, ?ResolvedByApiKey $resolvedByApiKey = null, ?PurchaseInvoiceMatchEffect $effect = null)
     {
         $this->decision = $decision;
         $this->reason = $reason;
         $this->resolvedAt = $resolvedAt;
         $this->resolvedBy = $resolvedBy;
         $this->resolvedByApiKey = $resolvedByApiKey;
+        $this->effect = $effect;
     }
 }

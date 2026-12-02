@@ -23,6 +23,7 @@
 Reactivate several `inactive` tax IDs (`company_ids`) atomically, charged in a single invoice.
 - One invalid or suspended tax ID rejects the whole batch, with no charge.
 - Same gate as single activation: 403 `forbidden_action`, 402 `additional_nif_plan_required`.
+- Free seats are used first and the missing ones are bought automatically; send an `Idempotency-Key`.
 - Charge failure (402 `payment_method_required`): nothing is activated.
 
 ### Example Usage: api_key_revoked
@@ -332,8 +333,8 @@ if ($response->object !== null) {
 
 Reactivate an `inactive` tax ID of the account as an ADDITIONAL tax ID, after the additional tax ID gate.
 - Gate: 403 `forbidden_action`, 403 `additional_nif_not_in_plan`, 402 `additional_nif_plan_required`.
-- Live paid accounts are charged at once (402 `payment_method_required`); `active` only if charged.
-- System-suspended: 422 subcode `nif_suspended_by_system`.
+- A free seat covers it; with none, the missing seat is bought and charged at once (402 `payment_method_required`); `active` only if charged.
+- Send an `Idempotency-Key`. System-suspended: 422 subcode `nif_suspended_by_system`.
 
 ### Example Usage
 
@@ -448,11 +449,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1CompaniesDelete
 
@@ -510,11 +511,11 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1CompaniesShow
 
@@ -948,6 +949,7 @@ if ($response->companyList !== null) {
 Register a new tax ID in the account; `name` and `tax_id` are required.
 - Duplicate `tax_id` returns 409; one owned by another account returns 422 `business_rule_violation`.
 - Beyond the first active one it is ADDITIONAL: plan, cap and 402 `payment_method_required` apply.
+- With no free seat, the missing seat is bought and charged automatically; send an `Idempotency-Key`.
 - Preview the cost with `GET /v1/accounts/{account}/companies/seat-charge-preview`.
 
 ### Example Usage: api_key_revoked

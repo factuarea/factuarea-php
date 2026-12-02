@@ -22,6 +22,23 @@ class EventDataStockTransferCancelled
     public StockTransfer $object;
 
     /**
+     * What the cancellation gave back to the origin warehouse, line by line: what was dispatched and never received. Empty when the transfer was cancelled as a draft, because nothing had left.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ReturnedLine> $returnedLines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('returned_lines')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ReturnedLine>')]
+    public array $returnedLines;
+
+    /**
+     * Free-text reason given when cancelling, or `null` when none was given.
+     *
+     * @var ?string $reason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reason')]
+    public ?string $reason;
+
+    /**
      *
      * @var string $type
      */
@@ -31,11 +48,15 @@ class EventDataStockTransferCancelled
     /**
      * @param  string  $type
      * @param  \Factuarea\Sdk\Models\Components\StockTransfer  $object
+     * @param  array<\Factuarea\Sdk\Models\Components\ReturnedLine>  $returnedLines
+     * @param  ?string  $reason
      * @phpstan-pure
      */
-    public function __construct(StockTransfer $object, string $type = 'stock_transfer.cancelled')
+    public function __construct(StockTransfer $object, array $returnedLines, ?string $reason = null, string $type = 'stock_transfer.cancelled')
     {
         $this->object = $object;
+        $this->returnedLines = $returnedLines;
+        $this->reason = $reason;
         $this->type = $type;
     }
 }

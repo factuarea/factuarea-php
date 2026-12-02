@@ -45,17 +45,27 @@ class PublicApiV1StockTransfersPdfRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Number of copies of the note in the same PDF, from 1 to 3 (1 by default). Each copy starts on a new page.
+     *
+     * @var ?int $copies
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=copies')]
+    public ?int $copies = null;
+
+    /**
      * @param  string  $company
      * @param  string  $stockTransfer
      * @param  ?string  $download
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?int  $copies
      * @phpstan-pure
      */
-    public function __construct(string $company, string $stockTransfer, ?string $download = null, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $stockTransfer, ?string $download = null, ?LocalDate $factuareaVersion = null, ?int $copies = null)
     {
         $this->company = $company;
         $this->stockTransfer = $stockTransfer;
         $this->download = $download;
         $this->factuareaVersion = $factuareaVersion;
+        $this->copies = $copies;
     }
 }

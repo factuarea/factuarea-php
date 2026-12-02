@@ -81,6 +81,7 @@ if ($response->object !== null) {
 Assign the work schedule to an employee with an effective start date; the previous open assignment is closed and history is kept.
 - `employee_id` and `effective_from` (`Y-m-d`) are required.
 - An unknown employee returns 422 `assigned_employee_not_found`; moving back the start of an assignment already in effect returns 422.
+- A terminated employee is read-only: 422 `business_rule_violation` (`employee_inactive`).
 - Returns the created assignment.
 
 ### Example Usage: api_key_revoked

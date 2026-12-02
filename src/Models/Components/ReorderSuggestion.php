@@ -8,8 +8,8 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
-/** ReorderSuggestion - One line of the replenishment report: a catalog item below its reorder point, with the quantity it would be worth buying and the supplier offer that quantity comes from. Returned by `GET /v1/companies/{company}/purchase-reorder-suggestions` inside `{ "data": [ReorderSuggestion, …], "actionable_count": …, "not_actionable_count": … }`. It is a COMPUTED report and not a stored collection: it is recalculated on every call, it is not paginated, and its size grows with the catalog. */
+use Brick\DateTime\LocalDate;
+/** ReorderSuggestion - One line of the replenishment report: a catalog item below its reorder point or minimum, with the quantity it would be worth buying and the supplier offer that quantity comes from. Returned by `GET /v1/companies/{company}/purchase-reorder-suggestions` inside `{ "data": [ReorderSuggestion, …], "actionable_count": …, … }`, already ORDERED by urgency (`urgency_rank`): a client must not reorder it. It is a COMPUTED report and not a stored collection: it is recalculated on every call, it is not paginated, and its size grows with the catalog. Every key is always present: the optional blocks (`stock`, `incoming`, `demand`, `offers`, `covering_order`) travel as `null` when `include` did not ask for them. */
 class ReorderSuggestion
 {
     /**
@@ -60,6 +60,49 @@ class ReorderSuggestion
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('actionable')]
     public bool $actionable;
+
+    /**
+     * What the line needs: `to_order` (it can be ordered now), `already_on_order` (an OPEN order of the same supplier already covers it; accepting leaves it out) or `to_resolve` (it cannot be ordered until something is fixed, see `not_actionable_code`).
+     *
+     * @var \Factuarea\Sdk\Models\Components\ReorderSuggestionStatus $status
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('status')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReorderSuggestionStatus')]
+    public ReorderSuggestionStatus $status;
+
+    /**
+     * Code of the BASE unit of the article, the unit every stock quantity of the line is expressed in.
+     *
+     * @var string $baseUnitCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('base_unit_code')]
+    public string $baseUnitCode;
+
+    /**
+     * Stock situation, from the most to the least urgent: physical stock below zero, at zero, everything on hand already committed, below the minimum, or below the reorder point.
+     *
+     * @var \Factuarea\Sdk\Models\Components\StockState $stockState
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock_state')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StockState')]
+    public StockState $stockState;
+
+    /**
+     * Position of the line in the urgency order of the whole report (1 is the most urgent). The report is already sorted by it.
+     *
+     * @var int $urgencyRank
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('urgency_rank')]
+    public int $urgencyRank;
+
+    /**
+     * What triggered the line and how much is missing, in BASE units. The trigger is always the PHYSICAL stock.
+     *
+     * @var \Factuarea\Sdk\Models\Components\ReorderSuggestionTrigger $trigger
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('trigger')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReorderSuggestionTrigger')]
+    public ReorderSuggestionTrigger $trigger;
 
     /**
      * Opaque identifier (UUID v7) of the variant, or `null` when the suggestion is about the item itself.
@@ -142,12 +185,111 @@ class ReorderSuggestion
     public ?string $notActionableReason;
 
     /**
+     * Stable code of why a `to_resolve` line cannot be ordered: no active offer, several preferred offers, an offer whose unit or price cannot be read, an offer whose supplier is not a contact, or a VAT rate that cannot be resolved. `null` when the line can be ordered. `not_actionable_reason` carries the same reason in Spanish.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\NotActionableCode $notActionableCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('not_actionable_code')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\NotActionableCode|null')]
+    public ?NotActionableCode $notActionableCode;
+
+    /**
+     * SKU of the variant or, when it has none, of the article; `null` without SKU.
+     *
+     * @var ?string $productSku
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('product_sku')]
+    public ?string $productSku;
+
+    /**
+     * Suggested quantity in the PURCHASE unit before rounding up to a whole unit, decimal string with four decimal places; `null` when the line has no readable offer. `suggested_quantity` is this value rounded up to a whole number for count units.
+     *
+     * @var ?string $suggestedQuantityExact
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('suggested_quantity_exact')]
+    public ?string $suggestedQuantityExact;
+
+    /**
+     * VAT rate the line would be ordered with, as a percentage with two decimal places; `null` when it cannot be resolved.
+     *
+     * @var ?string $taxRate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_rate')]
+    public ?string $taxRate;
+
+    /**
+     * Tax identifier of the supplier of the chosen offer; `null` without supplier or without tax identifier.
+     *
+     * @var ?string $supplierTaxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supplier_tax_id')]
+    public ?string $supplierTaxId;
+
+    /**
+     * Expected arrival (`YYYY-MM-DD`) if ordered today: today in `Europe/Madrid` plus the lead time of the chosen offer; `null` when it declares none.
+     *
+     * @var ?LocalDate $expectedDate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_date')]
+    public ?LocalDate $expectedDate;
+
+    /**
+     * Detailed stock of the target, in BASE units, from the same reader as the public stock availability; `null` without `include=stock` or for a variant target.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReorderSuggestionStock $stock
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReorderSuggestionStock|null')]
+    public ?ReorderSuggestionStock $stock;
+
+    /**
+     * What is already on its way: every open purchase order with quantity still to receive, of ANY supplier, and the transfers in transit; `null` without `include=incoming`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReorderSuggestionIncoming $incoming
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('incoming')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReorderSuggestionIncoming|null')]
+    public ?ReorderSuggestionIncoming $incoming;
+
+    /**
+     * Sales demand not covered by any reservation; `null` without `include=demand` or when the key does not also cover `sales_orders:read`. Zeros (never `null`) when nothing is pending.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Demand $demand
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('demand')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Demand|null')]
+    public ?Demand $demand;
+
+    /**
+     * Every active supplier offer of the target, computed with the same quantity policy as the line; `null` without `include=offers`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\Offer> $offers
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('offers')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\Offer>|null')]
+    public ?array $offers;
+
+    /**
+     * The OPEN order of the SAME supplier that makes the line `already_on_order` (the same condition the acceptance uses to leave it out); `null` without `include=coverage` or when nothing covers it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CoveringOrder $coveringOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('covering_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CoveringOrder|null')]
+    public ?CoveringOrder $coveringOrder;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ReorderSuggestionObject  $object
      * @param  string  $productId
      * @param  string  $productName
      * @param  string  $currentQuantity
      * @param  string  $threshold
      * @param  bool  $actionable
+     * @param  \Factuarea\Sdk\Models\Components\ReorderSuggestionStatus  $status
+     * @param  string  $baseUnitCode
+     * @param  \Factuarea\Sdk\Models\Components\StockState  $stockState
+     * @param  int  $urgencyRank
+     * @param  \Factuarea\Sdk\Models\Components\ReorderSuggestionTrigger  $trigger
      * @param  ?string  $productVariantId
      * @param  ?string  $suggestedQuantity
      * @param  ?string  $purchaseUnitCode
@@ -158,9 +300,20 @@ class ReorderSuggestion
      * @param  ?string  $supplierName
      * @param  ?string  $offerId
      * @param  ?string  $notActionableReason
+     * @param  ?\Factuarea\Sdk\Models\Components\NotActionableCode  $notActionableCode
+     * @param  ?string  $productSku
+     * @param  ?string  $suggestedQuantityExact
+     * @param  ?string  $taxRate
+     * @param  ?string  $supplierTaxId
+     * @param  ?LocalDate  $expectedDate
+     * @param  ?\Factuarea\Sdk\Models\Components\ReorderSuggestionStock  $stock
+     * @param  ?\Factuarea\Sdk\Models\Components\ReorderSuggestionIncoming  $incoming
+     * @param  ?\Factuarea\Sdk\Models\Components\Demand  $demand
+     * @param  ?array<\Factuarea\Sdk\Models\Components\Offer>  $offers
+     * @param  ?\Factuarea\Sdk\Models\Components\CoveringOrder  $coveringOrder
      * @phpstan-pure
      */
-    public function __construct(ReorderSuggestionObject $object, string $productId, string $productName, string $currentQuantity, string $threshold, bool $actionable, ?string $productVariantId = null, ?string $suggestedQuantity = null, ?string $purchaseUnitCode = null, ?string $conversionFactor = null, ?string $unitCost = null, ?int $leadTimeDays = null, ?string $supplierId = null, ?string $supplierName = null, ?string $offerId = null, ?string $notActionableReason = null)
+    public function __construct(ReorderSuggestionObject $object, string $productId, string $productName, string $currentQuantity, string $threshold, bool $actionable, ReorderSuggestionStatus $status, string $baseUnitCode, StockState $stockState, int $urgencyRank, ReorderSuggestionTrigger $trigger, ?string $productVariantId = null, ?string $suggestedQuantity = null, ?string $purchaseUnitCode = null, ?string $conversionFactor = null, ?string $unitCost = null, ?int $leadTimeDays = null, ?string $supplierId = null, ?string $supplierName = null, ?string $offerId = null, ?string $notActionableReason = null, ?NotActionableCode $notActionableCode = null, ?string $productSku = null, ?string $suggestedQuantityExact = null, ?string $taxRate = null, ?string $supplierTaxId = null, ?LocalDate $expectedDate = null, ?ReorderSuggestionStock $stock = null, ?ReorderSuggestionIncoming $incoming = null, ?Demand $demand = null, ?array $offers = null, ?CoveringOrder $coveringOrder = null)
     {
         $this->object = $object;
         $this->productId = $productId;
@@ -168,6 +321,11 @@ class ReorderSuggestion
         $this->currentQuantity = $currentQuantity;
         $this->threshold = $threshold;
         $this->actionable = $actionable;
+        $this->status = $status;
+        $this->baseUnitCode = $baseUnitCode;
+        $this->stockState = $stockState;
+        $this->urgencyRank = $urgencyRank;
+        $this->trigger = $trigger;
         $this->productVariantId = $productVariantId;
         $this->suggestedQuantity = $suggestedQuantity;
         $this->purchaseUnitCode = $purchaseUnitCode;
@@ -178,5 +336,16 @@ class ReorderSuggestion
         $this->supplierName = $supplierName;
         $this->offerId = $offerId;
         $this->notActionableReason = $notActionableReason;
+        $this->notActionableCode = $notActionableCode;
+        $this->productSku = $productSku;
+        $this->suggestedQuantityExact = $suggestedQuantityExact;
+        $this->taxRate = $taxRate;
+        $this->supplierTaxId = $supplierTaxId;
+        $this->expectedDate = $expectedDate;
+        $this->stock = $stock;
+        $this->incoming = $incoming;
+        $this->demand = $demand;
+        $this->offers = $offers;
+        $this->coveringOrder = $coveringOrder;
     }
 }

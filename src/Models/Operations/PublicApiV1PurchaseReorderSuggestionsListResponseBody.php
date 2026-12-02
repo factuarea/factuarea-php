@@ -21,7 +21,7 @@ class PublicApiV1PurchaseReorderSuggestionsListResponseBody
     public array $data;
 
     /**
-     * How many of the returned candidates can be ordered right away — they have a usable supplier offer.
+     * How many of the returned lines can be ordered: `to_order` plus `already_on_order`.
      *
      * @var int $actionableCount
      */
@@ -29,7 +29,7 @@ class PublicApiV1PurchaseReorderSuggestionsListResponseBody
     public int $actionableCount;
 
     /**
-     * How many of the returned candidates cannot be ordered yet; each one states its reason.
+     * How many of the returned lines cannot be ordered yet (`to_resolve`); each one states its code and reason.
      *
      * @var int $notActionableCount
      */
@@ -37,15 +37,86 @@ class PublicApiV1PurchaseReorderSuggestionsListResponseBody
     public int $notActionableCount;
 
     /**
+     * How many of the returned lines are already covered by an open order of the same supplier (`already_on_order`).
+     *
+     * @var int $alreadyOnOrderCount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('already_on_order_count')]
+    public int $alreadyOnOrderCount;
+
+    /**
+     * How many of the returned lines need a decision before they can be ordered (`to_resolve`).
+     *
+     * @var int $toResolveCount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('to_resolve_count')]
+    public int $toResolveCount;
+
+    /**
+     * Instant the report was computed, ISO 8601 in `Europe/Madrid`.
+     *
+     * @var \DateTime $generatedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('generated_at')]
+    public \DateTime $generatedAt;
+
+    /**
+     * `true` when the catalog had more than 500 candidates and the report only covers the first 500: the report is partial.
+     *
+     * @var bool $truncated
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('truncated')]
+    public bool $truncated;
+
+    /**
+     * Active articles that manage stock and declare a reorder point or a minimum, on the article or on any variant: the ones this report watches.
+     *
+     * @var int $productsWithThresholdCount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('products_with_threshold_count')]
+    public int $productsWithThresholdCount;
+
+    /**
+     * Active articles that manage stock and declare neither: the report can never suggest them.
+     *
+     * @var int $productsWithoutThresholdCount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('products_without_threshold_count')]
+    public int $productsWithoutThresholdCount;
+
+    /**
+     * Default warehouse of the company: the last step of the destination of a draft accepted from this report, used when neither the request nor the item names a warehouse and the product has no preferred one; `null` when the company has none.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\DefaultWarehouse $defaultWarehouse
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Operations\DefaultWarehouse|null')]
+    public ?DefaultWarehouse $defaultWarehouse;
+
+    /**
      * @param  array<\Factuarea\Sdk\Models\Components\ReorderSuggestion>  $data
      * @param  int  $actionableCount
      * @param  int  $notActionableCount
+     * @param  int  $alreadyOnOrderCount
+     * @param  int  $toResolveCount
+     * @param  \DateTime  $generatedAt
+     * @param  bool  $truncated
+     * @param  int  $productsWithThresholdCount
+     * @param  int  $productsWithoutThresholdCount
+     * @param  ?\Factuarea\Sdk\Models\Operations\DefaultWarehouse  $defaultWarehouse
      * @phpstan-pure
      */
-    public function __construct(array $data, int $actionableCount, int $notActionableCount)
+    public function __construct(array $data, int $actionableCount, int $notActionableCount, int $alreadyOnOrderCount, int $toResolveCount, \DateTime $generatedAt, bool $truncated, int $productsWithThresholdCount, int $productsWithoutThresholdCount, ?DefaultWarehouse $defaultWarehouse = null)
     {
         $this->data = $data;
         $this->actionableCount = $actionableCount;
         $this->notActionableCount = $notActionableCount;
+        $this->alreadyOnOrderCount = $alreadyOnOrderCount;
+        $this->toResolveCount = $toResolveCount;
+        $this->generatedAt = $generatedAt;
+        $this->truncated = $truncated;
+        $this->productsWithThresholdCount = $productsWithThresholdCount;
+        $this->productsWithoutThresholdCount = $productsWithoutThresholdCount;
+        $this->defaultWarehouse = $defaultWarehouse;
     }
 }

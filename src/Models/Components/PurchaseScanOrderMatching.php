@@ -37,6 +37,23 @@ class PurchaseScanOrderMatching
     public ?string $purchaseOrderId;
 
     /**
+     * Number of the chosen purchase order, also when it is no longer among the candidates; `null` without a chosen order or when it no longer exists.
+     *
+     * @var ?string $purchaseOrderNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_number')]
+    public ?string $purchaseOrderNumber;
+
+    /**
+     * Current status of the chosen purchase order; `null` under the same conditions as `purchase_order_number`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseScanOrderMatchingPurchaseOrderStatus $purchaseOrderStatus
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_status')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseScanOrderMatchingPurchaseOrderStatus|null')]
+    public ?PurchaseScanOrderMatchingPurchaseOrderStatus $purchaseOrderStatus;
+
+    /**
      * Purchase order the automatic conversion suggested; read-only.
      *
      * @var ?string $suggestedPurchaseOrderId
@@ -48,14 +65,18 @@ class PurchaseScanOrderMatching
      * @param  array<\Factuarea\Sdk\Models\Components\PurchaseScanOrderCandidate>  $candidates
      * @param  ?string  $orderReference
      * @param  ?string  $purchaseOrderId
+     * @param  ?string  $purchaseOrderNumber
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanOrderMatchingPurchaseOrderStatus  $purchaseOrderStatus
      * @param  ?string  $suggestedPurchaseOrderId
      * @phpstan-pure
      */
-    public function __construct(array $candidates, ?string $orderReference = null, ?string $purchaseOrderId = null, ?string $suggestedPurchaseOrderId = null)
+    public function __construct(array $candidates, ?string $orderReference = null, ?string $purchaseOrderId = null, ?string $purchaseOrderNumber = null, ?PurchaseScanOrderMatchingPurchaseOrderStatus $purchaseOrderStatus = null, ?string $suggestedPurchaseOrderId = null)
     {
         $this->candidates = $candidates;
         $this->orderReference = $orderReference;
         $this->purchaseOrderId = $purchaseOrderId;
+        $this->purchaseOrderNumber = $purchaseOrderNumber;
+        $this->purchaseOrderStatus = $purchaseOrderStatus;
         $this->suggestedPurchaseOrderId = $suggestedPurchaseOrderId;
     }
 }

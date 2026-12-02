@@ -72,7 +72,7 @@ class TransportDocument
     public array $versions;
 
     /**
-     * Non-blocking warnings of a draft built from delivery notes or stock transfers (missing tax ID of a party, origin or destination left empty). Empty when there are none, and always empty once the document is issued.
+     * Non-blocking warnings of a draft built from delivery notes or stock transfers (missing tax ID of a party, origin or destination left empty, delivery note handed to your own fleet). Empty when there are none, and always empty once the document is issued.
      *
      * @var array<\Factuarea\Sdk\Models\Components\TransportDocumentWarning> $warnings
      */

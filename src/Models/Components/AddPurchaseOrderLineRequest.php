@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** AddPurchaseOrderLineRequest - Add ONE line to a purchase order that still accepts changes. The line is a COPY of an ACTIVE offer of the ORDER'S SUPPLIER as it stands when you add it: the supplier reference, the purchase unit, the factor that converts that unit to the base unit, the agreed cost, the minimum quantity and the lead time all come from the offer and are frozen on the line, so a later catalog change does not rewrite an order already placed and a later goods receipt converts with the agreed factor. Required: `product_id` and `quantity`. Optional: `product_variant_id`, `offer_id` (an ACTIVE offer of the order's supplier for that product and variant; omitting it takes that supplier's preferred active offer, or its only active one — several and none preferred is rejected as ambiguous —, and an offer of another supplier is rejected exactly like a non-existent one) and `warehouse_id` (an ACTIVE warehouse of your company; omitting it inherits the one on the order). `quantity` is in PURCHASE UNIT — the one the offer publishes, which need not be the base unit of the product — greater than zero, with at most four decimals and up to 9999999999.9999. The line is born with the VAT of the product's own VAT tax and, when the product has none, with the default PURCHASE VAT of the company — with neither, the line is rejected with 422 `purchase_line_tax_required` —, with no withholding and no surcharge, and with a description composed from the product name, its variant and the supplier reference. What this body REJECTS naming the field instead of ignoring it: the unit cost (both spellings, `unit_cost` and `unit_price`), the `tax_rate`, `retention_rate` and `surcharge_rate` percentages and the `description` — to change any of them, edit the line afterwards with the partial update of the line, which accepts them, or send the lines with their amounts when you create the order —; the `received_quantity`, which is never writable on any route and moves on its own when a goods receipt is posted or cancelled; and the line `id`, which the order assigns and returns in the response. The line amount and the taxes derived from it have their own, narrower limit, checked against the agreed cost of the offer before the line is created. Every reference — product, variant, offer and warehouse — must belong to the company in the path: one from another company is rejected exactly like a non-existent one. An order that no longer accepts changes by its status rejects the creation of lines as a business-rule violation, not as a validation error. */
+/** AddPurchaseOrderLineRequest - Add ONE line to a purchase order that still accepts changes. The line is a COPY of an ACTIVE offer of the ORDER'S SUPPLIER as it stands when you add it: the supplier reference, the purchase unit, the factor that converts that unit to the base unit, the agreed cost, the minimum quantity and the lead time all come from the offer and are frozen on the line, so a later catalog change does not rewrite an order already placed and a later goods receipt converts with the agreed factor. Required: `product_id` and `quantity`. Optional: `product_variant_id`, `offer_id` (an ACTIVE offer of the order's supplier for that product and variant; omitting it takes that supplier's preferred active offer, or its only active one — several and none preferred is rejected as ambiguous —, and an offer of another supplier is rejected exactly like a non-existent one) and `warehouse_id` (an ACTIVE warehouse of your company; omitting it inherits the one on the order). `quantity` is in PURCHASE UNIT — the one the offer publishes, which need not be the base unit of the product — greater than zero, with at most four decimals and up to 9999999999.9999. The line is born with the VAT of the product's own VAT tax and, when the product has none, with the default PURCHASE VAT of the company — with neither, the line is rejected with 422 `purchase_line_tax_required` —, with no withholding and no surcharge, and with a description composed from the product name and its variant, without the supplier reference, which travels in `supplier_sku`. It accepts an optional `additional_description`, a free text printed under the concept. What this body REJECTS naming the field instead of ignoring it: the unit cost (both spellings, `unit_cost` and `unit_price`), the `tax_rate`, `retention_rate` and `surcharge_rate` percentages and the `description` — to change any of them, edit the line afterwards with the partial update of the line, which accepts them, or send the lines with their amounts when you create the order —; the `received_quantity`, which is never writable on any route and moves on its own when a goods receipt is posted or cancelled; and the line `id`, which the order assigns and returns in the response. The line amount and the taxes derived from it have their own, narrower limit, checked against the agreed cost of the offer before the line is created. Every reference — product, variant, offer and warehouse — must belong to the company in the path: one from another company is rejected exactly like a non-existent one. An order that no longer accepts changes by its status rejects the creation of lines as a business-rule violation, not as a validation error. */
 class AddPurchaseOrderLineRequest
 {
     /**
@@ -38,7 +38,7 @@ class AddPurchaseOrderLineRequest
     public ?string $id = null;
 
     /**
-     * Not accepted here: the description is composed from the product name, its variant and the supplier reference. Edit the line afterwards to change it.
+     * Not accepted here: the description is composed from the product name and its variant, without the supplier reference. Edit the line afterwards to change it.
      *
      * @var ?string $description
      */
@@ -101,7 +101,7 @@ class AddPurchaseOrderLineRequest
     public ?string $receivedQuantity = null;
 
     /**
-     * Public ID of the variant, when the line orders a specific one.
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line orders or moves. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.product_variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `product_variant_id` when you add a single line). Exception: these lines only move stock, so the variant may be omitted when the shared stock of the product is in use (the product manages stock and at least one active variant has no stock of its own) and the line then goes to the shared balance of the product. If every active variant has its own stock, or the product does not manage stock, the variant is mandatory. Omit it for a product without active variants.
      *
      * @var ?string $productVariantId
      */
@@ -117,6 +117,15 @@ class AddPurchaseOrderLineRequest
     #[\Speakeasy\Serializer\Annotation\SerializedName('offer_id')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $offerId = null;
+
+    /**
+     * Additional description of the line: free text of up to 5000 characters, printed under the concept. Optional; a blank text is the same as none.
+     *
+     * @var ?string $additionalDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('additional_description')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $additionalDescription = null;
 
     /**
      * Public ID of the ACTIVE warehouse of your company this line enters through. Omitting it inherits the warehouse of the order.
@@ -140,10 +149,11 @@ class AddPurchaseOrderLineRequest
      * @param  ?string  $receivedQuantity
      * @param  ?string  $productVariantId
      * @param  ?string  $offerId
+     * @param  ?string  $additionalDescription
      * @param  ?string  $warehouseId
      * @phpstan-pure
      */
-    public function __construct(string $productId, float $quantity, ?string $id = null, ?string $description = null, ?string $unitCost = null, ?string $unitPrice = null, ?string $taxRate = null, ?string $retentionRate = null, ?string $surchargeRate = null, ?string $receivedQuantity = null, ?string $productVariantId = null, ?string $offerId = null, ?string $warehouseId = null)
+    public function __construct(string $productId, float $quantity, ?string $id = null, ?string $description = null, ?string $unitCost = null, ?string $unitPrice = null, ?string $taxRate = null, ?string $retentionRate = null, ?string $surchargeRate = null, ?string $receivedQuantity = null, ?string $productVariantId = null, ?string $offerId = null, ?string $additionalDescription = null, ?string $warehouseId = null)
     {
         $this->productId = $productId;
         $this->quantity = $quantity;
@@ -157,6 +167,7 @@ class AddPurchaseOrderLineRequest
         $this->receivedQuantity = $receivedQuantity;
         $this->productVariantId = $productVariantId;
         $this->offerId = $offerId;
+        $this->additionalDescription = $additionalDescription;
         $this->warehouseId = $warehouseId;
     }
 }

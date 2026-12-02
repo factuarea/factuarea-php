@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** ResolvedByApiKey - The API key of the public API or the agent channel that decided, by its name, or `null` when a person decided. */
+/** ResolvedByApiKey - The API key of the public API or the agent channel that decided, by its name as it was when deciding (a revoked key keeps it), or `null` when a person decided. */
 class ResolvedByApiKey
 {
     /**

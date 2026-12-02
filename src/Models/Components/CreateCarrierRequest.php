@@ -80,6 +80,24 @@ class CreateCarrierRequest
     public CreateCarrierRequestTrackingKind $trackingKind;
 
     /**
+     * Whether this entry is your OWN fleet —you deliver with your own vehicles— rather than an external carrier. Optional boolean: leaving it out creates an external carrier (`false`). A transport document proposed from a delivery note handed to an own-fleet carrier does not take it as the carrier and reports the `own_fleet_source` warning instead, because carriage with your own vehicles does not need one. Anything that is not `true` or `false` is rejected with 422 naming this field.
+     *
+     * @var ?bool $isOwnFleet
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_own_fleet')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isOwnFleet = null;
+
+    /**
+     * Address the tracking link is built from, REQUIRED when the tracking kind is `url_template` and optional otherwise. It must carry the `{tracking_number}` placeholder exactly once — without it every shipment would link to the same page and none would be tracked — and its scheme must be `http` or `https`: anything else is rejected, including schemes that would run code in the browser of whoever clicks the link. Example: `https://tracking.example.com/parcel/{tracking_number}`.
+     *
+     * @var ?string $trackingUrlTemplate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tracking_url_template')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $trackingUrlTemplate = null;
+
+    /**
      * Operational contact of the carrier — who to call about a shipment — published back under the same keys it is sent with. It travels as ONE block: sending it replaces the three fields at once, so a field you leave out inside the block ends up empty rather than keeping its previous value.
      *
      * @var ?\Factuarea\Sdk\Models\Components\CreateCarrierRequestContact $contact
@@ -88,6 +106,15 @@ class CreateCarrierRequest
     #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateCarrierRequestContact|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?CreateCarrierRequestContact $contact = null;
+
+    /**
+     * Spanish tax identifier of the carrier — NIF, NIE or CIF — with its correct control character. Optional: a carrier without it is created, edited and assigned to shipments exactly as before, and it is only demanded when a transport document naming this carrier is issued. It is stored upper-cased and without spaces, hyphens or dots, so `b12345674` and `B-1234567-4` are the same value. An identifier that is not a valid NIF, NIE or CIF is rejected with 422 naming this field, and an empty string is rejected too: leave the key out instead. Only Spanish identifiers are accepted here; for a foreign carrier, leave it empty and complete its identification on the transport document.
+     *
+     * @var ?string $taxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $taxId = null;
 
     /**
      * Postal address of the carrier, with the keys `line`, `postal_code`, `city`, `province` and `country` (ISO 3166-1 alpha-2, for example `ES`), published back under the same keys. Optional. The street line and the city travel together: one without the other is rejected with 422 naming the missing one, because half an address cannot locate anybody. It is what a transport document proposed from a shipment of this carrier takes as the address of the carrier.
@@ -100,41 +127,25 @@ class CreateCarrierRequest
     public ?CreateCarrierRequestAddress $address = null;
 
     /**
-     * Address the tracking link is built from, REQUIRED when the tracking kind is `url_template` and optional otherwise. It must carry the `{tracking_number}` placeholder exactly once — without it every shipment would link to the same page and none would be tracked — and its scheme must be `http` or `https`: anything else is rejected, including schemes that would run code in the browser of whoever clicks the link. Example: `https://tracking.example.com/parcel/{tracking_number}`.
-     *
-     * @var ?string $trackingUrlTemplate
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('tracking_url_template')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $trackingUrlTemplate = null;
-
-    /**
-     * Spanish tax identifier of the carrier — NIF, NIE or CIF — with its correct control character. Optional: a carrier without it is created, edited and assigned to shipments exactly as before, and it is only demanded when a transport document naming this carrier is issued. It is stored upper-cased and without spaces, hyphens or dots, so `b12345674` and `B-1234567-4` are the same value. An identifier that is not a valid NIF, NIE or CIF is rejected with 422 naming this field, and an empty string is rejected too: leave the key out instead. Only Spanish identifiers are accepted here; for a foreign carrier, leave it empty and complete its identification on the transport document.
-     *
-     * @var ?string $taxId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_id')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $taxId = null;
-
-    /**
      * @param  string  $name
      * @param  string  $code
      * @param  \Factuarea\Sdk\Models\Components\CreateCarrierRequestTrackingKind  $trackingKind
-     * @param  ?\Factuarea\Sdk\Models\Components\CreateCarrierRequestContact  $contact
-     * @param  ?\Factuarea\Sdk\Models\Components\CreateCarrierRequestAddress  $address
+     * @param  ?bool  $isOwnFleet
      * @param  ?string  $trackingUrlTemplate
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateCarrierRequestContact  $contact
      * @param  ?string  $taxId
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateCarrierRequestAddress  $address
      * @phpstan-pure
      */
-    public function __construct(string $name, string $code, CreateCarrierRequestTrackingKind $trackingKind, ?CreateCarrierRequestContact $contact = null, ?CreateCarrierRequestAddress $address = null, ?string $trackingUrlTemplate = null, ?string $taxId = null)
+    public function __construct(string $name, string $code, CreateCarrierRequestTrackingKind $trackingKind, ?bool $isOwnFleet = null, ?string $trackingUrlTemplate = null, ?CreateCarrierRequestContact $contact = null, ?string $taxId = null, ?CreateCarrierRequestAddress $address = null)
     {
         $this->name = $name;
         $this->code = $code;
         $this->trackingKind = $trackingKind;
-        $this->contact = $contact;
-        $this->address = $address;
+        $this->isOwnFleet = $isOwnFleet;
         $this->trackingUrlTemplate = $trackingUrlTemplate;
+        $this->contact = $contact;
         $this->taxId = $taxId;
+        $this->address = $address;
     }
 }

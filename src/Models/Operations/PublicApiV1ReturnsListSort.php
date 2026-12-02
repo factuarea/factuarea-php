@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 
-/** Sort order: `created`, `number`, `requested` ascending, or with a `-` prefix for descending (default `-created`). */
+/** Sort order: `created`, `number`, `requested`, `refundable_amount` ascending, or with a `-` prefix for descending (default `-created`). */
 enum PublicApiV1ReturnsListSort: string
 {
     case Created = 'created';
@@ -18,4 +18,6 @@ enum PublicApiV1ReturnsListSort: string
     case MinusNumber = '-number';
     case Requested = 'requested';
     case MinusRequested = '-requested';
+    case RefundableAmount = 'refundable_amount';
+    case MinusRefundableAmount = '-refundable_amount';
 }

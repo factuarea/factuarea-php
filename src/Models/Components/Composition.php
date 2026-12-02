@@ -15,10 +15,10 @@ class Composition
     /**
      * $components
      *
-     * @var ?array<\Factuarea\Sdk\Models\Components\Component> $components
+     * @var ?array<\Factuarea\Sdk\Models\Components\StripePayoutComponent> $components
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('components')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\Component>|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\StripePayoutComponent>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?array $components = null;
 
@@ -68,7 +68,7 @@ class Composition
     public ?string $otherTotal = null;
 
     /**
-     * @param  ?array<\Factuarea\Sdk\Models\Components\Component>  $components
+     * @param  ?array<\Factuarea\Sdk\Models\Components\StripePayoutComponent>  $components
      * @param  ?string  $feeTotal
      * @param  ?string  $grossTotal
      * @param  ?string  $refundsTotal

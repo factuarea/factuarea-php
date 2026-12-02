@@ -50,15 +50,16 @@ class Commitments
     /**
      * List the commitments over an article
      *
-     * List what is currently committing stock of one article: per commitment, the reservation by its public id, its holder as a pair of type and id, the warehouse, the quantity and the expiry. It is the call that answers WHY the available balance of an article is lower than its physical balance, because the commitments listed here add up to exactly that difference. Reservations that were released, consumed or have expired are excluded: none of them is committing anything any more. An article of another company answers as not found.
+     * List what is committing stock of one article: live reservations and undelivered delivery notes (`kind`), each with its id, holder, warehouse, quantity, expiry and the variant of its stock destination (`variant_id`, `null` for the article itself). `variant_id` in the query keeps only that variant's commitments (empty list if it is not a variant of this article); they add up to physical minus available of that destination. Released, consumed or expired reservations and delivered, cancelled or deleted delivery notes are excluded. Another company's article answers as not found.
      *
      * @param  string  $company
      * @param  string  $product
+     * @param  ?string  $variantId
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockAvailabilityCommitmentsListResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StockAvailabilityCommitmentsList(string $company, string $product, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StockAvailabilityCommitmentsListResponse
+    public function publicApiV1StockAvailabilityCommitmentsList(string $company, string $product, ?string $variantId = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StockAvailabilityCommitmentsListResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -88,12 +89,15 @@ class Commitments
         $request = new Operations\PublicApiV1StockAvailabilityCommitmentsListRequest(
             company: $company,
             product: $product,
+            variantId: $variantId,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/stock-availability/{product}/commitments', Operations\PublicApiV1StockAvailabilityCommitmentsListRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1StockAvailabilityCommitmentsListRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -103,6 +107,7 @@ class Commitments
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.stock_availability.commitments.list', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -137,7 +142,7 @@ class Commitments
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** MarketingConsent - Commercial consent of the buyer saved with the order, as answered at the checkout of a storefront. `null` when the question was not asked (order entered by hand, through this API, from a connected store or converted from a quote or a pro forma), and in the listing: it is only published on the detail. */
+/** MarketingConsent - Commercial consent of the buyer saved with the order, as answered at the checkout of a storefront. `granted` is the original answer and is never rewritten: the consent in force is `granted` with `withdrawn_at` equal to `null`. `null` when the question was not asked (order entered by hand, through this API, from a connected store or converted from a quote or a pro forma), and in the listing: it is only published on the detail. */
 class MarketingConsent
 {
     /**
@@ -38,15 +38,36 @@ class MarketingConsent
     public ?SalesOrderSource $source;
 
     /**
+     * The instant the buyer withdrew consent from the order link (ISO 8601); the original grant is never altered. `null` while the consent has not been withdrawn.
+     *
+     * @var ?\DateTime $withdrawnAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('withdrawn_at')]
+    public ?\DateTime $withdrawnAt;
+
+    /**
+     * Where the consent was withdrawn from: `order_link` (the public link of the order). `null` while the consent has not been withdrawn.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\WithdrawnOrigin $withdrawnOrigin
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('withdrawn_origin')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\WithdrawnOrigin|null')]
+    public ?WithdrawnOrigin $withdrawnOrigin;
+
+    /**
      * @param  bool  $granted
      * @param  \DateTime  $recordedAt
      * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderSource  $source
+     * @param  ?\DateTime  $withdrawnAt
+     * @param  ?\Factuarea\Sdk\Models\Components\WithdrawnOrigin  $withdrawnOrigin
      * @phpstan-pure
      */
-    public function __construct(bool $granted, \DateTime $recordedAt, ?SalesOrderSource $source = null)
+    public function __construct(bool $granted, \DateTime $recordedAt, ?SalesOrderSource $source = null, ?\DateTime $withdrawnAt = null, ?WithdrawnOrigin $withdrawnOrigin = null)
     {
         $this->granted = $granted;
         $this->recordedAt = $recordedAt;
         $this->source = $source;
+        $this->withdrawnAt = $withdrawnAt;
+        $this->withdrawnOrigin = $withdrawnOrigin;
     }
 }

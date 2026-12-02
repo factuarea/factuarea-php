@@ -36,7 +36,7 @@ class PublicApiV1PdfTemplatesCreateRequestBody
     public ?string $revisionId = null;
 
     /**
-     * Template kind: `commercial` (invoice, quote, pro forma and delivery note) or `transport-document` (transport control document, DeCA). It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision.
+     * Template kind: `commercial` (invoice, quote, pro forma, delivery note, sales order and purchase order), `transport-document` (transport control document, DeCA) or `logistic-sheet` (warehouse sheets: picking list, packing list, shipping label, transfer note, return sheet and receiving sheet). It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision.
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesCreateDocumentKind $documentKind
      */
@@ -65,7 +65,7 @@ class PublicApiV1PdfTemplatesCreateRequestBody
     public ?Components\PdfTemplateConfigurationChanges $configuration = null;
 
     /**
-     * $supportedTypes
+     * Commercial document types the template serves. A `transport-document` or `logistic-sheet` template serves none of them: the list is empty and its only compatibility is the A4 format.
      *
      * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesCreateSupportedType> $supportedTypes
      */

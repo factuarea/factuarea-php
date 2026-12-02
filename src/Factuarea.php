@@ -107,11 +107,17 @@ class Factuarea
 
     public Contacts $contacts;
 
+    public PdfCommercialIdentities $pdfCommercialIdentities;
+
+    public Packs $packs;
+
     public Projects $projects;
 
     public PurchaseScans $purchaseScans;
 
     public Series $series;
+
+    public PdfTemplates $pdfTemplates;
 
     public Warehouses $warehouses;
 
@@ -135,6 +141,12 @@ class Factuarea
 
     public FaceSubmissions $faceSubmissions;
 
+    public Promotions $promotions;
+
+    public EmployeeSeatOfferRedemptions $employeeSeatOfferRedemptions;
+
+    public GestoriaSeatOfferRedemptions $gestoriaSeatOfferRedemptions;
+
     public TransportDocuments $transportDocuments;
 
     public TimeEntries $timeEntries;
@@ -149,6 +161,10 @@ class Factuarea
 
     public Employees $employees;
 
+    public FixedAssets $fixedAssets;
+
+    public PdfTemplatePreviews $pdfTemplatePreviews;
+
     public PriceLists $priceLists;
 
     public StockReservations $stockReservations;
@@ -161,7 +177,13 @@ class Factuarea
 
     public WarehouseStock $warehouseStock;
 
+    public PdfArtifacts $pdfArtifacts;
+
     public TaxReports $taxReports;
+
+    public VatRegisters $vatRegisters;
+
+    public AdditionalNifSeats $additionalNifSeats;
 
     public Agenda $agenda;
 
@@ -249,9 +271,12 @@ class Factuarea
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
         $this->contacts = new Contacts($this->sdkConfiguration);
+        $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
+        $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
         $this->purchaseScans = new PurchaseScans($this->sdkConfiguration);
         $this->series = new Series($this->sdkConfiguration);
+        $this->pdfTemplates = new PdfTemplates($this->sdkConfiguration);
         $this->warehouses = new Warehouses($this->sdkConfiguration);
         $this->workSchedules = new WorkSchedules($this->sdkConfiguration);
         $this->stockAvailability = new StockAvailability($this->sdkConfiguration);
@@ -263,6 +288,9 @@ class Factuarea
         $this->employeeInvitations = new EmployeeInvitations($this->sdkConfiguration);
         $this->employeeSeats = new EmployeeSeats($this->sdkConfiguration);
         $this->faceSubmissions = new FaceSubmissions($this->sdkConfiguration);
+        $this->promotions = new Promotions($this->sdkConfiguration);
+        $this->employeeSeatOfferRedemptions = new EmployeeSeatOfferRedemptions($this->sdkConfiguration);
+        $this->gestoriaSeatOfferRedemptions = new GestoriaSeatOfferRedemptions($this->sdkConfiguration);
         $this->transportDocuments = new TransportDocuments($this->sdkConfiguration);
         $this->timeEntries = new TimeEntries($this->sdkConfiguration);
         $this->monthlyTimeRecordCloses = new MonthlyTimeRecordCloses($this->sdkConfiguration);
@@ -270,13 +298,18 @@ class Factuarea
         $this->carriers = new Carriers($this->sdkConfiguration);
         $this->stripeAutoinvoicing = new StripeAutoinvoicing($this->sdkConfiguration);
         $this->employees = new Employees($this->sdkConfiguration);
+        $this->fixedAssets = new FixedAssets($this->sdkConfiguration);
+        $this->pdfTemplatePreviews = new PdfTemplatePreviews($this->sdkConfiguration);
         $this->priceLists = new PriceLists($this->sdkConfiguration);
         $this->stockReservations = new StockReservations($this->sdkConfiguration);
         $this->storefrontKeys = new StorefrontKeys($this->sdkConfiguration);
         $this->taskLabels = new TaskLabels($this->sdkConfiguration);
         $this->webhookEndpoints = new WebhookEndpoints($this->sdkConfiguration);
         $this->warehouseStock = new WarehouseStock($this->sdkConfiguration);
+        $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);
         $this->taxReports = new TaxReports($this->sdkConfiguration);
+        $this->vatRegisters = new VatRegisters($this->sdkConfiguration);
+        $this->additionalNifSeats = new AdditionalNifSeats($this->sdkConfiguration);
         $this->agenda = new Agenda($this->sdkConfiguration);
         $this->gestoria = new Gestoria($this->sdkConfiguration);
         $this->users = new Users($this->sdkConfiguration);

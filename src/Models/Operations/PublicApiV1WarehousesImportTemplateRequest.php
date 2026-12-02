@@ -29,13 +29,23 @@ class PublicApiV1WarehousesImportTemplateRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Template format of the warehouse import. `csv` (default) returns only the headers; `xlsx` returns a workbook with the Data, Instructions, Examples and Allowed values sheets.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1WarehousesImportTemplateFormat $format
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=format')]
+    public ?PublicApiV1WarehousesImportTemplateFormat $format = null;
+
+    /**
      * @param  string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1WarehousesImportTemplateFormat  $format
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?PublicApiV1WarehousesImportTemplateFormat $format = PublicApiV1WarehousesImportTemplateFormat::Csv)
     {
         $this->company = $company;
         $this->factuareaVersion = $factuareaVersion;
+        $this->format = $format;
     }
 }

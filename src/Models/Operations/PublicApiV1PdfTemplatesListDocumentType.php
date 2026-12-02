@@ -9,11 +9,13 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 
-/** Only templates compatible with this document type: `invoice`, `quote`, `proforma` or `delivery-note`. */
+/** Only templates compatible with this document type: `invoice`, `quote`, `proforma`, `delivery-note`, `sales-order` or `purchase-order`. */
 enum PublicApiV1PdfTemplatesListDocumentType: string
 {
     case Invoice = 'invoice';
     case Quote = 'quote';
     case Proforma = 'proforma';
     case DeliveryNote = 'delivery-note';
+    case SalesOrder = 'sales-order';
+    case PurchaseOrder = 'purchase-order';
 }

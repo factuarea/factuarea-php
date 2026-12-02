@@ -1,0 +1,12 @@
+# BusinessContactAlternativeId
+
+Alternative tax identification, mutually exclusive with `tax_id`. A person registered without any identifier has the type `not_registered` with `value` and `country_code` set to `null`: invoices to that contact can only be simplified ones.
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                         | [Components\BusinessContactAlternativeIdType](../../Models/Components/BusinessContactAlternativeIdType.md)     | :heavy_check_mark:                                                                                             | AEAT IDType (list L7).                                                                                         |
+| `value`                                                                                                        | *string*                                                                                                       | :heavy_check_mark:                                                                                             | Identifier value; `null` only for a `not_registered` person without identifier.                                |
+| `countryCode`                                                                                                  | *string*                                                                                                       | :heavy_check_mark:                                                                                             | ISO 3166-1 alpha-2 country code other than `ES`; `null` only for a `not_registered` person without identifier. |

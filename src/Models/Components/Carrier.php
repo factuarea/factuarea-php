@@ -63,6 +63,14 @@ class Carrier
     public bool $isActive;
 
     /**
+     * Whether this entry is your OWN fleet —you deliver with your own vehicles— rather than an external carrier. Always present, `false` unless you set it. A transport control document (DeCA) proposed from a delivery note handed to an own-fleet carrier does not take it as the carrier, because carriage with your own vehicles does not need a DeCA, and the draft reports the `own_fleet_source` warning on that shipment instead.
+     *
+     * @var bool $isOwnFleet
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_own_fleet')]
+    public bool $isOwnFleet;
+
+    /**
      * Template the tracking URL is built from, with the `{tracking_number}` placeholder where the number goes. This key is ABSENT — not `null` — when the carrier has none, which is the case of every `manual` and `store_provided` carrier by definition. The tracking URL is composed on EVERY read and never stored: changing this template changes the published URL of every shipment of this carrier without rewriting a single row.
      *
      * @var ?string $trackingUrlTemplate
@@ -107,13 +115,14 @@ class Carrier
      * @param  string  $code
      * @param  \Factuarea\Sdk\Models\Components\CarrierTrackingKind  $trackingKind
      * @param  bool  $isActive
+     * @param  bool  $isOwnFleet
      * @param  ?string  $trackingUrlTemplate
      * @param  ?\Factuarea\Sdk\Models\Components\CarrierContact  $contact
      * @param  ?string  $taxId
      * @param  ?\Factuarea\Sdk\Models\Components\CarrierAddress  $address
      * @phpstan-pure
      */
-    public function __construct(string $id, CarrierObject $object, string $name, string $code, CarrierTrackingKind $trackingKind, bool $isActive, ?string $trackingUrlTemplate = null, ?CarrierContact $contact = null, ?string $taxId = null, ?CarrierAddress $address = null)
+    public function __construct(string $id, CarrierObject $object, string $name, string $code, CarrierTrackingKind $trackingKind, bool $isActive, bool $isOwnFleet, ?string $trackingUrlTemplate = null, ?CarrierContact $contact = null, ?string $taxId = null, ?CarrierAddress $address = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -121,6 +130,7 @@ class Carrier
         $this->code = $code;
         $this->trackingKind = $trackingKind;
         $this->isActive = $isActive;
+        $this->isOwnFleet = $isOwnFleet;
         $this->trackingUrlTemplate = $trackingUrlTemplate;
         $this->contact = $contact;
         $this->taxId = $taxId;

@@ -1,12 +1,11 @@
 # ReturnRejectionReason
 
-Why the return was rejected, out of a closed catalog: `window_expired` and `exceeds_delivered` are the two AUTOMATIC ones and `manual_decision` is the one a person takes. `null` while the return has not been rejected.
 
+## Fields
 
-## Values
-
-| Name               | Value              |
-| ------------------ | ------------------ |
-| `WindowExpired`    | window_expired     |
-| `ExceedsDelivered` | exceeds_delivered  |
-| `ManualDecision`   | manual_decision    |
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `code`                                                                                                                         | [Components\ReturnCode](../../Models/Components/ReturnCode.md)                                                                 | :heavy_check_mark:                                                                                                             | Value to send as `rejection_reason` when rejecting.                                                                            |
+| `label`                                                                                                                        | *string*                                                                                                                       | :heavy_check_mark:                                                                                                             | Readable label of the reason, in Spanish.                                                                                      |
+| `applicable`                                                                                                                   | *bool*                                                                                                                         | :heavy_check_mark:                                                                                                             | Whether the reason can be used to reject this return now.                                                                      |
+| `notApplicableReason`                                                                                                          | *string*                                                                                                                       | :heavy_check_mark:                                                                                                             | Why the reason does not apply (for example, the return window is still open until a date), in Spanish; `null` when it applies. |

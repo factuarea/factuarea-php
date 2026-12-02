@@ -7,10 +7,11 @@
 * [publicApiV1StockTransfersLinesCreate](#publicapiv1stocktransferslinescreate) - Add a line to a stock transfer
 * [publicApiV1StockTransfersLinesList](#publicapiv1stocktransferslineslist) - List the lines of a stock transfer
 * [publicApiV1StockTransfersLinesDelete](#publicapiv1stocktransferslinesdelete) - Remove a line from a stock transfer
+* [publicApiV1StockTransfersLinesUpdate](#publicapiv1stocktransferslinesupdate) - Update a line of a stock transfer
 
 ## publicApiV1StockTransfersLinesCreate
 
-Add one line to a stock transfer without resending the ones it already has: the article, its variant when it has one and the quantity to move, with four decimal places. That quantity is the one the line will dispatch, and the quantity received starts at zero. Lines can only be added while the transfer is a DRAFT: once it has been dispatched the call is rejected as a business rule violation, with 422 and never 403. Returns the line that was created, with its public id. It is not published as irreversible, because a line added to a draft is removed again with its sibling operation.
+Add one line to a stock transfer without resending the ones it already has: the article, its variant when it has one, the quantity (four decimals) and an optional note. That quantity is the one the line will dispatch, and the quantity received starts at zero. Lines can only be added while the transfer is a DRAFT: once it has been dispatched the call is rejected as a business rule violation, with 422 and never 403. Returns the line that was created, with its public id. It is not published as irreversible, because a line added to a draft is removed again with its sibling operation.
 
 ### Example Usage: api_key_expired
 
@@ -291,7 +292,7 @@ if ($response->object !== null) {
 
 ## publicApiV1StockTransfersLinesDelete
 
-Remove one line from a stock transfer by its `id`. It only works while the transfer is a DRAFT — once dispatched the call is rejected as a business rule violation with 422 — and it is also how a line is corrected, because lines are not edited in place: remove it and add it again. Removing a line edits the transfer, it does not destroy it, so it is not published as irreversible. It returns no content.
+Remove one line from a stock transfer by its `id`. It only works while the transfer is a DRAFT — once dispatched the call is rejected as a business rule violation with 422. To change its quantity, location or note, update the line instead. Removing a line edits the transfer, it does not destroy it, so it is not published as irreversible. It returns no content.
 
 ### Example Usage
 
@@ -340,6 +341,73 @@ if ($response->statusCode === 200) {
 ### Response
 
 **[?Operations\PublicApiV1StockTransfersLinesDeleteResponse](../../Models/Operations/PublicApiV1StockTransfersLinesDeleteResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1StockTransfersLinesUpdate
+
+Update one line of a stock transfer that is still a draft: its quantity, the origin location the goods leave from and its note. Send at least one; what you do not send keeps its value and `null` clears the location or the note.
+- Changing the quantity clears the preparation mark of the line.
+- Once dispatched the line cannot change (422).
+- Returns the whole transfer, with its new weight.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.lines.update" method="patch" path="/companies/{company}/stock-transfers/{stock_transfer}/lines/{line}" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersLinesUpdateRequest(
+    company: 'd3e9e0d8-7b9c-45c7-8064-41660bbaa797',
+    stockTransfer: 'e664c3fa-c7e0-49b9-8fd9-a7fffae03e36',
+    line: 'a4429a78-14d7-4d50-a1ca-67713ff2359d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateStockTransferLineRequest(
+        quantity: 10,
+        note: 'Solo caben 10 tableros en el palé.',
+    ),
+);
+
+$response = $sdk->stockTransfers->lines->publicApiV1StockTransfersLinesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                        | Type                                                                                                                             | Required                                                                                                                         | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                       | [Operations\PublicApiV1StockTransfersLinesUpdateRequest](../../Models/Operations/PublicApiV1StockTransfersLinesUpdateRequest.md) | :heavy_check_mark:                                                                                                               | The request object to use for the request.                                                                                       |
+
+### Response
+
+**[?Operations\PublicApiV1StockTransfersLinesUpdateResponse](../../Models/Operations/PublicApiV1StockTransfersLinesUpdateResponse.md)**
 
 ### Errors
 

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** CreateStockTransferRequest - Create a stock transfer between two warehouses of your company. It is born as a DRAFT and moves no stock: the goods leave the origin when the transfer is dispatched and enter the destination when it is received. Required: `origin_warehouse_id` and `destination_warehouse_id`, two warehouses of the company in the path — one from another company answers not found, exactly like one that does not exist, and sending the same warehouse twice is rejected as a business-rule violation, because a transfer to the same place moves nothing. Optional: `notes` (up to 1000 characters) and `lines[]`, up to 100 entries. A transfer with NO lines is a legitimate draft you add lines to afterwards; what gets rejected is dispatching an empty one. Each line names the article (`product_id`, plus `product_variant_id` when one specific variant travels) and the `quantity` to dispatch, greater than zero and with at most four decimals, and may carry the location the goods leave from and the one they are placed at. The number of the transfer is stamped when it is created and is never accepted from the body; neither is the status, which the three transitions move, nor the received quantity, which only the reception moves. */
+/** CreateStockTransferRequest - Create a stock transfer between two warehouses of your company. It is born as a DRAFT and moves no stock: the goods leave the origin when the transfer is dispatched and enter the destination when it is received. Required: `origin_warehouse_id` and `destination_warehouse_id`, two warehouses of the company in the path — one from another company answers not found, exactly like one that does not exist, and sending the same warehouse twice is rejected as a business-rule violation, because a transfer to the same place moves nothing. Optional: `notes` (up to 1000 characters), the planned `transport` (carrier, departure, arrival, load and tracking number) and `lines[]`, up to 100 entries. The creation is ATOMIC: header, transport and lines are saved together or not at all, so a rejected line creates nothing. A transfer with NO lines is a legitimate draft you add lines to afterwards; what gets rejected is dispatching an empty one. Each line names the article (`product_id`, plus `product_variant_id` when one specific variant travels) and the `quantity` to dispatch, greater than zero and with at most four decimals, and may carry the location the goods leave from, the one they are placed at and a `note` of up to 200 characters. The number of the transfer is stamped when it is created and is never accepted from the body; neither is the status, which the three transitions move, nor the received quantity, which only the reception moves. */
 class CreateStockTransferRequest
 {
     /**
@@ -48,17 +48,29 @@ class CreateStockTransferRequest
     public ?array $lines = null;
 
     /**
+     * Planned transport of the transfer: an object with `carrier_id`, `planned_departure_at`, `planned_arrival_on`, `load` and `tracking_number`, all optional. A key you do not send keeps its value and `null` clears it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateStockTransferRequestTransport $transport
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('transport')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateStockTransferRequestTransport|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateStockTransferRequestTransport $transport = null;
+
+    /**
      * @param  string  $originWarehouseId
      * @param  string  $destinationWarehouseId
      * @param  ?string  $notes
      * @param  ?array<\Factuarea\Sdk\Models\Components\CreateStockTransferRequestLine>  $lines
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateStockTransferRequestTransport  $transport
      * @phpstan-pure
      */
-    public function __construct(string $originWarehouseId, string $destinationWarehouseId, ?string $notes = null, ?array $lines = null)
+    public function __construct(string $originWarehouseId, string $destinationWarehouseId, ?string $notes = null, ?array $lines = null, ?CreateStockTransferRequestTransport $transport = null)
     {
         $this->originWarehouseId = $originWarehouseId;
         $this->destinationWarehouseId = $destinationWarehouseId;
         $this->notes = $notes;
         $this->lines = $lines;
+        $this->transport = $transport;
     }
 }

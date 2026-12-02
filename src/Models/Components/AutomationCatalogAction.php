@@ -54,19 +54,30 @@ class AutomationCatalogAction
     public ?string $module;
 
     /**
+     * Trigger prefixes (the part of the trigger before the first dot, e.g. `sales_order` for `sales_order.confirmed`) this action can act on, derived from the same declaration the engine applies when it runs the step: with any other trigger the step is skipped as not applicable. `null` means the action applies to every trigger. Always present.
+     *
+     * @var ?array<string> $supportedTriggerPrefixes
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supported_trigger_prefixes')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string>|null')]
+    public ?array $supportedTriggerPrefixes;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ActionKey  $key
      * @param  string  $label
      * @param  array<\Factuarea\Sdk\Models\Components\Parameter>  $parameters
      * @param  bool  $supportsPortfolioScope
      * @param  ?string  $module
+     * @param  ?array<string>  $supportedTriggerPrefixes
      * @phpstan-pure
      */
-    public function __construct(ActionKey $key, string $label, array $parameters, bool $supportsPortfolioScope, ?string $module = null)
+    public function __construct(ActionKey $key, string $label, array $parameters, bool $supportsPortfolioScope, ?string $module = null, ?array $supportedTriggerPrefixes = null)
     {
         $this->key = $key;
         $this->label = $label;
         $this->parameters = $parameters;
         $this->supportsPortfolioScope = $supportsPortfolioScope;
         $this->module = $module;
+        $this->supportedTriggerPrefixes = $supportedTriggerPrefixes;
     }
 }

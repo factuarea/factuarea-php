@@ -6,11 +6,13 @@
 
 * [publicApiV1GoodsReceiptsBulkStatus](#publicapiv1goodsreceiptsbulkstatus) - Bulk change goods receipt status
 * [publicApiV1GoodsReceiptsCancel](#publicapiv1goodsreceiptscancel) - Cancel a goods receipt
+* [publicApiV1GoodsReceiptsSheet](#publicapiv1goodsreceiptssheet) - Download goods receipt sheet
 * [publicApiV1GoodsReceiptsStats](#publicapiv1goodsreceiptsstats) - Retrieve goods receipt stats
 * [publicApiV1GoodsReceiptsStatuses](#publicapiv1goodsreceiptsstatuses) - List goods receipt statuses
 * [publicApiV1GoodsReceiptsList](#publicapiv1goodsreceiptslist) - List all goods receipts
 * [publicApiV1GoodsReceiptsCreate](#publicapiv1goodsreceiptscreate) - Register a goods receipt
 * [publicApiV1GoodsReceiptsPost](#publicapiv1goodsreceiptspost) - Post a goods receipt
+* [publicApiV1GoodsReceiptsUpdate](#publicapiv1goodsreceiptsupdate) - Update a goods receipt
 * [publicApiV1GoodsReceiptsShow](#publicapiv1goodsreceiptsshow) - Retrieve a goods receipt
 
 ## publicApiV1GoodsReceiptsBulkStatus
@@ -304,6 +306,68 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1GoodsReceiptsSheet
+
+Download the goods receipt sheet: the printed form the receiving dock uses to count what arrives, as a PDF stream (`?download=1` for an attachment, `inline` otherwise).
+- No amounts: the pending lines of the order in the receipt warehouse, by storage location, with boxes for what arrives, what is rejected and why.
+- Only a `created` receipt has a sheet: posted or cancelled is 422 `goods_receipt_sheet_not_available`; one of another company is 404 `goods_receipt_not_found`.
+- Read with `pdfs:read`, but the plan must include purchase orders (else 403 `feature_not_available_in_plan`).
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.sheet" method="get" path="/companies/{company}/goods-receipts/{goods_receipt}/sheet" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsSheet(
+    company: '1f5cb186-1914-4f6e-b582-12286ad49130',
+    goodsReceipt: '77a0915e-8e64-42fc-9380-56db2fe96c26',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `goodsReceipt`                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the goods receipt.                                                                                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                              |
+| `download`                                                                                                                                                                                                                                                                                                                                                                   | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Send `1` to get the PDF as an attachment (`Content-Disposition: attachment`) instead of inline.                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1GoodsReceiptsSheetResponse](../../Models/Operations/PublicApiV1GoodsReceiptsSheetResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1GoodsReceiptsStats
 
 Aggregated KPIs of the goods receipts of the authenticated company: the total number of receipts, the count per status with the zeros included and the total quantity received, expressed in the base unit. This family counts units and not money, so no amount is returned. Returned as `{ "data": GoodsReceiptStats }`.
@@ -476,10 +540,10 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1GoodsReceiptsCreate
 
-Register the arrival of goods against a purchase order: date, optional warehouse, note and at least one line naming an order line and the quantity received in the PURCHASE unit.
-- Quantities convert with the factor the order stored; receiving more than pending is 422 before anything is created.
-- A line may declare goods NOT accepted (`rejected_quantity`, `rejection_reason`, `rejection_note` for `other`): they never enter the stock nor reduce what is pending; rejecting more than ORDERED is 422 `goods_receipt_rejection_invalid`.
-- Created in `created` status: no stock moves until it is posted.
+Register the arrival of goods against a purchase order: date, optional warehouse, supplier delivery note, notes and lines in the PURCHASE unit, each with optional rejection and `location_id`; `lines` may be empty and posting requires one.
+- Optional `id` (UUID v7): repeated with the same order it returns the receipt with 200; already used, 409 `resource_already_exists`.
+- Over pending is 422 with `param` `lines.N.quantity`; lines in several warehouses without `warehouse_id`, 422 `goods_receipt_warehouse_ambiguous`.
+- Created as `created`: no stock moves until it is posted.
 
 ### Example Usage: accepted_only
 
@@ -851,6 +915,85 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1GoodsReceiptsPostResponse](../../Models/Operations/PublicApiV1GoodsReceiptsPostResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1GoodsReceiptsUpdate
+
+Update a goods receipt that is still `created`. What the body omits is kept; `null` empties `warehouse_id`, `supplier_delivery_note` or `notes`, and `lines`, when sent, replaces the set and may be empty.
+- Lines pair by `purchase_order_line_id` and order and keep their `id`; the number never changes. No stock moves and the order does not change.
+- Accepting more than pending is 422 `goods_receipt_exceeds_ordered_quantity` with `param` `lines.N.quantity`.
+- A posted receipt is 422 `goods_receipt_already_posted`; a cancelled one, 422 with subcode `goods_receipt_not_editable`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.update" method="patch" path="/companies/{company}/goods-receipts/{goods_receipt}" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GoodsReceiptsUpdateRequest(
+    company: 'fef32f34-04c8-4129-b7c5-149bafeff4a9',
+    goodsReceipt: 'f0a0a10e-98c9-4ec7-b379-007349c73c42',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseGoodsReceiptRequest(
+        receivedOn: LocalDate::parse('2026-03-18'),
+        warehouseId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c02',
+        supplierDeliveryNote: 'ALB-2026-0318',
+        notes: 'Recuento revisado en el muelle 2: un paquete más de tableros.',
+        lines: [
+            new Components\ReviseGoodsReceiptRequestLine(
+                purchaseOrderLineId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c11',
+                quantity: 6,
+                locationId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c30',
+            ),
+            new Components\ReviseGoodsReceiptRequestLine(
+                purchaseOrderLineId: '01934c8d-2e5f-7a1b-8c9d-4e5f6a7b8c12',
+                quantity: 2,
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                            | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                           | [Operations\PublicApiV1GoodsReceiptsUpdateRequest](../../Models/Operations/PublicApiV1GoodsReceiptsUpdateRequest.md) | :heavy_check_mark:                                                                                                   | The request object to use for the request.                                                                           |
+
+### Response
+
+**[?Operations\PublicApiV1GoodsReceiptsUpdateResponse](../../Models/Operations/PublicApiV1GoodsReceiptsUpdateResponse.md)**
 
 ### Errors
 

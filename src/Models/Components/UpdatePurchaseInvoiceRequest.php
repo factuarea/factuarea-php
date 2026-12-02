@@ -28,6 +28,7 @@ class UpdatePurchaseInvoiceRequest
     public ?string $externalInvoiceNumber = null;
 
     /**
+     * Issue date (`YYYY-MM-DD`), applied only when sent. It is a fiscal field: its quarter is the one modelo 130 aggregates the expense in, so changing it while the quarter of the current or the new date is filed returns 422 `purchase_invoice_fiscal_period_filed`.
      *
      * @var ?LocalDate $issuedOn
      */

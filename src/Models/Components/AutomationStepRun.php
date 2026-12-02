@@ -73,7 +73,7 @@ class AutomationStepRun
     public array $parameters;
 
     /**
-     * Trace the action adapter returned. `{}` while the step has not finished, or when the adapter produced no trace.
+     * Trace the action adapter returned. `{}` while the step has not finished, or when the adapter produced no trace. The three actions that create documents (`create_delivery_note_from_order`, `create_purchase_order` and `create_task`) list what the step created in `summary.created`: one entry `{type, id, number, key}` per document, where `type` is `delivery_note`, `purchase_order` or `task`, `id` its UUID v7, `number` its number (`null` for a task) and `key` the readable key of a task (`null` for the other two). The list is empty when the step created nothing, and in a dry run, where nothing is created.
      *
      * @var array<string, mixed> $result
      */

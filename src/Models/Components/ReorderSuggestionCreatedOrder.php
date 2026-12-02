@@ -8,8 +8,8 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
-/** ReorderSuggestionCreatedOrder - One purchase order created by the acceptance, published by its public identifier and its number so the caller can open it straight away. No internal identifier is exposed. */
+use Brick\DateTime\LocalDate;
+/** ReorderSuggestionCreatedOrder - One purchase order created by the acceptance, as a DRAFT with origin `reorder`: its public identifier and number, its supplier and warehouse, the expected date, which accepted items it holds and its total. No internal identifier is exposed and every key is always present. */
 class ReorderSuggestionCreatedOrder
 {
     /**
@@ -29,13 +29,66 @@ class ReorderSuggestionCreatedOrder
     public string $number;
 
     /**
+     * Supplier of the order: every accepted item bought under one of its offers.
+     *
+     * @var \Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderSupplier $supplier
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supplier')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderSupplier')]
+    public ReorderSuggestionCreatedOrderSupplier $supplier;
+
+    /**
+     * The accepted items this order holds, one line each.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderLine> $lines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lines')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderLine>')]
+    public array $lines;
+
+    /**
+     * Total of the order with VAT, as a decimal string with two decimal places.
+     *
+     * @var string $total
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('total')]
+    public string $total;
+
+    /**
+     * Destination warehouse of the draft. Each item resolves it in this order: its own `warehouse_id`, the `warehouse_id` of the request, the preferred warehouse of the product (skipped when archived) and the default warehouse of the company. Drafts are grouped by supplier and destination warehouse. `null` when no step yields an active warehouse: the acceptance never creates a warehouse.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderWarehouse $warehouse
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderWarehouse|null')]
+    public ?ReorderSuggestionCreatedOrderWarehouse $warehouse;
+
+    /**
+     * Expected delivery date: today (Europe/Madrid) plus the longest lead time declared by the offers of its lines; `null` when none declares one.
+     *
+     * @var ?LocalDate $expectedDate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_date')]
+    public ?LocalDate $expectedDate;
+
+    /**
      * @param  string  $id
      * @param  string  $number
+     * @param  \Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderSupplier  $supplier
+     * @param  array<\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderLine>  $lines
+     * @param  string  $total
+     * @param  ?\Factuarea\Sdk\Models\Components\ReorderSuggestionCreatedOrderWarehouse  $warehouse
+     * @param  ?LocalDate  $expectedDate
      * @phpstan-pure
      */
-    public function __construct(string $id, string $number)
+    public function __construct(string $id, string $number, ReorderSuggestionCreatedOrderSupplier $supplier, array $lines, string $total, ?ReorderSuggestionCreatedOrderWarehouse $warehouse = null, ?LocalDate $expectedDate = null)
     {
         $this->id = $id;
         $this->number = $number;
+        $this->supplier = $supplier;
+        $this->lines = $lines;
+        $this->total = $total;
+        $this->warehouse = $warehouse;
+        $this->expectedDate = $expectedDate;
     }
 }

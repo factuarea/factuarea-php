@@ -1034,7 +1034,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1084,7 +1084,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1134,7 +1134,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1184,7 +1184,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1234,7 +1234,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1284,7 +1284,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2115,7 +2115,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2161,7 +2161,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2253,7 +2253,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2299,7 +2299,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2345,7 +2345,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2391,7 +2391,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2437,7 +2437,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2483,7 +2483,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2529,7 +2529,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3205,11 +3205,11 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1ContactsFindByExternalId
 
@@ -4584,7 +4584,7 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 
 ## publicApiV1ContactsPreviewImport
 
-Validate a contact import without writing. Each row is classified as create, update, add-role, merge candidate, conflict or invalid; ambiguous identities are never merged automatically. A file containing only column headers returns 200 with total 0, no rows and source_headers preserved in their original order, so clients can inspect template columns before adding data.
+Validate a contact import without writing. Each row is classified as `create`, `update`, `add_role`, `merge_candidate`, `skip`, `conflict` or `invalid`; ambiguous identities are never merged automatically. A file containing only column headers returns 200 with total 0, no rows and source_headers preserved in their original order, so clients can inspect template columns before adding data.
 - A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
 
 ### Example Usage: api_key_expired
@@ -5557,11 +5557,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ContactsUpdateSupplierProfile
 

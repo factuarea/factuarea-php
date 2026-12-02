@@ -9,12 +9,16 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
+/** PDF family of the series type. Series types without a series template (contract, transport_document, purchase_order and return) are reported by their type name and are never selectable. */
 enum SeriesPdfTemplateDocumentType: string
 {
     case Invoice = 'invoice';
     case Quote = 'quote';
     case Proforma = 'proforma';
     case DeliveryNote = 'delivery-note';
+    case SalesOrder = 'sales-order';
     case TransportDocument = 'transport_document';
     case Contract = 'contract';
+    case PurchaseOrder = 'purchase_order';
+    case Return = 'return';
 }

@@ -135,6 +135,15 @@ class PurchaseOrder
     public bool $shortClosed;
 
     /**
+     * Where the order was born and who created it. Published ALWAYS, in the listing and on the detail. The origin is set by the channel that creates the order and never by the caller: whatever an integration sends, an order created through this API is `api`.
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseOrderOrigin $origin
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('origin')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseOrderOrigin')]
+    public PurchaseOrderOrigin $origin;
+
+    /**
      * Lines of the order, each with the quantity in its PURCHASE unit, the conversion factor to the base unit, the received and pending quantities derived from the posted receipts, and the ledger of the receipts that consumed it.
      *
      * @var array<\Factuarea\Sdk\Models\Components\PurchaseOrderLine> $lines
@@ -202,6 +211,116 @@ class PurchaseOrder
     public ?ShortClose $shortClose;
 
     /**
+     * Who did what in the life of the order and when. Each milestone is `null` while it has not happened. `by` is `null` when the milestone was written by a credential without a user or when no author was recorded. Only published on the detail: `null` in the listing.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseOrderLifecycle $lifecycle
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lifecycle')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseOrderLifecycle|null')]
+    public ?PurchaseOrderLifecycle $lifecycle;
+
+    /**
+     * How far the order has been received and invoiced, computed by the server in the listing and on the detail. Percentages are weighted by the base amount of each line; rejected goods do not count as received; only supplier invoices whose match is `matched` (not cancelled nor deleted) count as invoiced. `null` only if it was not computed.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseOrderFulfilment $fulfilment
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fulfilment')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseOrderFulfilment|null')]
+    public ?PurchaseOrderFulfilment $fulfilment;
+
+    /**
+     * Delivery of the order against its expected date, with the single overdue rule of purchase orders: an order is overdue when it is still waiting for goods (`sent`, `confirmed` or `partially_received`) and its expected date is earlier than today minus the grace days. `days_overdue`, `days_until_due` and `days_in_grace` are non-negative integers and mutually exclusive: at most one of them is not `null`. `null` only if it was not computed.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseOrderDelivery $delivery
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseOrderDelivery|null')]
+    public ?PurchaseOrderDelivery $delivery;
+
+    /**
+     * Whether the contents of the order can be edited now (only a draft can). Computed by the server with the same guards as the operation, in the listing and on the detail; `null` only if it was not computed.
+     *
+     * @var ?bool $canEdit
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_edit')]
+    public ?bool $canEdit;
+
+    /**
+     * Whether the order can be sent to the supplier now: a draft or an already sent order (sending it again) that has at least one line. `null` only if it was not computed.
+     *
+     * @var ?bool $canSend
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_send')]
+    public ?bool $canSend;
+
+    /**
+     * Whether the supplier confirmation can be recorded now (only a `sent` order). `null` only if it was not computed.
+     *
+     * @var ?bool $canConfirm
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_confirm')]
+    public ?bool $canConfirm;
+
+    /**
+     * Whether goods can be received against the order now: `sent`, `confirmed` or `partially_received`. A sent order admits a receipt and posting it confirms the order. `null` only if it was not computed.
+     *
+     * @var ?bool $canReceive
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_receive')]
+    public ?bool $canReceive;
+
+    /**
+     * Whether the order can be cancelled now. When it cannot, `cancel_blocked_reason` says why. `null` only if it was not computed.
+     *
+     * @var ?bool $canCancel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_cancel')]
+    public ?bool $canCancel;
+
+    /**
+     * Why the order cannot be cancelled, with the same guards and in the same order as the cancellation itself: `billed` (the supplier invoice already closed it), `posted_receipts` (goods were already posted into the warehouse) or `terminal` (it is already cancelled). `null` when it can be cancelled.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseOrderCancelBlockedReason $cancelBlockedReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cancel_blocked_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseOrderCancelBlockedReason|null')]
+    public ?PurchaseOrderCancelBlockedReason $cancelBlockedReason;
+
+    /**
+     * Whether the order can be closed now: `partially_received` (closing gives up what is still pending, with a written reason) or `received`. `null` only if it was not computed.
+     *
+     * @var ?bool $canClose
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_close')]
+    public ?bool $canClose;
+
+    /**
+     * Whether the order can be deleted now (only a draft can: a sent order is cancelled, not deleted). `null` only if it was not computed.
+     *
+     * @var ?bool $canDelete
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_delete')]
+    public ?bool $canDelete;
+
+    /**
+     * Next step the order is waiting for, computed by the server: `send` (a draft with lines whose supplier has an email address), `mark_sent` (a draft with lines whose supplier has none: it is sent by other means and recorded by hand), `confirm` (sent), `receive` (confirmed or partially received), `review_match` (received, with a linked invoice in deviation), `link_invoice` (received, with goods not yet invoiced) or `null` (nothing pending: a draft without lines, a received order fully invoiced, billed or cancelled).
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\NextStep $nextStep
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('next_step')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\NextStep|null')]
+    public ?NextStep $nextStep;
+
+    /**
+     * Supplier invoices linked to the order, at most 200. Published on the detail; `null` in the listing, which does not load them. An order without linked invoices publishes an empty list.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\PurchaseOrderInvoice> $invoices
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('invoices')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\PurchaseOrderInvoice>|null')]
+    public ?array $invoices;
+
+    /**
      * When the order was created (ISO 8601).
      *
      * @var ?\DateTime $createdAt
@@ -233,6 +352,7 @@ class PurchaseOrder
      * @param  string  $total
      * @param  bool  $fullyReceived
      * @param  bool  $shortClosed
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseOrderOrigin  $origin
      * @param  array<\Factuarea\Sdk\Models\Components\PurchaseOrderLine>  $lines
      * @param  array<\Factuarea\Sdk\Models\Components\GoodsReceipt>  $receipts
      * @param  ?string  $supplierOrderReference
@@ -241,11 +361,24 @@ class PurchaseOrder
      * @param  ?LocalDate  $expectedDate
      * @param  ?string  $notes
      * @param  ?\Factuarea\Sdk\Models\Components\ShortClose  $shortClose
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseOrderLifecycle  $lifecycle
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseOrderFulfilment  $fulfilment
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseOrderDelivery  $delivery
+     * @param  ?bool  $canEdit
+     * @param  ?bool  $canSend
+     * @param  ?bool  $canConfirm
+     * @param  ?bool  $canReceive
+     * @param  ?bool  $canCancel
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseOrderCancelBlockedReason  $cancelBlockedReason
+     * @param  ?bool  $canClose
+     * @param  ?bool  $canDelete
+     * @param  ?\Factuarea\Sdk\Models\Components\NextStep  $nextStep
+     * @param  ?array<\Factuarea\Sdk\Models\Components\PurchaseOrderInvoice>  $invoices
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, PurchaseOrderObject $object, string $number, PurchaseOrderStatus $status, string $statusLabel, string $supplierId, string $supplierName, LocalDate $orderDate, string $subtotal, string $taxAmount, string $retentionAmount, string $surchargeAmount, string $total, bool $fullyReceived, bool $shortClosed, array $lines, array $receipts, ?string $supplierOrderReference = null, ?string $warehouseId = null, ?string $warehouseName = null, ?LocalDate $expectedDate = null, ?string $notes = null, ?ShortClose $shortClose = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, PurchaseOrderObject $object, string $number, PurchaseOrderStatus $status, string $statusLabel, string $supplierId, string $supplierName, LocalDate $orderDate, string $subtotal, string $taxAmount, string $retentionAmount, string $surchargeAmount, string $total, bool $fullyReceived, bool $shortClosed, PurchaseOrderOrigin $origin, array $lines, array $receipts, ?string $supplierOrderReference = null, ?string $warehouseId = null, ?string $warehouseName = null, ?LocalDate $expectedDate = null, ?string $notes = null, ?ShortClose $shortClose = null, ?PurchaseOrderLifecycle $lifecycle = null, ?PurchaseOrderFulfilment $fulfilment = null, ?PurchaseOrderDelivery $delivery = null, ?bool $canEdit = null, ?bool $canSend = null, ?bool $canConfirm = null, ?bool $canReceive = null, ?bool $canCancel = null, ?PurchaseOrderCancelBlockedReason $cancelBlockedReason = null, ?bool $canClose = null, ?bool $canDelete = null, ?NextStep $nextStep = null, ?array $invoices = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -262,6 +395,7 @@ class PurchaseOrder
         $this->total = $total;
         $this->fullyReceived = $fullyReceived;
         $this->shortClosed = $shortClosed;
+        $this->origin = $origin;
         $this->lines = $lines;
         $this->receipts = $receipts;
         $this->supplierOrderReference = $supplierOrderReference;
@@ -270,6 +404,19 @@ class PurchaseOrder
         $this->expectedDate = $expectedDate;
         $this->notes = $notes;
         $this->shortClose = $shortClose;
+        $this->lifecycle = $lifecycle;
+        $this->fulfilment = $fulfilment;
+        $this->delivery = $delivery;
+        $this->canEdit = $canEdit;
+        $this->canSend = $canSend;
+        $this->canConfirm = $canConfirm;
+        $this->canReceive = $canReceive;
+        $this->canCancel = $canCancel;
+        $this->cancelBlockedReason = $cancelBlockedReason;
+        $this->canClose = $canClose;
+        $this->canDelete = $canDelete;
+        $this->nextStep = $nextStep;
+        $this->invoices = $invoices;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
     }

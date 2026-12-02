@@ -171,6 +171,7 @@ class UpdateInvoiceRequestLine
     public ?string $productId = null;
 
     /**
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line sells. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `variant_id` when you send a single line). Omit it for a product without active variants. The variant must belong to the product and be active; it decides the price of the line and the stock balance it moves. On an edit, a product that the document already stored without any variant is not rejected again; a product new to the document, or one the document stored with a variant, is judged as on create.
      *
      * @var ?string $variantId
      */

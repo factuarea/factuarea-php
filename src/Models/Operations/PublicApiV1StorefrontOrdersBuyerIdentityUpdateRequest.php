@@ -30,14 +30,6 @@ class PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest
     public string $order;
 
     /**
-     * Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency).
-     *
-     * @var ?string $idempotencyKey
-     */
-    #[SpeakeasyMetadata('header:style=simple,explode=false,name=Idempotency-Key')]
-    public ?string $idempotencyKey = null;
-
-    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -55,16 +47,14 @@ class PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest
     /**
      * @param  string  $company
      * @param  string  $order
-     * @param  ?string  $idempotencyKey
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateStorefrontBuyerIdentityRequest  $body
      * @phpstan-pure
      */
-    public function __construct(string $company, string $order, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Components\UpdateStorefrontBuyerIdentityRequest $body = null)
+    public function __construct(string $company, string $order, ?LocalDate $factuareaVersion = null, ?Components\UpdateStorefrontBuyerIdentityRequest $body = null)
     {
         $this->company = $company;
         $this->order = $order;
-        $this->idempotencyKey = $idempotencyKey;
         $this->factuareaVersion = $factuareaVersion;
         $this->body = $body;
     }

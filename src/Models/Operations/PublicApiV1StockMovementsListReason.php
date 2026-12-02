@@ -31,4 +31,6 @@ enum PublicApiV1StockMovementsListReason: string
     case ReturnReceived = 'return_received';
     case ReturnReverted = 'return_reverted';
     case StockTransferCancelled = 'stock_transfer_cancelled';
+    case CustomerReturnAdjustment = 'customer_return_adjustment';
+    case InitialSplit = 'initial_split';
 }

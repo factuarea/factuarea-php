@@ -5,10 +5,11 @@ Send the confirmation of a sales order to its buyer by email, with the printable
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `to`               | array<*string*>    | :heavy_minus_sign: | N/A                |
-| `cc`               | array<*string*>    | :heavy_minus_sign: | N/A                |
-| `bcc`              | array<*string*>    | :heavy_minus_sign: | N/A                |
-| `subject`          | *?string*          | :heavy_minus_sign: | N/A                |
-| `body`             | *?string*          | :heavy_minus_sign: | N/A                |
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `to`                | array<*string*>     | :heavy_minus_sign:  | N/A                 |
+| `cc`                | array<*string*>     | :heavy_minus_sign:  | N/A                 |
+| `bcc`               | array<*string*>     | :heavy_minus_sign:  | N/A                 |
+| `subject`           | *?string*           | :heavy_minus_sign:  | N/A                 |
+| `body`              | *?string*           | :heavy_minus_sign:  | N/A                 |
+| `includePublicLink` | *?bool*             | :heavy_minus_sign:  | N/A                 |

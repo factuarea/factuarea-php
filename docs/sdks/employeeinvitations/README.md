@@ -129,7 +129,7 @@ if ($response->paginatedList !== null) {
 
 Invite a person to your company as an employee (Control Horario portal); only `email` is required and the role is fixed to `employee`.
 - The person receives an email with an acceptance link.
-- Returns 422 for an email that already belongs to a company user or has a pending invitation.
+- Returns 422 for an email that already belongs to a company user or has a pending invitation, and 422 `business_rule_violation` (`employee_inactive`) for the email of a terminated employee.
 - Does not consume the plan `users` seat limit.
 
 ### Example Usage: api_key_revoked
@@ -336,7 +336,7 @@ if ($response->object !== null) {
 
 ## publicApiV1EmployeeInvitationsResend
 
-Resend a pending employee invitation identified by its `id` (UUID v7), regenerating its token and expiry and re-sending the invitation email. Returns 422 if the invitation was already accepted or canceled, and 404 if it does not exist in your company.
+Resend a pending employee invitation identified by its `id` (UUID v7), regenerating its token and expiry and re-sending the invitation email. Returns 422 if the invitation was already accepted or canceled or its email belongs to a terminated employee (`employee_inactive`), and 404 if it does not exist in your company.
 
 ### Example Usage
 

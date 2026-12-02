@@ -1,0 +1,10 @@
+# PurchaseOrderActivityPerformedBy
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `type`                                                                                               | [Components\PurchaseOrderActivityType](../../Models/Components/PurchaseOrderActivityType.md)         | :heavy_check_mark:                                                                                   | `user` for a person in the application, `api_key` for an action performed through the public v1 API. |
+| `id`                                                                                                 | *string*                                                                                             | :heavy_check_mark:                                                                                   | UUID v7 of the user or of the API key.                                                               |
+| `name`                                                                                               | *string*                                                                                             | :heavy_check_mark:                                                                                   | Name of the user or of the API key; `null` if it could not be resolved.                              |

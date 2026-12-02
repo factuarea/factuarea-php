@@ -61,7 +61,7 @@ class PublicApiV1PurchaseOrdersListRequest
     public ?string $supplierId = null;
 
     /**
-     * Destination warehouse ID (UUID v7). An order with no expected warehouse never matches this filter. Exact match on `warehouse_id`.
+     * Warehouse ID (UUID v7). Matches the order header OR any of its lines, like the application list. A warehouse of another company yields an empty page, not a rejection. Exact match on `warehouse_id`.
      *
      * @var ?string $warehouseId
      */
@@ -189,7 +189,31 @@ class PublicApiV1PurchaseOrdersListRequest
     public ?LocalDate $expectedDateLt = null;
 
     /**
-     * Sort order: `created`, `number`, `expected_date` ascending, or with a `-` prefix for descending (default `-created`).
+     * Pending portfolio: `receive` (open order with lines to receive) or `bill` (received goods not matched with an invoice yet, or an invoice in deviation or rejected). Exact match on `pending`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListPending $pending
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=pending')]
+    public ?PublicApiV1PurchaseOrdersListPending $pending = null;
+
+    /**
+     * Expected delivery: `late` (past its expected date beyond the grace days), `week` (expected between today and today + 7) or `none` (open order with no expected date). Exact match on `delivery`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListDelivery $delivery
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=delivery')]
+    public ?PublicApiV1PurchaseOrdersListDelivery $delivery = null;
+
+    /**
+     * Live supplier invoices: `none` (goods received, none linked), `pending` (one not evaluated), `deviation` (one deviated or rejected) or `matched` (matched, none deviated). Exact match on `invoice`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListInvoice $invoice
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=invoice')]
+    public ?PublicApiV1PurchaseOrdersListInvoice $invoice = null;
+
+    /**
+     * Sort order: `created`, `number`, `expected_date`, `order_date`, `total`, `supplier_name`, `status` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListSort $sort
      */
@@ -244,12 +268,15 @@ class PublicApiV1PurchaseOrdersListRequest
      * @param  ?LocalDate  $expectedDateLte
      * @param  ?LocalDate  $expectedDateGt
      * @param  ?LocalDate  $expectedDateLt
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListPending  $pending
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListDelivery  $delivery
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListInvoice  $invoice
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseOrdersListSort  $sort
      * @param  ?string  $search
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1PurchaseOrdersListStatus $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $warehouseId = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?string $supplierOrderReference = null, ?string $supplierOrderReferenceIn = null, ?LocalDate $orderDate = null, ?LocalDate $orderDateGte = null, ?LocalDate $orderDateLte = null, ?LocalDate $orderDateGt = null, ?LocalDate $orderDateLt = null, ?LocalDate $expectedDate = null, ?LocalDate $expectedDateGte = null, ?LocalDate $expectedDateLte = null, ?LocalDate $expectedDateGt = null, ?LocalDate $expectedDateLt = null, ?PublicApiV1PurchaseOrdersListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1PurchaseOrdersListStatus $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $warehouseId = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?string $supplierOrderReference = null, ?string $supplierOrderReferenceIn = null, ?LocalDate $orderDate = null, ?LocalDate $orderDateGte = null, ?LocalDate $orderDateLte = null, ?LocalDate $orderDateGt = null, ?LocalDate $orderDateLt = null, ?LocalDate $expectedDate = null, ?LocalDate $expectedDateGte = null, ?LocalDate $expectedDateLte = null, ?LocalDate $expectedDateGt = null, ?LocalDate $expectedDateLt = null, ?PublicApiV1PurchaseOrdersListPending $pending = null, ?PublicApiV1PurchaseOrdersListDelivery $delivery = null, ?PublicApiV1PurchaseOrdersListInvoice $invoice = null, ?PublicApiV1PurchaseOrdersListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -273,6 +300,9 @@ class PublicApiV1PurchaseOrdersListRequest
         $this->expectedDateLte = $expectedDateLte;
         $this->expectedDateGt = $expectedDateGt;
         $this->expectedDateLt = $expectedDateLt;
+        $this->pending = $pending;
+        $this->delivery = $delivery;
+        $this->invoice = $invoice;
         $this->sort = $sort;
         $this->search = $search;
         $this->factuareaVersion = $factuareaVersion;

@@ -8,8 +8,10 @@
 
 ## publicApiV1ProductsStockMovementsList
 
-Read the append-only stock ledger of a product, newest movement first.
-- Rows carry signed `delta` and `stock_after` (base units); `stock_after` ignores `direction`.
+Read the append-only stock ledger of a product, newest first.
+- Rows carry signed `delta` and `stock_after` (base units); `stock_after` ignores `direction`, `warehouse_stock_after` is what is left in the warehouse of the row.
+- A manual adjustment shows its `adjustment_reason` and `note`; `undone` marks one already reversed.
+- Each row names its variant (`variant_id`, `variant_name`); `variant_id` in the query keeps only the movements of that variant (empty page if it is not a variant of the product).
 - Cursor-paginated (`limit` + `starting_after`); `direction=in|out` narrows the rows.
 
 ### Example Usage

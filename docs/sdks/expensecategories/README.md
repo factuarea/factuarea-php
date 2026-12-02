@@ -76,9 +76,81 @@ Create an expense category. The `name` (1 to 100 characters, trimmed) must be un
 - Responds 201 with the category and a `Location` header pointing to it.
 - Send an `Idempotency-Key` header: a replay returns the same category without creating another one.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateExpenseCategoryRequest(
+    name: '<value>',
+);
+
+$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesCreate(
+    company: 'f712398f-e207-4e08-ac22-133c68464294',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateExpenseCategoryRequest(
+    name: '<value>',
+);
+
+$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesCreate(
+    company: '5a5e4d78-e4a7-4e17-a151-6041f545a739',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -112,9 +184,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateExpenseCategoryRequest(
+    name: '<value>',
+);
+
+$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesCreate(
+    company: '72cbfa5c-e0f9-4fdb-b964-308305d6b9f4',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -174,42 +282,6 @@ $body = new Components\CreateExpenseCategoryRequest(
 
 $response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesCreate(
     company: 'ac69e6b2-308a-4ccb-a241-e002817672e9',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.create" method="post" path="/companies/{company}/purchase-invoices/expense-categories" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateExpenseCategoryRequest(
-    name: '<value>',
-);
-
-$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesCreate(
-    company: '5a5e4d78-e4a7-4e17-a151-6041f545a739',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -310,9 +382,87 @@ Rename an expense category; only `name` can change. The uniqueness rule of the c
 - Every expense that uses the category shows the new name. An archived category can be renamed and stays archived.
 - A category that does not exist, or that belongs to another company, answers 404 `resource_not_found`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesUpdateRequest(
+    company: '05d5f0ed-2f40-4fb0-99ef-b7cf5a5d9cd7',
+    expenseCategory: '2359aaf0-a38c-4410-add9-34bf6074232b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateExpenseCategoryRequest(
+        name: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesUpdateRequest(
+    company: '523dbab0-5199-43fd-8147-2cb3cb0c1a16',
+    expenseCategory: 'fedb1c77-06fb-40ef-ac71-1207d01ea9fa',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateExpenseCategoryRequest(
+        name: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -349,9 +499,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesUpdateRequest(
+    company: '5b75aa9d-d6ef-4d33-bc93-bc487b1ff94d',
+    expenseCategory: '401a03dd-31dc-4da6-89fe-dc2b46c36baa',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateExpenseCategoryRequest(
+        name: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -412,45 +601,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesUpdateRequest(
     company: 'c7dcbd36-c460-464f-a3d3-a6993a3a77c3',
     expenseCategory: '0bc9107a-c7ee-4d62-bd2a-4cda63034a2d',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateExpenseCategoryRequest(
-        name: '<value>',
-    ),
-);
-
-$response = $sdk->purchaseInvoices->expenseCategories->publicApiV1PurchaseInvoicesExpenseCategoriesUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories.update" method="patch" path="/companies/{company}/purchase-invoices/expense-categories/{expense_category}" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesUpdateRequest(
-    company: '523dbab0-5199-43fd-8147-2cb3cb0c1a16',
-    expenseCategory: 'fedb1c77-06fb-40ef-ac71-1207d01ea9fa',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateExpenseCategoryRequest(

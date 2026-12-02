@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
+use Brick\DateTime\LocalDate;
 class AcceptPurchaseReorderSuggestionRequestItem
 {
     /**
@@ -28,7 +28,7 @@ class AcceptPurchaseReorderSuggestionRequestItem
     public float $quantity;
 
     /**
-     * Public ID of the variant, when a specific one is reordered.
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line orders or moves. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.product_variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `product_variant_id` when you add a single line). Exception: these lines only move stock, so the variant may be omitted when the shared stock of the product is in use (the product manages stock and at least one active variant has no stock of its own) and the line then goes to the shared balance of the product. If every active variant has its own stock, or the product does not manage stock, the variant is mandatory. Omit it for a product without active variants.
      *
      * @var ?string $productVariantId
      */
@@ -46,17 +46,39 @@ class AcceptPurchaseReorderSuggestionRequestItem
     public ?string $offerId = null;
 
     /**
+     * Optional public ID of the destination warehouse of THIS article: an ACTIVE warehouse of the company in the path. It wins over the `warehouse_id` of the request. Articles of the same supplier bound for different warehouses become different draft orders. A warehouse of another company, one that does not exist or an archived one answers 422 on `items.N.warehouse_id`.
+     *
+     * @var ?string $warehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $warehouseId = null;
+
+    /**
+     * Expected arrival date (YYYY-MM-DD) for the draft purchase order that includes this item. Must not be earlier than today in Europe/Madrid. It replaces today plus the supplier lead time; when several items of the same supplier and warehouse carry different dates, the latest one wins.
+     *
+     * @var ?LocalDate $expectedDate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_date')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?LocalDate $expectedDate = null;
+
+    /**
      * @param  string  $productId
      * @param  float  $quantity
      * @param  ?string  $productVariantId
      * @param  ?string  $offerId
+     * @param  ?string  $warehouseId
+     * @param  ?LocalDate  $expectedDate
      * @phpstan-pure
      */
-    public function __construct(string $productId, float $quantity, ?string $productVariantId = null, ?string $offerId = null)
+    public function __construct(string $productId, float $quantity, ?string $productVariantId = null, ?string $offerId = null, ?string $warehouseId = null, ?LocalDate $expectedDate = null)
     {
         $this->productId = $productId;
         $this->quantity = $quantity;
         $this->productVariantId = $productVariantId;
         $this->offerId = $offerId;
+        $this->warehouseId = $warehouseId;
+        $this->expectedDate = $expectedDate;
     }
 }

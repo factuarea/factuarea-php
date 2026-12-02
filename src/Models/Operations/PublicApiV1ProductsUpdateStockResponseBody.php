@@ -21,11 +21,21 @@ class PublicApiV1ProductsUpdateStockResponseBody
     public Components\Product $data;
 
     /**
+     * Public identifier (UUID v7) of the stock movement this adjustment recorded, the `id` of its row in the stock ledger. `null` when the adjustment recorded no movement, for example because it left the balance unchanged. A replay with the same `Idempotency-Key` returns the same value.
+     *
+     * @var ?string $movementId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('movement_id')]
+    public ?string $movementId;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\Product  $data
+     * @param  ?string  $movementId
      * @phpstan-pure
      */
-    public function __construct(Components\Product $data)
+    public function __construct(Components\Product $data, ?string $movementId = null)
     {
         $this->data = $data;
+        $this->movementId = $movementId;
     }
 }

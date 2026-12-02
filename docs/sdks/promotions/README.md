@@ -78,9 +78,109 @@ Schedule a promotion: a discount on products, variants, presentations, configura
 - Send `channels` (`documents`, `web` or both) and at least one item with `target_type`, `target_id`, `mode` (`percent_off` or `fixed`), `value` and, for `fixed`, `basis` (`net` or `gross`).
 - A failing item answers 422 `invalid_promotion_item` (`param` `items.<n>.…`) or `duplicate_promotion_item`, and nothing is created.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePromotionV1Request(
+    name: '<value>',
+    startsOn: LocalDate::parse('2026-10-29'),
+    endsOn: LocalDate::parse('2024-10-11'),
+    channels: new Components\CreatePromotionV1RequestChannels(
+        documents: true,
+        web: true,
+    ),
+    items: [
+        new Components\CreatePromotionV1RequestItem(
+            targetType: Components\CreatePromotionV1RequestTargetType::Product,
+            targetId: 'bade81b9-2823-4b93-af44-f920c5919cf8',
+            mode: Components\CreatePromotionV1RequestMode::Fixed,
+            value: 793.63,
+        ),
+    ],
+);
+
+$response = $sdk->promotions->publicApiV1PromotionsCreate(
+    company: 'd0724c09-4d99-4a42-b317-a7408a23e88a',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePromotionV1Request(
+    name: '<value>',
+    startsOn: LocalDate::parse('2026-10-29'),
+    endsOn: LocalDate::parse('2024-10-11'),
+    channels: new Components\CreatePromotionV1RequestChannels(
+        documents: true,
+        web: true,
+    ),
+    items: [
+        new Components\CreatePromotionV1RequestItem(
+            targetType: Components\CreatePromotionV1RequestTargetType::Product,
+            targetId: 'bade81b9-2823-4b93-af44-f920c5919cf8',
+            mode: Components\CreatePromotionV1RequestMode::Fixed,
+            value: 793.63,
+        ),
+    ],
+);
+
+$response = $sdk->promotions->publicApiV1PromotionsCreate(
+    company: '8a0646d4-ec50-47a2-b995-6d4bfea4affc',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -128,9 +228,59 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePromotionV1Request(
+    name: '<value>',
+    startsOn: LocalDate::parse('2026-10-29'),
+    endsOn: LocalDate::parse('2024-10-11'),
+    channels: new Components\CreatePromotionV1RequestChannels(
+        documents: true,
+        web: true,
+    ),
+    items: [
+        new Components\CreatePromotionV1RequestItem(
+            targetType: Components\CreatePromotionV1RequestTargetType::Product,
+            targetId: 'bade81b9-2823-4b93-af44-f920c5919cf8',
+            mode: Components\CreatePromotionV1RequestMode::Fixed,
+            value: 793.63,
+        ),
+    ],
+);
+
+$response = $sdk->promotions->publicApiV1PromotionsCreate(
+    company: '869d9e44-d86b-44d2-ad4a-21db4ea5b987',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -218,56 +368,6 @@ $body = new Components\CreatePromotionV1Request(
 
 $response = $sdk->promotions->publicApiV1PromotionsCreate(
     company: '7243a418-38cd-44f8-9c41-478f29e3fc1e',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.promotions.create" method="post" path="/companies/{company}/promotions" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreatePromotionV1Request(
-    name: '<value>',
-    startsOn: LocalDate::parse('2026-10-29'),
-    endsOn: LocalDate::parse('2024-10-11'),
-    channels: new Components\CreatePromotionV1RequestChannels(
-        documents: true,
-        web: true,
-    ),
-    items: [
-        new Components\CreatePromotionV1RequestItem(
-            targetType: Components\CreatePromotionV1RequestTargetType::Product,
-            targetId: 'bade81b9-2823-4b93-af44-f920c5919cf8',
-            mode: Components\CreatePromotionV1RequestMode::Fixed,
-            value: 793.63,
-        ),
-    ],
-);
-
-$response = $sdk->promotions->publicApiV1PromotionsCreate(
-    company: '8a0646d4-ec50-47a2-b995-6d4bfea4affc',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -511,8 +611,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PromotionsUpdateRequest(
-    company: '86605339-ef5a-4ee5-8a2c-38710ef00f61',
-    promotion: '4002009d-0114-40b5-be5f-bc0c8242924c',
+    company: '14002009-d011-440b-b5e5-fbc0c8242924',
+    promotion: 'cbe64532-fb4e-4b12-b777-2a2e131d99d3',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
 );

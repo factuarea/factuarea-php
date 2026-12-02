@@ -9,4 +9,7 @@
 | `Quote`             | quote               |
 | `Proforma`          | proforma            |
 | `DeliveryNote`      | delivery-note       |
+| `SalesOrder`        | sales-order         |
+| `PurchaseOrder`     | purchase-order      |
 | `TransportDocument` | transport-document  |
+| `LogisticSheet`     | logistic-sheet      |

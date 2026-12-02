@@ -84,9 +84,91 @@ if ($response->statusCode === 200) {
 
 Set `pdf_template_id` to an active template compatible with the purpose of the series, or `null` to inherit the defaults. Send the current `expected_version` in the body and/or the strong `ETag` of this resource in `If-Match`: a wrong tag returns 412, an outdated version 409 and neither 428. A request that changes nothing does not increase the version. Fiscal numbering and the documents already issued are not modified. Requires `series:write` and current Series authority, and supports `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SeriesAssignPdfTemplateRequest(
+    company: '7910d678-a1c1-4943-9d39-9b6f5c00e8b8',
+    series: 'e44d5077-1b8d-462d-a35a-70c76370d10a',
+    ifMatch: '"bc184bf746b8468604a7c9b985d8e351ac369f04af73e5da7d47d38349c6cb65"',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1SeriesAssignPdfTemplateRequestBody(
+        pdfTemplateId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8a71',
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->series->publicApiV1SeriesAssignPdfTemplate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SeriesAssignPdfTemplateRequest(
+    company: '74887ba7-c1c6-41fe-a8d5-451858de34d8',
+    series: 'daa5c6a8-807b-4a7b-8e19-79eabaddb179',
+    ifMatch: '"bc184bf746b8468604a7c9b985d8e351ac369f04af73e5da7d47d38349c6cb65"',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1SeriesAssignPdfTemplateRequestBody(
+        pdfTemplateId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8a71',
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->series->publicApiV1SeriesAssignPdfTemplate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -125,9 +207,50 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SeriesAssignPdfTemplateRequest(
+    company: '7d69cdf5-13cb-409e-980d-1d3f1734ec6e',
+    series: '58233829-553f-4e3f-9041-0b136f6bf2a3',
+    ifMatch: '"bc184bf746b8468604a7c9b985d8e351ac369f04af73e5da7d47d38349c6cb65"',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1SeriesAssignPdfTemplateRequestBody(
+        pdfTemplateId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8a71',
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->series->publicApiV1SeriesAssignPdfTemplate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -149,47 +272,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1SeriesAssignPdfTemplateRequest(
     company: 'aa2cccd9-07c5-41aa-ab0e-f7f527ca3dd0',
     series: '4838dc15-69e7-470c-8ab7-09bfec2d4a73',
-    ifMatch: '"bc184bf746b8468604a7c9b985d8e351ac369f04af73e5da7d47d38349c6cb65"',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Operations\PublicApiV1SeriesAssignPdfTemplateRequestBody(
-        pdfTemplateId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8a71',
-        expectedVersion: 1,
-    ),
-);
-
-$response = $sdk->series->publicApiV1SeriesAssignPdfTemplate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.assign_pdf_template" method="patch" path="/companies/{company}/series/{series}/pdf-template" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1SeriesAssignPdfTemplateRequest(
-    company: '74887ba7-c1c6-41fe-a8d5-451858de34d8',
-    series: 'daa5c6a8-807b-4a7b-8e19-79eabaddb179',
     ifMatch: '"bc184bf746b8468604a7c9b985d8e351ac369f04af73e5da7d47d38349c6cb65"',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
@@ -388,45 +470,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.create" method="post" path="/companies/{company}/series" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateSeriesRequest(
-    pdfTemplateId: null,
-    code: 'F',
-    name: 'Facturas',
-    documentType: Components\CreateSeriesRequestDocumentType::Invoice,
-);
-
-$response = $sdk->series->publicApiV1SeriesCreate(
-    company: 'df170dfb-3043-4591-b471-a4711e3ac206',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.series.create" method="post" path="/companies/{company}/series" example="invalid_api_key" -->
@@ -485,43 +528,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateSeriesRequest(
-    code: '<value>',
-    documentType: Components\CreateSeriesRequestDocumentType::Proforma,
-);
-
-$response = $sdk->series->publicApiV1SeriesCreate(
-    company: 'Turner - Heaney',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.create" method="post" path="/companies/{company}/series" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateSeriesRequest(
     pdfTemplateId: null,
     code: 'F',
     name: 'Facturas',
@@ -529,7 +535,7 @@ $body = new Components\CreateSeriesRequest(
 );
 
 $response = $sdk->series->publicApiV1SeriesCreate(
-    company: 'fcd70115-e512-4325-891f-00734d5c8065',
+    company: 'Turner - Heaney',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -569,45 +575,6 @@ $body = new Components\CreateSeriesRequest(
 
 $response = $sdk->series->publicApiV1SeriesCreate(
     company: 'Block - Cartwright',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.create" method="post" path="/companies/{company}/series" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateSeriesRequest(
-    pdfTemplateId: null,
-    code: 'F',
-    name: 'Facturas',
-    documentType: Components\CreateSeriesRequestDocumentType::Invoice,
-);
-
-$response = $sdk->series->publicApiV1SeriesCreate(
-    company: 'e66a985b-2fa5-4298-92d6-11022667ce58',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -738,41 +705,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.find_by_code" method="post" path="/companies/{company}/series/find-by-code" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindSeriesByCodeRequest(
-    code: '<value>',
-);
-
-$response = $sdk->series->publicApiV1SeriesFindByCode(
-    company: '479f8dd9-5d82-434b-9b98-1438e9520cdf',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.series.find_by_code" method="post" path="/companies/{company}/series/find-by-code" example="invalid_api_key" -->
@@ -843,41 +775,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.find_by_code" method="post" path="/companies/{company}/series/find-by-code" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindSeriesByCodeRequest(
-    code: '<value>',
-);
-
-$response = $sdk->series->publicApiV1SeriesFindByCode(
-    company: '08d06efd-6a64-476b-8ecd-36c5255b3e0d',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.series.find_by_code" method="post" path="/companies/{company}/series/find-by-code" example="success" -->
@@ -904,41 +801,6 @@ $body = new Components\FindSeriesByCodeRequest(
 
 $response = $sdk->series->publicApiV1SeriesFindByCode(
     company: 'Jacobs - Thompson',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.find_by_code" method="post" path="/companies/{company}/series/find-by-code" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindSeriesByCodeRequest(
-    code: '<value>',
-);
-
-$response = $sdk->series->publicApiV1SeriesFindByCode(
-    company: 'b156c0f2-c98c-4a96-97c8-8d77cabe7e0c',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -1336,9 +1198,9 @@ Partially updates a series; only the fields you send change.
 - `code` and `number_format` lock once the series has documents; `initial_number` too after AEAT acceptance.
 - `document_type` cannot change; unknown series returns 404 `series_not_found`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: missing_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.update" method="patch" path="/companies/{company}/series/{series}" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.series.update" method="patch" path="/companies/{company}/series/{series}" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1358,47 +1220,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1SeriesUpdateRequest(
-    company: 'bfd35147-b3a8-4967-967f-7590461b5d98',
-    series: 'fd9e8c8b-20f5-4c9b-8126-c65f123df36e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateSeriesRequest(
-        name: 'Facturas tienda',
-    ),
-);
-
-$response = $sdk->series->publicApiV1SeriesUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.update" method="patch" path="/companies/{company}/series/{series}" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1SeriesUpdateRequest(
-    company: 'd8a1c3e7-6812-4aba-8681-ba5c6f4d0d45',
-    series: 'c89f88df-dd05-4b94-8e2f-94f111f5bdfd',
+    company: 'Langosh Group',
+    series: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateSeriesRequest(
@@ -1438,45 +1261,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1SeriesUpdateRequest(
     company: 'Ernser, Terry and Konopelski',
     series: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateSeriesRequest(
-        name: 'Facturas tienda',
-    ),
-);
-
-$response = $sdk->series->publicApiV1SeriesUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.series.update" method="patch" path="/companies/{company}/series/{series}" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1SeriesUpdateRequest(
-    company: '874216a2-017e-4a20-aa00-895ff95227cf',
-    series: '377e82c5-c8c9-401c-ba3f-33b4b3723d23',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateSeriesRequest(

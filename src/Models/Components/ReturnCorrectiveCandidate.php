@@ -46,6 +46,23 @@ class ReturnCorrectiveCandidate
     public string $total;
 
     /**
+     * How much of what is being returned this invoice contains, measured against the quantity that arrives (or, before the reception, the requested one): `all` when it holds every returned line, `some` when it holds part of them and `none` when it holds none. Refunding against an invoice that does not hold the goods, while another candidate does, is rejected with `corrective_target_invoice_not_covering`.
+     *
+     * @var \Factuarea\Sdk\Models\Components\CoversReturnedLines $coversReturnedLines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('covers_returned_lines')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CoversReturnedLines')]
+    public CoversReturnedLines $coversReturnedLines;
+
+    /**
+     * Whether this is the candidate to pick: the only one that covers everything returned or, when none does, the only one that covers part of it. At most one candidate is recommended, and none when the choice is not clear. It is a hint: the refund still needs the choice when there are several candidates.
+     *
+     * @var bool $recommended
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recommended')]
+    public bool $recommended;
+
+    /**
      * Issue date of the candidate invoice (`YYYY-MM-DD`), or `null`. It is published because it is what tells two candidates of the same origin apart.
      *
      * @var ?LocalDate $issueDate
@@ -58,15 +75,19 @@ class ReturnCorrectiveCandidate
      * @param  \Factuarea\Sdk\Models\Components\ReturnCorrectiveCandidateObject  $object
      * @param  string  $number
      * @param  string  $total
+     * @param  \Factuarea\Sdk\Models\Components\CoversReturnedLines  $coversReturnedLines
+     * @param  bool  $recommended
      * @param  ?LocalDate  $issueDate
      * @phpstan-pure
      */
-    public function __construct(string $id, ReturnCorrectiveCandidateObject $object, string $number, string $total, ?LocalDate $issueDate = null)
+    public function __construct(string $id, ReturnCorrectiveCandidateObject $object, string $number, string $total, CoversReturnedLines $coversReturnedLines, bool $recommended, ?LocalDate $issueDate = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->number = $number;
         $this->total = $total;
+        $this->coversReturnedLines = $coversReturnedLines;
+        $this->recommended = $recommended;
         $this->issueDate = $issueDate;
     }
 }

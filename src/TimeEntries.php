@@ -57,6 +57,7 @@ class TimeEntries
      * Clock the start of an employee's workday, opening a new work span.
      * - `employee_id` and `source` (`web`/`mobile`) are required; `occurred_at` defaults to now.
      * - Fails if already clocked in, or outside the employment period: 422 `business_rule_violation` (`clocking_outside_employment_period`).
+     * - A terminated employee is read-only and cannot clock in, even on their termination day: 422 `business_rule_violation` (`employee_inactive`). Record the days they worked with a manual entry instead.
      * - Returns 201 with the `clock_in` entry.
      *
      * @param  \Factuarea\Sdk\Models\Components\ClockActionRequest  $body

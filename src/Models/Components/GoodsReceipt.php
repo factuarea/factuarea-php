@@ -88,6 +88,15 @@ class GoodsReceipt
     public array $lines;
 
     /**
+     * How the receipt was registered: `manual` (from the application), `import` (from a file) or `api` (from this API or the agents channel).
+     *
+     * @var \Factuarea\Sdk\Models\Components\GoodsReceiptOrigin $origin
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('origin')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\GoodsReceiptOrigin')]
+    public GoodsReceiptOrigin $origin;
+
+    /**
      * Opaque identifier (UUID v7) of the warehouse the goods entered. This key is ABSENT — not `null` — when the receipt is not tied to a warehouse: it is the only optional key of this contract, and a client must check for its presence rather than for a null value.
      *
      * @var ?string $warehouseId
@@ -129,6 +138,65 @@ class GoodsReceipt
     public ?\DateTime $cancelledAt;
 
     /**
+     * Delivery note number of the supplier that came with the goods, or `null` when none was recorded.
+     *
+     * @var ?string $supplierDeliveryNote
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supplier_delivery_note')]
+    public ?string $supplierDeliveryNote;
+
+    /**
+     * When the receipt was registered (ISO 8601).
+     *
+     * @var ?\DateTime $createdAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('created_at')]
+    public ?\DateTime $createdAt;
+
+    /**
+     * When the receipt was last written (ISO 8601): a draft that is still being counted changes it on every edit.
+     *
+     * @var ?\DateTime $updatedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('updated_at')]
+    public ?\DateTime $updatedAt;
+
+    /**
+     * User who registered the receipt, or `null` when it was the system, a credential without a user, or a user who no longer belongs to the company.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\GoodsReceiptCreatedBy $createdBy
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('created_by')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\GoodsReceiptCreatedBy|null')]
+    public ?GoodsReceiptCreatedBy $createdBy;
+
+    /**
+     * Summary of the purchase order of the receipt, with its status and its delivery against the expected date, under the single overdue rule of purchase orders. `null` only if it was not computed.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\GoodsReceiptPurchaseOrder $purchaseOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\GoodsReceiptPurchaseOrder|null')]
+    public ?GoodsReceiptPurchaseOrder $purchaseOrder;
+
+    /**
+     * Whether the receipt can be cancelled right now, with the same check the cancellation runs. Only in the detail of one receipt; `null` in listings.
+     *
+     * @var ?bool $canCancel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_cancel')]
+    public ?bool $canCancel;
+
+    /**
+     * Why the receipt cannot be cancelled, when `can_cancel` is `false`: the order is billed, it was closed short, or what this receipt brought is already invoiced. `null` when it can be cancelled or outside the detail.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\GoodsReceiptCancelBlockedReason $cancelBlockedReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cancel_blocked_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\GoodsReceiptCancelBlockedReason|null')]
+    public ?GoodsReceiptCancelBlockedReason $cancelBlockedReason;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\GoodsReceiptObject  $object
      * @param  string  $number
@@ -138,14 +206,22 @@ class GoodsReceipt
      * @param  string  $purchaseOrderNumber
      * @param  LocalDate  $receivedOn
      * @param  array<\Factuarea\Sdk\Models\Components\GoodsReceiptLine>  $lines
+     * @param  \Factuarea\Sdk\Models\Components\GoodsReceiptOrigin  $origin
      * @param  ?string  $warehouseId
      * @param  ?string  $warehouseName
      * @param  ?string  $notes
      * @param  ?\DateTime  $postedAt
      * @param  ?\DateTime  $cancelledAt
+     * @param  ?string  $supplierDeliveryNote
+     * @param  ?\DateTime  $createdAt
+     * @param  ?\DateTime  $updatedAt
+     * @param  ?\Factuarea\Sdk\Models\Components\GoodsReceiptCreatedBy  $createdBy
+     * @param  ?\Factuarea\Sdk\Models\Components\GoodsReceiptPurchaseOrder  $purchaseOrder
+     * @param  ?bool  $canCancel
+     * @param  ?\Factuarea\Sdk\Models\Components\GoodsReceiptCancelBlockedReason  $cancelBlockedReason
      * @phpstan-pure
      */
-    public function __construct(string $id, GoodsReceiptObject $object, string $number, GoodsReceiptStatus $status, string $statusLabel, string $purchaseOrderId, string $purchaseOrderNumber, LocalDate $receivedOn, array $lines, ?string $warehouseId = null, ?string $warehouseName = null, ?string $notes = null, ?\DateTime $postedAt = null, ?\DateTime $cancelledAt = null)
+    public function __construct(string $id, GoodsReceiptObject $object, string $number, GoodsReceiptStatus $status, string $statusLabel, string $purchaseOrderId, string $purchaseOrderNumber, LocalDate $receivedOn, array $lines, GoodsReceiptOrigin $origin, ?string $warehouseId = null, ?string $warehouseName = null, ?string $notes = null, ?\DateTime $postedAt = null, ?\DateTime $cancelledAt = null, ?string $supplierDeliveryNote = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?GoodsReceiptCreatedBy $createdBy = null, ?GoodsReceiptPurchaseOrder $purchaseOrder = null, ?bool $canCancel = null, ?GoodsReceiptCancelBlockedReason $cancelBlockedReason = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -156,10 +232,18 @@ class GoodsReceipt
         $this->purchaseOrderNumber = $purchaseOrderNumber;
         $this->receivedOn = $receivedOn;
         $this->lines = $lines;
+        $this->origin = $origin;
         $this->warehouseId = $warehouseId;
         $this->warehouseName = $warehouseName;
         $this->notes = $notes;
         $this->postedAt = $postedAt;
         $this->cancelledAt = $cancelledAt;
+        $this->supplierDeliveryNote = $supplierDeliveryNote;
+        $this->createdAt = $createdAt;
+        $this->updatedAt = $updatedAt;
+        $this->createdBy = $createdBy;
+        $this->purchaseOrder = $purchaseOrder;
+        $this->canCancel = $canCancel;
+        $this->cancelBlockedReason = $cancelBlockedReason;
     }
 }

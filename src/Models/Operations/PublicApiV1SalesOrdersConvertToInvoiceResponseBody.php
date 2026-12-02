@@ -21,11 +21,21 @@ class PublicApiV1SalesOrdersConvertToInvoiceResponseBody
     public Components\Invoice $data;
 
     /**
+     *
+     * @var \Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersConvertToInvoiceMeta $meta
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('meta')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersConvertToInvoiceMeta')]
+    public PublicApiV1SalesOrdersConvertToInvoiceMeta $meta;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\Invoice  $data
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersConvertToInvoiceMeta  $meta
      * @phpstan-pure
      */
-    public function __construct(Components\Invoice $data)
+    public function __construct(Components\Invoice $data, PublicApiV1SalesOrdersConvertToInvoiceMeta $meta)
     {
         $this->data = $data;
+        $this->meta = $meta;
     }
 }

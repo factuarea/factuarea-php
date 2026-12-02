@@ -17,7 +17,7 @@
 
 Register a new employee for the company in the path; returns it with a generated `id` (UUID v7).
 - Required: `first_name`, `last_name`, `email`, `employment_type`, `contract_hours`, `hire_date`, `ccaa`.
-- Active employees count towards workforce module seat billing.
+- Each active employee occupies a contracted seat; with none free, the missing seat is bought and charged automatically (402 `employee_seat_payment_method_required`). Send an `Idempotency-Key`.
 
 ### Example Usage: api_key_revoked
 
@@ -270,8 +270,7 @@ if ($response->object !== null) {
 | Error Type                             | Status Code                            | Content Type                           |
 | -------------------------------------- | -------------------------------------- | -------------------------------------- |
 | Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
-| Errors\Error                           | 500                                    | application/json                       |
-| Errors\Error                           | 503                                    | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
 | Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1EmployeesList
@@ -653,6 +652,7 @@ if ($response->object !== null) {
 ## publicApiV1EmployeesReactivate
 
 Reactivate an employee (transition `inactive` → `active`), clearing their `termination_date` and returning them to the active workforce. No request body. Returns 422 if the employee is already active.
+- It occupies a contracted seat; with none free, the missing seat is bought and charged automatically. Send an `Idempotency-Key`.
 
 ### Example Usage
 
@@ -707,8 +707,7 @@ if ($response->object !== null) {
 | Error Type                             | Status Code                            | Content Type                           |
 | -------------------------------------- | -------------------------------------- | -------------------------------------- |
 | Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
-| Errors\Error                           | 500                                    | application/json                       |
-| Errors\Error                           | 503                                    | application/json                       |
+| Errors\Error                           | 500, 503                               | application/json                       |
 | Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1EmployeesShow

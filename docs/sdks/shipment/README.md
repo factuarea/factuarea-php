@@ -9,7 +9,7 @@
 
 ## publicApiV1DeliveryNotesShipmentShow
 
-Retrieve the shipment of a delivery note: fulfilment status, carrier (id and name), free-text carrier, tracking number and URL, expected delivery date and packages with their contents.
+Retrieve the shipment of a delivery note: fulfilment status, carrier (id and name), free-text carrier, tracking number and URL, expected delivery date, delivery instructions and packages with their contents.
 - The tracking URL is derived on every read from the carrier template and the tracking number; the field is absent when either is missing.
 - The total weight is the sum of the packages, computed on each read: it is `null` when there are no packages or any package has no weight, and `packages_without_weight` says how many lack it.
 
@@ -70,9 +70,9 @@ if ($response->object !== null) {
 ## publicApiV1DeliveryNotesShipmentUpdate
 
 Partially update the shipment of a delivery note: only the fields present change, and a field sent as null is cleared.
-- Accepts the carrier (public id, active carriers of your company only: inactive is 422, another company's is not found), the expected delivery date, the packages reference and the tracking number.
-- The tracking number is rejected with 422 only when the note is cancelled or the shipment has no carrier.
-- Once the shipment is handed over to the carrier, changing or removing the carrier is 422 `fulfilment_already_handed_over`.
+- Accepts the carrier (public id; inactive is 422, another company's is not found), the expected delivery date, the packages reference, the tracking number and `delivery_instructions` (plain text, up to 300 characters).
+- The tracking number is 422 only when the note is cancelled or the shipment has no carrier.
+- Once handed over to the carrier, changing or removing the carrier is 422 `fulfilment_already_handed_over`.
 - Not irreversible: every field can be set again.
 
 ### Example Usage

@@ -301,7 +301,7 @@ class TimeBalances
     /**
      * Retrieve the team time balance summary
      *
-     * Return the team time balance summary for a month: one row per active employee with a schedule, with expected, worked, balance and overtime minutes.
+     * Return the team time balance summary for a month: one row per employee employed on any day of that month (with or without a schedule or portal account, including one terminated during the month), with expected, worked, balance and overtime minutes.
      * - `month` (`YYYY-MM`) defaults to the current month.
      * - `total_*` cover the whole month (a projection in the current one); `to_date` accumulates closed days. Computed resource: no `id`.
      *

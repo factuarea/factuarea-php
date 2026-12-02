@@ -9,7 +9,7 @@
 ## publicApiV1DeliveryNotesFulfilmentStatusTransition
 
 Move a delivery note along its PHYSICAL fulfilment axis, naming the target status in the body; a target not reachable from the current status is rejected with 422.
-- `delivered` is terminal; moving to prepared needs a complete, non-stale picking list; the failed delivery requires a reason; a cancelled note cannot advance.
+- `delivered` is terminal; moving to prepared needs a complete, non-stale picking list; the failed delivery accepts an optional reason; a cancelled note cannot advance.
 - This axis is not the commercial status of the document and never changes it.
 - Irreversible as an operation (handing to the carrier, delivery): requires an `Idempotency-Key` when your credential's policy demands it.
 
@@ -40,7 +40,7 @@ $request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequ
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\TransitionFulfilmentStatusRequest(
-        targetStatus: Components\TargetStatus::Prepared,
+        targetStatus: Components\TargetStatus::HandedOver,
     ),
 );
 
@@ -79,7 +79,7 @@ $request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequ
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\TransitionFulfilmentStatusRequest(
-        targetStatus: Components\TargetStatus::Prepared,
+        targetStatus: Components\TargetStatus::HandedOver,
     ),
 );
 
@@ -170,6 +170,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: entrega_fallida_sin_motivo
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="entrega_fallida_sin_motivo" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequest(
+    company: '15d4b906-d9cd-48b3-ab67-41cf0a44cc5c',
+    deliveryNote: '4c5bf341-80b7-4e4b-ab1c-b1086f558fe6',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\TransitionFulfilmentStatusRequest(
+        targetStatus: Components\TargetStatus::Failed,
+    ),
+);
+
+$response = $sdk->deliveryNotes->fulfilmentStatus->publicApiV1DeliveryNotesFulfilmentStatusTransition(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="invalid_api_key" -->
@@ -197,7 +236,7 @@ $request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequ
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\TransitionFulfilmentStatusRequest(
-        targetStatus: Components\TargetStatus::Prepared,
+        targetStatus: Components\TargetStatus::HandedOver,
     ),
 );
 
@@ -236,7 +275,7 @@ $request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequ
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\TransitionFulfilmentStatusRequest(
-        targetStatus: Components\TargetStatus::Prepared,
+        targetStatus: Components\TargetStatus::HandedOver,
     ),
 );
 
@@ -275,7 +314,46 @@ $request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequ
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\TransitionFulfilmentStatusRequest(
-        targetStatus: Components\TargetStatus::Prepared,
+        targetStatus: Components\TargetStatus::HandedOver,
+    ),
+);
+
+$response = $sdk->deliveryNotes->fulfilmentStatus->publicApiV1DeliveryNotesFulfilmentStatusTransition(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequest(
+    company: '1b09f34f-ceb2-4bb7-b18d-7d18ccdd6eae',
+    deliveryNote: '64d73791-134c-47fe-8340-2fb932215436',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\TransitionFulfilmentStatusRequest(
+        targetStatus: Components\TargetStatus::HandedOver,
     ),
 );
 

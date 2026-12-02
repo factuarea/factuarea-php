@@ -47,10 +47,10 @@ class AutomationDryRunStep
     /**
      * Traces of the effects that would fire, in order. Same shape the real execution path records.
      *
-     * @var array<\Factuarea\Sdk\Models\Components\Effect> $effects
+     * @var array<\Factuarea\Sdk\Models\Components\AutomationDryRunEffect> $effects
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('effects')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\Effect>')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\AutomationDryRunEffect>')]
     public array $effects;
 
     /**
@@ -66,7 +66,7 @@ class AutomationDryRunStep
      * @param  string  $actionType
      * @param  bool  $executable
      * @param  array<string, mixed>  $resolvedParameters
-     * @param  array<\Factuarea\Sdk\Models\Components\Effect>  $effects
+     * @param  array<\Factuarea\Sdk\Models\Components\AutomationDryRunEffect>  $effects
      * @param  ?string  $reason
      * @phpstan-pure
      */

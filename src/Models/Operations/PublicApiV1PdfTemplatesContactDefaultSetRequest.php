@@ -29,7 +29,7 @@ class PublicApiV1PdfTemplatesContactDefaultSetRequest
     public string $contact;
 
     /**
-     * Document type of the preference: `invoice`, `quote`, `proforma` or `delivery-note`.
+     * Document type of the preference: `invoice`, `quote`, `proforma`, `delivery-note`, `sales-order` or `purchase-order`.
      *
      * @var string $documentType
      */

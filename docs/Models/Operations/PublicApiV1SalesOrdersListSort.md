@@ -1,6 +1,6 @@
 # PublicApiV1SalesOrdersListSort
 
-Sort order: `created`, `number`, `expected_delivery_date` ascending, or with a `-` prefix for descending (default `-created`).
+Sort order: `created`, `number`, `expected_delivery_date`, `buyer_name` ascending, or with a `-` prefix for descending (default `-created`).
 
 
 ## Values
@@ -13,3 +13,5 @@ Sort order: `created`, `number`, `expected_delivery_date` ascending, or with a `
 | `MinusNumber`               | -number                     |
 | `ExpectedDeliveryDate`      | expected_delivery_date      |
 | `MinusExpectedDeliveryDate` | -expected_delivery_date     |
+| `BuyerName`                 | buyer_name                  |
+| `MinusBuyerName`            | -buyer_name                 |

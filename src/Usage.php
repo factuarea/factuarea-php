@@ -53,6 +53,7 @@ class Usage
      * Read the automation runs consumed in the current period, the plan quota, the reset instant and the warning percentage.
      * - `limit: null` means no automatic ceiling (Enterprise is by contract).
      * - It is the counter the engine enforces; purging history never changes it.
+     * - `by_rule` splits the period by rule (top five plus a rest row without `rule_id` or `name`) and `previous_period` gives the previous month’s consumption, or `null`; `by_rule` comes from the run history, kept 30 days, so it can add up to less than `consumed`.
      *
      * @param  string  $company
      * @param  ?LocalDate  $factuareaVersion

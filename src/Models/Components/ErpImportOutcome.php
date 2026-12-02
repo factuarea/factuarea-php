@@ -59,6 +59,7 @@ class ErpImportOutcome
     public ?string $groupKey;
 
     /**
+     * Record the row created, or the existing record a skipped row matches: for a purchase order skipped with `already_exists`, the order that already uses its `supplier_order_reference`. `null` when there is none.
      *
      * @var ?string $targetUuid
      */

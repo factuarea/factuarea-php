@@ -22,6 +22,14 @@ class UpdateSalesOrderRequest
     public ?LocalDate $orderDate = null;
 
     /**
+     *
+     * @var ?string $buyerName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('buyer_name')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $buyerName = null;
+
+    /**
      * COMPLETE collection of lines, which REPLACES the current one: a line missing from the list stops being part of the order. When sent it needs at least one entry, and every line you want to keep must carry its `id`; a line with no `id` is created.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\UpdateSalesOrderRequestLine> $lines
@@ -86,7 +94,112 @@ class UpdateSalesOrderRequest
     public ?string $notes = null;
 
     /**
+     *
+     * @var ?string $buyerEmail
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('buyer_email')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $buyerEmail = null;
+
+    /**
+     *
+     * @var ?string $buyerPhone
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('buyer_phone')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $buyerPhone = null;
+
+    /**
+     *
+     * @var ?string $buyerTaxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('buyer_tax_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $buyerTaxId = null;
+
+    /**
+     *
+     * @var ?string $billingAddressLine
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('billing_address_line')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $billingAddressLine = null;
+
+    /**
+     *
+     * @var ?string $billingCity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('billing_city')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $billingCity = null;
+
+    /**
+     *
+     * @var ?string $billingProvince
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('billing_province')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $billingProvince = null;
+
+    /**
+     *
+     * @var ?string $billingPostalCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('billing_postal_code')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $billingPostalCode = null;
+
+    /**
+     *
+     * @var ?string $billingCountry
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('billing_country')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $billingCountry = null;
+
+    /**
+     *
+     * @var ?string $shippingAddressLine
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('shipping_address_line')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $shippingAddressLine = null;
+
+    /**
+     *
+     * @var ?string $shippingCity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('shipping_city')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $shippingCity = null;
+
+    /**
+     *
+     * @var ?string $shippingProvince
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('shipping_province')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $shippingProvince = null;
+
+    /**
+     *
+     * @var ?string $shippingPostalCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('shipping_postal_code')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $shippingPostalCode = null;
+
+    /**
+     *
+     * @var ?string $shippingCountry
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('shipping_country')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $shippingCountry = null;
+
+    /**
      * @param  ?LocalDate  $orderDate
+     * @param  ?string  $buyerName
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateSalesOrderRequestLine>  $lines
      * @param  ?LocalDate  $expectedDeliveryDate
      * @param  ?string  $seriesId
@@ -94,11 +207,25 @@ class UpdateSalesOrderRequest
      * @param  ?string  $businessContactId
      * @param  ?string  $externalId
      * @param  ?string  $notes
+     * @param  ?string  $buyerEmail
+     * @param  ?string  $buyerPhone
+     * @param  ?string  $buyerTaxId
+     * @param  ?string  $billingAddressLine
+     * @param  ?string  $billingCity
+     * @param  ?string  $billingProvince
+     * @param  ?string  $billingPostalCode
+     * @param  ?string  $billingCountry
+     * @param  ?string  $shippingAddressLine
+     * @param  ?string  $shippingCity
+     * @param  ?string  $shippingProvince
+     * @param  ?string  $shippingPostalCode
+     * @param  ?string  $shippingCountry
      * @phpstan-pure
      */
-    public function __construct(?LocalDate $orderDate = null, ?array $lines = null, ?LocalDate $expectedDeliveryDate = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $externalId = null, ?string $notes = null)
+    public function __construct(?LocalDate $orderDate = null, ?string $buyerName = null, ?array $lines = null, ?LocalDate $expectedDeliveryDate = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $externalId = null, ?string $notes = null, ?string $buyerEmail = null, ?string $buyerPhone = null, ?string $buyerTaxId = null, ?string $billingAddressLine = null, ?string $billingCity = null, ?string $billingProvince = null, ?string $billingPostalCode = null, ?string $billingCountry = null, ?string $shippingAddressLine = null, ?string $shippingCity = null, ?string $shippingProvince = null, ?string $shippingPostalCode = null, ?string $shippingCountry = null)
     {
         $this->orderDate = $orderDate;
+        $this->buyerName = $buyerName;
         $this->lines = $lines;
         $this->expectedDeliveryDate = $expectedDeliveryDate;
         $this->seriesId = $seriesId;
@@ -106,5 +233,18 @@ class UpdateSalesOrderRequest
         $this->businessContactId = $businessContactId;
         $this->externalId = $externalId;
         $this->notes = $notes;
+        $this->buyerEmail = $buyerEmail;
+        $this->buyerPhone = $buyerPhone;
+        $this->buyerTaxId = $buyerTaxId;
+        $this->billingAddressLine = $billingAddressLine;
+        $this->billingCity = $billingCity;
+        $this->billingProvince = $billingProvince;
+        $this->billingPostalCode = $billingPostalCode;
+        $this->billingCountry = $billingCountry;
+        $this->shippingAddressLine = $shippingAddressLine;
+        $this->shippingCity = $shippingCity;
+        $this->shippingProvince = $shippingProvince;
+        $this->shippingPostalCode = $shippingPostalCode;
+        $this->shippingCountry = $shippingCountry;
     }
 }

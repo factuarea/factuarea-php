@@ -348,11 +348,60 @@ class SalesOrderLine
     /**
      * Live reservation coverage of the line, reserved in the warehouse of the line or, failing that, of the order. `null` when it was not computed: in the listing, on a draft and on a closed or cancelled order.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\Reservation $reservation
+     * @var ?\Factuarea\Sdk\Models\Components\SalesOrderLineReservation $reservation
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('reservation')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Reservation|null')]
-    public ?Reservation $reservation;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderLineReservation|null')]
+    public ?SalesOrderLineReservation $reservation;
+
+    /**
+     * Quantity of the line in a return that is requested or approved and not yet received, as a decimal string with four decimal places. It counts only returns that name this order as their origin. `null` when the view did not compute it.
+     *
+     * @var ?string $quantityInReturn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity_in_return')]
+    public ?string $quantityInReturn;
+
+    /**
+     * Quantity of the line that can be invoiced right now, as a decimal string with four decimal places: what was served, or everything ordered for the orders of a connected store or the custom web shop and when the company has no delivery notes module; `0.0000` for a draft, a closed or a cancelled order. `null` when the view did not compute it.
+     *
+     * @var ?string $quantityPendingToInvoice
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity_pending_to_invoice')]
+    public ?string $quantityPendingToInvoice;
+
+    /**
+     * Name of the price list that set the price, captured when the line was added (a later rename does not change it), or `null`.
+     *
+     * @var ?string $priceListName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('price_list_name')]
+    public ?string $priceListName;
+
+    /**
+     * SKU of the item frozen in the line when it was added, so a later change of the catalog does not rewrite the order. `null` for a free line.
+     *
+     * @var ?string $sku
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sku')]
+    public ?string $sku;
+
+    /**
+     * Name of the item frozen in the line when it was added. `null` for a free line.
+     *
+     * @var ?string $productName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('product_name')]
+    public ?string $productName;
+
+    /**
+     * Kind of the item frozen in the line when it was added: `product` reserves stock, `service` does not. `null` for a free line.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\SalesOrderLineItemKind $itemKind
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('item_kind')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderLineItemKind|null')]
+    public ?SalesOrderLineItemKind $itemKind;
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\SalesOrderLineObject  $object
@@ -396,10 +445,16 @@ class SalesOrderLine
      * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderLinePriceSource  $priceSource
      * @param  ?string  $commercialUnitCode
      * @param  ?string  $baseUnitCode
-     * @param  ?\Factuarea\Sdk\Models\Components\Reservation  $reservation
+     * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderLineReservation  $reservation
+     * @param  ?string  $quantityInReturn
+     * @param  ?string  $quantityPendingToInvoice
+     * @param  ?string  $priceListName
+     * @param  ?string  $sku
+     * @param  ?string  $productName
+     * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderLineItemKind  $itemKind
      * @phpstan-pure
      */
-    public function __construct(SalesOrderLineObject $object, string $id, string $salesOrderId, string $description, string $quantityOrdered, string $quantityServed, string $quantityInvoiced, string $quantityReturned, string $quantityPending, array $options, string $unitPrice, float $discount, float $vatRate, float $retentionRate, float $surchargeRate, string $subtotal, string $vatAmount, string $retentionAmount, string $surchargeAmount, string $total, array $consumption, ?string $productId = null, ?string $warehouseId = null, ?string $countedQuantity = null, ?string $countedUnit = null, ?string $additionalDescription = null, ?string $vatId = null, ?string $retentionId = null, ?string $surchargeId = null, ?string $variantId = null, ?string $variantName = null, ?string $presentationId = null, ?string $presentationName = null, ?PresentationMode $presentationMode = null, ?string $configurationId = null, ?string $configurationName = null, ?string $configurationSignature = null, ?string $priceListId = null, ?SalesOrderLinePriceSource $priceSource = null, ?string $commercialUnitCode = null, ?string $baseUnitCode = null, ?Reservation $reservation = null)
+    public function __construct(SalesOrderLineObject $object, string $id, string $salesOrderId, string $description, string $quantityOrdered, string $quantityServed, string $quantityInvoiced, string $quantityReturned, string $quantityPending, array $options, string $unitPrice, float $discount, float $vatRate, float $retentionRate, float $surchargeRate, string $subtotal, string $vatAmount, string $retentionAmount, string $surchargeAmount, string $total, array $consumption, ?string $productId = null, ?string $warehouseId = null, ?string $countedQuantity = null, ?string $countedUnit = null, ?string $additionalDescription = null, ?string $vatId = null, ?string $retentionId = null, ?string $surchargeId = null, ?string $variantId = null, ?string $variantName = null, ?string $presentationId = null, ?string $presentationName = null, ?PresentationMode $presentationMode = null, ?string $configurationId = null, ?string $configurationName = null, ?string $configurationSignature = null, ?string $priceListId = null, ?SalesOrderLinePriceSource $priceSource = null, ?string $commercialUnitCode = null, ?string $baseUnitCode = null, ?SalesOrderLineReservation $reservation = null, ?string $quantityInReturn = null, ?string $quantityPendingToInvoice = null, ?string $priceListName = null, ?string $sku = null, ?string $productName = null, ?SalesOrderLineItemKind $itemKind = null)
     {
         $this->object = $object;
         $this->id = $id;
@@ -443,5 +498,11 @@ class SalesOrderLine
         $this->commercialUnitCode = $commercialUnitCode;
         $this->baseUnitCode = $baseUnitCode;
         $this->reservation = $reservation;
+        $this->quantityInReturn = $quantityInReturn;
+        $this->quantityPendingToInvoice = $quantityPendingToInvoice;
+        $this->priceListName = $priceListName;
+        $this->sku = $sku;
+        $this->productName = $productName;
+        $this->itemKind = $itemKind;
     }
 }

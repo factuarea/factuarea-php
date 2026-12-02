@@ -12,6 +12,7 @@ namespace Factuarea\Sdk\Models\Components;
 class CreateWebhookEndpointRequest
 {
     /**
+     * HTTPS URL that receives the signed events (up to 2048 characters).
      *
      * @var string $url
      */

@@ -152,6 +152,38 @@ class StockTransferLine
     public ?string $destinationLocationName;
 
     /**
+     * Gross weight of the line in kg, as a decimal string with four decimal places: the gross weight per base unit of the item (the variant one first, then the item one) times `quantity_dispatched`. `null` for services and items without a known weight.
+     *
+     * @var ?string $grossWeightKg
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('gross_weight_kg')]
+    public ?string $grossWeightKg;
+
+    /**
+     * Free-text note of the line (up to 200 characters), printed on the transfer note, or `null`.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    public ?string $note;
+
+    /**
+     * Quantity marked as prepared for this line, as a decimal string with four decimal places, or `null` when the line has not been prepared. It is informative: dispatching does not require it. Changing the quantity of the line clears the mark.
+     *
+     * @var ?string $preparedQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('prepared_quantity')]
+    public ?string $preparedQuantity;
+
+    /**
+     * When the preparation of the line was saved (ISO 8601), or `null` when it has not been prepared.
+     *
+     * @var ?\DateTime $preparedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('prepared_at')]
+    public ?\DateTime $preparedAt;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\StockTransferLineObject  $object
      * @param  string  $productId
@@ -169,9 +201,13 @@ class StockTransferLine
      * @param  ?string  $destinationLocationId
      * @param  ?string  $destinationLocationCode
      * @param  ?string  $destinationLocationName
+     * @param  ?string  $grossWeightKg
+     * @param  ?string  $note
+     * @param  ?string  $preparedQuantity
+     * @param  ?\DateTime  $preparedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, StockTransferLineObject $object, string $productId, string $quantityDispatched, string $quantityReceived, string $quantityPending, ?string $productVariantId = null, ?string $productName = null, ?string $productSku = null, ?string $productVariantName = null, ?string $baseUnitCode = null, ?string $originLocationId = null, ?string $originLocationCode = null, ?string $originLocationName = null, ?string $destinationLocationId = null, ?string $destinationLocationCode = null, ?string $destinationLocationName = null)
+    public function __construct(string $id, StockTransferLineObject $object, string $productId, string $quantityDispatched, string $quantityReceived, string $quantityPending, ?string $productVariantId = null, ?string $productName = null, ?string $productSku = null, ?string $productVariantName = null, ?string $baseUnitCode = null, ?string $originLocationId = null, ?string $originLocationCode = null, ?string $originLocationName = null, ?string $destinationLocationId = null, ?string $destinationLocationCode = null, ?string $destinationLocationName = null, ?string $grossWeightKg = null, ?string $note = null, ?string $preparedQuantity = null, ?\DateTime $preparedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -190,5 +226,9 @@ class StockTransferLine
         $this->destinationLocationId = $destinationLocationId;
         $this->destinationLocationCode = $destinationLocationCode;
         $this->destinationLocationName = $destinationLocationName;
+        $this->grossWeightKg = $grossWeightKg;
+        $this->note = $note;
+        $this->preparedQuantity = $preparedQuantity;
+        $this->preparedAt = $preparedAt;
     }
 }

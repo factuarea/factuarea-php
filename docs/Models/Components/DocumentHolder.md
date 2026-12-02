@@ -1,0 +1,11 @@
+# DocumentHolder
+
+Holder of the delivery notes of a buyer without a contact record. Reading it creates nothing. `null` when the view did not compute it.
+
+
+## Fields
+
+| Field                                                                                                                                | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                                                                                                                               | *string*                                                                                                                             | :heavy_check_mark:                                                                                                                   | Name of the holder the delivery notes of this buyer will carry.                                                                      |
+| `isGeneric`                                                                                                                          | *bool*                                                                                                                               | :heavy_check_mark:                                                                                                                   | `true` when the holder is a generic one (for example "Clientes particulares" or the web shop holder) and not a contact of the buyer. |

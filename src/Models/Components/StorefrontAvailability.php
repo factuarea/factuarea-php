@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** StorefrontAvailability - What the buyer is allowed to know about the stock of an item: ONE figure, the available total. It is the physical stock MINUS what live reservations already hold, so it is what can still be sold and not what is in the building. There is NO breakdown per warehouse, and its absence is the contract and not an omission: how many warehouses a merchant has and how the goods are spread across them is information about the merchant, and this credential travels in the browser of an anonymous visitor. Neither the physical quantity, nor the committed one, nor the reorder point, nor the cost, nor the supplier are published. */
+/** StorefrontAvailability - What the buyer is allowed to know about the stock of an item: ONE figure, the available total. It is the physical stock MINUS what is committed —what live reservations hold plus what travels in delivery notes of a sales order not delivered yet—, so it is what can still be sold and not what is in the building. There is NO breakdown per warehouse, and its absence is the contract and not an omission: how many warehouses a merchant has and how the goods are spread across them is information about the merchant, and this credential travels in the browser of an anonymous visitor. Neither the physical quantity, nor the committed one, nor the reorder point, nor the cost, nor the supplier are published. */
 class StorefrontAvailability
 {
     /**
@@ -30,7 +30,7 @@ class StorefrontAvailability
     public string $productId;
 
     /**
-     * Available units, as a decimal string with four decimal places: the physical stock minus what live reservations hold. It is a string and never a floating-point number. It is a figure at an INSTANT and not a promise: if it drops below what was asked for between this read and the order, the order is rejected naming the line that no longer fits.
+     * Available units, as a decimal string with four decimal places: the physical stock minus what live reservations hold and what undelivered sales-order delivery notes carry. It is a string and never a floating-point number. It is a figure at an INSTANT and not a promise: if it drops below what was asked for between this read and the order, the order is rejected naming the line that no longer fits.
      *
      * @var string $availableTotal
      */

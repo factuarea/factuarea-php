@@ -11,6 +11,7 @@
 
 Return what you need to build a valid automation rule: visible triggers, condition operators and combinators, and actions with their parameter JSON schema.
 - Visibility follows the company’s plan and modules; labels follow `Accept-Language` (default Spanish).
+- Each action lists in `supported_trigger_prefixes` the trigger prefixes it acts on; `null` means any trigger, and a step whose rule trigger is not listed is skipped when it runs.
 - Trigger fields are served per trigger by `GET /v1/companies/{company}/automations/catalog/triggers/{trigger}/fields`.
 
 ### Example Usage
@@ -68,6 +69,7 @@ if ($response->object !== null) {
 ## publicApiV1AutomationsCatalogTriggerFields
 
 List the fields you can write conditions against for one trigger: location in the event, type, label and accepted operators.
+- Each field carries `label`, its readable name in the requested language (the `path` when it has none), and `entity_type`, the entity it references (`warehouse`, `channel`) or `null` for a free value.
 - A trigger outside your visible catalog returns 404, so it cannot be used to probe contracted modules.
 - A visible trigger with no evaluable fields returns 422.
 

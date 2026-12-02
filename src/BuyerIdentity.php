@@ -8,7 +8,9 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk;
 
+use Brick\DateTime\LocalDate;
 use Factuarea\Sdk\Hooks\HookContext;
+use Factuarea\Sdk\Models\Components;
 use Factuarea\Sdk\Models\Operations;
 use Factuarea\Sdk\Utils\Options;
 use Factuarea\Sdk\Utils\Retry;
@@ -54,11 +56,14 @@ class BuyerIdentity
      * - It promotes the buyer to a contact, reusing the one with that tax id.
      * - 422 `sales_order_not_payable`; another company's order answers 404; no idempotency key needed.
      *
-     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest  $request
+     * @param  string  $company
+     * @param  string  $order
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateStorefrontBuyerIdentityRequest  $body
+     * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1StorefrontOrdersBuyerIdentityUpdate(Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateResponse
+    public function publicApiV1StorefrontOrdersBuyerIdentityUpdate(string $company, string $order, ?Components\UpdateStorefrontBuyerIdentityRequest $body = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -85,6 +90,12 @@ class BuyerIdentity
                 '5xx',
             ];
         }
+        $request = new Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest(
+            company: $company,
+            order: $order,
+            factuareaVersion: $factuareaVersion,
+            body: $body,
+        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/storefront/orders/{order}/buyer-identity', Operations\PublicApiV1StorefrontOrdersBuyerIdentityUpdateRequest::class, $request);
         $urlOverride = null;

@@ -263,7 +263,7 @@ class PriceLists
                 contentType: $contentType,
                 rawResponse: $httpResponse
             );
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -546,9 +546,10 @@ class PriceLists
     /**
      * Resolve a catalog price
      *
-     * Resolve the effective catalog price of a complete selection (product, variant, presentation, combination, `option_value_ids`) under an optional price list.
-     * - No amount is ever accepted in the payload; prices come from the catalog.
-     * - The response carries the breakdown (`source_amount`, `option_adjustment_total`) to detect double charges.
+     * Resolve the catalog price of a complete selection (product, variant, presentation, combination, `option_value_ids`); no amount is accepted in the payload.
+     * - Returns `source_amount` and `option_adjustment_total` to detect double charges, and `regular_unit_price`, `regular_source` and `promotion` (`null` if none).
+     * - `date` and `channel` (`documents` or `web`) apply the running promotions; `client_id` picks the price list as a document does (`price_list_id` wins, `null` = none).
+     * - Promotion `gross` uses the item VAT and company regime: for the exact amount use `taxes/calculate-totals`.
      *
      * @param  \Factuarea\Sdk\Models\Components\ResolveCatalogPriceRequest  $body
      * @param  string  $company
@@ -676,9 +677,10 @@ class PriceLists
     /**
      * Resolve many catalog prices
      *
-     * Reprice a whole document in one request: resolve up to 100 catalog selections and compare each with the line's `current_unit_price`.
-     * - A read that persists nothing; POST only because the selections do not fit in a query string.
-     * - An unresolvable target is reported under its own index (`targets.<n>`) instead of failing the batch.
+     * Reprice a document: resolve up to 100 selections and compare each with the line's `current_unit_price`. Persists nothing.
+     * - An unresolvable target is reported under `targets.<n>` instead of failing the batch.
+     * - `date` and `channel` (`documents` or `web`) apply to every target with the running promotions; `client_id` picks the price list as a document does (`price_list_id` wins, `null` = none).
+     * - Each price carries `regular_unit_price`, `regular_source` and `promotion`; its `gross` uses the item VAT and company regime (exact amount: `taxes/calculate-totals`).
      *
      * @param  \Factuarea\Sdk\Models\Components\ResolveManyCatalogPricesRequest  $body
      * @param  string  $company
@@ -1014,7 +1016,7 @@ class PriceLists
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

@@ -15,4 +15,6 @@ enum PublicApiV1PdfTemplatesCreateSupportedType: string
     case Quote = 'quote';
     case Proforma = 'proforma';
     case DeliveryNote = 'delivery-note';
+    case SalesOrder = 'sales-order';
+    case PurchaseOrder = 'purchase-order';
 }

@@ -13,7 +13,7 @@ use Factuarea\Sdk\Models\Components;
 class PublicApiV1WarehouseStockImportResponseBody2
 {
     /**
-     * An import of warehouses, warehouse stock, sales orders or purchase orders. `outcomes` lists at most 500 rows (`outcomes_truncated`); `skip_reasons` counts the skipped rows by reason. Documents over the monthly sales-order limit of the plan fail per row with `sales_orders_monthly_limit_exceeded` (reason `plan_limit_reached`).
+     * An import of warehouses, warehouse stock, sales orders or purchase orders. `outcomes` lists at most 500 rows (`outcomes_truncated`); `skip_reasons` counts the skipped rows by reason. Documents over the monthly sales-order limit of the plan fail per row with `sales_orders_monthly_limit_exceeded` (reason `plan_limit_reached`). A purchase order whose `supplier_order_reference` another order of the company already uses is not answered with the 409 `purchase_order_already_exists` of the single create: the order is skipped with `already_exists` and `target_uuid` names that order. A reference repeated inside the file skips the later order with `duplicate_in_file`, and one taken by another process during the run with `concurrent_identity_taken`. A reference used only by another company never matches.
      *
      * @var \Factuarea\Sdk\Models\Components\ErpImport $data
      */

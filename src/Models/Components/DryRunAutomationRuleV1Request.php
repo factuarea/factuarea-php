@@ -20,16 +20,17 @@ class DryRunAutomationRuleV1Request
     public string $eventType;
 
     /**
-     * The `data.object` of the sample event: an object with named keys, never a list.
+     * The `data.object` of the sample event: an object with named keys, never a list. Optional when `event_aggregate_id` is given: the payload is then read from that document. If both are sent, this one wins.
      *
-     * @var array<string, mixed> $eventPayload
+     * @var ?array<string, mixed> $eventPayload
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('event_payload')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>')]
-    public array $eventPayload;
+    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $eventPayload = null;
 
     /**
-     * ID (UUID v7) of the sample resource to predict against. Required for rules whose actions operate on a document.
+     * ID (UUID v7) of a real document of your company to dry-run the rule with, from the family of the rule's trigger (a sales order for `sales_order.*`, for example). Optional. When `event_payload` is omitted, the sample payload is read from this document and the response names it in `sample` (`id`, `number`, `type`); when both are sent, `event_payload` wins and `sample` is `null`. It is also the document the document actions are simulated against. A document that does not exist, belongs to another company or belongs to a family without a sample payload is rejected with 404 `automation_dry_run_document_not_found` (`error.param` = `event_aggregate_id`): the three cases answer the same.
      *
      * @var ?string $eventAggregateId
      */
@@ -39,11 +40,11 @@ class DryRunAutomationRuleV1Request
 
     /**
      * @param  string  $eventType
-     * @param  array<string, mixed>  $eventPayload
+     * @param  ?array<string, mixed>  $eventPayload
      * @param  ?string  $eventAggregateId
      * @phpstan-pure
      */
-    public function __construct(string $eventType, array $eventPayload, ?string $eventAggregateId = null)
+    public function __construct(string $eventType, ?array $eventPayload = null, ?string $eventAggregateId = null)
     {
         $this->eventType = $eventType;
         $this->eventPayload = $eventPayload;

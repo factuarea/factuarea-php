@@ -52,17 +52,41 @@ class TenantPdfTemplateSupportedPurposes
     public ?array $deliveryNote = null;
 
     /**
+     * $salesOrder
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateSalesOrder> $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateSalesOrder>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $salesOrder = null;
+
+    /**
+     * $purchaseOrder
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplatePurchaseOrder> $purchaseOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\TenantPdfTemplatePurchaseOrder>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $purchaseOrder = null;
+
+    /**
      * @param  ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateInvoice>  $invoice
      * @param  ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateQuote>  $quote
      * @param  ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateProforma>  $proforma
      * @param  ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateDeliveryNote>  $deliveryNote
+     * @param  ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateSalesOrder>  $salesOrder
+     * @param  ?array<\Factuarea\Sdk\Models\Components\TenantPdfTemplatePurchaseOrder>  $purchaseOrder
      * @phpstan-pure
      */
-    public function __construct(?array $invoice = null, ?array $quote = null, ?array $proforma = null, ?array $deliveryNote = null)
+    public function __construct(?array $invoice = null, ?array $quote = null, ?array $proforma = null, ?array $deliveryNote = null, ?array $salesOrder = null, ?array $purchaseOrder = null)
     {
         $this->invoice = $invoice;
         $this->quote = $quote;
         $this->proforma = $proforma;
         $this->deliveryNote = $deliveryNote;
+        $this->salesOrder = $salesOrder;
+        $this->purchaseOrder = $purchaseOrder;
     }
 }

@@ -36,10 +36,11 @@ namespace Factuarea\Sdk\Models\Components;
  * the same way as on creation: it has to carry the `{tracking_number}`
  * placeholder and its scheme has to be `http` or `https`. Moving the carrier to
  * the `url_template` kind and clearing the template in the same request is
- * rejected, because that pair would promise a tracking link and hold nothing to
- * build it with; moving it to that kind WITHOUT touching the template is
- * accepted when the carrier already holds one and rejected as a business rule
- * violation when it does not.
+ * rejected as a business rule violation, because that pair would promise a
+ * tracking link and hold nothing to build it with; moving it to that kind
+ * WITHOUT touching the template is accepted when the carrier already holds one
+ * and rejected the same way when it does not: the pair is judged against the
+ * carrier as it would be left, never against the body alone.
  *
  * `contact` is one piece: sending it REPLACES the whole block, so a key left out
  * inside it is cleared, and sending `contact` as `null` withdraws the contact
@@ -86,6 +87,33 @@ class UpdateCarrierRequest
     public ?UpdateCarrierRequestTrackingKind $trackingKind = null;
 
     /**
+     * Whether the carrier can still be assigned to a NEW shipment. Sending `false` withdraws it WITHOUT deleting it: the shipments already handed to it keep naming it, its code stays taken, and it stops being offered for new ones.
+     *
+     * @var ?bool $isActive
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_active')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isActive = null;
+
+    /**
+     * Whether this entry is your OWN fleet —you deliver with your own vehicles— rather than an external carrier. Omitting it keeps the current value. It is a flag and never empty: `null`, or anything that is not `true` or `false`, is rejected with 422 naming this field and nothing is saved. Changing it does not change the carrier already copied into an existing transport document: it applies from the next proposal from a delivery note of this carrier.
+     *
+     * @var ?bool $isOwnFleet
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_own_fleet')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isOwnFleet = null;
+
+    /**
+     * Address the tracking link is built from, with the same rules as on creation: the `{tracking_number}` placeholder is mandatory and only `http` and `https` are accepted. Sending it as `null` REMOVES it, which is the one operation that tells «clear the address» apart from «leave it as it is» — leaving the key out keeps the current value.
+     *
+     * @var ?string $trackingUrlTemplate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tracking_url_template')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $trackingUrlTemplate = null;
+
+    /**
      * Operational contact of the carrier. Sending it REPLACES the whole block and `null` withdraws it: there is no way to change just the phone number, because the three fields describe one person and a partial change would silently keep the name of somebody who is no longer there.
      *
      * @var ?\Factuarea\Sdk\Models\Components\UpdateCarrierRequestContact $contact
@@ -96,13 +124,13 @@ class UpdateCarrierRequest
     public ?UpdateCarrierRequestContact $contact = null;
 
     /**
-     * Whether the carrier can still be assigned to a NEW shipment. Sending `false` withdraws it WITHOUT deleting it: the shipments already handed to it keep naming it, its code stays taken, and it stops being offered for new ones.
+     * Spanish tax identifier of the carrier — NIF, NIE or CIF — with the same rules as on creation. Omitting it keeps the current one and `null` REMOVES it; an empty string is rejected rather than read as a removal. An identifier that is not a valid NIF, NIE or CIF is rejected with 422 naming this field and nothing is saved.
      *
-     * @var ?bool $isActive
+     * @var ?string $taxId
      */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('is_active')]
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_id')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?bool $isActive = null;
+    public ?string $taxId = null;
 
     /**
      * Postal address of the carrier. Sending it REPLACES the whole block and `null` withdraws it: a key you leave out inside the block ends up empty rather than keeping its previous value, and omitting the block keeps the current address. The street line and the city travel together, so a block with only one of them is rejected with 422 naming the missing one.
@@ -115,43 +143,27 @@ class UpdateCarrierRequest
     public ?UpdateCarrierRequestAddress $address = null;
 
     /**
-     * Address the tracking link is built from, with the same rules as on creation: the `{tracking_number}` placeholder is mandatory and only `http` and `https` are accepted. Sending it as `null` REMOVES it, which is the one operation that tells «clear the address» apart from «leave it as it is» — leaving the key out keeps the current value.
-     *
-     * @var ?string $trackingUrlTemplate
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('tracking_url_template')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $trackingUrlTemplate = null;
-
-    /**
-     * Spanish tax identifier of the carrier — NIF, NIE or CIF — with the same rules as on creation. Omitting it keeps the current one and `null` REMOVES it; an empty string is rejected rather than read as a removal. An identifier that is not a valid NIF, NIE or CIF is rejected with 422 naming this field and nothing is saved.
-     *
-     * @var ?string $taxId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_id')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?string $taxId = null;
-
-    /**
      * @param  ?string  $name
      * @param  ?string  $code
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateCarrierRequestTrackingKind  $trackingKind
-     * @param  ?\Factuarea\Sdk\Models\Components\UpdateCarrierRequestContact  $contact
      * @param  ?bool  $isActive
-     * @param  ?\Factuarea\Sdk\Models\Components\UpdateCarrierRequestAddress  $address
+     * @param  ?bool  $isOwnFleet
      * @param  ?string  $trackingUrlTemplate
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateCarrierRequestContact  $contact
      * @param  ?string  $taxId
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateCarrierRequestAddress  $address
      * @phpstan-pure
      */
-    public function __construct(?string $name = null, ?string $code = null, ?UpdateCarrierRequestTrackingKind $trackingKind = null, ?UpdateCarrierRequestContact $contact = null, ?bool $isActive = null, ?UpdateCarrierRequestAddress $address = null, ?string $trackingUrlTemplate = null, ?string $taxId = null)
+    public function __construct(?string $name = null, ?string $code = null, ?UpdateCarrierRequestTrackingKind $trackingKind = null, ?bool $isActive = null, ?bool $isOwnFleet = null, ?string $trackingUrlTemplate = null, ?UpdateCarrierRequestContact $contact = null, ?string $taxId = null, ?UpdateCarrierRequestAddress $address = null)
     {
         $this->name = $name;
         $this->code = $code;
         $this->trackingKind = $trackingKind;
-        $this->contact = $contact;
         $this->isActive = $isActive;
-        $this->address = $address;
+        $this->isOwnFleet = $isOwnFleet;
         $this->trackingUrlTemplate = $trackingUrlTemplate;
+        $this->contact = $contact;
         $this->taxId = $taxId;
+        $this->address = $address;
     }
 }

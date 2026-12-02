@@ -1,6 +1,6 @@
 # PublicApiV1ReturnsListReason
 
-Header reason of the return (closed set of four); derived from the lines when the request does not state it. Exact match on `reason`.
+Reason of the return (closed set of four): a return matches when ANY of its lines has it. Exact match on `reason`.
 
 
 ## Values

@@ -327,7 +327,7 @@ class Products
     /**
      * Delete multiple products in bulk
      *
-     * Delete up to 200 products in one request. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`); products included in packs or taking part in a base unit replacement (`product_in_base_unit_replacement`) are reported in `failures`. Decrements the plan usage counter accordingly.
+     * Delete up to 200 products in one request. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`); products included in packs or stock transfers, or taking part in a base unit replacement (`product_in_base_unit_replacement`), are reported in `failures`. Decrements the plan usage counter accordingly.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkDeleteProductsRequest  $body
      * @param  string  $company
@@ -587,7 +587,7 @@ class Products
     /**
      * Update stock for many products
      *
-     * Apply a stock operation to multiple products in one request (up to 500). UUIDs that do not belong to your company are ignored silently.
+     * Apply a stock operation to multiple products in one request (up to 500). An entry whose product, variant or warehouse does not exist or belongs to another company is skipped, not rejected: it does not count in `updated` and is listed in `data.skipped` as `{product_id, reason: "not_found"}`, in the order sent, without telling the two cases apart. `data.skipped` is always present, empty when nothing was skipped.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequest  $body
      * @param  string  $company
@@ -847,7 +847,7 @@ class Products
     /**
      * Delete a product
      *
-     * Delete a product. Returns 422 if the product is referenced by any document line, or with subcode `product_in_base_unit_replacement` if it takes part in a base unit replacement (as the replaced or the new product).
+     * Delete a product. Returns 422 if the product is referenced by any document line or by a stock transfer line (subcode `product_in_stock_transfers`), or with subcode `product_in_base_unit_replacement` if it takes part in a base unit replacement (as the replaced or the new product).
      *
      * @param  string  $company
      * @param  string  $product
@@ -2226,7 +2226,7 @@ class Products
     /**
      * Update a product
      *
-     * Update a product in your catalog.
+     * Update a product in your catalog. Sending `option_groups` or `configurations` makes them authoritative: what is not sent is removed, and removing a combination or an option group that a pack uses is 422 `business_rule_violation` with subcode `configuration_in_packs` or `option_group_in_packs`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsUpdateResponse

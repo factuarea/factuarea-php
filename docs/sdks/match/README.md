@@ -5,8 +5,11 @@
 ### Available Operations
 
 * [publicApiV1PurchaseInvoicesMatchAccept](#publicapiv1purchaseinvoicesmatchaccept) - Accept the deviation of a purchase invoice match
+* [publicApiV1PurchaseInvoicesMatchShow](#publicapiv1purchaseinvoicesmatchshow) - Get the three-way match of a purchase invoice
 * [publicApiV1PurchaseInvoicesMatchLink](#publicapiv1purchaseinvoicesmatchlink) - Link a purchase invoice to a purchase order
+* [publicApiV1PurchaseInvoicesMatchCandidates](#publicapiv1purchaseinvoicesmatchcandidates) - List purchase orders a purchase invoice can be linked to
 * [publicApiV1PurchaseInvoicesMatchReject](#publicapiv1purchaseinvoicesmatchreject) - Reject a purchase invoice match
+* [publicApiV1PurchaseInvoicesMatchUnlink](#publicapiv1purchaseinvoicesmatchunlink) - Unlink a purchase invoice from its purchase order
 
 ## publicApiV1PurchaseInvoicesMatchAccept
 
@@ -229,11 +232,104 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1PurchaseInvoicesMatchShow
+
+Read the three-way match of a supplier invoice from the invoice: its status, the linked order and its current status, the line detail with the deviations and their effect in euros (without and with VAT), the lines left out, the tolerance in force, whether resolving it closes the order, whether it can be resolved now, the current decision in `resolution` and its stock effect.
+- Needs the READ scope of the PURCHASE ORDER.
+- Without a linked order it answers `not_applicable` with `stock.previously_linked_order` naming the order it was last unlinked from. An invoice of another company answers 404.
+
+### Example Usage: deviation_waiting_for_a_decision
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.show" method="get" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match" example="deviation_waiting_for_a_decision" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchShow(
+    company: 'a874f815-675a-4cac-843e-c9e172f4b4b7',
+    purchaseInvoice: '72855024-0fe5-47f7-8203-84e36d862def',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: not_linked_after_unlinking
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.show" method="get" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match" example="not_linked_after_unlinking" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchShow(
+    company: 'a0f7f1db-5e4f-4154-875f-16d0544c3442',
+    purchaseInvoice: 'b4747a33-f409-47d9-95a1-2321a56ef5c3',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `purchaseInvoice`                                                                                                                                                                                                                                                                                                                                                            | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the purchase invoice.                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseInvoicesMatchShowResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesMatchShowResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1PurchaseInvoicesMatchLink
 
-Link a supplier invoice to a purchase order to evaluate the three-way match; returns, per line, the article names, what was received, what other matched invoices already invoiced, what is still invoiceable and the deviations, plus the lines left out (`excluded_lines`).
-- Invoicing less than what is invoiceable matches and more deviates; the order is billed only once received with nothing left to invoice.
-- Needs the write scope of the PURCHASE ORDER; an order of another company answers 404. Unlinking is not published.
+Link a supplier invoice to a purchase order and evaluate the three-way match: per line, what was received, already invoiced by other matched invoices and still invoiceable, the deviations and their effect in euros; plus `excluded_line_items`, the tolerance, whether it closes the order and its stock effect.
+- Invoicing less than what is invoiceable matches, more deviates; the order is billed once received with nothing left to invoice.
+- Needs the write scope of the PURCHASE ORDER; an order of another company answers 404. Find orders with the candidates operation; undo with the unlink one.
 
 ### Example Usage: api_key_expired
 
@@ -566,6 +662,66 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1PurchaseInvoicesMatchCandidates
+
+List up to ten purchase orders of the invoice supplier it could be linked to, those whose reference matches the invoice first, each with whether it can be matched now (`eligible`, `ineligible_reason`), its receipts, what is received and not invoiced, what is pending to receive and, when eligible, a preview of the match. Nothing is saved.
+- Needs the READ scope of the PURCHASE ORDER.
+- Only for an invoice that can still be edited: any other answers 422 `business_rule_violation` with subcode `purchase_invoice_not_editable_in_current_state`. An invoice of another company answers 404.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.candidates" method="get" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/candidates" example="one_eligible_one_waiting_for_its_receipt" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchCandidates(
+    company: 'a4815f74-5080-4eab-a1dc-9309049ab2a8',
+    purchaseInvoice: 'dac8b396-3de7-4335-a461-b0868111ef99',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `purchaseInvoice`                                                                                                                                                                                                                                                                                                                                                            | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the purchase invoice.                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseInvoicesMatchCandidatesResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesMatchCandidatesResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1PurchaseInvoicesMatchReject
 
 Reject the three-way match of a supplier invoice. The body carries the reason in writing and it is required. The response is the match of that invoice with its resulting state and its line detail, and the decision and its reason are published afterwards in `resolution`. Like its two siblings, it needs the WRITE scope of the PURCHASE ORDER and not the one of the invoice. The invoice stops being able to move forward, but cancelling it stays open, so this one is not published as irreversible. Rejecting the match of an invoice of another company returns 404, identical to one that does not exist.
@@ -775,6 +931,68 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1PurchaseInvoicesMatchRejectResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesMatchRejectResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1PurchaseInvoicesMatchUnlink
+
+Undo the link of a supplier invoice with its purchase order: the match goes back to `not_applicable`, the current decision stops applying and `stock.previously_linked_order` names the released order, with whether recording the invoice will now move stock. Linking again redoes it.
+- Needs the WRITE scope of the PURCHASE ORDER; no body.
+- Not linked: 422 subcode `purchase_invoice_not_linked`; no longer editable: 422 subcode `purchase_invoice_not_editable_in_current_state`. A billed order stays billed. An invoice of another company answers 404.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.unlink" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/unlink" example="unlinked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchUnlink(
+    company: 'b50d8c60-6f5e-4235-b939-085c58f55303',
+    purchaseInvoice: '8c576904-7d4c-4f51-a594-53017e7b6975',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `purchaseInvoice`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Public identifier (UUID v7) of the purchase invoice.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *?string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseInvoicesMatchUnlinkResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesMatchUnlinkResponse.md)**
 
 ### Errors
 

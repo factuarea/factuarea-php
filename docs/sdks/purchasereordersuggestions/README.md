@@ -6,13 +6,14 @@
 
 * [publicApiV1PurchaseReorderSuggestionsAccept](#publicapiv1purchasereordersuggestionsaccept) - Accept a reorder suggestion
 * [publicApiV1PurchaseReorderSuggestionsList](#publicapiv1purchasereordersuggestionslist) - List reorder suggestions
+* [publicApiV1PurchaseReorderSuggestionsPreview](#publicapiv1purchasereordersuggestionspreview) - Preview the drafts of a reorder acceptance
 
 ## publicApiV1PurchaseReorderSuggestionsAccept
 
-Turn a reorder suggestion into DRAFT purchase orders, one per supplier, plus the articles left out with their reason; drafts are born complete (default warehouse, expected date from the longest lead time, VAT per line).
-- An article, variant or offer of another company rejects the request; one that cannot be ordered is left out in `failures` without aborting the rest.
-- Accepting again creates no second set: an article already in an OPEN order of its supplier is left out with `code` `already_on_order` and that order.
-- Not irreversible; `Idempotency-Key` is optional and honoured.
+Turn a reorder suggestion into DRAFT purchase orders, one per supplier and destination warehouse, with origin `reorder`; drafts are born complete (destination warehouse, expected date, VAT per line).
+- An article of another company rejects the request; one that cannot be ordered is left out in `failures` with its `code`, without aborting the rest.
+- Accepting again creates no second set while those drafts are open: each article is left out with `code` `already_on_order`.
+- A simultaneous acceptance of the same company answers 409; `Idempotency-Key` is optional and honoured.
 
 ### Example Usage: api_key_expired
 
@@ -243,9 +244,10 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseReorderSuggestionsList
 
-Read which articles are below their declared stock threshold and what to buy: current quantity and threshold in the base unit, suggested quantity in the PURCHASE unit of the preferred supplier offer, supplier, unit code, conversion factor, unit cost and lead time.
-- An article with no active supplier offer is marked not actionable with its reason; the envelope counts actionable and not.
-- Can be narrowed to one supplier; it does NOT paginate by cursor and is returned complete, so mind your polling.
+Read which articles are below their reorder point or minimum and what to buy, ordered by urgency: stock state, trigger, suggested quantity in the PURCHASE unit of the chosen offer (whole for count units), supplier, cost, VAT and expected date.
+- `status` is `to_order`, `already_on_order` or `to_resolve`, with `not_actionable_code`; the envelope counts each group and flags `truncated` past 500 lines.
+- `include` adds `stock`, `incoming`, `demand` (needs `sales_orders:read`), `offers` and `coverage`; an unknown block returns 422 `invalid_param_value`.
+- Not paginated; `supplier_id` narrows it.
 
 ### Example Usage
 
@@ -285,12 +287,241 @@ if ($response->object !== null) {
 | Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
-| `supplierId`                                                                                                                                                                                                                                                                                                                                                                 | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Public ID of the supplier whose preferred offers narrow the report. The only parameter: the report is not paginated.                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                              |
+| `supplierId`                                                                                                                                                                                                                                                                                                                                                                 | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Public ID of the supplier whose preferred offers narrow the report. The report is not paginated: it is returned complete.                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `include`                                                                                                                                                                                                                                                                                                                                                                    | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Optional blocks per line, comma-separated: `stock`, `incoming`, `demand` (needs `sales_orders:read`), `offers`, `coverage`. A block not asked for is `null`; an unknown one returns 422.                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
 
 ### Response
 
 **[?Operations\PublicApiV1PurchaseReorderSuggestionsListResponse](../../Models/Operations/PublicApiV1PurchaseReorderSuggestionsListResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1PurchaseReorderSuggestionsPreview
+
+Compute the DRAFT purchase orders that accepting the same body would create, without writing anything: no order, no number, no event. A read, even though it is a POST.
+- Each draft has its supplier, destination warehouse, expected date and lead time, lines with `conversion_factor`, `tax_rate` and `tax_source`, and amounts; `omitted` lists what would be left out with its `code`.
+- What is previewed is what accepting the same body creates.
+- At most 100 items, each article once; no `Idempotency-Key`.
+
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: '1edcfa78-9355-4974-b2c9-ddb12fae6b8f',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: '1f818a63-e493-4ede-bf7c-b656e8ad3304',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: 'e1846e96-466c-4e56-9721-92590e8b62ab',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: '34bedd32-3f5b-4d9f-be59-235221fd7b76',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: 'dd429623-ddba-497e-b3c8-bbc89f88a478',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `body`                                                                                                                                                                                                                                                                                                                                                                       | [Components\PreviewPurchaseReorderSuggestionRequest](../../Models/Components/PreviewPurchaseReorderSuggestionRequest.md)                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | N/A                                                                                                                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseReorderSuggestionsPreviewResponse](../../Models/Operations/PublicApiV1PurchaseReorderSuggestionsPreviewResponse.md)**
 
 ### Errors
 

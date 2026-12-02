@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** PdfTemplateConfigurationChangesTitles - Document subtitle per document type and language. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated. */
+/** PdfTemplateConfigurationChangesTitles - Document subtitle per document type and language. The order types `sales-order` and `purchase-order` (schema_version 2 only) are optional: a revision that does not carry them prints the default subtitle. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated. */
 class PdfTemplateConfigurationChangesTitles
 {
     /**
@@ -76,6 +76,24 @@ class PdfTemplateConfigurationChangesTitles
     public ?PdfTemplateConfigurationChangesDeliveryNote $deliveryNote = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesSalesOrder|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PdfTemplateConfigurationChangesSalesOrder $salesOrder = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesPurchaseOrder $purchaseOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesPurchaseOrder|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PdfTemplateConfigurationChangesPurchaseOrder $purchaseOrder = null;
+
+    /**
      * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesInvoice  $invoice
      * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesSimplified  $simplified
      * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesCorrective  $corrective
@@ -83,9 +101,11 @@ class PdfTemplateConfigurationChangesTitles
      * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesQuote  $quote
      * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesProforma  $proforma
      * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesDeliveryNote  $deliveryNote
+     * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesSalesOrder  $salesOrder
+     * @param  ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesPurchaseOrder  $purchaseOrder
      * @phpstan-pure
      */
-    public function __construct(?PdfTemplateConfigurationChangesInvoice $invoice = null, ?PdfTemplateConfigurationChangesSimplified $simplified = null, ?PdfTemplateConfigurationChangesCorrective $corrective = null, ?PdfTemplateConfigurationChangesF3 $f3 = null, ?PdfTemplateConfigurationChangesQuote $quote = null, ?PdfTemplateConfigurationChangesProforma $proforma = null, ?PdfTemplateConfigurationChangesDeliveryNote $deliveryNote = null)
+    public function __construct(?PdfTemplateConfigurationChangesInvoice $invoice = null, ?PdfTemplateConfigurationChangesSimplified $simplified = null, ?PdfTemplateConfigurationChangesCorrective $corrective = null, ?PdfTemplateConfigurationChangesF3 $f3 = null, ?PdfTemplateConfigurationChangesQuote $quote = null, ?PdfTemplateConfigurationChangesProforma $proforma = null, ?PdfTemplateConfigurationChangesDeliveryNote $deliveryNote = null, ?PdfTemplateConfigurationChangesSalesOrder $salesOrder = null, ?PdfTemplateConfigurationChangesPurchaseOrder $purchaseOrder = null)
     {
         $this->invoice = $invoice;
         $this->simplified = $simplified;
@@ -94,5 +114,7 @@ class PdfTemplateConfigurationChangesTitles
         $this->quote = $quote;
         $this->proforma = $proforma;
         $this->deliveryNote = $deliveryNote;
+        $this->salesOrder = $salesOrder;
+        $this->purchaseOrder = $purchaseOrder;
     }
 }

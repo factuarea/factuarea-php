@@ -85,12 +85,12 @@ class CreateBusinessContactV1RequestAddress
 
     /**
      *
-     * @var ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestCountryCode $countryCode
+     * @var ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddressCountryCode $countryCode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('country_code')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestCountryCode|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddressCountryCode|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?CreateBusinessContactV1RequestCountryCode $countryCode = null;
+    public ?CreateBusinessContactV1RequestAddressCountryCode $countryCode = null;
 
     /**
      * @param  ?string  $line1
@@ -102,10 +102,10 @@ class CreateBusinessContactV1RequestAddress
      * @param  ?string  $city
      * @param  ?string  $province
      * @param  ?string  $postalCode
-     * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestCountryCode  $countryCode
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddressCountryCode  $countryCode
      * @phpstan-pure
      */
-    public function __construct(?string $line1 = null, ?string $line2 = null, ?string $number = null, ?string $floor = null, ?string $door = null, ?string $staircase = null, ?string $city = null, ?string $province = null, ?string $postalCode = null, ?CreateBusinessContactV1RequestCountryCode $countryCode = null)
+    public function __construct(?string $line1 = null, ?string $line2 = null, ?string $number = null, ?string $floor = null, ?string $door = null, ?string $staircase = null, ?string $city = null, ?string $province = null, ?string $postalCode = null, ?CreateBusinessContactV1RequestAddressCountryCode $countryCode = null)
     {
         $this->line1 = $line1;
         $this->line2 = $line2;

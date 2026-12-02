@@ -47,7 +47,7 @@ class PurchaseOrderStats
     public string $totalAmount;
 
     /**
-     * Amount already committed to suppliers whose goods have not arrived in full: orders from `sent` onwards that are not fully received. A draft does not count, because it commits nothing.
+     * GROSS amount already committed to suppliers whose goods have not arrived in full: the total of the orders from `sent` onwards that are not fully received. A draft does not count, because it commits nothing. It is kept as it was; the portfolio figures are in `portfolio`.
      *
      * @var string $pendingToReceiveAmount
      */
@@ -55,12 +55,21 @@ class PurchaseOrderStats
     public string $pendingToReceiveAmount;
 
     /**
-     * Amount of goods already received that the supplier has not invoiced yet. It is the other half of the picture: what is owed but not yet claimed.
+     * GROSS amount of the orders with goods already received that the supplier has not invoiced yet. It is kept as it was; what can be invoiced now, counting only matched invoices, is `portfolio.bill.amount`.
      *
      * @var string $pendingToBillAmount
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('pending_to_bill_amount')]
     public string $pendingToBillAmount;
+
+    /**
+     * Figures of the purchasing portfolio, with the same definitions as the `pending`, `delivery` and `status` filters of the listing: each `orders_count` is the number of rows that filter returns. Amounts include VAT and are decimal strings with two decimal places. `date_from` and `date_to` of the request (date of the order) narrow these figures too.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Portfolio $portfolio
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('portfolio')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Portfolio|null')]
+    public ?Portfolio $portfolio;
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\PurchaseOrderStatsObject  $object
@@ -69,9 +78,10 @@ class PurchaseOrderStats
      * @param  string  $totalAmount
      * @param  string  $pendingToReceiveAmount
      * @param  string  $pendingToBillAmount
+     * @param  ?\Factuarea\Sdk\Models\Components\Portfolio  $portfolio
      * @phpstan-pure
      */
-    public function __construct(PurchaseOrderStatsObject $object, int $totalCount, array $countByStatus, string $totalAmount, string $pendingToReceiveAmount, string $pendingToBillAmount)
+    public function __construct(PurchaseOrderStatsObject $object, int $totalCount, array $countByStatus, string $totalAmount, string $pendingToReceiveAmount, string $pendingToBillAmount, ?Portfolio $portfolio = null)
     {
         $this->object = $object;
         $this->totalCount = $totalCount;
@@ -79,5 +89,6 @@ class PurchaseOrderStats
         $this->totalAmount = $totalAmount;
         $this->pendingToReceiveAmount = $pendingToReceiveAmount;
         $this->pendingToBillAmount = $pendingToBillAmount;
+        $this->portfolio = $portfolio;
     }
 }

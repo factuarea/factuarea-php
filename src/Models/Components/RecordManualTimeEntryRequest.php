@@ -46,10 +46,10 @@ class RecordManualTimeEntryRequest
     /**
      * Optional breaks within the retroactive workday.
      *
-     * @var ?array<\Factuarea\Sdk\Models\Components\Pause> $pauses
+     * @var ?array<\Factuarea\Sdk\Models\Components\RecordManualTimeEntryRequestPause> $pauses
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('pauses')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\Pause>|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\RecordManualTimeEntryRequestPause>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?array $pauses = null;
 
@@ -58,7 +58,7 @@ class RecordManualTimeEntryRequest
      * @param  \DateTime  $startedAt
      * @param  \DateTime  $endedAt
      * @param  string  $reason
-     * @param  ?array<\Factuarea\Sdk\Models\Components\Pause>  $pauses
+     * @param  ?array<\Factuarea\Sdk\Models\Components\RecordManualTimeEntryRequestPause>  $pauses
      * @phpstan-pure
      */
     public function __construct(string $employeeId, \DateTime $startedAt, \DateTime $endedAt, string $reason, ?array $pauses = null)

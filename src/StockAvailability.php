@@ -55,9 +55,9 @@ class StockAvailability
      * Retrieve stock availability in batch
      *
      * Ask for the availability of up to 100 articles in one request; a read sent as POST because the list goes in the body.
-     * - Each reference is a public id or code; send each once (repeats are rejected).
-     * - Returns ONE row per reference sent, in order; an unresolved one comes back marked not found with its reason without aborting the rest.
-     * - Nothing is created or modified and no idempotency key is needed.
+     * - Each reference is a public id or code; send each once (repeats are rejected). `for_sales_order` in the body adds what belongs to that order to every row.
+     * - Returns ONE row per reference sent, in order; an unresolved one comes back marked not found without aborting the rest.
+     * - A foreign sales order is 422 `invalid_param_value` on `for_sales_order`, like a missing one. Nothing is created or modified.
      *
      * @param  \Factuarea\Sdk\Models\Components\BatchStockAvailabilityRequest  $body
      * @param  string  $company
@@ -185,10 +185,10 @@ class StockAvailability
     /**
      * List stock availability
      *
-     * List article availability with cursor-based pagination: physical balance, quantity committed by live reservations, resulting available balance and the breakdown per warehouse.
-     * - Filter by warehouse, variant and availability threshold; sort by available quantity or article code.
-     * - An article that does not manage stock travels marked as such WITHOUT an availability figure; availability can be negative and is not clipped to zero.
-     * - Expired reservations commit nothing.
+     * List article availability with a cursor: physical, committed (live reservations plus delivery notes of a sales order not delivered yet), available and the breakdown per warehouse with incoming purchases and transfers in transit.
+     * - Filter by warehouse, variant and threshold; sort by available or code. `for_sales_order` adds what belongs to that order.
+     * - A non-stock article has no figure; availability can be negative and is not clipped to zero.
+     * - A foreign sales order in `for_sales_order` is 422 `invalid_param_value`, like a missing one.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockAvailabilityListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockAvailabilityListResponse
@@ -307,7 +307,10 @@ class StockAvailability
     /**
      * Retrieve the stock availability of an article
      *
-     * Retrieve the availability of one article by its `id`: the physical balance, the quantity committed by live reservations, the available balance that results, the breakdown per warehouse and the moment the figure was calculated. It can be narrowed to one variant and to one warehouse. Quantities carry four decimal places and travel as strings, so nothing is lost to rounding. An article of another company answers exactly like one that does not exist.
+     * Retrieve the availability of one article by its `id`: physical, committed (reserved plus in delivery notes of a sales order not delivered yet), available, the breakdown per warehouse with incoming purchases and transfers in transit, and when it was calculated.
+     * - Narrow it to one variant and one warehouse; `for_sales_order` adds what belongs to that order.
+     * - Incoming and in-transit goods are informative: they never change the available figure.
+     * - A foreign sales order is 422 `invalid_param_value` on `for_sales_order`; a foreign article answers like a missing one.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StockAvailabilityShowRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StockAvailabilityShowResponse

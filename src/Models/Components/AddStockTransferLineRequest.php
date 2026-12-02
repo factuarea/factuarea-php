@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** AddStockTransferLineRequest - Add ONE line to a stock transfer that is still a draft. Required: `product_id` and `quantity`, greater than zero, with at most four decimals and up to 9999999999.9999. Optional: `product_variant_id` when one specific variant travels, and `origin_location_id` / `destination_location_id`, the locations inside the origin and the destination warehouse of the transfer; each one is checked against your company by this body and against its own warehouse by the transfer, which is what has both warehouses in front of it. The RECEIVED quantity is rejected naming the field instead of being silently dropped: a line is born with zero received and only the reception moves that number. A transfer whose status no longer admits changes rejects the creation of lines as a business-rule violation, not as a validation error. */
+/** AddStockTransferLineRequest - Add ONE line to a stock transfer that is still a draft. Required: `product_id` and `quantity`, greater than zero, with at most four decimals and up to 9999999999.9999. Optional: `product_variant_id` when one specific variant travels, a `note` of up to 200 characters printed on the transfer note, and `origin_location_id` / `destination_location_id`, the locations inside the origin and the destination warehouse of the transfer; each one is checked against your company by this body and against its own warehouse by the transfer, which is what has both warehouses in front of it. The RECEIVED quantity is rejected naming the field instead of being silently dropped: a line is born with zero received and only the reception moves that number. A transfer whose status no longer admits changes rejects the creation of lines as a business-rule violation, not as a validation error. */
 class AddStockTransferLineRequest
 {
     /**
@@ -38,7 +38,7 @@ class AddStockTransferLineRequest
     public ?string $quantityReceived = null;
 
     /**
-     * Public ID of the variant, when the line moves one specific variant of the article.
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line orders or moves. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.product_variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `product_variant_id` when you add a single line). Exception: these lines only move stock, so the variant may be omitted when the shared stock of the product is in use (the product manages stock and at least one active variant has no stock of its own) and the line then goes to the shared balance of the product. If every active variant has its own stock, or the product does not manage stock, the variant is mandatory. Omit it for a product without active variants.
      *
      * @var ?string $productVariantId
      */
@@ -65,15 +65,25 @@ class AddStockTransferLineRequest
     public ?string $destinationLocationId = null;
 
     /**
+     * Free note of the line, up to 200 characters, printed on the transfer note.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $note = null;
+
+    /**
      * @param  string  $productId
      * @param  float  $quantity
      * @param  ?string  $quantityReceived
      * @param  ?string  $productVariantId
      * @param  ?string  $originLocationId
      * @param  ?string  $destinationLocationId
+     * @param  ?string  $note
      * @phpstan-pure
      */
-    public function __construct(string $productId, float $quantity, ?string $quantityReceived = null, ?string $productVariantId = null, ?string $originLocationId = null, ?string $destinationLocationId = null)
+    public function __construct(string $productId, float $quantity, ?string $quantityReceived = null, ?string $productVariantId = null, ?string $originLocationId = null, ?string $destinationLocationId = null, ?string $note = null)
     {
         $this->productId = $productId;
         $this->quantity = $quantity;
@@ -81,5 +91,6 @@ class AddStockTransferLineRequest
         $this->productVariantId = $productVariantId;
         $this->originLocationId = $originLocationId;
         $this->destinationLocationId = $destinationLocationId;
+        $this->note = $note;
     }
 }

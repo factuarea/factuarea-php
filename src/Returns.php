@@ -54,19 +54,16 @@ class Returns
     /**
      * Approve a return
      *
-     * Approve a return that is still requested; it takes no body.
-     * - Irreversible: it STAMPS the definitive number of the return series, which no operation gives back, so an approved return can no longer be deleted.
-     * - A return not in the requested status is rejected with 422 naming the disallowed transition.
-     * - Requires an `Idempotency-Key` when your credential policy demands it; repeating the key produces the effect once.
+     * Approve a requested return; optional body `send_sheet` (default `true`): the customer is emailed with the return sheet attached, and `false` sends no notice.
+     * - Irreversible: it STAMPS the definitive number of the return series, so an approved return can no longer be deleted.
+     * - The window and quantities are checked again (`return_window_expired`, `return_exceeds_delivered_quantity`, `return_line_not_returnable`); a return not requested is 422.
+     * - Requires an `Idempotency-Key` when your credential policy demands it.
      *
-     * @param  string  $company
-     * @param  string  $return
-     * @param  string  $idempotencyKey
-     * @param  ?LocalDate  $factuareaVersion
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsApproveRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsApproveResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1ReturnsApprove(string $company, string $return, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ReturnsApproveResponse
+    public function publicApiV1ReturnsApprove(Operations\PublicApiV1ReturnsApproveRequest $request, ?Options $options = null): Operations\PublicApiV1ReturnsApproveResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -93,16 +90,14 @@ class Returns
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1ReturnsApproveRequest(
-            company: $company,
-            return: $return,
-            idempotencyKey: $idempotencyKey,
-            factuareaVersion: $factuareaVersion,
-        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/returns/{return}/approve', Operations\PublicApiV1ReturnsApproveRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -182,10 +177,10 @@ class Returns
     /**
      * Request a return
      *
-     * Request a return against an issued document: origin kind and public id plus at least one line (origin line reference, quantity with four decimals, closed-catalog reason).
+     * Request a return against an issued document: origin kind and public id plus at least one line (origin line reference, quantity with four decimals, catalog reason).
      * - Unit price and tax rate are INHERITED from the origin line; `counted_quantity` only for variable-weight lines sold by count (else 422 `return_line_pieces_not_allowed`).
-     * - 422 if the return window is closed or a line exceeds what was delivered and is not already covered by another live return.
-     * - Created as REQUESTED, editable and deletable meanwhile; returns it with a `Location` header.
+     * - 422 if the origin is not delivered (`return_origin_not_delivered`), the window is closed, a line is a service (`return_line_not_returnable`) or exceeds what is left of the line or of its shipment.
+     * - Created as REQUESTED; returns it with a `Location` header.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateReturnRequest  $body
      * @param  string  $company
@@ -433,9 +428,9 @@ class Returns
     /**
      * List all returns
      *
-     * List the returns of your company with cursor-based pagination, with filters, free-text search and sorting by creation, number or request date.
-     * - Filters include status, origin document (`origin_id` requires `origin_type`, otherwise 422), reason, warehouse, business contact, number and cycle dates; ids of another company return an empty page.
-     * - `search` matches the number and the name of the business contact, which each return publishes as `business_contact_name`.
+     * List the returns of your company with cursor-based pagination, filters, free-text search and sorting by creation, number, request date or refundable amount.
+     * - Filters include status, origin document (`origin_id` requires `origin_type`, otherwise 422), sales order (`sales_order_id`), reason (any line), warehouse, business contact, number and cycle dates; ids of another company return an empty page.
+     * - `search` matches the return number, the origin number, the business contact name and the line descriptions.
      * - A return still requested has NO number: it is stamped on approval.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsListRequest  $request
@@ -553,11 +548,259 @@ class Returns
     }
 
     /**
+     * List the returnable origins
+     *
+     * List the delivery notes, invoices and sales orders a return can be requested against, newest first, with cursor-based pagination (`limit`, `starting_after`, `ending_before`).
+     * - Each origin gives number, customer, date, return deadline and days left, lines, units already in live returns, warehouse and, for an invoice, the delivery note it covers.
+     * - `state` is `ok`, `expired`, `all_returned` or `not_delivered`; filter by `origin_type` and search by number or customer.
+     * - Documents of another company never appear; a cursor of another company is rejected with 422.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsOriginsRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsOriginsResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1ReturnsOrigins(Operations\PublicApiV1ReturnsOriginsRequest $request, ?Options $options = null): Operations\PublicApiV1ReturnsOriginsResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/returns/origins', Operations\PublicApiV1ReturnsOriginsRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1ReturnsOriginsRequest::class, $request, $urlOverride);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.returns.origins', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsOriginsPaginatedList', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1ReturnsOriginsResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    paginatedList: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Download return sheet PDF
+     *
+     * Download the return sheet (RMA) of a return as a binary PDF stream (`application/pdf`). Pass `?download=1` for `Content-Disposition: attachment` with `Devolucion_{number}.pdf`; otherwise it is served `inline`. The sheet is an operational document without amounts: what goes back, why and where to deliver it. A return of another company answers 404 `return_not_found`.
+     *
+     * @param  string  $company
+     * @param  string  $return
+     * @param  ?string  $download
+     * @param  ?LocalDate  $factuareaVersion
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsPdfResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1ReturnsPdf(string $company, string $return, ?string $download = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ReturnsPdfResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $request = new Operations\PublicApiV1ReturnsPdfRequest(
+            company: $company,
+            return: $return,
+            download: $download,
+            factuareaVersion: $factuareaVersion,
+        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/returns/{return}/pdf', Operations\PublicApiV1ReturnsPdfRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1ReturnsPdfRequest::class, $request, $urlOverride);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/pdf';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.returns.pdf', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/pdf')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $obj = $httpResponse->getBody()->getContents();
+
+                return new Operations\PublicApiV1ReturnsPdfResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    bytes: $obj);
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Receive a return
      *
-     * Record the physical reception of an approved return; the optional body takes only the destination warehouse (public id) and the moment of reception, never a quantity.
-     * - It DOES move stock: an INCOMING movement per line is written into the destination warehouse.
-     * - Irreversible: no published operation takes that movement back; requires an `Idempotency-Key` when your credential's policy demands it.
+     * Record the physical reception of an approved return: optional destination warehouse, moment of reception and `lines` (received quantity and `condition` of each line; without it everything arrives sellable).
+     * - Only sellable goods move stock; the response adds `covered_targets`, the goods an open delivery note already covered (`register_covered_adjustment` books them).
+     * - 422 `return_reception_empty` if nothing arrives and `return_received_exceeds_authorized` above what was authorised.
+     * - Irreversible: requires an `Idempotency-Key` when your credential's policy demands it.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsReceiveRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsReceiveResponse
@@ -677,10 +920,10 @@ class Returns
     /**
      * Refund a return
      *
-     * Refund a received return by issuing the corrective invoice that returns the money; the optional body carries only the invoice to correct (public id).
-     * - Omit it when the origin resolves to exactly ONE invoice; rejected if it resolves to none, or to several and you name none (see the corrective-candidates read).
-     * - Idempotent by the return itself (one corrective invoice) and by `Idempotency-Key`, required when your credential policy demands it.
-     * - Irreversible: the corrective invoice is a fiscal document (not deleted under VeriFactu) and refunded is terminal.
+     * Refund a received return by issuing the corrective invoice of what ARRIVED; the optional body carries only the invoice to correct (public id).
+     * - Omit it when the origin resolves to exactly ONE invoice; rejected if it resolves to none, to several and you name none, or the chosen one does not hold the goods while another does (`corrective_target_invoice_not_covering`).
+     * - Idempotent by the return itself and by `Idempotency-Key`, required when your credential policy demands it.
+     * - Irreversible: the corrective invoice is a fiscal document.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsRefundRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsRefundResponse
@@ -798,12 +1041,143 @@ class Returns
     }
 
     /**
+     * Preview the refund of a return
+     *
+     * Preview, without issuing it, the corrective invoice a refund of a received return would issue: invoice, scope, totals and received lines.
+     * - Optional `target_invoice_id`; without it the refund rule applies (the saved invoice while still a candidate, else the only one).
+     * - Reserves no series number and changes nothing; refunding against that invoice issues exactly this.
+     * - Rejected with the 422 of the refund; a return of another company answers as not found.
+     *
+     * @param  string  $company
+     * @param  string  $return
+     * @param  ?string  $targetInvoiceId
+     * @param  ?LocalDate  $factuareaVersion
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsRefundPreviewResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1ReturnsRefundPreview(string $company, string $return, ?string $targetInvoiceId = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ReturnsRefundPreviewResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $request = new Operations\PublicApiV1ReturnsRefundPreviewRequest(
+            company: $company,
+            return: $return,
+            targetInvoiceId: $targetInvoiceId,
+            factuareaVersion: $factuareaVersion,
+        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/returns/{return}/refund-preview', Operations\PublicApiV1ReturnsRefundPreviewRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1ReturnsRefundPreviewRequest::class, $request, $urlOverride);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.returns.refund_preview', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsRefundPreviewResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1ReturnsRefundPreviewResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Reject a return
      *
-     * Reject a return, from requested or from approved, with a REASON from the closed catalog of rejection reasons (window expired, quantity above what was delivered, manual decision).
-     * - Only the manual decision accepts a note; a note on any other reason is rejected with 422 naming the parameter.
-     * - Rejected is TERMINAL: the goods become returnable again, and the return can still be deleted.
-     * - Irreversible: requires an `Idempotency-Key` when the policy of your credential demands it.
+     * Reject a requested or approved return with a REASON from the closed catalog; `rejection_reasons` on the return says which apply.
+     * - A reason that does not apply is 422 `return_rejection_reason_not_applicable`; only the manual decision accepts a note, which never reaches the customer.
+     * - `notify_buyer` (default `false`) emails the customer the reason.
+     * - Rejected is TERMINAL: the goods become returnable again. Irreversible: requires an `Idempotency-Key` when your credential policy demands it.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsRejectRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsRejectResponse
@@ -925,18 +1299,15 @@ class Returns
      * List the returnable lines of a document
      *
      * Ask what is still returnable of a document BEFORE requesting a return; the origin kind and public id travel as query parameters.
-     * - Each line gives the origin line reference to quote, article and variant, description, delivered, already returned and STILL returnable quantities (four decimals), plus the unit price and tax rate a request would inherit.
-     * - Rejected returns do not count as returned.
-     * - A document of another company answers as not found; nothing left to return gives an empty list, not an error.
+     * - Each line gives the origin line reference, article, SKU, unit, delivered, returned on this document and on others of the same shipment, and STILL returnable quantities, plus inherited price and tax rate.
+     * - Service lines are listed with `non_returnable_reason` `service`; pass `exclude_return_id` to leave the return being edited out.
+     * - Rejected returns do not count; an origin not delivered answers 422 `return_origin_not_delivered`.
      *
-     * @param  string  $company
-     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsReturnableLinesOriginType  $originType
-     * @param  string  $originId
-     * @param  ?LocalDate  $factuareaVersion
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsReturnableLinesRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsReturnableLinesResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1ReturnsReturnableLines(string $company, Operations\PublicApiV1ReturnsReturnableLinesOriginType $originType, string $originId, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ReturnsReturnableLinesResponse
+    public function publicApiV1ReturnsReturnableLines(Operations\PublicApiV1ReturnsReturnableLinesRequest $request, ?Options $options = null): Operations\PublicApiV1ReturnsReturnableLinesResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -963,12 +1334,6 @@ class Returns
                 '5xx',
             ];
         }
-        $request = new Operations\PublicApiV1ReturnsReturnableLinesRequest(
-            company: $company,
-            originType: $originType,
-            originId: $originId,
-            factuareaVersion: $factuareaVersion,
-        );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/returns/returnable-lines', Operations\PublicApiV1ReturnsReturnableLinesRequest::class, $request);
         $urlOverride = null;
@@ -1053,10 +1418,133 @@ class Returns
     }
 
     /**
+     * Send a return sheet
+     *
+     * Email the return sheet (PDF attached) of an approved, received or refunded return.
+     * - Body: optional `to`, `cc`, `bcc`, `subject` and `message`; without `to` it goes to the customer of the return, and with no address at all it is 422 `missing_required_param`.
+     * - A requested or rejected return is 422 `return_not_sendable`.
+     * - Returns `202`: the email is queued, not delivered. Irreversible: requires an `Idempotency-Key` when your credential policy demands it.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsSendRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsSendResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1ReturnsSend(Operations\PublicApiV1ReturnsSendRequest $request, ?Options $options = null): Operations\PublicApiV1ReturnsSendResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/returns/{return}/send', Operations\PublicApiV1ReturnsSendRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.returns.send', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['202'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsSendResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1ReturnsSendResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Retrieve a return
      *
-     * Retrieve a return by its `id` with status and label, number once approved, origin document, reason, destination warehouse, contact, refundable and refunded amounts, step timestamps and lines.
-     * - Lines carry quantity, reason, inherited unit price and tax rate, and line amount; no internal identifiers or origin-line references are published.
+     * Retrieve a return by its `id` with status, number once approved, origin and its date, buyer, sales order, related documents, return window, warehouse (and where it comes from), totals, refund blocker, step timestamps and lines.
+     * - Lines carry the origin line reference, SKU, unit, variant and presentation, quantity, reason, inherited price and tax rate, line amount, and delivered, returned elsewhere and still returnable quantities.
      * - Rejected returns add the rejection reason and note; refunded ones add the corrective invoice (id and number).
      *
      * @param  string  $company

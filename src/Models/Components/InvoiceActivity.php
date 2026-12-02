@@ -39,11 +39,11 @@ class InvoiceActivity
     /**
      * Event metadata. Internal identifiers (PKs) are stripped; `*_uuid` values are preserved. The event types listed in `event_type` publish EXACTLY these keys: `verifactu.record_accepted` → `record_type`, `csv`, `aeat_error_code`, `requires_subsanation`, `attempt`; `verifactu.record_rejected` → `record_type`, `aeat_error_code`, `aeat_error_message`, `attempt`; `verifactu.transmission_failed` → `record_type`, `reason`, `attempt`, `next_retry_at`; `verifactu.transmission_blocked` → `record_type`, `block_reason`; `invoice.email_failed` → `recipient`, `reason`; `invoice.public_link_viewed` → `views_today` and, only when known, `downloaded_pdf`; `payment.payment_created` → `amount`, `method`, `provider`; `payment.payment_reversed` → `amount`, `reason`, `provider`; `payment.payment_updated` → `changed_fields`, `provider`.
      *
-     * @var \Factuarea\Sdk\Models\Components\Metadata $metadata
+     * @var \Factuarea\Sdk\Models\Components\InvoiceActivityMetadata $metadata
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('metadata')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Metadata')]
-    public Metadata $metadata;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceActivityMetadata')]
+    public InvoiceActivityMetadata $metadata;
 
     /**
      * When the event occurred (ISO 8601).
@@ -66,12 +66,12 @@ class InvoiceActivity
      * @param  \Factuarea\Sdk\Models\Components\InvoiceActivityObject  $object
      * @param  string  $eventType
      * @param  string  $description
-     * @param  \Factuarea\Sdk\Models\Components\Metadata  $metadata
+     * @param  \Factuarea\Sdk\Models\Components\InvoiceActivityMetadata  $metadata
      * @param  \DateTime  $createdAt
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceActivityPerformedBy  $performedBy
      * @phpstan-pure
      */
-    public function __construct(InvoiceActivityObject $object, string $eventType, string $description, Metadata $metadata, \DateTime $createdAt, ?InvoiceActivityPerformedBy $performedBy = null)
+    public function __construct(InvoiceActivityObject $object, string $eventType, string $description, InvoiceActivityMetadata $metadata, \DateTime $createdAt, ?InvoiceActivityPerformedBy $performedBy = null)
     {
         $this->object = $object;
         $this->eventType = $eventType;

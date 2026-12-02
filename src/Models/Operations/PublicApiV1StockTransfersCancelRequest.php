@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Models\Components;
 use Factuarea\Sdk\Utils\SpeakeasyMetadata;
 class PublicApiV1StockTransfersCancelRequest
 {
@@ -45,17 +46,26 @@ class PublicApiV1StockTransfersCancelRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CancelStockTransferRequest $body
+     */
+    #[SpeakeasyMetadata('request:mediaType=application/json')]
+    public ?Components\CancelStockTransferRequest $body = null;
+
+    /**
      * @param  string  $company
      * @param  string  $stockTransfer
      * @param  string  $idempotencyKey
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?\Factuarea\Sdk\Models\Components\CancelStockTransferRequest  $body
      * @phpstan-pure
      */
-    public function __construct(string $company, string $stockTransfer, string $idempotencyKey, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $stockTransfer, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Components\CancelStockTransferRequest $body = null)
     {
         $this->company = $company;
         $this->stockTransfer = $stockTransfer;
         $this->idempotencyKey = $idempotencyKey;
         $this->factuareaVersion = $factuareaVersion;
+        $this->body = $body;
     }
 }

@@ -15,5 +15,8 @@ enum PublicApiV1PdfTemplatesDefaultsSetDocumentType: string
     case Quote = 'quote';
     case Proforma = 'proforma';
     case DeliveryNote = 'delivery-note';
+    case SalesOrder = 'sales-order';
+    case PurchaseOrder = 'purchase-order';
     case TransportDocument = 'transport-document';
+    case LogisticSheet = 'logistic-sheet';
 }

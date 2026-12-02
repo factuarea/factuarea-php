@@ -72,6 +72,15 @@ class AutomationDryRun
     public ?string $conditionError;
 
     /**
+     * The real document the dry run read its sample payload from, when the request sent `event_aggregate_id` without `event_payload`. `null` when the dry run used the `event_payload` you wrote (also when both were sent: the written payload wins and the document is not read). Always present.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Sample $sample
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sample')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Sample|null')]
+    public ?Sample $sample;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\AutomationDryRunObject  $object
      * @param  string  $automationRuleId
      * @param  string  $triggerType
@@ -79,9 +88,10 @@ class AutomationDryRun
      * @param  array<\Factuarea\Sdk\Models\Components\ConditionTrace>  $conditionTrace
      * @param  array<\Factuarea\Sdk\Models\Components\AutomationDryRunStep>  $steps
      * @param  ?string  $conditionError
+     * @param  ?\Factuarea\Sdk\Models\Components\Sample  $sample
      * @phpstan-pure
      */
-    public function __construct(AutomationDryRunObject $object, string $automationRuleId, string $triggerType, bool $matched, array $conditionTrace, array $steps, ?string $conditionError = null)
+    public function __construct(AutomationDryRunObject $object, string $automationRuleId, string $triggerType, bool $matched, array $conditionTrace, array $steps, ?string $conditionError = null, ?Sample $sample = null)
     {
         $this->object = $object;
         $this->automationRuleId = $automationRuleId;
@@ -90,5 +100,6 @@ class AutomationDryRun
         $this->conditionTrace = $conditionTrace;
         $this->steps = $steps;
         $this->conditionError = $conditionError;
+        $this->sample = $sample;
     }
 }

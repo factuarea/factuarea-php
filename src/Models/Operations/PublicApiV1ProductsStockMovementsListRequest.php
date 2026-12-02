@@ -61,15 +61,24 @@ class PublicApiV1ProductsStockMovementsListRequest
     public ?PublicApiV1ProductsStockMovementsListDirection $direction = null;
 
     /**
+     * Public ID (UUID v7) of one variant of the product: only the movements booked to it. An ID that is not a variant of this product yields an empty page.
+     *
+     * @var ?string $variantId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=variant_id')]
+    public ?string $variantId = null;
+
+    /**
      * @param  string  $company
      * @param  string  $product
      * @param  ?int  $limit
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?string  $startingAfter
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1ProductsStockMovementsListDirection  $direction
+     * @param  ?string  $variantId
      * @phpstan-pure
      */
-    public function __construct(string $company, string $product, ?int $limit = null, ?LocalDate $factuareaVersion = null, ?string $startingAfter = null, ?PublicApiV1ProductsStockMovementsListDirection $direction = null)
+    public function __construct(string $company, string $product, ?int $limit = null, ?LocalDate $factuareaVersion = null, ?string $startingAfter = null, ?PublicApiV1ProductsStockMovementsListDirection $direction = null, ?string $variantId = null)
     {
         $this->company = $company;
         $this->product = $product;
@@ -77,5 +86,6 @@ class PublicApiV1ProductsStockMovementsListRequest
         $this->factuareaVersion = $factuareaVersion;
         $this->startingAfter = $startingAfter;
         $this->direction = $direction;
+        $this->variantId = $variantId;
     }
 }

@@ -38,7 +38,7 @@ class PurchaseOrderLine
     public string $productId;
 
     /**
-     * Concept of the line, stored on the line when it was added. It can be edited while the order is a draft; a later change of the catalog item does not move it.
+     * Concept of the line, stored on the line when it was added. When the request sends none it defaults to the name of the catalog item and its variant (`Name (Variant)`), WITHOUT the supplier reference, which travels in `supplier_sku`. It can be edited while the order is a draft; a later change of the catalog item does not move it.
      *
      * @var string $description
      */
@@ -207,6 +207,22 @@ class PurchaseOrderLine
     public string $rejectedBaseQuantity;
 
     /**
+     * Quantity of this line already INVOICED, in the PURCHASE unit, as a decimal string with FOUR decimal places. Only the supplier invoices whose three-way match is `matched` (not cancelled nor deleted) count: an invoice that is pending or in deviation adds `0.0000`. What was matched for an item is shared among the lines of that item in their order, up to what each line received; any excess goes to the last line of the item.
+     *
+     * @var string $invoicedQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('invoiced_quantity')]
+    public string $invoicedQuantity;
+
+    /**
+     * The same invoiced quantity in the BASE unit of the item, with the same four-decimal scale. It is the figure that `invoiced_base_quantity` of the three-way match publishes for this line.
+     *
+     * @var string $invoicedBaseQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('invoiced_base_quantity')]
+    public string $invoicedBaseQuantity;
+
+    /**
      * Opaque identifier (UUID v7) of the variant, or `null` when the item has none.
      *
      * @var ?string $productVariantId
@@ -239,6 +255,14 @@ class PurchaseOrderLine
     public ?string $variantName;
 
     /**
+     * Free additional description of the line (up to 5000 characters), printed under the concept; `null` when the line has none. The key is always present.
+     *
+     * @var ?string $additionalDescription
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('additional_description')]
+    public ?string $additionalDescription;
+
+    /**
      * Code the SUPPLIER uses for this item, copied from its offer, or `null` when the offer declares none. It is what lets the supplier read the order without translating the catalog.
      *
      * @var ?string $supplierSku
@@ -253,6 +277,38 @@ class PurchaseOrderLine
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse_id')]
     public ?string $warehouseId;
+
+    /**
+     * Code of the BASE unit of the catalog item, the unit the `*_base_quantity` figures are expressed in, or `null` when the item can no longer be resolved.
+     *
+     * @var ?string $baseUnitCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('base_unit_code')]
+    public ?string $baseUnitCode;
+
+    /**
+     * Opaque identifier (UUID v7) of the supplier offer the line was taken from, or `null` when the line names no offer or that offer no longer exists.
+     *
+     * @var ?string $offerId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('offer_id')]
+    public ?string $offerId;
+
+    /**
+     * Minimum order quantity of that offer, in the PURCHASE unit, as a decimal string with four decimal places, frozen on the line when it was added; `null` when the offer declared none.
+     *
+     * @var ?string $minimumQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('minimum_quantity')]
+    public ?string $minimumQuantity;
+
+    /**
+     * Lead time of that offer in days, frozen on the line when it was added; `null` when the offer declared none.
+     *
+     * @var ?int $leadTimeDays
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lead_time_days')]
+    public ?int $leadTimeDays;
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\PurchaseOrderLineObject  $object
@@ -279,15 +335,22 @@ class PurchaseOrderLine
      * @param  array<\Factuarea\Sdk\Models\Components\PurchaseOrderLineReceipt>  $receipts
      * @param  string  $rejectedQuantity
      * @param  string  $rejectedBaseQuantity
+     * @param  string  $invoicedQuantity
+     * @param  string  $invoicedBaseQuantity
      * @param  ?string  $productVariantId
      * @param  ?string  $productName
      * @param  ?string  $productSku
      * @param  ?string  $variantName
+     * @param  ?string  $additionalDescription
      * @param  ?string  $supplierSku
      * @param  ?string  $warehouseId
+     * @param  ?string  $baseUnitCode
+     * @param  ?string  $offerId
+     * @param  ?string  $minimumQuantity
+     * @param  ?int  $leadTimeDays
      * @phpstan-pure
      */
-    public function __construct(PurchaseOrderLineObject $object, string $id, string $productId, string $description, string $purchaseUnitCode, string $conversionFactor, string $quantity, string $baseQuantity, string $receivedQuantity, string $pendingQuantity, string $receivedBaseQuantity, string $pendingBaseQuantity, string $unitCost, float $taxRate, float $retentionRate, float $surchargeRate, string $subtotal, string $taxAmount, string $retentionAmount, string $surchargeAmount, string $total, array $receipts, string $rejectedQuantity, string $rejectedBaseQuantity, ?string $productVariantId = null, ?string $productName = null, ?string $productSku = null, ?string $variantName = null, ?string $supplierSku = null, ?string $warehouseId = null)
+    public function __construct(PurchaseOrderLineObject $object, string $id, string $productId, string $description, string $purchaseUnitCode, string $conversionFactor, string $quantity, string $baseQuantity, string $receivedQuantity, string $pendingQuantity, string $receivedBaseQuantity, string $pendingBaseQuantity, string $unitCost, float $taxRate, float $retentionRate, float $surchargeRate, string $subtotal, string $taxAmount, string $retentionAmount, string $surchargeAmount, string $total, array $receipts, string $rejectedQuantity, string $rejectedBaseQuantity, string $invoicedQuantity, string $invoicedBaseQuantity, ?string $productVariantId = null, ?string $productName = null, ?string $productSku = null, ?string $variantName = null, ?string $additionalDescription = null, ?string $supplierSku = null, ?string $warehouseId = null, ?string $baseUnitCode = null, ?string $offerId = null, ?string $minimumQuantity = null, ?int $leadTimeDays = null)
     {
         $this->object = $object;
         $this->id = $id;
@@ -313,11 +376,18 @@ class PurchaseOrderLine
         $this->receipts = $receipts;
         $this->rejectedQuantity = $rejectedQuantity;
         $this->rejectedBaseQuantity = $rejectedBaseQuantity;
+        $this->invoicedQuantity = $invoicedQuantity;
+        $this->invoicedBaseQuantity = $invoicedBaseQuantity;
         $this->productVariantId = $productVariantId;
         $this->productName = $productName;
         $this->productSku = $productSku;
         $this->variantName = $variantName;
+        $this->additionalDescription = $additionalDescription;
         $this->supplierSku = $supplierSku;
         $this->warehouseId = $warehouseId;
+        $this->baseUnitCode = $baseUnitCode;
+        $this->offerId = $offerId;
+        $this->minimumQuantity = $minimumQuantity;
+        $this->leadTimeDays = $leadTimeDays;
     }
 }

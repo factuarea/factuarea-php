@@ -20,11 +20,11 @@ class ResolvePurchaseScanDuplicateV1Request
 
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\Resolution $resolution
+     * @var \Factuarea\Sdk\Models\Components\ResolutionEnum $resolution
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('resolution')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Resolution')]
-    public Resolution $resolution;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ResolutionEnum')]
+    public ResolutionEnum $resolution;
 
     /**
      * Required when resolution is link_existing.
@@ -37,11 +37,11 @@ class ResolvePurchaseScanDuplicateV1Request
 
     /**
      * @param  int  $expectedVersion
-     * @param  \Factuarea\Sdk\Models\Components\Resolution  $resolution
+     * @param  \Factuarea\Sdk\Models\Components\ResolutionEnum  $resolution
      * @param  ?string  $purchaseInvoiceId
      * @phpstan-pure
      */
-    public function __construct(int $expectedVersion, Resolution $resolution, ?string $purchaseInvoiceId = null)
+    public function __construct(int $expectedVersion, ResolutionEnum $resolution, ?string $purchaseInvoiceId = null)
     {
         $this->expectedVersion = $expectedVersion;
         $this->resolution = $resolution;

@@ -7,6 +7,7 @@
 * [publicApiV1PurchaseInvoicesAttachFile](#publicapiv1purchaseinvoicesattachfile) - Attach a file to an expense
 * [publicApiV1PurchaseInvoicesBulkDelete](#publicapiv1purchaseinvoicesbulkdelete) - Bulk delete expenses
 * [publicApiV1PurchaseInvoicesBulkStatus](#publicapiv1purchaseinvoicesbulkstatus) - Bulk change expense status
+* [publicApiV1PurchaseInvoicesExpenseCategories](#publicapiv1purchaseinvoicesexpensecategories) - List expense categories
 * [publicApiV1PurchaseInvoicesCreate](#publicapiv1purchaseinvoicescreate) - Create an expense
 * [publicApiV1PurchaseInvoicesList](#publicapiv1purchaseinvoiceslist) - List all expenses
 * [publicApiV1PurchaseInvoicesDelete](#publicapiv1purchaseinvoicesdelete) - Delete an expense
@@ -17,12 +18,12 @@
 * [publicApiV1PurchaseInvoicesPaymentReceipt](#publicapiv1purchaseinvoicespaymentreceipt) - Download the receipt PDF of an expense payment
 * [publicApiV1PurchaseInvoicesFindByExternalId](#publicapiv1purchaseinvoicesfindbyexternalid) - Find an expense by external ID
 * [publicApiV1PurchaseInvoicesStats](#publicapiv1purchaseinvoicesstats) - Get expense stats
-* [publicApiV1PurchaseInvoicesExpenseCategories](#publicapiv1purchaseinvoicesexpensecategories) - List expense categories
 * [publicApiV1PurchaseInvoicesOverdue](#publicapiv1purchaseinvoicesoverdue) - List overdue expenses
 * [publicApiV1PurchaseInvoicesPending](#publicapiv1purchaseinvoicespending) - List pending expenses
 * [publicApiV1PurchaseInvoicesListPayments](#publicapiv1purchaseinvoiceslistpayments) - List expense payments
 * [publicApiV1PurchaseInvoicesRegisterPayment](#publicapiv1purchaseinvoicesregisterpayment) - Register an expense payment
 * [publicApiV1PurchaseInvoicesMarkPaid](#publicapiv1purchaseinvoicesmarkpaid) - Mark expense as paid
+* [publicApiV1PurchaseInvoicesUpdatePayment](#publicapiv1purchaseinvoicesupdatepayment) - Edit an expense payment
 
 ## publicApiV1PurchaseInvoicesAttachFile
 
@@ -575,11 +576,104 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1PurchaseInvoicesExpenseCategories
+
+List the expense categories of your company. Use the returned `id` as the scanner review field `expense_category` or as the `expense_category_id` of an expense.
+- By default only the active categories are returned; `status` (`active`, `archived` or `all`) selects the archived ones too. Each category carries `archived_at`, `null` while it is active.
+- The complete catalog is returned in `data`, ordered by name, without pagination.
+
+### Example Usage: archived
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories" method="get" path="/companies/{company}/purchase-invoices/expense-categories" example="archived" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesExpenseCategories(
+    company: '7cc2a3f5-dfeb-4eb6-a9a8-b7e4bd402e3a',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories" method="get" path="/companies/{company}/purchase-invoices/expense-categories" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesExpenseCategories(
+    company: 'Satterfield and Sons',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `status`                                                                                                                                                                                                                                                                                                                                                                     | [?Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesStatus](../../Models/Operations/PublicApiV1PurchaseInvoicesExpenseCategoriesStatus.md)                                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Which categories to list: `active` (the default), `archived` or `all`. Any other value returns 422 on `status`.                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesExpenseCategoriesResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1PurchaseInvoicesCreate
 
 Record an invoice received from a supplier.
 - With `supplier_offer_id`, cost, purchase unit and base conversion are frozen; `unit_price` is optional.
 - `pending` registers inbound stock once; `draft` leaves stock untouched until marked as paid.
+- When `operation_class` is omitted, it is proposed from the supplier's country and tax identification (`operation_class_source` says where it came from).
+- A line that is an investment good carries a `fixed_asset` block: the server creates the asset and derives its value from the line.
 
 ### Example Usage: api_key_revoked
 
@@ -838,6 +932,41 @@ if ($response->paginatedList !== null) {
     // handle response
 }
 ```
+### Example Usage: empty_for_unknown_expense_category
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.list" method="get" path="/companies/{company}/purchase-invoices" example="empty_for_unknown_expense_category" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesListRequest(
+    company: '0de14eb8-1710-4733-aef4-48267c4dc7c5',
+    sort: Operations\PublicApiV1PurchaseInvoicesListSort::MinusCreated,
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesList(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.list" method="get" path="/companies/{company}/purchase-invoices" example="success" -->
@@ -1012,7 +1141,9 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesUpdate
 
-Update an expense.
+Update an expense in `draft`, `pending` or `paid` status (a cancelled one returns 422).
+- Fiscal fields are locked when the quarter of `issued_on` is filed in modelo 130 (422 `purchase_invoice_fiscal_period_filed`). A total below what is already paid is 422 `purchase_invoice_total_below_paid_amount`.
+- Sending `lines` replaces the lines, and so the fixed assets: resend the `fixed_asset` block of an asset WITH its `id` to keep it. Omitting `lines` keeps every asset (the 422 codes of the assets are described on `lines[].fixed_asset`).
 
 ### Example Usage: api_key_revoked
 
@@ -1601,62 +1732,6 @@ if ($response->object !== null) {
 | Errors\Error            | 500                     | application/json        |
 | Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
-## publicApiV1PurchaseInvoicesExpenseCategories
-
-List the expense categories available to your company. Use the returned `id` as the scanner review field `expense_category`. The complete catalog is returned in `data`, without pagination.
-
-### Example Usage
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.expense_categories" method="get" path="/companies/{company}/purchase-invoices/expense-categories" example="success" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-
-
-$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesExpenseCategories(
-    company: 'Satterfield and Sons',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-
-### Parameters
-
-| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
-| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
-
-### Response
-
-**[?Operations\PublicApiV1PurchaseInvoicesExpenseCategoriesResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesExpenseCategoriesResponse.md)**
-
-### Errors
-
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
-
 ## publicApiV1PurchaseInvoicesOverdue
 
 Return expenses whose due date has passed and are still unpaid.
@@ -2068,6 +2143,68 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1PurchaseInvoicesMarkPaidResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesMarkPaidResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1PurchaseInvoicesUpdatePayment
+
+Correct the `paid_on` date, `payment_method`, `reference` or `notes` of an active payment; the amount cannot be edited (reverse the payment and register another). Partial update: an explicit `null` clears `reference` or `notes`.
+- Returns `422` if `paid_on` is future, the payment is reversed (`payment_already_reversed`) or the expense is cancelled.
+- When the edited payment is the one that settled a paid expense, its payment date and method follow.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.update_payment" method="patch" path="/companies/{company}/purchase-invoices/{purchase_invoice}/payments/{payment}" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesUpdatePaymentRequest(
+    company: '13a77ecc-05d0-491f-82d5-660b7f338fad',
+    purchaseInvoice: '48bcd07e-99a0-415e-be82-a59e8ad77343',
+    payment: '10c4db1a-ba71-45bb-a6d5-b1999419596f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesUpdatePayment(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                | Type                                                                                                                                     | Required                                                                                                                                 | Description                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                               | [Operations\PublicApiV1PurchaseInvoicesUpdatePaymentRequest](../../Models/Operations/PublicApiV1PurchaseInvoicesUpdatePaymentRequest.md) | :heavy_check_mark:                                                                                                                       | The request object to use for the request.                                                                                               |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseInvoicesUpdatePaymentResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesUpdatePaymentResponse.md)**
 
 ### Errors
 

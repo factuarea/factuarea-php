@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** ErpImportPreview - Preview of an ERP import (warehouses, warehouse stock, sales orders or purchase orders): exactly what the execution would do with the same file and mapping, without writing anything. `items` are the documents that would be created or skipped; failed rows are in `errors`, non-blocking notices in `warnings`. */
+/** ErpImportPreview - Preview of an ERP import (warehouses, warehouse stock, sales orders or purchase orders): exactly what the execution would do with the same file and mapping, without writing anything. `items` are the documents that would be created or skipped; failed rows are in `errors`, non-blocking notices in `warnings`. A purchase order whose `supplier_order_reference` another order of the company already uses is announced as `skip` with `already_exists` and `target_id` names that order, never as a 409; a reference repeated inside the file skips the later order with `duplicate_in_file`. */
 class ErpImportPreview
 {
     /**

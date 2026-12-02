@@ -30,12 +30,46 @@ class WarehouseAvailability
     public string $warehouseId;
 
     /**
-     * Available in that warehouse —physical minus committed— as a decimal string with four decimal places; it may be negative.
+     * Available in that warehouse —physical minus committed, where committed is live reservations plus delivery notes of a sales order not delivered yet— as a decimal string with four decimal places; it may be negative.
      *
      * @var string $available
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('available')]
     public string $available;
+
+    /**
+     * Part of the commitment of that warehouse held by live reservations, as a decimal string with four decimal places.
+     *
+     * @var string $reservedQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reserved_quantity')]
+    public string $reservedQuantity;
+
+    /**
+     * Part of the commitment of that warehouse that travels in delivery notes of a sales order not delivered yet, as a decimal string with four decimal places.
+     *
+     * @var string $inDeliveryNotesQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('in_delivery_notes_quantity')]
+    public string $inDeliveryNotesQuantity;
+
+    /**
+     * Goods ordered from suppliers for this warehouse and not received yet, one entry per sent, confirmed or partially received purchase order, earliest expected date first and entries without a date last. A purchase order that was sent and not confirmed yet already counts: the supplier has it. INFORMATIVE: it never changes the physical balance nor the available one. Draft, received, billed and cancelled purchase orders never appear.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\WarehouseAvailabilityIncoming> $incoming
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('incoming')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\WarehouseAvailabilityIncoming>')]
+    public array $incoming;
+
+    /**
+     * Stock transfers dispatched towards this warehouse and not fully received yet, in dispatch order. Their quantities add up to `in_transit_quantity`. The origin warehouse of a transfer never lists it here.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\WarehouseAvailabilityInTransitTransfer> $inTransitTransfers
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('in_transit_transfers')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\WarehouseAvailabilityInTransitTransfer>')]
+    public array $inTransitTransfers;
 
     /**
      * Physical balance in that warehouse, as a decimal string with four decimal places. It may be negative. Merchant shape only.
@@ -46,7 +80,7 @@ class WarehouseAvailability
     public string $physicalQuantity;
 
     /**
-     * Quantity committed by live reservations in that warehouse, as a decimal string with four decimal places. Merchant shape only.
+     * Live commitment in that warehouse —`reserved_quantity` plus `in_delivery_notes_quantity`—, as a decimal string with four decimal places. Merchant shape only.
      *
      * @var string $committedQuantity
      */
@@ -62,21 +96,73 @@ class WarehouseAvailability
     public string $inTransitQuantity;
 
     /**
+     * Only with `for_sales_order`: the part of `reserved_quantity` held by THAT sales order in this warehouse. It is not published at all without the parameter.
+     *
+     * @var ?string $reservedOwnQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reserved_own_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reservedOwnQuantity = null;
+
+    /**
+     * Only with `for_sales_order`: the part of `in_delivery_notes_quantity` that travels in delivery notes of THAT sales order from this warehouse. It is not published at all without the parameter.
+     *
+     * @var ?string $inDeliveryNotesOwnQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('in_delivery_notes_own_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $inDeliveryNotesOwnQuantity = null;
+
+    /**
+     * The last known location of the item in this warehouse: where the latest stock movement with a location left it or, failing that, where the latest posted goods receipt put it. It is a hint for picking, not a balance per location. Always present; `null` when no movement or receipt in this warehouse names a location.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\LastLocation $lastLocation
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('last_location')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\LastLocation|null')]
+    public ?LastLocation $lastLocation;
+
+    /**
+     * The first entry of `incoming`, or `null` when nothing is on order for this warehouse.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\WarehouseAvailabilityNextIncoming $nextIncoming
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('next_incoming')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\WarehouseAvailabilityNextIncoming|null')]
+    public ?WarehouseAvailabilityNextIncoming $nextIncoming;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\WarehouseAvailabilityObject  $object
      * @param  string  $warehouseId
      * @param  string  $available
+     * @param  string  $reservedQuantity
+     * @param  string  $inDeliveryNotesQuantity
+     * @param  array<\Factuarea\Sdk\Models\Components\WarehouseAvailabilityIncoming>  $incoming
+     * @param  array<\Factuarea\Sdk\Models\Components\WarehouseAvailabilityInTransitTransfer>  $inTransitTransfers
      * @param  string  $physicalQuantity
      * @param  string  $committedQuantity
      * @param  string  $inTransitQuantity
+     * @param  ?string  $reservedOwnQuantity
+     * @param  ?string  $inDeliveryNotesOwnQuantity
+     * @param  ?\Factuarea\Sdk\Models\Components\LastLocation  $lastLocation
+     * @param  ?\Factuarea\Sdk\Models\Components\WarehouseAvailabilityNextIncoming  $nextIncoming
      * @phpstan-pure
      */
-    public function __construct(WarehouseAvailabilityObject $object, string $warehouseId, string $available, string $physicalQuantity, string $committedQuantity, string $inTransitQuantity)
+    public function __construct(WarehouseAvailabilityObject $object, string $warehouseId, string $available, string $reservedQuantity, string $inDeliveryNotesQuantity, array $incoming, array $inTransitTransfers, string $physicalQuantity, string $committedQuantity, string $inTransitQuantity, ?string $reservedOwnQuantity = null, ?string $inDeliveryNotesOwnQuantity = null, ?LastLocation $lastLocation = null, ?WarehouseAvailabilityNextIncoming $nextIncoming = null)
     {
         $this->object = $object;
         $this->warehouseId = $warehouseId;
         $this->available = $available;
+        $this->reservedQuantity = $reservedQuantity;
+        $this->inDeliveryNotesQuantity = $inDeliveryNotesQuantity;
+        $this->incoming = $incoming;
+        $this->inTransitTransfers = $inTransitTransfers;
         $this->physicalQuantity = $physicalQuantity;
         $this->committedQuantity = $committedQuantity;
         $this->inTransitQuantity = $inTransitQuantity;
+        $this->reservedOwnQuantity = $reservedOwnQuantity;
+        $this->inDeliveryNotesOwnQuantity = $inDeliveryNotesOwnQuantity;
+        $this->lastLocation = $lastLocation;
+        $this->nextIncoming = $nextIncoming;
     }
 }

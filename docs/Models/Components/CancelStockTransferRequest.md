@@ -1,0 +1,10 @@
+# CancelStockTransferRequest
+
+Cancel a stock transfer, optionally saying why. `reason` is optional, up to 500 characters; it is published on the transfer as `cancel_reason` and in the `stock_transfer.cancelled` event. The body may be empty.
+
+
+## Fields
+
+| Field                                                                                                                                          | Type                                                                                                                                           | Required                                                                                                                                       | Description                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reason`                                                                                                                                       | *?string*                                                                                                                                      | :heavy_minus_sign:                                                                                                                             | Why the transfer is cancelled, up to 500 characters. Optional; it is published as `cancel_reason` and in the `stock_transfer.cancelled` event. |

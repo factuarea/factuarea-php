@@ -37,6 +37,14 @@ class PublicApiV1StockAvailabilityListRequest
     public ?string $variantId = null;
 
     /**
+     * Public ID of one of your sales orders: adds the part of the commitment that is that order's (`reserved_own_*`, `in_delivery_notes_own_*`). Another company's order is rejected with 422.
+     *
+     * @var ?string $forSalesOrder
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=for_sales_order')]
+    public ?string $forSalesOrder = null;
+
+    /**
      * Only articles whose total available quantity is below this value (up to four decimals; negatives are valid). Exact match on `available_below`.
      *
      * @var ?float $availableBelow
@@ -80,6 +88,7 @@ class PublicApiV1StockAvailabilityListRequest
      * @param  string  $company
      * @param  ?string  $warehouseId
      * @param  ?string  $variantId
+     * @param  ?string  $forSalesOrder
      * @param  ?float  $availableBelow
      * @param  ?int  $limit
      * @param  ?string  $startingAfter
@@ -87,11 +96,12 @@ class PublicApiV1StockAvailabilityListRequest
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $warehouseId = null, ?string $variantId = null, ?float $availableBelow = null, ?string $startingAfter = null, ?PublicApiV1StockAvailabilityListSort $sort = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $warehouseId = null, ?string $variantId = null, ?string $forSalesOrder = null, ?float $availableBelow = null, ?string $startingAfter = null, ?PublicApiV1StockAvailabilityListSort $sort = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->warehouseId = $warehouseId;
         $this->variantId = $variantId;
+        $this->forSalesOrder = $forSalesOrder;
         $this->availableBelow = $availableBelow;
         $this->startingAfter = $startingAfter;
         $this->sort = $sort;

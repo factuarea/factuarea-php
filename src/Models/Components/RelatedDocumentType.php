@@ -9,9 +9,10 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Type of the related document. */
+/** Type of the related document: a delivery note, an invoice or a return of the order. */
 enum RelatedDocumentType: string
 {
     case DeliveryNote = 'delivery_note';
     case Invoice = 'invoice';
+    case ReturnOrder = 'return_order';
 }

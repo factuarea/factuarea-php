@@ -77,7 +77,7 @@ class PublicApiV1ReturnsListRequest
     public ?string $originId = null;
 
     /**
-     * Header reason of the return (closed set of four); derived from the lines when the request does not state it. Exact match on `reason`.
+     * Reason of the return (closed set of four): a return matches when ANY of its lines has it. Exact match on `reason`.
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsListReason $reason
      */
@@ -85,12 +85,20 @@ class PublicApiV1ReturnsListRequest
     public ?PublicApiV1ReturnsListReason $reason = null;
 
     /**
-     * Header reason of the return (closed set of four); derived from the lines when the request does not state it. Comma-separated list. Any of the values matches.
+     * Reason of the return (closed set of four): a return matches when ANY of its lines has it. Comma-separated list. Any of the values matches.
      *
      * @var ?string $reasonIn
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=reason[in]')]
     public ?string $reasonIn = null;
+
+    /**
+     * Public ID of a sales order: its returns and those of its delivery notes and invoices. An order of another company returns an empty page. Exact match on `sales_order_id`.
+     *
+     * @var ?string $salesOrderId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=sales_order_id')]
+    public ?string $salesOrderId = null;
 
     /**
      * Public ID of the warehouse the goods are taken back into. A foreign warehouse yields an empty page. Exact match on `warehouse_id`.
@@ -349,7 +357,7 @@ class PublicApiV1ReturnsListRequest
     public ?\DateTime $rejectedAtLt = null;
 
     /**
-     * Sort order: `created`, `number`, `requested` ascending, or with a `-` prefix for descending (default `-created`).
+     * Sort order: `created`, `number`, `requested`, `refundable_amount` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsListSort $sort
      */
@@ -357,7 +365,7 @@ class PublicApiV1ReturnsListRequest
     public ?PublicApiV1ReturnsListSort $sort = null;
 
     /**
-     * Free-text search over the return number and its customer name (the `business_contact_name` it publishes), case-insensitive, up to 255 characters. Returns awaiting a decision have no number.
+     * Free-text search over the return number, the origin number, the customer name (`business_contact_name`) and the line descriptions, case-insensitive, up to 255 characters.
      *
      * @var ?string $search
      */
@@ -392,6 +400,7 @@ class PublicApiV1ReturnsListRequest
      * @param  ?string  $originId
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1ReturnsListReason  $reason
      * @param  ?string  $reasonIn
+     * @param  ?string  $salesOrderId
      * @param  ?string  $warehouseId
      * @param  ?string  $warehouseIdIn
      * @param  ?string  $businessContactId
@@ -429,7 +438,7 @@ class PublicApiV1ReturnsListRequest
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1ReturnsListStatus $status = null, ?string $statusIn = null, ?PublicApiV1ReturnsListOriginType $originType = null, ?string $originTypeIn = null, ?string $originId = null, ?PublicApiV1ReturnsListReason $reason = null, ?string $reasonIn = null, ?string $warehouseId = null, ?string $warehouseIdIn = null, ?string $businessContactId = null, ?string $businessContactIdIn = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?\DateTime $requestedAt = null, ?\DateTime $requestedAtGte = null, ?\DateTime $requestedAtLte = null, ?\DateTime $requestedAtGt = null, ?\DateTime $requestedAtLt = null, ?\DateTime $approvedAt = null, ?\DateTime $approvedAtGte = null, ?\DateTime $approvedAtLte = null, ?\DateTime $approvedAtGt = null, ?\DateTime $approvedAtLt = null, ?\DateTime $receivedAt = null, ?\DateTime $receivedAtGte = null, ?\DateTime $receivedAtLte = null, ?\DateTime $receivedAtGt = null, ?\DateTime $receivedAtLt = null, ?\DateTime $refundedAt = null, ?\DateTime $refundedAtGte = null, ?\DateTime $refundedAtLte = null, ?\DateTime $refundedAtGt = null, ?\DateTime $refundedAtLt = null, ?\DateTime $rejectedAt = null, ?\DateTime $rejectedAtGte = null, ?\DateTime $rejectedAtLte = null, ?\DateTime $rejectedAtGt = null, ?\DateTime $rejectedAtLt = null, ?PublicApiV1ReturnsListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?PublicApiV1ReturnsListStatus $status = null, ?string $statusIn = null, ?PublicApiV1ReturnsListOriginType $originType = null, ?string $originTypeIn = null, ?string $originId = null, ?PublicApiV1ReturnsListReason $reason = null, ?string $reasonIn = null, ?string $salesOrderId = null, ?string $warehouseId = null, ?string $warehouseIdIn = null, ?string $businessContactId = null, ?string $businessContactIdIn = null, ?string $number = null, ?string $numberIn = null, ?string $numberContains = null, ?\DateTime $requestedAt = null, ?\DateTime $requestedAtGte = null, ?\DateTime $requestedAtLte = null, ?\DateTime $requestedAtGt = null, ?\DateTime $requestedAtLt = null, ?\DateTime $approvedAt = null, ?\DateTime $approvedAtGte = null, ?\DateTime $approvedAtLte = null, ?\DateTime $approvedAtGt = null, ?\DateTime $approvedAtLt = null, ?\DateTime $receivedAt = null, ?\DateTime $receivedAtGte = null, ?\DateTime $receivedAtLte = null, ?\DateTime $receivedAtGt = null, ?\DateTime $receivedAtLt = null, ?\DateTime $refundedAt = null, ?\DateTime $refundedAtGte = null, ?\DateTime $refundedAtLte = null, ?\DateTime $refundedAtGt = null, ?\DateTime $refundedAtLt = null, ?\DateTime $rejectedAt = null, ?\DateTime $rejectedAtGte = null, ?\DateTime $rejectedAtLte = null, ?\DateTime $rejectedAtGt = null, ?\DateTime $rejectedAtLt = null, ?PublicApiV1ReturnsListSort $sort = null, ?string $search = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -441,6 +450,7 @@ class PublicApiV1ReturnsListRequest
         $this->originId = $originId;
         $this->reason = $reason;
         $this->reasonIn = $reasonIn;
+        $this->salesOrderId = $salesOrderId;
         $this->warehouseId = $warehouseId;
         $this->warehouseIdIn = $warehouseIdIn;
         $this->businessContactId = $businessContactId;

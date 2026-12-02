@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
+use Brick\DateTime\LocalDate;
 /** ReturnT - A return: the goods a customer sends back, and what has to happen with the money. It is a document of its own —it has its own number and its own lifecycle— and it hangs on the document the goods came out of. Its four transitions (approve, reject, receive, refund) are IRREVERSIBLE sub-resources with different effects, which is why there is no generic status-change operation on it: approving numbers it, receiving books the stock back in and refunding issues the corrective invoice. */
 class ReturnT
 {
@@ -97,6 +97,33 @@ class ReturnT
     public \DateTime $requestedAt;
 
     /**
+     * Document chain of the return: the sales order, its delivery notes, its invoices and the corrective invoice the refund issued, in that order and by date. Empty when there is nothing to chain.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ReturnDocument> $documents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('documents')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ReturnDocument>')]
+    public array $documents;
+
+    /**
+     * The three rejection reasons of the catalog, in order, with whether each one applies to THIS return right now and, when it does not, why. Use it before rejecting: a reason that does not apply is rejected with 422 `return_rejection_reason_not_applicable`. Filled only in the detail of a requested or approved return; empty in the listing and in any other status.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ReturnRejectionReason> $rejectionReasons
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('rejection_reasons')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ReturnRejectionReason>')]
+    public array $rejectionReasons;
+
+    /**
+     * Stages the return has reached, in life-cycle order (requested, approved, received, refunded, rejected), each with when it happened and who did it. A requested return carries only its request.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ReturnStage> $stages
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stages')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ReturnStage>')]
+    public array $stages;
+
+    /**
      * Readable number of the return, unique per company. It is `null` while the return is only REQUESTED and it is stamped when it is approved. The absent number is never invented: it is not a provisional and it is not an empty string.
      *
      * @var ?string $number
@@ -132,11 +159,11 @@ class ReturnT
     /**
      * Why the return was rejected, out of a closed catalog: `window_expired` and `exceeds_delivered` are the two AUTOMATIC ones and `manual_decision` is the one a person takes. `null` while the return has not been rejected.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\ReturnRejectionReason $rejectionReason
+     * @var ?\Factuarea\Sdk\Models\Components\ReturnRejectionReasonEnum $rejectionReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('rejection_reason')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnRejectionReason|null')]
-    public ?ReturnRejectionReason $rejectionReason;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnRejectionReasonEnum|null')]
+    public ?ReturnRejectionReasonEnum $rejectionReason;
 
     /**
      * Label of the rejection reason in Spanish, or `null`.
@@ -284,6 +311,76 @@ class ReturnT
     public ?\DateTime $updatedAt;
 
     /**
+     * Return window of the origin document while the return is REQUESTED (the one approving it will check again) or REJECTED (so a rejection for an expired window can say when it expired); `null` in any other status.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Window $window
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('window')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Window|null')]
+    public ?Window $window;
+
+    /**
+     * Date of the origin document the window is measured from (`YYYY-MM-DD`), while the return is REQUESTED or REJECTED; `null` in any other status.
+     *
+     * @var ?LocalDate $originDate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('origin_date')]
+    public ?LocalDate $originDate;
+
+    /**
+     * Who returns the goods, from the sales order when there is one and otherwise from the business contact or the customer of the return; `null` when none can be resolved.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReturnBuyer $buyer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('buyer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnBuyer|null')]
+    public ?ReturnBuyer $buyer;
+
+    /**
+     * Sales order the origin document belongs to, or `null` when there is none.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReturnOrder $order
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnOrder|null')]
+    public ?ReturnOrder $order;
+
+    /**
+     * Why a RECEIVED return cannot be refunded yet: `no_invoice` (no invoice of the origin can be corrected) or `choose_invoice` (several can and none is chosen). `null` when nothing blocks it or the return is not received.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\RefundBlocker $refundBlocker
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('refund_blocker')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\RefundBlocker|null')]
+    public ?RefundBlocker $refundBlocker;
+
+    /**
+     * How many invoices the refund could correct, for a RECEIVED return; `null` in any other status.
+     *
+     * @var ?int $correctiveCandidatesCount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('corrective_candidates_count')]
+    public ?int $correctiveCandidatesCount;
+
+    /**
+     * Amounts of the return derived from its lines, as decimal strings with two decimal places; `total` equals `refundable_amount`. `null` when they were not computed.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReturnTotals $totals
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('totals')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnTotals|null')]
+    public ?ReturnTotals $totals;
+
+    /**
+     * Warehouse the goods are booked back into, resolved as the reception will resolve it, with where it comes from in `source`; `null` when the company keeps no stock per warehouse.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ReturnWarehouse $warehouse
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warehouse')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnWarehouse|null')]
+    public ?ReturnWarehouse $warehouse;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ReturnObject  $object
      * @param  \Factuarea\Sdk\Models\Components\ReturnStatus  $status
@@ -294,11 +391,14 @@ class ReturnT
      * @param  string  $refundableAmount
      * @param  array<\Factuarea\Sdk\Models\Components\ReturnLine>  $lines
      * @param  \DateTime  $requestedAt
+     * @param  array<\Factuarea\Sdk\Models\Components\ReturnDocument>  $documents
+     * @param  array<\Factuarea\Sdk\Models\Components\ReturnRejectionReason>  $rejectionReasons
+     * @param  array<\Factuarea\Sdk\Models\Components\ReturnStage>  $stages
      * @param  ?string  $number
      * @param  ?string  $originNumber
      * @param  ?\Factuarea\Sdk\Models\Components\ReturnReason  $reason
      * @param  ?string  $reasonLabel
-     * @param  ?\Factuarea\Sdk\Models\Components\ReturnRejectionReason  $rejectionReason
+     * @param  ?\Factuarea\Sdk\Models\Components\ReturnRejectionReasonEnum  $rejectionReason
      * @param  ?string  $rejectionReasonLabel
      * @param  ?string  $rejectionNote
      * @param  ?string  $warehouseId
@@ -317,9 +417,17 @@ class ReturnT
      * @param  ?\DateTime  $rejectedAt
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
+     * @param  ?\Factuarea\Sdk\Models\Components\Window  $window
+     * @param  ?LocalDate  $originDate
+     * @param  ?\Factuarea\Sdk\Models\Components\ReturnBuyer  $buyer
+     * @param  ?\Factuarea\Sdk\Models\Components\ReturnOrder  $order
+     * @param  ?\Factuarea\Sdk\Models\Components\RefundBlocker  $refundBlocker
+     * @param  ?int  $correctiveCandidatesCount
+     * @param  ?\Factuarea\Sdk\Models\Components\ReturnTotals  $totals
+     * @param  ?\Factuarea\Sdk\Models\Components\ReturnWarehouse  $warehouse
      * @phpstan-pure
      */
-    public function __construct(string $id, ReturnObject $object, ReturnStatus $status, string $statusLabel, string $statusColor, ReturnOriginType $originType, string $originId, string $refundableAmount, array $lines, \DateTime $requestedAt, ?string $number = null, ?string $originNumber = null, ?ReturnReason $reason = null, ?string $reasonLabel = null, ?ReturnRejectionReason $rejectionReason = null, ?string $rejectionReasonLabel = null, ?string $rejectionNote = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $businessContactName = null, ?string $targetInvoiceId = null, ?string $targetInvoiceNumber = null, ?string $correctiveInvoiceId = null, ?string $correctiveInvoiceNumber = null, ?string $refundedAmount = null, ?RefundScope $refundScope = null, ?string $notes = null, ?\DateTime $approvedAt = null, ?\DateTime $receivedAt = null, ?\DateTime $refundedAt = null, ?\DateTime $rejectedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, ReturnObject $object, ReturnStatus $status, string $statusLabel, string $statusColor, ReturnOriginType $originType, string $originId, string $refundableAmount, array $lines, \DateTime $requestedAt, array $documents, array $rejectionReasons, array $stages, ?string $number = null, ?string $originNumber = null, ?ReturnReason $reason = null, ?string $reasonLabel = null, ?ReturnRejectionReasonEnum $rejectionReason = null, ?string $rejectionReasonLabel = null, ?string $rejectionNote = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $businessContactName = null, ?string $targetInvoiceId = null, ?string $targetInvoiceNumber = null, ?string $correctiveInvoiceId = null, ?string $correctiveInvoiceNumber = null, ?string $refundedAmount = null, ?RefundScope $refundScope = null, ?string $notes = null, ?\DateTime $approvedAt = null, ?\DateTime $receivedAt = null, ?\DateTime $refundedAt = null, ?\DateTime $rejectedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?Window $window = null, ?LocalDate $originDate = null, ?ReturnBuyer $buyer = null, ?ReturnOrder $order = null, ?RefundBlocker $refundBlocker = null, ?int $correctiveCandidatesCount = null, ?ReturnTotals $totals = null, ?ReturnWarehouse $warehouse = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -331,6 +439,9 @@ class ReturnT
         $this->refundableAmount = $refundableAmount;
         $this->lines = $lines;
         $this->requestedAt = $requestedAt;
+        $this->documents = $documents;
+        $this->rejectionReasons = $rejectionReasons;
+        $this->stages = $stages;
         $this->number = $number;
         $this->originNumber = $originNumber;
         $this->reason = $reason;
@@ -354,5 +465,13 @@ class ReturnT
         $this->rejectedAt = $rejectedAt;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
+        $this->window = $window;
+        $this->originDate = $originDate;
+        $this->buyer = $buyer;
+        $this->order = $order;
+        $this->refundBlocker = $refundBlocker;
+        $this->correctiveCandidatesCount = $correctiveCandidatesCount;
+        $this->totals = $totals;
+        $this->warehouse = $warehouse;
     }
 }

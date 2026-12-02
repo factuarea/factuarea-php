@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** StockAvailability - What can still be SOLD of an item: the physical balance minus what reservations are holding. It is the figure a storefront has to read — publishing the physical one oversells, because units already committed to a paid order would be offered again. An item that does not manage stock publishes its three totals as `null` and not as zero: zero is a figure and reads as `sold out`. */
+/** StockAvailability - What can still be SOLD of an item: the physical balance minus the live commitment, which is what reservations are holding PLUS what travels in delivery notes of a sales order that are not delivered yet. It is the figure a storefront has to read — publishing the physical one oversells, because units already committed to a sold order, or already packed in a delivery note that has not left, would be offered again. A delivery note that does not come from a sales order does not commit. An item that does not manage stock publishes its totals as `null` and not as zero: zero is a figure and reads as `sold out`. The incoming purchases and the goods in transit are INFORMATIVE: they never change the available figure. With `for_sales_order`, the read adds what belongs to THAT sales order (`reserved_own_*` and `in_delivery_notes_own_*`); without it those fields are not published at all. */
 class StockAvailability
 {
     /**
@@ -79,7 +79,7 @@ class StockAvailability
     public ?string $physicalTotal;
 
     /**
-     * Sum of what LIVE reservations are holding, with the same scale. An expired reservation does not count, and nothing has to sweep it for that to be true. `null` when the item does not manage stock.
+     * Live commitment, with the same scale: `reserved_total` plus `in_delivery_notes_total`. An expired reservation does not count, and nothing has to sweep it for that to be true; a delivered, cancelled or deleted delivery note does not count either. `null` when the item does not manage stock.
      *
      * @var ?string $committedTotal
      */
@@ -103,6 +103,57 @@ class StockAvailability
     public ?string $inTransitTotal;
 
     /**
+     * Part of `committed_total` held by LIVE reservations, as a decimal string with four decimal places. `null` when the item does not manage stock.
+     *
+     * @var ?string $reservedTotal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reserved_total')]
+    public ?string $reservedTotal;
+
+    /**
+     * Part of `committed_total` that travels in delivery notes born from a sales order and not delivered yet, as a decimal string with four decimal places. Creating the delivery note consumes the reservation and the physical balance only drops when it is delivered, so these units keep being subtracted in between. When the note is delivered they leave this figure and the physical one at the same time, so they are never subtracted twice. `null` when the item does not manage stock.
+     *
+     * @var ?string $inDeliveryNotesTotal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('in_delivery_notes_total')]
+    public ?string $inDeliveryNotesTotal;
+
+    /**
+     * Only with `for_sales_order`: the part of `reserved_total` held by THAT sales order, as a decimal string with four decimal places. It is not published at all without the parameter. What is free for that order is `available_total` plus this figure plus `in_delivery_notes_own_total`.
+     *
+     * @var ?string $reservedOwnTotal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reserved_own_total')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reservedOwnTotal = null;
+
+    /**
+     * Only with `for_sales_order`: the part of `in_delivery_notes_total` that travels in delivery notes of THAT sales order, as a decimal string with four decimal places. It is not published at all without the parameter.
+     *
+     * @var ?string $inDeliveryNotesOwnTotal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('in_delivery_notes_own_total')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $inDeliveryNotesOwnTotal = null;
+
+    /**
+     * Goods ordered from suppliers and not received yet, added up over every warehouse, as a decimal string with four decimal places: sent, confirmed or partially received purchase orders, minus what was received (what a receipt rejects does not count as received). It is INFORMATIVE: it never adds to the physical balance nor to the available one. `null` when the item does not manage stock.
+     *
+     * @var ?string $incomingTotal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('incoming_total')]
+    public ?string $incomingTotal;
+
+    /**
+     * The nearest incoming purchase of the whole breakdown —earliest expected date first, entries without a date last—, or `null` when nothing is on order. It answers `when is it back` without walking every warehouse.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\StockAvailabilityNextIncoming $nextIncoming
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('next_incoming')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\StockAvailabilityNextIncoming|null')]
+    public ?StockAvailabilityNextIncoming $nextIncoming;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\StockAvailabilityObject  $object
      * @param  string  $productId
      * @param  bool  $stockManaged
@@ -114,9 +165,15 @@ class StockAvailability
      * @param  ?string  $committedTotal
      * @param  ?string  $availableTotal
      * @param  ?string  $inTransitTotal
+     * @param  ?string  $reservedTotal
+     * @param  ?string  $inDeliveryNotesTotal
+     * @param  ?string  $reservedOwnTotal
+     * @param  ?string  $inDeliveryNotesOwnTotal
+     * @param  ?string  $incomingTotal
+     * @param  ?\Factuarea\Sdk\Models\Components\StockAvailabilityNextIncoming  $nextIncoming
      * @phpstan-pure
      */
-    public function __construct(StockAvailabilityObject $object, string $productId, bool $stockManaged, array $perWarehouse, bool $warehouseBreakdownComplete, \DateTime $calculatedAt, ?string $variantId = null, ?string $physicalTotal = null, ?string $committedTotal = null, ?string $availableTotal = null, ?string $inTransitTotal = null)
+    public function __construct(StockAvailabilityObject $object, string $productId, bool $stockManaged, array $perWarehouse, bool $warehouseBreakdownComplete, \DateTime $calculatedAt, ?string $variantId = null, ?string $physicalTotal = null, ?string $committedTotal = null, ?string $availableTotal = null, ?string $inTransitTotal = null, ?string $reservedTotal = null, ?string $inDeliveryNotesTotal = null, ?string $reservedOwnTotal = null, ?string $inDeliveryNotesOwnTotal = null, ?string $incomingTotal = null, ?StockAvailabilityNextIncoming $nextIncoming = null)
     {
         $this->object = $object;
         $this->productId = $productId;
@@ -129,5 +186,11 @@ class StockAvailability
         $this->committedTotal = $committedTotal;
         $this->availableTotal = $availableTotal;
         $this->inTransitTotal = $inTransitTotal;
+        $this->reservedTotal = $reservedTotal;
+        $this->inDeliveryNotesTotal = $inDeliveryNotesTotal;
+        $this->reservedOwnTotal = $reservedOwnTotal;
+        $this->inDeliveryNotesOwnTotal = $inDeliveryNotesOwnTotal;
+        $this->incomingTotal = $incomingTotal;
+        $this->nextIncoming = $nextIncoming;
     }
 }

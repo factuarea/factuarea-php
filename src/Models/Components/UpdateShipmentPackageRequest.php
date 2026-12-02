@@ -33,6 +33,10 @@ namespace Factuarea\Sdk\Models\Components;
  * validation error naming the property at fault, before the shipment is touched.
  * Zero is accepted and a negative value is not. `notes` is free internal text.
  *
+ * `fragile` is the one property that cannot be removed: it is a boolean, so it
+ * is set to `true` or `false` and never to `null`, which is rejected as a
+ * validation error naming the property. Leaving it out keeps the current value.
+ *
  * ## What this body does not accept
  *
  * The position of the package is not written here: it is the order inside the
@@ -46,6 +50,15 @@ namespace Factuarea\Sdk\Models\Components;
  */
 class UpdateShipmentPackageRequest
 {
+    /**
+     * Whether the package is fragile. Omitting it keeps the current value. It is a flag and never empty: `null`, or anything that is not `true` or `false`, is rejected with 422 naming this field and nothing is saved. A fragile package carries a FRAGILE notice on its shipping label and a mark on the packing list when revisioned presentation is enabled for the company.
+     *
+     * @var ?bool $fragile
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fragile')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $fragile = null;
+
     /**
      * What goes in this package, as a split of the prepared goods of the delivery note: a list of up to 500 entries, each one a picking line and the units of it packed here. Omitting it keeps the current contents, `[]` empties them and a list REPLACES them as a whole — there is no per-line patch, the package is the unit of change. `null` is rejected with 422. It requires an open picking list (otherwise 422 `business_rule_violation` with `param` `contents` and subcode `package_content_requires_picking_list`), and the units of a line summed over all the packages cannot exceed what is prepared of it (422 `business_rule_violation`, subcode `package_content_exceeds_prepared`).
      *
@@ -111,6 +124,7 @@ class UpdateShipmentPackageRequest
     public ?string $notes = null;
 
     /**
+     * @param  ?bool  $fragile
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateShipmentPackageRequestContent>  $contents
      * @param  ?string  $reference
      * @param  ?float  $weightKg
@@ -120,8 +134,9 @@ class UpdateShipmentPackageRequest
      * @param  ?string  $notes
      * @phpstan-pure
      */
-    public function __construct(?array $contents = null, ?string $reference = null, ?float $weightKg = null, ?float $lengthCm = null, ?float $widthCm = null, ?float $heightCm = null, ?string $notes = null)
+    public function __construct(?bool $fragile = null, ?array $contents = null, ?string $reference = null, ?float $weightKg = null, ?float $lengthCm = null, ?float $widthCm = null, ?float $heightCm = null, ?string $notes = null)
     {
+        $this->fragile = $fragile;
         $this->contents = $contents;
         $this->reference = $reference;
         $this->weightKg = $weightKg;

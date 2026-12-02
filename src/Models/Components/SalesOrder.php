@@ -82,20 +82,20 @@ class SalesOrder
     /**
      * Identity of the buyer frozen on the order. `tax_id` is OPTIONAL on purpose: a private individual can place an order without one, which is also why converting that order into a COMPLETE invoice is rejected until the identity is filled in. The order accepts what the invoice cannot. On write the same fields travel FLAT, one level up: the asymmetry is deliberate and documented on both sides.
      *
-     * @var \Factuarea\Sdk\Models\Components\Buyer $buyer
+     * @var \Factuarea\Sdk\Models\Components\SalesOrderBuyer $buyer
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('buyer')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Buyer')]
-    public Buyer $buyer;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderBuyer')]
+    public SalesOrderBuyer $buyer;
 
     /**
      * Billing address of the buyer. It is independent of the shipping address: changing one does not drag the other.
      *
-     * @var \Factuarea\Sdk\Models\Components\BillingAddress $billingAddress
+     * @var \Factuarea\Sdk\Models\Components\SalesOrderBillingAddress $billingAddress
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('billing_address')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BillingAddress')]
-    public BillingAddress $billingAddress;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderBillingAddress')]
+    public SalesOrderBillingAddress $billingAddress;
 
     /**
      * Shipping address of the buyer. It is independent of the billing address: an order can be invoiced to one and delivered to another.
@@ -253,7 +253,7 @@ class SalesOrder
     public ?array $editableSections;
 
     /**
-     * Delivery notes and invoices born from this order, in chronological order, each by its public identifier with its number, status and date. An empty list while nothing was derived from it. `null` in the listing: it is only computed on the detail.
+     * Delivery notes, invoices and returns born from this order, in chronological order, each by its public identifier with its number, status and date, plus the keys that belong to its type (the others are `null`). An empty list while nothing was derived from it. `null` in the listing: it is only computed on the detail.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\RelatedDocument> $relatedDocuments
      */
@@ -262,7 +262,7 @@ class SalesOrder
     public ?array $relatedDocuments;
 
     /**
-     * Where the order came from: the quote or the pro forma it was converted from, or the store it came in through. `null` for an order entered by hand or through this API, and in the listing.
+     * Where the order came from: the quote or the pro forma it was converted from, or the store it came in through. `null` for an order entered by hand or through this API. Published in the listing and on the detail.
      *
      * @var ?\Factuarea\Sdk\Models\Components\SalesOrderOrigin $origin
      */
@@ -279,7 +279,7 @@ class SalesOrder
     public ?bool $hasReservationShortfall;
 
     /**
-     * Commercial consent of the buyer saved with the order, as answered at the checkout of a storefront. `null` when the question was not asked (order entered by hand, through this API, from a connected store or converted from a quote or a pro forma), and in the listing: it is only published on the detail.
+     * Commercial consent of the buyer saved with the order, as answered at the checkout of a storefront. `granted` is the original answer and is never rewritten: the consent in force is `granted` with `withdrawn_at` equal to `null`. `null` when the question was not asked (order entered by hand, through this API, from a connected store or converted from a quote or a pro forma), and in the listing: it is only published on the detail.
      *
      * @var ?\Factuarea\Sdk\Models\Components\MarketingConsent $marketingConsent
      */
@@ -304,6 +304,83 @@ class SalesOrder
     public ?\DateTime $updatedAt;
 
     /**
+     * Whether the order can be confirmed BY HAND now. A draft of the custom web shop (`channel: storefront`) without a verified payment is `false`: it is confirmed by its payment, and confirming it by hand is rejected with 422 `sales_order_awaiting_payment`. `null` when it was not computed in this view.
+     *
+     * @var ?bool $canConfirm
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_confirm')]
+    public ?bool $canConfirm;
+
+    /**
+     * Whether the lines of the order can be edited BY HAND now. `false` for a web shop draft awaiting payment (422 `sales_order_awaiting_payment`, `param: lines`) and for any status that no longer admits line changes. `null` when it was not computed in this view.
+     *
+     * @var ?bool $canEditLines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_edit_lines')]
+    public ?bool $canEditLines;
+
+    /**
+     * Whether the order can be deleted BY HAND now. `false` for a web shop draft awaiting payment and for an order with a verified payment. `null` when it was not computed in this view.
+     *
+     * @var ?bool $canDelete
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_delete')]
+    public ?bool $canDelete;
+
+    /**
+     * Whether the order can be cancelled now. `false` when it is terminal, when something was already served, or when it has a net invoiced amount (invoices minus their corrective invoices): an order with invoices is corrected first and cancelled afterwards (422 `sales_order_has_invoices`). `null` when it was not computed in this view.
+     *
+     * @var ?bool $canCancel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('can_cancel')]
+    public ?bool $canCancel;
+
+    /**
+     * Why the order cannot be cancelled: `terminal` (already closed or cancelled), `served` (goods were handed over) or `has_invoices` (net invoiced amount above zero). `null` when it can be cancelled or when it was not computed in this view.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\SalesOrderCancelBlockedReason $cancelBlockedReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cancel_blocked_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderCancelBlockedReason|null')]
+    public ?SalesOrderCancelBlockedReason $cancelBlockedReason;
+
+    /**
+     * Who did what in the life of the order and when. Each milestone is `null` while it has not happened. `by` is `null` when the milestone was written by a credential without a user or when no author was recorded (orders created before the trace existed). Only published on the detail: `null` in the listing.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\SalesOrderLifecycle $lifecycle
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lifecycle')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderLifecycle|null')]
+    public ?SalesOrderLifecycle $lifecycle;
+
+    /**
+     * How far the order is from being served and invoiced. Published in the listing and on the detail with the same figures the application shows. `null` when the view did not compute it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\SalesOrderFulfilment $fulfilment
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fulfilment')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderFulfilment|null')]
+    public ?SalesOrderFulfilment $fulfilment;
+
+    /**
+     * Holder of the delivery notes of a buyer without a contact record. Reading it creates nothing. `null` when the view did not compute it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DocumentHolder $documentHolder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_holder')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentHolder|null')]
+    public ?DocumentHolder $documentHolder;
+
+    /**
+     * The last time the order went back to an earlier status because the document that moved it forward disappeared. Published only while that reversion is the last status change and the order is still in the status it went back to; `null` otherwise, and always `null` in the listing.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\LastReversion $lastReversion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('last_reversion')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\LastReversion|null')]
+    public ?LastReversion $lastReversion;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\SalesOrderObject  $object
      * @param  \Factuarea\Sdk\Models\Components\SalesOrderStatus  $status
@@ -312,8 +389,8 @@ class SalesOrder
      * @param  \Factuarea\Sdk\Models\Components\SalesOrderChannel  $channel
      * @param  string  $channelLabel
      * @param  LocalDate  $orderDate
-     * @param  \Factuarea\Sdk\Models\Components\Buyer  $buyer
-     * @param  \Factuarea\Sdk\Models\Components\BillingAddress  $billingAddress
+     * @param  \Factuarea\Sdk\Models\Components\SalesOrderBuyer  $buyer
+     * @param  \Factuarea\Sdk\Models\Components\SalesOrderBillingAddress  $billingAddress
      * @param  \Factuarea\Sdk\Models\Components\ShippingAddress  $shippingAddress
      * @param  string  $subtotal
      * @param  string  $totalVat
@@ -339,9 +416,18 @@ class SalesOrder
      * @param  ?\Factuarea\Sdk\Models\Components\MarketingConsent  $marketingConsent
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
+     * @param  ?bool  $canConfirm
+     * @param  ?bool  $canEditLines
+     * @param  ?bool  $canDelete
+     * @param  ?bool  $canCancel
+     * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderCancelBlockedReason  $cancelBlockedReason
+     * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderLifecycle  $lifecycle
+     * @param  ?\Factuarea\Sdk\Models\Components\SalesOrderFulfilment  $fulfilment
+     * @param  ?\Factuarea\Sdk\Models\Components\DocumentHolder  $documentHolder
+     * @param  ?\Factuarea\Sdk\Models\Components\LastReversion  $lastReversion
      * @phpstan-pure
      */
-    public function __construct(string $id, SalesOrderObject $object, SalesOrderStatus $status, string $statusLabel, string $statusColor, SalesOrderChannel $channel, string $channelLabel, LocalDate $orderDate, Buyer $buyer, BillingAddress $billingAddress, ShippingAddress $shippingAddress, string $subtotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, array $lines, bool $canBeEdited, bool $canBeDeleted, bool $isTerminal, ?string $number = null, ?LocalDate $expectedDeliveryDate = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $externalId = null, ?string $notes = null, ?array $editableSections = null, ?array $relatedDocuments = null, ?SalesOrderOrigin $origin = null, ?bool $hasReservationShortfall = null, ?MarketingConsent $marketingConsent = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, SalesOrderObject $object, SalesOrderStatus $status, string $statusLabel, string $statusColor, SalesOrderChannel $channel, string $channelLabel, LocalDate $orderDate, SalesOrderBuyer $buyer, SalesOrderBillingAddress $billingAddress, ShippingAddress $shippingAddress, string $subtotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, array $lines, bool $canBeEdited, bool $canBeDeleted, bool $isTerminal, ?string $number = null, ?LocalDate $expectedDeliveryDate = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $externalId = null, ?string $notes = null, ?array $editableSections = null, ?array $relatedDocuments = null, ?SalesOrderOrigin $origin = null, ?bool $hasReservationShortfall = null, ?MarketingConsent $marketingConsent = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?bool $canConfirm = null, ?bool $canEditLines = null, ?bool $canDelete = null, ?bool $canCancel = null, ?SalesOrderCancelBlockedReason $cancelBlockedReason = null, ?SalesOrderLifecycle $lifecycle = null, ?SalesOrderFulfilment $fulfilment = null, ?DocumentHolder $documentHolder = null, ?LastReversion $lastReversion = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -378,5 +464,14 @@ class SalesOrder
         $this->marketingConsent = $marketingConsent;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
+        $this->canConfirm = $canConfirm;
+        $this->canEditLines = $canEditLines;
+        $this->canDelete = $canDelete;
+        $this->canCancel = $canCancel;
+        $this->cancelBlockedReason = $cancelBlockedReason;
+        $this->lifecycle = $lifecycle;
+        $this->fulfilment = $fulfilment;
+        $this->documentHolder = $documentHolder;
+        $this->lastReversion = $lastReversion;
     }
 }

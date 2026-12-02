@@ -78,6 +78,7 @@ class UpdatePurchaseInvoiceRequestLine
     public ?string $productId = null;
 
     /**
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line buys. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): a line that ends up without a variant (none sent here, none imposed by the supplier offer you pick) is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.variant_id` and `error.line_index` = N (the zero-based index of the line). Exception: a purchase only moves stock, so the line may omit the variant when the shared stock of the product is in use (the product manages stock and at least one active variant has no stock of its own) and then goes to the shared balance of the product. If every active variant has its own stock, or the product does not manage stock, the variant is mandatory. Omit it for a product without active variants. On an edit, a product that the invoice already stored without any variant is not rejected again.
      *
      * @var ?string $variantId
      */

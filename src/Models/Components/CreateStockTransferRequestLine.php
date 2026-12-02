@@ -28,7 +28,7 @@ class CreateStockTransferRequestLine
     public float $quantity;
 
     /**
-     * Public ID of the variant, when the line moves one specific variant of the article.
+     * Public identifier (UUID v7) of the variant of the product (`product_id`) that the line orders or moves. Mandatory when the product has at least one ACTIVE variant (deactivated or deleted variants do not count): without it the request is rejected with 422 `catalog_variant_required`, with `error.param` = `lines.N.product_variant_id` and `error.line_index` = N (the zero-based index of the line; `error.param` = `product_variant_id` when you add a single line). Exception: these lines only move stock, so the variant may be omitted when the shared stock of the product is in use (the product manages stock and at least one active variant has no stock of its own) and the line then goes to the shared balance of the product. If every active variant has its own stock, or the product does not manage stock, the variant is mandatory. Omit it for a product without active variants.
      *
      * @var ?string $productVariantId
      */
@@ -55,19 +55,30 @@ class CreateStockTransferRequestLine
     public ?string $destinationLocationId = null;
 
     /**
+     * Free note of the line, up to 200 characters, printed on the transfer note.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $note = null;
+
+    /**
      * @param  string  $productId
      * @param  float  $quantity
      * @param  ?string  $productVariantId
      * @param  ?string  $originLocationId
      * @param  ?string  $destinationLocationId
+     * @param  ?string  $note
      * @phpstan-pure
      */
-    public function __construct(string $productId, float $quantity, ?string $productVariantId = null, ?string $originLocationId = null, ?string $destinationLocationId = null)
+    public function __construct(string $productId, float $quantity, ?string $productVariantId = null, ?string $originLocationId = null, ?string $destinationLocationId = null, ?string $note = null)
     {
         $this->productId = $productId;
         $this->quantity = $quantity;
         $this->productVariantId = $productVariantId;
         $this->originLocationId = $originLocationId;
         $this->destinationLocationId = $destinationLocationId;
+        $this->note = $note;
     }
 }

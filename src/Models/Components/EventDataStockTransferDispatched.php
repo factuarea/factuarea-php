@@ -22,6 +22,15 @@ class EventDataStockTransferDispatched
     public StockTransfer $object;
 
     /**
+     * What this dispatch took out of the origin warehouse, line by line.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\DispatchedLine> $dispatchedLines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('dispatched_lines')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\DispatchedLine>')]
+    public array $dispatchedLines;
+
+    /**
      *
      * @var string $type
      */
@@ -31,11 +40,13 @@ class EventDataStockTransferDispatched
     /**
      * @param  string  $type
      * @param  \Factuarea\Sdk\Models\Components\StockTransfer  $object
+     * @param  array<\Factuarea\Sdk\Models\Components\DispatchedLine>  $dispatchedLines
      * @phpstan-pure
      */
-    public function __construct(StockTransfer $object, string $type = 'stock_transfer.dispatched')
+    public function __construct(StockTransfer $object, array $dispatchedLines, string $type = 'stock_transfer.dispatched')
     {
         $this->object = $object;
+        $this->dispatchedLines = $dispatchedLines;
         $this->type = $type;
     }
 }

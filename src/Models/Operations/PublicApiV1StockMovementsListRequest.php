@@ -37,12 +37,28 @@ class PublicApiV1StockMovementsListRequest
     public ?string $productId = null;
 
     /**
+     * Public ID of one variant of `product_id`: only the movements booked to it. Needs `product_id` (400 otherwise); a variant of another product yields an empty page. Exact match on `variant_id`.
+     *
+     * @var ?string $variantId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=variant_id')]
+    public ?string $variantId = null;
+
+    /**
      * Public ID of the warehouse the movements were booked to, with the same rules as the product. Exact match on `warehouse_id`.
      *
      * @var ?string $warehouseId
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=warehouse_id')]
     public ?string $warehouseId = null;
+
+    /**
+     * Public ID of the source document of the movements. Needs exactly one `source_type` naming a document (400 otherwise); a document of another company yields an empty page. Exact match on `source_id`.
+     *
+     * @var ?string $sourceId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=source_id')]
+    public ?string $sourceId = null;
 
     /**
      * Reason of the movement, from the closed catalog published on each movement as `reason`. A value outside the catalog returns 400. Exact match on `reason`.
@@ -120,7 +136,9 @@ class PublicApiV1StockMovementsListRequest
      * @param  string  $company
      * @param  ?int  $limit
      * @param  ?string  $productId
+     * @param  ?string  $variantId
      * @param  ?string  $warehouseId
+     * @param  ?string  $sourceId
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListReason  $reason
      * @param  ?string  $reasonIn
      * @param  ?\Factuarea\Sdk\Models\Operations\SourceType  $sourceType
@@ -132,12 +150,14 @@ class PublicApiV1StockMovementsListRequest
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListDirection  $direction
      * @phpstan-pure
      */
-    public function __construct(string $company, ?int $limit = null, ?string $productId = null, ?string $warehouseId = null, ?PublicApiV1StockMovementsListReason $reason = null, ?string $reasonIn = null, ?SourceType $sourceType = null, ?string $sourceTypeIn = null, ?\DateTime $occurredAtGte = null, ?\DateTime $occurredAtLte = null, ?LocalDate $factuareaVersion = null, ?string $startingAfter = null, ?PublicApiV1StockMovementsListDirection $direction = null)
+    public function __construct(string $company, ?int $limit = null, ?string $productId = null, ?string $variantId = null, ?string $warehouseId = null, ?string $sourceId = null, ?PublicApiV1StockMovementsListReason $reason = null, ?string $reasonIn = null, ?SourceType $sourceType = null, ?string $sourceTypeIn = null, ?\DateTime $occurredAtGte = null, ?\DateTime $occurredAtLte = null, ?LocalDate $factuareaVersion = null, ?string $startingAfter = null, ?PublicApiV1StockMovementsListDirection $direction = null)
     {
         $this->company = $company;
         $this->limit = $limit;
         $this->productId = $productId;
+        $this->variantId = $variantId;
         $this->warehouseId = $warehouseId;
+        $this->sourceId = $sourceId;
         $this->reason = $reason;
         $this->reasonIn = $reasonIn;
         $this->sourceType = $sourceType;

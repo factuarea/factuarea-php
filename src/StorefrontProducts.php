@@ -19,7 +19,7 @@ use Speakeasy\Serializer\DeserializationContext;
 class StorefrontProducts
 {
     private SDKConfiguration $sdkConfiguration;
-    public Images $images;
+    public ProductsImages $images;
 
     public StorefrontProductOptions $productOptions;
 
@@ -33,7 +33,7 @@ class StorefrontProducts
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
-        $this->images = new Images($this->sdkConfiguration);
+        $this->images = new ProductsImages($this->sdkConfiguration);
         $this->productOptions = new StorefrontProductOptions($this->sdkConfiguration);
         $this->presentations = new StorefrontPresentations($this->sdkConfiguration);
         $this->variants = new StorefrontVariants($this->sdkConfiguration);

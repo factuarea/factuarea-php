@@ -9,9 +9,18 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** SendPurchaseOrderV1Request - Send a purchase order to its supplier by email, with the printable document attached. `to` is the list of recipient addresses, `cc` and `bcc` are optional lists, `subject` (up to 200 characters) and `body` (up to 5000) override the defaults of the template. Every list validates its entries as email addresses, and none of them is checked against your contacts: sending the document to an address that is not on file is a legitimate case. NO language field is accepted — the language of the message is sealed from the issuing company, so the same document always leaves in the same language whatever the caller asks. The answer is 202 with an acknowledgement that the email was accepted and QUEUED, never that it was delivered. When `to` is omitted the order falls back to the email of its supplier; an order whose supplier has no email and no `to` is rejected with 422 and the missing parameter named. */
+/** SendPurchaseOrderV1Request - Send a purchase order to its supplier by email, with the printable document attached. `to` is the list of recipient addresses, `cc` and `bcc` are optional lists, `subject` (up to 200 characters) and `body` (up to 5000) override the defaults of the template. Every list validates its entries as email addresses, and none of them is checked against your contacts: sending the document to an address that is not on file is a legitimate case. NO language field is accepted — the language of the message is sealed from the issuing company, so the same document always leaves in the same language whatever the caller asks. The answer is 202 with an acknowledgement that the email was accepted and QUEUED, never that it was delivered. When `to` is omitted the order falls back to the email of its supplier; an order whose supplier has no email and no `to` is rejected with 422 and the missing parameter named. `save_send_to_contact` (optional boolean, `false` by default) asks to keep the address the order was sent to as the email of the supplier contact when that contact has none; it never overwrites an email already on file, and it requires the `contacts:write` scope on top of `purchase_orders:send`: without it the call is 403 `insufficient_scope` and nothing is sent. */
 class SendPurchaseOrderV1Request
 {
+    /**
+     * When `true` and the supplier contact has no email on file, the address the order is sent to is saved on that contact. A contact that already has an email is never overwritten. It requires the `contacts:write` scope on top of `purchase_orders:send`: without it the call is 403 `insufficient_scope` and nothing is sent. Defaults to `false`.
+     *
+     * @var ?bool $saveSendToContact
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('save_send_to_contact')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $saveSendToContact = null;
+
     /**
      * $to
      *
@@ -59,6 +68,7 @@ class SendPurchaseOrderV1Request
     public ?string $body = null;
 
     /**
+     * @param  ?bool  $saveSendToContact
      * @param  ?array<string>  $to
      * @param  ?array<string>  $cc
      * @param  ?array<string>  $bcc
@@ -66,8 +76,9 @@ class SendPurchaseOrderV1Request
      * @param  ?string  $body
      * @phpstan-pure
      */
-    public function __construct(?array $to = null, ?array $cc = null, ?array $bcc = null, ?string $subject = null, ?string $body = null)
+    public function __construct(?bool $saveSendToContact = null, ?array $to = null, ?array $cc = null, ?array $bcc = null, ?string $subject = null, ?string $body = null)
     {
+        $this->saveSendToContact = $saveSendToContact;
         $this->to = $to;
         $this->cc = $cc;
         $this->bcc = $bcc;
