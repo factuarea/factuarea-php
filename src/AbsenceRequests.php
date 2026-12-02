@@ -51,7 +51,7 @@ class AbsenceRequests
     /**
      * Approve an absence request
      *
-     * Approve a pending absence request (transition `pending` → `approved`), consuming the employee’s balance. No request body (an optional `note` is accepted). A reviewer cannot approve the request they themselves created (422). Returns the updated request.
+     * Approve a pending absence request (transition `pending` → `approved`), consuming the employee’s balance. No request body (an optional `note` is accepted). A reviewer cannot approve the request they themselves created (422). For a terminated employee, an absence that ends after their termination date returns 422 `business_rule_violation` (`employee_inactive`) and stays pending. Returns the updated request.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1AbsenceRequestsApproveRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1AbsenceRequestsApproveResponse

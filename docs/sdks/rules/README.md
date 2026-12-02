@@ -165,6 +165,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.create" method="post" path="/companies/{company}/automations/rules" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateAutomationRuleV1Request(
+    name: '<value>',
+    triggerType: '<value>',
+    actions: [
+        new Components\AutomationActionInput(
+            type: Components\AutomationActionInputType::SendDocumentEmail,
+        ),
+    ],
+);
+
+$response = $sdk->automations->rules->publicApiV1AutomationsRulesCreate(
+    company: 'cc9d89b6-0779-4cf3-825e-da5a90644fa8',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.create" method="post" path="/companies/{company}/automations/rules" example="invalid_api_key" -->
@@ -281,6 +323,90 @@ $body = new Components\CreateAutomationRuleV1Request(
 
 $response = $sdk->automations->rules->publicApiV1AutomationsRulesCreate(
     company: 'Padberg and Sons',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.create" method="post" path="/companies/{company}/automations/rules" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateAutomationRuleV1Request(
+    name: '<value>',
+    triggerType: '<value>',
+    actions: [
+        new Components\AutomationActionInput(
+            type: Components\AutomationActionInputType::SendDocumentEmail,
+        ),
+    ],
+);
+
+$response = $sdk->automations->rules->publicApiV1AutomationsRulesCreate(
+    company: '88d8aee1-f455-4e54-a59c-772d064b835c',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.create" method="post" path="/companies/{company}/automations/rules" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateAutomationRuleV1Request(
+    name: '<value>',
+    triggerType: '<value>',
+    actions: [
+        new Components\AutomationActionInput(
+            type: Components\AutomationActionInputType::SendDocumentEmail,
+        ),
+    ],
+);
+
+$response = $sdk->automations->rules->publicApiV1AutomationsRulesCreate(
+    company: 'f3c73b72-3e5e-41b7-a8f1-7776b368b39f',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -659,6 +785,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.dry_run" method="post" path="/companies/{company}/automations/rules/{rule}/dry-run" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\DryRunAutomationRuleV1Request(
+    eventType: '<value>',
+    eventPayload: [
+
+    ],
+);
+
+$response = $sdk->automations->rules->publicApiV1AutomationsRulesDryRun(
+    company: '6915acd8-4b29-4005-ab00-54ff6a83ced0',
+    rule: 'b31b137c-b6f1-4e24-8be4-292287804e51',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.dry_run" method="post" path="/companies/{company}/automations/rules/{rule}/dry-run" example="invalid_api_key" -->
@@ -767,6 +932,84 @@ $body = new Components\DryRunAutomationRuleV1Request(
 $response = $sdk->automations->rules->publicApiV1AutomationsRulesDryRun(
     company: 'Stracke, Little and Turner',
     rule: '<value>',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.dry_run" method="post" path="/companies/{company}/automations/rules/{rule}/dry-run" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\DryRunAutomationRuleV1Request(
+    eventType: '<value>',
+    eventPayload: [
+
+    ],
+);
+
+$response = $sdk->automations->rules->publicApiV1AutomationsRulesDryRun(
+    company: '29cfd8eb-c7b7-40bb-a0c5-2830d6b09e31',
+    rule: '6c98fc29-936a-4118-ac3a-6733aefc05e8',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.rules.dry_run" method="post" path="/companies/{company}/automations/rules/{rule}/dry-run" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\DryRunAutomationRuleV1Request(
+    eventType: '<value>',
+    eventPayload: [
+
+    ],
+);
+
+$response = $sdk->automations->rules->publicApiV1AutomationsRulesDryRun(
+    company: '1363a185-3ad4-4a16-a1ee-85a0df67d188',
+    rule: 'f38b8b85-d21d-4ba5-91b3-7a961a9bb8cd',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 

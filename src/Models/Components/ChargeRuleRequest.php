@@ -53,19 +53,41 @@ class ChargeRuleRequest
     public ?ChargeRuleRequestNonInvoiceReason $nonInvoiceReason = null;
 
     /**
+     * Reason for the exemption or non-subjection of the invoice lines this rule produces: one of `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `N1` or `N2`. Optional, and accepted only with `outcome` `invoice` and `vat_rate` 0: with any other VAT rate, without `vat_rate`, with `do_not_invoice` or with a value outside that list the request is rejected with 422 `charge_rule_invalid`, with `error.param` = `exemption_reason`. Omitted or `null` means no reason: the lines are invoiced at 0 % without an exemption cause. `PUT` replaces the whole rule, so omitting `exemption_reason` there clears the reason stored.
+     *
+     * @var ?string $exemptionReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('exemption_reason')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $exemptionReason = null;
+
+    /**
+     * Whether the rule also applies to the invoices Stripe creates for subscriptions (sign-up, renewal, plan change and usage threshold charge): for those it is matched against the metadata of the invoice and of its subscription and against the texts of its lines. Optional, `false` by default: a rule left at `false` is never evaluated on a subscription invoice. Valid with both outcomes, `invoice` and `do_not_invoice`. `PUT` replaces the whole rule, so omitting `applies_to_subscriptions` there sets it back to `false` even if it was `true`. A value that is not a boolean is rejected with 422 `invalid_param_value`, with `error.param` = `applies_to_subscriptions`.
+     *
+     * @var ?bool $appliesToSubscriptions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('applies_to_subscriptions')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $appliesToSubscriptions = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ChargeRuleRequestCondition  $condition
      * @param  \Factuarea\Sdk\Models\Components\ChargeRuleRequestOutcome  $outcome
      * @param  ?string  $concept
      * @param  ?float  $vatRate
      * @param  ?\Factuarea\Sdk\Models\Components\ChargeRuleRequestNonInvoiceReason  $nonInvoiceReason
+     * @param  ?string  $exemptionReason
+     * @param  ?bool  $appliesToSubscriptions
      * @phpstan-pure
      */
-    public function __construct(ChargeRuleRequestCondition $condition, ChargeRuleRequestOutcome $outcome, ?string $concept = null, ?float $vatRate = null, ?ChargeRuleRequestNonInvoiceReason $nonInvoiceReason = null)
+    public function __construct(ChargeRuleRequestCondition $condition, ChargeRuleRequestOutcome $outcome, ?string $concept = null, ?float $vatRate = null, ?ChargeRuleRequestNonInvoiceReason $nonInvoiceReason = null, ?string $exemptionReason = null, ?bool $appliesToSubscriptions = null)
     {
         $this->condition = $condition;
         $this->outcome = $outcome;
         $this->concept = $concept;
         $this->vatRate = $vatRate;
         $this->nonInvoiceReason = $nonInvoiceReason;
+        $this->exemptionReason = $exemptionReason;
+        $this->appliesToSubscriptions = $appliesToSubscriptions;
     }
 }

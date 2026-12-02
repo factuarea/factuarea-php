@@ -41,9 +41,11 @@ receiver. It runs on three triggers:
 - **`repository_dispatch`** with `event_type: spec-updated` — the push signal
   from the `factuarea` repo (emitter, below).
 - **`workflow_dispatch`** — manual run from the Actions tab.
-- **`schedule`** — a daily cron fallback, so a missed dispatch is still caught.
-  **Currently PAUSED**, together with the emitter in the `factuarea` repo; the
-  reactivation condition is written in the workflow itself.
+- **`schedule`** — a daily cron (06:17 UTC), so a missed dispatch, or a spec
+  republished after a tag's run, is still caught within 24h. It was paused from
+  2026-09-22 to 2026-11-05, together with factuarea-node's and, until
+  2026-10-17, with the emitter in the `factuarea` repo; the evidence of its
+  restoration is written in the workflow itself.
 
 What it does:
 

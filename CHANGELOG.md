@@ -4,6 +4,504 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.12.0] — 2026-11-29
+
+Regenerates the SDK from the published contract (API `v1.17.90`) after two
+releases of the API: the **Stripe auto-invoicing for subscriptions and customers
+outside Spain** (`v1.17.83`) and the **expenses release**: investment goods,
+expense categories you manage, the Modelo 130 filing mark and the VAT registers.
+**751 operations** over **596 paths** (+15 / −0) and a typed method for every one
+of them. Three resource classes and 98 model classes are added, none is removed
+and two are renamed. Several constructors take new arguments before existing
+ones, one listing method takes a new positional argument and the request class of
+the PDF template preview is re-pointed back: see *Changed — breaking*. The default
+`Factuarea-Version` is unchanged (`2026-10-01`). In `0.x` a breaking change
+travels in a `minor`.
+
+### Changed — breaking
+
+- **Two classes are renamed, with the same cases and fields.** `FileFormat`, the
+  `fileFormat` of `ExportInvoicesExcelV1Request` (the body of
+  `invoices->publicApiV1InvoicesExportExcel`), is now
+  `ExportInvoicesExcelV1RequestFileFormat`; the VAT registers bring their own
+  `ExportVatRegisterV1RequestFileFormat`. `Recipient`, the recipient of
+  `PdfPreviewForm`, is now `PdfPreviewFormRecipient`; the invoice brings its own
+  `InvoiceRecipient` (see *Added*). Update the `use` statements.
+- **`purchaseInvoices->publicApiV1PurchaseInvoicesExpenseCategories()` takes
+  `$status` as its second argument**, before `$factuareaVersion`:
+  `(string $company, ?PublicApiV1PurchaseInvoicesExpenseCategoriesStatus $status = null, ?LocalDate $factuareaVersion = null, ?Options $options = null)`.
+  A call that passed the version by position has to name it.
+- **Constructors that take new arguments before existing ones.** Reading a
+  response is unaffected. Code that builds these classes by hand with positional
+  arguments, such as test doubles, has to pass the new ones, by name:
+  - `ChargeRule` takes the required `appliesToSubscriptions` (`bool`) right after
+    `outcome`.
+  - `ConnectedAccount` takes the required `crossBorderSupply`
+    (`ConnectedAccountCrossBorderSupply`) and `applyCustomerWithholding` (`bool`)
+    right after `emailInvoiceToPayer`, and the optional `simplifiedSeriesId` and
+    `documentLanguage` at the end.
+  - `UpdateConnectedAccountRequest` takes the optional `crossBorderSupply` and
+    `applyCustomerWithholding` before `seriesId`, and `simplifiedSeriesId` and
+    `documentLanguage` at the end.
+  - `Invoice` and `InvoiceWithCheckoutBlocks` take the optional `recipient` right
+    after `number` and `documentLanguage` right after `sourceStoreId`.
+  - `PurchaseInvoice` takes the optional `operationClassSource` before
+    `taxPeriod`, and `PurchaseInvoiceLine` the optional `fixedAsset` before
+    `sourceLineIndex`.
+  - `PublicApiV1PurchaseInvoicesListRequest` takes the optional
+    `expenseCategoryId` right after `supplierIdIn`, and
+    `PublicApiV1PurchaseInvoicesExpenseCategoriesRequest` the optional `status`
+    before `factuareaVersion`.
+- **`CreatePdfTemplatePreviewRequest2` is re-pointed back to the
+  `persisted_draft` source.** It is `PdfPreviewPersistedDraftSource` with
+  `CreatePdfTemplatePreviewRequestDocumentType4`, `…Purpose4`, `…Format4` and
+  `…Locale4`, as in `0.10.0`; the `…6` enums that `0.11.0` used stay in the
+  package. The contract of that operation did not change: the generator folds its
+  `persisted_draft` and `presentation_revision` variants without the triple into
+  one class, and which one it types changes between generations. A
+  `presentation_revision` preview that omits the triple is now sent with
+  `RawRequest` (README, *Document templates, presentation and PDF statuses*); the
+  `persisted_draft` one, with the typed class.
+
+### Added
+
+- **Investment goods** (bienes de inversión), the new `fixedAssets` resource:
+  `publicApiV1FixedAssetsList` (filtered by `statusIn`, `assetType`,
+  `purchaseInvoiceId` and `search`), `…Show`, `…Create`, `…Update`, `…Dispose`
+  and `…Delete`, with `FixedAsset`, its yearly and quarterly plan
+  (`FixedAssetPlanYear`, `FixedAssetPlanQuarter`), its history and its
+  `Disposal`. Reads need `purchase_invoices:read`; `create`, `update` and
+  `dispose`, `purchase_invoices:write`; `delete`, `purchase_invoices:delete`.
+  `dispose` and `delete` are irreversible and their requests take a required
+  `idempotencyKey`: reuse it on a retry so it never repeats them.
+- **Expense categories you manage.** `purchaseInvoices->expenseCategories`
+  carries `publicApiV1PurchaseInvoicesExpenseCategoriesCreate`, `…Update`
+  (rename), `…Archive` and `…Restore`, all with `purchase_invoices:write`.
+  `ExpenseCategory` gains `archivedAt`; the list takes `status` (`active` by
+  default, `archived` or `all`) and `purchaseInvoices->publicApiV1PurchaseInvoicesList`
+  takes `expenseCategoryId` (the category UUID, or `none` for the expenses
+  without one). A name already used in the company, ignoring case and counting
+  the archived ones, answers `422` `expense_category_name_taken`, and assigning an
+  archived category answers `422` `expense_category_archived`.
+- **Modelo 130 filing mark.** `taxReports->publicApiV1TaxReportsMarkFiled`,
+  `…ReopenFiled` and `…Filings` (`TaxReportFiling`) mark a quarter as filed,
+  reopen it and list the marks. Marking and reopening need `tax_reports:write`;
+  listing, `tax_reports:read`. Marking declares the depreciation quotas of the
+  quarter and freezes them; reopening makes them recalculable again.
+- **VAT registers**, the new `vatRegisters` resource:
+  `publicApiV1VatRegistersSummary` (`VatRegisterSummary`) and
+  `publicApiV1VatRegistersExport` for the books of `Book` (`Issued`, `Received`,
+  `InvestmentGoods`), both with `tax_reports:read`. With `xlsx` (the default) the
+  export is one workbook with the sheets `EXPEDIDAS`, `RECIBIDAS` and
+  `BIENES-INVERSIÓN` (the last one only when it has rows).
+- **The classification and the assets of an expense.** `PurchaseInvoice` gains
+  `operationClassSource` (`OperationClassSource`: `explicit`,
+  `supplier_country`, `default`, or `null` on the expenses that already existed)
+  and `PurchaseInvoiceLine` gains `fixedAsset`
+  (`PurchaseInvoiceLineFixedAsset`, or `null`). The lines of
+  `CreatePurchaseInvoiceRequest` and `UpdatePurchaseInvoiceRequest` take
+  `fixedAsset` (`CreatePurchaseInvoiceRequestFixedAsset`,
+  `UpdatePurchaseInvoiceRequestFixedAsset`), the last argument of their
+  constructors: the block creates, updates or deletes the asset of that line.
+- **Stripe auto-invoicing settings** (API `v1.17.83`). `ConnectedAccount` and
+  `UpdateConnectedAccountRequest` carry `simplifiedSeriesId`, `documentLanguage`
+  (`es`, `en`, `ca` or `null`), `crossBorderSupply` (`services` or `goods`) and
+  `applyCustomerWithholding`. `ChargeRule` and `ChargeRuleRequest` carry
+  `appliesToSubscriptions` (the last argument of the request constructor).
+  `Invoice` and `InvoiceWithCheckoutBlocks` carry `documentLanguage` and
+  `recipient` (`InvoiceRecipient`, set only on a complete invoice issued without
+  the recipient's tax ID, whose `client` has no `id`); no write operation accepts
+  either. `IntegrationEventDiscardReason` gains ten cases, from
+  `StripeTaxRateUnresolved` to `WithholdingWithStripeTax`.
+
+### Changed
+
+- **An expense created without `operationClass` is no longer always
+  `corriente`**: the class is proposed from the supplier's country and tax
+  identification, and `operationClassSource` says where it came from. On update,
+  omitting it keeps the stored class.
+- **Deleting, annulling, returning to draft or removing the line of an expense
+  whose asset has quotas declared in a Modelo 130** answers `422`
+  `purchase_invoice_has_declared_fixed_asset_quotas`.
+- The Modelo 303 `totals` of a tax report preview gain `baseInversion` and
+  `cuotaInversion` (boxes [30] and [31]); the `[02]` of the Modelo 130 also adds
+  the depreciation quotas of the assets used in the activity.
+- `invoices->publicApiV1InvoicesExportExcel` adds four columns (country, type of
+  identification, tax ID and VAT qualification), and the amounts of the `xlsx`
+  are numbers.
+- `purchaseInvoices->publicApiV1PurchaseInvoicesUpdate` and
+  `taxReports->publicApiV1TaxReportsMarkFiled` document a retryable `409`
+  `resource_conflict`.
+- Some automatic results of the Stripe auto-invoicing change without any change
+  of configuration (Stripe Tax, customers outside Spain, plan changes, the
+  customer balance): see the portal release note
+  [Stripe auto-invoicing for subscriptions and customers outside Spain](https://docs.factuarea.com/changelog/stripe-autoinvoicing-international).
+- Generated with Speakeasy `1.813.0` (generator `2.969.4`).
+
+## [0.11.0] — 2026-11-23
+
+Regenerates the SDK from the published contract (API `v1.17.79`) after two
+additions: the **rectification chain of an invoice** (`superseded_by`,
+`credited_amount`, `inherited_paid_amount` and the new meaning of `paid_amount`
+and `pending_amount`) and the **exemption cause of the Stripe charge rules**:
+**736 operations** over **585 paths** (+0 / −0) and a typed method for every one
+of them. Two classes are added and none is removed or renamed. Two response
+models take new required constructor arguments and one request class of the PDF
+template preview is re-pointed: see *Changed — breaking*. The default
+`Factuarea-Version` is unchanged (`2026-10-01`). In `0.x` a breaking change
+travels in a `minor`.
+
+### Changed — breaking
+
+- **`Invoice` and `InvoiceWithCheckoutBlocks`, the models the invoice operations
+  return, gain two required fields and one optional.** `creditedAmount` and
+  `inheritedPaidAmount` (strings with two decimals, `"0.00"` when nothing applies)
+  take the positions right after `pendingAmount` in the constructor, and
+  `supersededBy` (`InvoiceSupersededBy`, see *Added*) goes right after
+  `substitutedBy`. Reading a response is unaffected. Code that builds these two
+  models by hand, such as test doubles, has to pass the new arguments, by name.
+- **`CreatePdfTemplatePreviewRequest2`, the body of a template preview without the
+  `base_preset`, `layout_version` and `configuration` triple, now carries the
+  `presentation_revision` source.** It is `PdfPreviewPresentationRevisionSource`
+  with `CreatePdfTemplatePreviewRequestDocumentType6`, `…Purpose6`, `…Format6` and
+  `…Locale6`; before it was `PdfPreviewPersistedDraftSource` with the `…4` enums,
+  which no class uses any more (they stay in the package). The contract of that
+  operation did not change: its seven variants still include a `persisted_draft`
+  and a `presentation_revision` without the triple, and the generator folds both
+  (and `invoice_substitution`) into two classes, so one of them is not typed.
+  The body of `pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate` is still
+  the same union of six classes. A `persisted_draft` preview that omits the triple
+  is sent with `RawRequest` (README, *Document templates, presentation and PDF
+  statuses*); the `presentation_revision` one, with the typed class.
+
+### Added
+
+- **Rectification chain of an invoice.** `Invoice` and `InvoiceWithCheckoutBlocks`
+  carry:
+  - `supersededBy`, `InvoiceSupersededBy` with the `id` and the `number` of the
+    corrective invoice (by substitution) that replaced the invoice for collection
+    purposes, or `null`. An original that has been replaced is not voided but no
+    longer demands payment.
+  - `creditedAmount`, what the credit notes of the chain (corrective invoices by
+    differences with a negative amount) deduct from what the invoice demands.
+  - `inheritedPaidAmount`, the payments registered on the original that count
+    towards the corrective invoice that substitutes it. It is included in
+    `paidAmount`; the payments stay listed on the original.
+- **`exemptionReason` in the Stripe charge rules.** `ChargeRule` returns it as
+  `ChargeRuleExemptionReason` (`E1` to `E6`, `N1`, `N2`, or `null`) and
+  `ChargeRuleRequest` takes it as an optional string, the last argument of its
+  constructor: the cause of exemption or non-subjection that the lines of the
+  invoices the rule produces carry. It is accepted only with `outcome` `invoice`
+  and a `vat_rate` of `0`; any other combination, or a value outside the list,
+  answers `422` `charge_rule_invalid` with `error.param` = `exemption_reason`.
+  `chargeRules->publicApiV1StripeAutoinvoicingAccountsChargeRulesUpdate` replaces
+  the whole rule: leaving `exemptionReason` out clears the stored cause.
+
+### Changed
+
+- **`paidAmount` and `pendingAmount` of an invoice follow its rectification chain.**
+  Without corrective invoices nothing changes. A corrective invoice that replaces
+  the original also counts the payments registered on that original, and an
+  original replaced by a corrective invoice publishes `0.00` in both. On a live
+  invoice `pendingAmount = totalToPay - creditedAmount - paidAmount`, measured
+  against `totalToPay`, not against `total`: the documented invariant
+  `paidAmount + pendingAmount = total` is no longer promised. An original that
+  was already overdue goes back to `issued` when a corrective invoice replaces it;
+  until that clean-up runs its `status` can still read `overdue`.
+- **New `422` answers, with no new class: the error code of the SDK is a string.**
+  `invoices->publicApiV1InvoicesPaymentsCreate` answers `business_rule_violation`
+  with the subcode `invoice_not_payable` (a status that rejects payments) or
+  `invoice_superseded_by_corrective` (an original replaced by a corrective
+  invoice: register the payment on the corrective one); a `paid_on` later than
+  today keeps its own `422`. The preview and the send of a payment reminder answer
+  `reminder_not_applicable` when the invoice was replaced by a corrective invoice
+  (remind from the corrective one) or nothing is outstanding after its corrective
+  invoices.
+- The invoice examples of the spec, and so the pages under `docs/`, show the new
+  fields.
+- Generated with Speakeasy `1.811.0` (generator `2.968.1`).
+
+## [0.10.0] — 2026-11-23
+
+Regenerates the SDK from the published contract after the legacy client events
+were retired: **736 operations** over **585 paths** (+0 / −0) and a typed method
+for every one of them. Some generated classes are removed or renamed and some
+constructors reorder their optional arguments: see *Changed — breaking*. The
+default `Factuarea-Version` is unchanged (`2026-10-01`). In `0.x` a breaking
+change travels in a `minor`.
+
+### Changed — breaking
+
+- **The four `client.*` events are gone.** `client.created`, `client.updated`,
+  `client.deleted` and `client.metadata_changed` leave the event and webhook
+  payload unions and the lists of event names. Eight enums lose the cases
+  `ClientCreated`, `ClientUpdated`, `ClientDeleted` and `ClientMetadataChanged`:
+  `CreateAccountWebhookV1RequestEnabledEvent`,
+  `CreateWebhookEndpointRequestEnabledEvent`,
+  `UpdateAccountWebhookV1RequestEnabledEvent`,
+  `UpdateWebhookEndpointRequestEnabledEvent`, `WebhookEndpointEnabledEvent`,
+  `WebhookEndpointWithSecretEnabledEvent`, `SendAccountWebhookTestV1RequestType`
+  and `SendTestEventRequestType`. Use `contact.created`, `contact.updated` and
+  `contact.deleted` (`ContactCreated`, `ContactUpdated` and `ContactDeleted` in
+  those enums, with the `EventDataContact*` and `WebhookEventPayloadContact*`
+  classes). There is no `contact.metadata_changed`: a change of the metadata or
+  notes of a contact arrives as `contact.updated`.
+- **Nineteen classes are removed**: `Components\Client` (a contact is
+  `Components\BusinessContact`) with `ClientObject`, `ClientCoordinates` and
+  `PreferredOperationRegime`; `Address`; `BankAccount` and `BankAccountObject`;
+  `PaymentPreferences`, `PaymentPreferencesMethod` and
+  `PaymentPreferencesObject`; `EventDataClient{Created,Updated,Deleted,MetadataChanged}`;
+  `WebhookEventPayloadClient{Created,Updated,Deleted,MetadataChanged}`; and
+  `AlternativeIdObject`.
+- **Four classes are renamed**, with the same fields:
+
+  | Before | Now |
+  | --- | --- |
+  | `Components\BusinessContactCoordinates` | `Components\Coordinates` |
+  | `Operations\PublicApiV1EmployeesStatsData` | `Components\EmployeeStats` |
+  | `Operations\PublicApiV1SeriesStatsData` | `Components\SeriesStats` |
+  | `Operations\PublicApiV1WorkSchedulesStatsData` | `Components\WorkScheduleStats` |
+
+- **`AlternativeId`, the `alternative_id` of a contact, has no `object`.** Its
+  constructor loses `$object` (the first argument, so the others move up) and
+  `AlternativeIdType` loses `TaxIdForeign` and `NationalId`: they are accepted on
+  input only. The API never returned `object` or those two values.
+- **`environment` is an enum** in `VeriFactuConfig`
+  (`VeriFactuConfigEnvironment`) and in `VeriFactuRecord`
+  (`VeriFactuRecordEnvironment`), with the cases `Production` and `Sandbox`. It
+  was a `string`: read `->environment->value` where the string is needed.
+- **Optional constructor arguments move.** Pass them by name, as the pages under
+  `docs/sdks/` do. It affects `CreateBusinessContactV1Request` and
+  `UpdateBusinessContactV1Request` (new `alternativeId`), `CreateInvoiceRequest`
+  and the invoices of a bulk create (`payment`, `options`),
+  `CreateProductRequest` and `UpdateProductRequest` (`channels`, `seo`),
+  `CreateRecurringInvoiceRequest`, `UpdateRecurringInvoiceRequest` and
+  `CreateRecurringFromInvoiceRequest` (`autoDelivery`),
+  `CreateTransportDocumentRequest`, `UpdateTransportDocumentRequest` and
+  `ModifyTransportDocumentRequest` (`vehicle`, `shipper`, `carrier`), the items
+  of a promotion (new `variantId`) and the request objects of the contacts list,
+  search and activities, of the seat charge preview and of the employee seats
+  preview (their array filters). The response models `NifTransfer`,
+  `NifTransferWithSecret` and `PromotionItem` gain a constructor argument.
+
+### Added
+
+- `contacts` create, update and bulk create accept `alternativeId` (`type`,
+  `value`, `country_code`), the shape a read returns, so a foreign contact can be
+  read and sent back unchanged. The flat `alternativeIdType`,
+  `alternativeIdValue` and `alternativeIdCountryCode` keep working.
+- A promotion item carries `variantId`: always present in `PromotionItem`,
+  optional on the items of a promotion create and update.
+- `NifTransfer` and `NifTransferWithSecret` carry `recipientMember`
+  (`NifTransferRecipientMember`, with the member `id`, or `null`).
+
+### Changed
+
+- Published limits of a contact: `address.line_2` 100 (was 255),
+  `address.postal_code` 10 (was 20), `alternative_id_value` 50 (was 100) and
+  `bank_accounts[].bic` 11 (was 20; 8 or 11 characters). The server already
+  enforced them and the SDK does not check lengths. A longer value answers `422`
+  `invalid_param_value` with the field in `error.param`: `address.line_2` and
+  `address.postal_code` used to answer `500`, and `alternative_id_value` and the
+  BIC used to answer `422` with another `code` and `subcode`
+  (`alternative_id_value_invalid`, `bank_account_bic_invalid`).
+- `find-by-tax-id` accepts the tax ID with spaces, hyphens or dots. The contact
+  import and its preview normalise the tax ID before looking for duplicates and
+  report `value_too_long` with the new limits. The documentation of `quotes
+  accept` now says what the API already did: a quote whose `valid_until` has
+  passed can still be accepted.
+- `autoTransmit` and `environment` of the VeriFactu settings update are
+  deprecated and ignored (accepted until 2026-12-07): the AEAT environment and
+  the automatic submission are set by the instance and returned in the response.
+- The product gallery upload documents `402` and `503`.
+- Nine error codes leave the catalog: `client_has_documents`,
+  `client_import_too_large`, `client_requires_tax_identity` and
+  `supplier_has_documents` (routes retired on 2026-09-16) and
+  `forge_webhook_signature_invalid`, `invalid_pdf_artifact_fingerprint`,
+  `invalid_task_reference`, `quote_expired` and `webhook_endpoint_degraded`,
+  which the API never returned. The error code of the SDK is a `string`: nothing
+  changes at compile time.
+- Generated with Speakeasy `1.811.0` (generator `2.968.1`).
+
+## [0.9.0] — 2026-11-04
+
+Regenerates the SDK from the published contract of the public API: **736
+operations** over **585 paths** (up from 664 over 534), **+72 / −0**, and a typed
+method for every one of them (**736**, up from 652): the **document-template
+contract** (+50, every one under `/v1/companies/{company}/…`), packs, promotions,
+product web channels and the account seats (+22), and the 12 seat offer
+redemption operations that `0.8.0` could not generate. Some existing methods take
+a request object or a new argument and some generated classes are renamed: see
+*Changed — breaking*. The default `Factuarea-Version` is unchanged
+(`2026-10-01`). In `0.x` a breaking change travels in a `minor`. Detail and the
+checks that were run in [`docs/REGENERATION.md`](docs/REGENERATION.md).
+
+### Added
+
+- **50 document-template operations** with typed methods (the company `id` is
+  their `company` argument): the PDF
+  template library (`pdf-templates`: templates, revisions, assets, impact,
+  defaults and per-contact defaults), commercial identities
+  (`pdf-commercial-identities`), template previews (`pdf-template-previews`), PDF
+  artifacts (`pdf-artifacts`: prepare, show, render, download), the presentation of
+  invoices, quotes, proformas and delivery notes (`presentation`,
+  `presentation-history`, `presentation-revisions`), the administrative revisions
+  of an invoice and the template of a series (`series/{series}/pdf-template`).
+  A commercial-identity revision carries a logo and a brand image for dark
+  backgrounds (`logo_dark_asset_id`, `brand_image_dark_asset_id`), the
+  `dark_background_fallback` (`silhouette` | `plate`) and the `brand_size`
+  (`small` | `medium` | `large`). Its contact block is the e-mail and the phone
+  (`contact_email`, `contact_phone`); a brand holds no postal address. Template
+  previews accept the same fields for an unsaved identity, which requires its six
+  base keys (nullable). A template's `branding.size` accepts `inherit`, and
+  `sections.notes_mode` prints the document notes with `auto` and hides them with
+  `no` (`yes` behaves like `auto`). The operations with optimistic concurrency
+  take the `ETag` as their `ifMatch` argument.
+- **22 operations published since**: packs (`$factuarea->packs`: list, show,
+  create, update, archive, restore, delete and price breakdown, and
+  `->packs->images` upload, update and delete), promotions (`->promotions`: list,
+  show, create, update, cancel and delete), `products.bulk_channels` (publish or
+  withdraw products on the web in bulk), the additional tax ID seats of an account
+  (`->additionalNifSeats`: status, preview and update) and `employee-seats.update`
+  (set the contracted employee seats). Their events (`pack.*`, `promotion.*`,
+  `price_list.*`, `product.deleted`) join the event and webhook payload unions.
+- **The 12 seat offer redemption operations are generated**
+  (`->employeeSeatOfferRedemptions`, `->gestoriaSeatOfferRedemptions`: prepare,
+  show, list, refresh quote, confirm and cancel): the contract no longer uses
+  JSON Schema `not`. This closes the *Known gap* of `0.8.0`.
+- `Custom\Request\RawRequest` calls any operation with a plain JSON body sent
+  unchanged (`null` versus omitted versus `[]`), or one newer than this release,
+  through the SDK's authenticated client (Bearer key, automatic
+  `Idempotency-Key`, pinned `Factuarea-Version`). It never retries and never
+  throws on an HTTP status.
+- `Custom\Request\RequestOverrides::run()` sends chosen fields of a generated
+  request as an explicit JSON `null` (the generated models omit `null`, so the
+  "null clears the value" `PATCH` contract was unreachable) and adds headers a
+  generated method has no parameter for, such as `If-Match`.
+  `FactuareaClient::create()` wires it in.
+- `Custom\Response\ResponseMeta` reads status, `ETag`, `Retry-After` and the JSON
+  body from a typed response (`->rawResponse`) or from the `APIException` of a
+  status the generated method does not declare.
+- `Custom\Request\NoRetry::options()` disables the generated `429`/`5xx` retries
+  per call. FACe submit and cancel need none: see *Changed*.
+- Overlay `face-no-retry.yaml` (on the company-axis paths): FACe submission and
+  cancellation are never retried automatically, even if the contract declares
+  retries on them again.
+- `examples/document-templates.php` and a README section on templates,
+  presentation and PDF statuses (`202`, `304`, `ETag`, `Retry-After`), both on
+  the company axis.
+
+### Changed
+
+- **34 existing operations of the pinned contract gain statuses, parameters or a
+  request body**: conditional PDF downloads (`If-None-Match`, `304`), a `202` JSON
+  body while a PDF renders or a failed render is claimed again,
+  `503 pdf_artifact_not_ready` with `Retry-After`, `428`/`409`/`410` presentation
+  preconditions (`409` `pdf_presentation_conflict` and
+  `pdf_presentation_context_changed` on document writes and downloads), optional
+  request bodies with the presentation preconditions on `issue`, `duplicate` and
+  FACe `submit`, and the `submission_id` query of Facturae. The generated methods
+  declare them: the `202` of the four `.../pdf` downloads is a typed response
+  (`bytes` is `null`; `->object->data->pdfOutputState` and `Retry-After` say when
+  to come back), a FACe replay is a typed `200`, `pdf_link` accepts both of its
+  `202` bodies, and the declared errors raise `ErrorThrowable`.
+- **44 existing operations gain request-body fields**: presentation preconditions,
+  `pdf_template_id`, payment terms and recurring presentation policies, among
+  others, now in their generated request models. `quotes.accept` and
+  `proformas.accept` gain the optional `presentation_precondition` and
+  `expected_presentation_uuid` (the retained capture that was reviewed; a stale
+  one is refused with `409` without writing) in `AcceptQuoteRequest` and
+  `AcceptProformaRequest`.
+- **FACe submit and cancel are never retried automatically**: the contract no
+  longer declares retries on them, so their generated methods send the request
+  once. A dropped connection raises; repeat the call with the same
+  `Idempotency-Key`, which the API answers by replaying the first outcome.
+- **Products on the web**: products gain `slug`, `summary`, `seo`, `channels`,
+  `availability`, `previous_slugs`, `promotion`, `sale_price` and
+  `sale_price_from`; variants, presentations, configurations and resolved prices
+  gain the active `promotion` and `sale_price`. `products.list` and
+  `products.show` accept `If-None-Match` (`304`), `date` (the day the promotion
+  is resolved for) and `view` (`storefront` returns only what a web shop may
+  show); `products.list` also filters by `channel`, `slug` and
+  `updated[gte]`/`updated[lte]`, and `date` reaches search, variants,
+  presentations, configurations and the price resolution.
+- Document lines of invoices, quotes, proformas and delivery notes carry
+  `pack_group` (the pack a line belongs to, or `null`); recurring invoice lines
+  accept it.
+- Price lists: `updated[gte]`/`updated[lte]` filters on the lists and their
+  items, and `409` on update, delete and item writes.
+- Seats: the charge previews of employee and company seats and the employee batch
+  quote gain the seats to buy, the free seats used and the pending reduction they
+  cancel (the previews also the offer package lost); offer quotes gain
+  `minimum_quantity` and `target_quantity`; `employee-seats.preview` accepts
+  `contracted_seats` and `employee-seats.cancel` an optional body.
+- `ConnectedAccount` gains `email_invoice_to_payer`, which
+  `UpdateConnectedAccountRequest` accepts.
+- `companies.deactivate` and `companies.delete` no longer document a `409`.
+- The PDF operations document `500` with `pdf_original_unavailable`,
+  `pdf_original_corrupt` and the new `pdf_original_layout_unavailable` (the
+  original is intact but this API version no longer serves its layout: contact
+  support).
+- **An invoice with instalments falls due on the last one.** `invoices.create`,
+  `invoices.issue`, `invoices.schedule` and `invoices.reschedule` document `422`
+  `invoice_due_date_not_last_instalment`: a draft may store another `due_on`, but
+  issuing or scheduling it with a `due_on` other than the date of the last
+  instalment (or without one) is refused. On `invoices.update`, replacing
+  `payment_terms` without `due_on` takes the date of the last instalment.
+  `invoices.duplicate` issues the copy today and moves each instalment by the
+  days between both issue dates, so `due_on` becomes the last moved instalment.
+- `idempotency_key_reused` (same key, different body) is documented as a `422`.
+- The README quickstart and the hand-written examples pass the company `id` to
+  every company method, as `0.8.0` requires.
+
+- **Already published by the API, now generated**: `ConnectedAccount` gains
+  `fee_expenses_enabled`, `fee_expenses_tax_treatment` and `fee_expenses_since`,
+  which `UpdateConnectedAccountRequest` accepts; `connection_method` gains
+  `platform` (`0.8.0` could not deserialize it); `StripePayout.composition` gains
+  `refunds_total`, `standalone_fee_total` and `other_total`; the
+  `platform_account_subscriptions_owned_by_billing` subcode is new.
+
+### Changed — breaking
+
+- **15 methods change their signature**, which breaks positional callers:
+  - to a request object (`Operations\…Request`): `Invoices::publicApiV1InvoicesIssue`,
+    `InvoicesFaceSubmissions::publicApiV1InvoicesFaceSubmissionsSubmit`, the four
+    `…Duplicate` methods of `Invoices`, `Quotes`, `Proformas` and
+    `DeliveryNotes`, the `…Pdf` methods of `Quotes`, `Proformas` and
+    `DeliveryNotes`, `Products::publicApiV1ProductsShow` and
+    `EmployeeSeats::publicApiV1EmployeeSeatsPreview`;
+  - a new optional argument before `$factuareaVersion`:
+    `Invoices::publicApiV1InvoicesFacturae` (`$submissionId`),
+    `TaxCatalog::publicApiV1TaxCatalogShow` (`$ifNoneMatch`, first argument),
+    `Products::publicApiV1ProductsSearch` (`$date`) and
+    `EmployeeSeats::publicApiV1EmployeeSeatsCancel` (`$body`).
+- **Renamed response properties**: `PublicApiV1ProductsListResponse::$paginatedList`
+  is `$productListData`; `PublicApiV1InvoicesFaceSubmissionsSubmitResponse::$object`
+  is `$twoHundredAndOneApplicationJsonObject` (`201`), next to
+  `$twoHundredApplicationJsonObject` (`200` replay); `PublicApiV1InvoicesPdfLinkResponse`
+  carries the `200` in `$object` and either `202` body in `$oneOf`.
+- **22 generated classes are renamed** by the name resolution of the new schemas.
+  A caller that names one switches to the class the property now declares, for
+  example `Components\ErrorError` → `Components\Error2` (`Errors\Error::$error`),
+  `Operations\PublicApiV1InvoicesPdfFormat` → `PublicApiV1InvoicesPdfQueryParamFormat`,
+  `Errors\ResponseBodyException` → `Errors\PublicApiV1PurchaseScansCreateResponseBodyException`,
+  `Components\Data` → `AccountEventEnvelopeData`, `Components\Payment` →
+  `CreateInvoiceRequestPayment` and `Components\Image` →
+  `UploadProductGalleryImageRequestImage`. The two response body classes of
+  `contacts.create`, `invoices.create`, `employee-batches.cancel` and
+  `employee-batches.confirm` swap their `1`/`2` suffix, and
+  `PublicApiV1RecurringInvoicesGenerateResponseBody::$data` is a
+  `Components\RecurringInvoiceGenerateResult`.
+- **Stricter types**: `FaceSubmission::$status` is the `FaceSubmissionStatus`
+  enum (it was a string); `MarkDeliveredRequest::$deliveryDate` is a `LocalDate`;
+  `quantity` is required on the update lines of invoices, quotes, proformas,
+  delivery notes, recurring invoices and expenses (and `taxRate` on expense
+  lines), `description`, `quantity` and `unitPrice` on corrective invoice lines,
+  and `type` on the declared measures of transport documents.
+- **`Product` fields the `storefront` view omits are nullable**: `price`, `stock`,
+  `isActive`, `isInStock`, `isLowStock`, `supplierOfferCount`,
+  `catalogAvailabilityMode`, `presentations`, `variants`, `supplierOffers`,
+  `optionGroups` and `configurations`.
 
 ## [0.9.0] — 2026-10-20
 

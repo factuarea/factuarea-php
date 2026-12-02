@@ -90,10 +90,6 @@ Event type to simulate. It must be one the endpoint subscribes to; when omitted 
 | `RecurringInvoiceFailed`             | recurring_invoice.failed             |
 | `RecurringInvoiceMetadataChanged`    | recurring_invoice.metadata_changed   |
 | `RecurringInvoiceCancelled`          | recurring_invoice.cancelled          |
-| `ClientCreated`                      | client.created                       |
-| `ClientUpdated`                      | client.updated                       |
-| `ClientDeleted`                      | client.deleted                       |
-| `ClientMetadataChanged`              | client.metadata_changed              |
 | `ContactCreated`                     | contact.created                      |
 | `ContactUpdated`                     | contact.updated                      |
 | `ContactArchived`                    | contact.archived                     |
@@ -108,6 +104,7 @@ Event type to simulate. It must be one the endpoint subscribes to; when omitted 
 | `ProductCreated`                     | product.created                      |
 | `ProductUpdated`                     | product.updated                      |
 | `ProductReplaced`                    | product.replaced                     |
+| `ProductDeleted`                     | product.deleted                      |
 | `PaymentReceived`                    | payment.received                     |
 | `PaymentReversed`                    | payment.reversed                     |
 | `TaxMetadataChanged`                 | tax.metadata_changed                 |
@@ -209,6 +206,22 @@ Event type to simulate. It must be one the endpoint subscribes to; when omitted 
 | `ProjectUpdated`                     | project.updated                      |
 | `ProjectArchived`                    | project.archived                     |
 | `ProjectDeleted`                     | project.deleted                      |
+| `PackCreated`                        | pack.created                         |
+| `PackUpdated`                        | pack.updated                         |
+| `PackArchived`                       | pack.archived                        |
+| `PackRestored`                       | pack.restored                        |
+| `PackDeleted`                        | pack.deleted                         |
+| `PromotionCreated`                   | promotion.created                    |
+| `PromotionUpdated`                   | promotion.updated                    |
+| `PromotionStarted`                   | promotion.started                    |
+| `PromotionEnded`                     | promotion.ended                      |
+| `PromotionCancelled`                 | promotion.cancelled                  |
+| `PromotionDeleted`                   | promotion.deleted                    |
+| `PriceListCreated`                   | price_list.created                   |
+| `PriceListUpdated`                   | price_list.updated                   |
+| `PriceListDeleted`                   | price_list.deleted                   |
+| `PriceListItemUpdated`               | price_list.item_updated              |
+| `PriceListItemDeleted`               | price_list.item_deleted              |
 | `AccountMemberAdded`                 | account.member_added                 |
 | `AccountMemberRemoved`               | account.member_removed               |
 | `AccountMemberRoleChanged`           | account.member_role_changed          |
@@ -224,3 +237,5 @@ Event type to simulate. It must be one the endpoint subscribes to; when omitted 
 | `AccountNifTransferred`              | account.nif_transferred              |
 | `AccountNifArchived`                 | account.nif_archived                 |
 | `AccountImportCompleted`             | account.import_completed             |
+| `AccountSeatsUpdated`                | account.seats_updated                |
+| `AccountOfferPackageEnded`           | account.offer_package_ended          |

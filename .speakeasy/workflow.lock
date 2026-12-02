@@ -1,9 +1,9 @@
-speakeasyVersion: 1.802.0
+speakeasyVersion: 1.813.0
 sources:
     Factuarea Public API:
         sourceNamespace: factuarea-public-api
-        sourceRevisionDigest: sha256:2acb7e2e36a4056ac0c5b53ca609cfe3a26f04d85b5a7c391b614cbba4b93e30
-        sourceBlobDigest: sha256:0a9f0254adaa1897f3768ff4dca8715ad504c15cbbe042ff48d7f473383fb7d8
+        sourceRevisionDigest: sha256:6b9dad539770e0c2910dbe8e2af4e0e17af875889fc8ae9039a7a7ad9e50f121
+        sourceBlobDigest: sha256:37221efb3c44e26ab16e9ff81e1428da3fe1edeba5dc53e384b7ab12782f76e1
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     factuarea:
         source: Factuarea Public API
         sourceNamespace: factuarea-public-api
-        sourceRevisionDigest: sha256:2acb7e2e36a4056ac0c5b53ca609cfe3a26f04d85b5a7c391b614cbba4b93e30
-        sourceBlobDigest: sha256:0a9f0254adaa1897f3768ff4dca8715ad504c15cbbe042ff48d7f473383fb7d8
+        sourceRevisionDigest: sha256:6b9dad539770e0c2910dbe8e2af4e0e17af875889fc8ae9039a7a7ad9e50f121
+        sourceBlobDigest: sha256:37221efb3c44e26ab16e9ff81e1428da3fe1edeba5dc53e384b7ab12782f76e1
         codeSamplesNamespace: factuarea-public-api-php-code-samples
-        codeSamplesRevisionDigest: sha256:816fa023034bab8246ab15290dbcf24bb85fdc09cd31b1a778cc659401d55e9e
+        codeSamplesRevisionDigest: sha256:3163b74982cda49fb6eb53d80eeaad6d2d247dd7655cbf231b0441c31021dafe
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
@@ -26,6 +26,7 @@ workflow:
                 - location: .speakeasy/overlays/retry-status-code-casing.yaml
                 - location: .speakeasy/overlays/product-options-namespace.yaml
                 - location: .speakeasy/overlays/drop-speakeasy-pagination.yaml
+                - location: .speakeasy/overlays/face-no-retry.yaml
             output: .speakeasy/out.openapi.yaml
             registry:
                 location: registry.speakeasyapi.dev/factuarea/factuarea/factuarea-public-api

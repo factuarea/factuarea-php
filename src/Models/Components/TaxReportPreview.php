@@ -48,7 +48,7 @@ class TaxReportPreview
     public array $breakdown303;
 
     /**
-     * Aggregated totals of the declaration (amounts in cents).
+     * Aggregated totals of the declaration (amounts in cents). For the Modelo 303 they also carry `baseInversion` and `cuotaInversion` (boxes [30] and [31]): the input VAT of the investment goods (bienes de inversión) of domestic purchases, which the Modelo 303 routes per expense line.
      *
      * @var array<string, int> $totals
      */

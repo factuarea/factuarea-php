@@ -27,18 +27,35 @@ entirely in `src/Custom/` for this reason.
 
 ## The pinned spec
 
-`spec/openapi.json` is a copy of the Factuarea public OpenAPI document, pinned to
-the contract exported from the `feat/epic-erp-omnichannel` branch of
-`factuarea-app` at commit `02f9cf1388` (OpenAPI 3.1, 851 operations over 687
-paths, 12 of them not generated).
-The pinned file SHA-256 is `413e960779db20c92c5e665b2a10c3069f5f3ec17773158c7116d3dc7b87d1aa`; its canonical
-fingerprint (see [`SPEC_SYNC.md`](SPEC_SYNC.md)) is
-`8b60f85a1ce019af80c1d577cff7cbea37ee09c1c5565f6a383c890631e8fbf1`. It is committed so the SDK is fully
-reproducible from this repo alone.
+`spec/openapi.json` is a copy of the Factuarea public OpenAPI document (OpenAPI
+3.1) published at `https://docs.factuarea.com/api/openapi`, pinned the way the
+Spec sync workflow pins it: `x-codeSamples` (docs-only snippets) removed and
+pretty-printed by `jq`. It is committed so the SDK is reproducible from this repo
+alone.
 
-**Wave note (2026-10-20):** the source of this pin was the frozen contract
-(`backend/api.json` of the main repository), not the document published at
-`https://docs.factuarea.com/api/openapi`, which does not serve this contract yet.
+| Pin | Value |
+| --- | --- |
+| Operations | **751** over **596** paths: 666 under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `42b1c9c815400456801fe957a8b571118b7bce62d33a37398e95cbc6faa84e1a` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON) | `aba3af7b83046499eeb7008c3392bdd9904538428d9dc434eada1e9768c8d698` |
+
+`src/` is generated from this pin (Speakeasy `1.813.0`, generator `2.969.4`):
+**751 typed methods, one per operation**. Against the 664-operation contract of
+`0.8.0` (652 generated methods) it adds the **50 document-template operations**,
+generates the **12 seat offer redemption operations** that `0.8.0` could not
+(the contract no longer uses JSON Schema `not`) and adds **22 operations** the
+API published since: packs, promotions, product web channels and the account
+seats. No operation is removed. The `0.10.0` pin keeps those 736 operations and
+drops the legacy client events with their models, the `0.11.0` pin keeps them
+again and adds the exemption cause of the Stripe charge rules and the
+rectification chain of an invoice, and the `0.12.0` pin adds **15 operations**
+(investment goods, expense category management, the Modelo 130 filing mark and
+the VAT registers) and the Stripe auto-invoicing settings for customers outside
+Spain (see [`CHANGELOG.md`](../CHANGELOG.md)). See
+[Document-template contract](#document-template-contract-regenerated) for the
+signature changes and the checks that were run, and
+[Changes already published by the API](#changes-already-published-by-the-api)
+for the rest.
 
 To update the SDK to a newer API version, replace `spec/openapi.json` with the new
 pinned document and regenerate (below). Bump the version in
@@ -116,6 +133,36 @@ PHPStan and PHP loading. The generated entry point is
 `$sdk->products->productOptions`; the HTTP path, operation ID, tags and pinned
 public spec remain unchanged. Keep this overlay on every spec-sync regeneration.
 
+### Overlay: no retries on FACe
+
+`.speakeasy/overlays/face-no-retry.yaml` removes `x-speakeasy-retries` from
+`POST /companies/{company}/invoices/{invoice}/face-submissions` and
+`POST /companies/{company}/face-submissions/{faceSubmission}/cancel`: a blind
+retry could submit or cancel twice at FACe. It must stay after
+`retry-status-code-casing.yaml` in `workflow.yaml`. The pinned contract no
+longer declares `x-speakeasy-retries` on those two operations (they carry
+`x-no-retry` instead), so against it both `remove` actions match nothing: the
+overlay is a defensive no-op that keeps the retries off if the extension ever
+comes back. The regeneration of 2026-11-04 confirmed that the Speakeasy overlay
+engine accepts a `remove` with no match, so it stays.
+
+Both generated methods carry no retry at all: they send the request once. A
+dropped connection raises (the `afterError` hook rethrows it); the caller repeats
+the call with the same `Idempotency-Key`, which the API answers by replaying the
+first outcome. On every other operation, `Custom\Request\NoRetry::options()`
+disables the status-code retries per call (the generated code ignores a per-call
+`Options::setRetryConfig()`: its `else` branch rebuilds the default backoff, so
+only `retryCodes` is honoured).
+
+### Manual layer for field presence and extra headers
+
+Every optional property of a generated request model carries `SkipWhenNull`, so
+an unassigned field and a field assigned `null` both travel omitted. Where the
+API treats `null` as "clear", use `Custom\Request\RequestOverrides::run()`
+(`clear:` paths, `headers:`). Once Speakeasy emits a tri-state, remove it and
+turn the incomplete test in `Tests/Custom/Request/PresenceWireTest.php` into a
+real assertion.
+
 ### Notes on regenerated files
 
 - **`composer.json`** is regenerated. Dev dependencies (`phpunit/phpunit`) allow
@@ -130,6 +177,340 @@ public spec remain unchanged. Keep this overlay on every spec-sync regeneration.
   explicitly (set `php.version`), instead of auto-bumping on every spec change.
 
 ---
+
+## Document-template contract: regenerated
+
+The regeneration that `0.8.0` left pending ran on 2026-11-04 from the pin above,
+with the four overlays of `workflow.yaml`. Nothing under `src/` outside
+`src/Custom/` was hand-edited. Until it ran, every Spec sync run failed: it
+regenerated `src/` and the tests of `Tests/Custom/`, written against the `0.8.0`
+generation, broke on the new signatures and response models.
+
+### Regenerating a pin (maintainer with the Speakeasy key)
+
+```bash
+# 0. The pin, unchanged.
+sha256sum spec/openapi.json
+# 42b1c9c815400456801fe957a8b571118b7bce62d33a37398e95cbc6faa84e1a
+
+# 1. Public methods of the generated layer BEFORE (src/*.php: neither src/Custom nor src/Hooks).
+grep -o 'public function publicApi[A-Za-z0-9]*' src/*.php \
+  | sed -E 's#^src/([A-Za-z0-9]+)\.php:public function #\1::#' | LC_ALL=C sort > /tmp/methods-before.txt
+wc -l < /tmp/methods-before.txt      # 736
+
+# 2. Set the release version in .speakeasy/gen.yaml (php.version) BEFORE
+#    generating: the generator writes it into SDKConfiguration and the User-Agent.
+
+# 3. Regenerate (workflow.yaml applies the four overlays in order).
+SPEAKEASY_API_KEY="…" speakeasy run --target all --auto-yes --skip-testing
+sha256sum spec/openapi.json          # must be unchanged by the generator
+
+# 4. Public methods AFTER, and the diff.
+grep -o 'public function publicApi[A-Za-z0-9]*' src/*.php \
+  | sed -E 's#^src/([A-Za-z0-9]+)\.php:public function #\1::#' | LC_ALL=C sort > /tmp/methods-after.txt
+diff /tmp/methods-before.txt /tmp/methods-after.txt
+
+# 5. Dependencies and gates (PHP 8.2, see the note on composer.json).
+composer update && composer dump-autoload -o
+composer test
+composer stan
+vendor/bin/phpstan analyse src/Custom --level=8 --memory-limit=2g --no-progress
+vendor/bin/phpstan analyse examples/document-templates.php --level=8 --memory-limit=2g --no-progress
+vendor/bin/pint --test src/Custom Tests examples
+git diff --stat -- src/Custom Tests examples   # manual layer untouched
+```
+
+Against the `0.8.0` generation, the diff of step 4 on 2026-11-04 was **84 added
+lines and no removed line** (652 → 736 methods):
+
+- the 50 document-template operations of the table below, each with the class of
+  its group (`PdfTemplates`, `PdfCommercialIdentities`, `PdfTemplatePreviews`,
+  `PdfArtifacts`, `AdministrativeRevisions`, `Invoices`, `Quotes`, `Proformas`,
+  `DeliveryNotes`, `Series`) and the expected name and call shape;
+- the 12 seat offer redemption operations (`EmployeeSeatOfferRedemptions`,
+  `GestoriaSeatOfferRedemptions`), no longer a *Known gap*;
+- the 22 operations published after the pin of the document-template contract:
+  `Packs` (8) and `Images` (3, `packs.images`), `Promotions` (6),
+  `Products::publicApiV1ProductsBulkChannels`, `AdditionalNifSeats` (3) and
+  `EmployeeSeats::publicApiV1EmployeeSeatsUpdate`.
+
+A method in a future diff without its operation in the contract is an upstream
+problem: fix the contract, never rename in the SDK.
+
+### What the manual layer (`src/Custom/`, protected) offers
+
+| File | Purpose |
+| --- | --- |
+| `Request/RequestOverrides.php`, `Request/RequestOverridesClient.php` | Per-call extra headers (`If-Match` where the operation declares none, such as `series.update`) and explicit JSON `null` on a generated method. |
+| `Response/ResponseMeta.php` | Status, `ETag`, `Retry-After` and JSON body of any typed response (`->rawResponse`) or of an `APIException` (a status the operation does not declare). |
+| `Request/RawRequest.php` | Calls any operation with a plain JSON body sent unchanged (or one newer than this release) through the SDK's own authenticated client: URL, `Accept`, `User-Agent`, `Factuarea-Version`, automatic `Idempotency-Key`, active `RequestOverrides`. The company `id` is one more path parameter (`/companies/{company}/…`). No retries; never throws on an HTTP status. |
+| `Request/NoRetry.php` | `Options` that disable the generated `429`/`5xx` retries per call. FACe needs none: its two methods do not retry. |
+| `FactuareaClient.php`, `Idempotency/*`, `Pagination/*`, `Version/*`, `Webhooks/*` | Unchanged. |
+
+After any regeneration these files and `Tests/Custom/` must be untouched
+(`git diff --stat -- src/Custom Tests` is empty apart from intended edits).
+
+Presence is handled by `RequestOverrides::run(clear: [...])`, which names the
+exact JSON paths sent as `null`, never guesses presence and lives in the
+protected layer. A presence sentinel plus a normalizer rewriting every generated
+request model would fork the generator output and be overwritten by the next
+regeneration, and a second local runner would only duplicate `speakeasy run` with
+the committed `workflow.yaml`.
+
+### Document-template operations (50)
+
+The last two columns are the typed method and its call shape, **verified against
+the generated layer** on 2026-11-04 (all 50 match). The rules behind them: the
+method is the camelCased `operationId`; parameters plus body above
+`maxMethodParams: 4` make an `Operations\…Request` object, otherwise the
+arguments are positional: required body first, then required parameters, then
+optional ones, in spec order. `RawRequest` still reaches any of them with a
+plain JSON body (see `examples/document-templates.php` and the README).
+
+Their payloads have generated models. A commercial-identity revision carries
+`logo_dark_asset_id`, `brand_image_dark_asset_id`, `dark_background_fallback`
+(`silhouette` | `plate`) and `brand_size` (`small` | `medium` | `large`). `create`
+and `publish_revision` accept them, and so does the unsaved identity of a
+template preview. That unsaved identity also requires its six base keys, which
+may be `null`: `commercial_name`, `logo_asset_id`, `brand_image_asset_id`,
+`brand_mode`, `contact_email` and `contact_phone`. A brand holds no postal
+address. A template's `branding.size` also accepts `inherit`, and
+`sections.notes_mode` prints the document notes with `auto` and hides them with
+`no` (`yes` is still accepted and behaves like `auto`).
+
+| Operation | `operationId` | Expected typed method | Expected call shape |
+| --- | --- | --- | --- |
+| `GET /companies/{company}/delivery-notes/{delivery_note}/presentation` | `public-api.v1.delivery_notes.get_presentation` | `$sdk->deliveryNotes->publicApiV1DeliveryNotesGetPresentation` | ($company, $deliveryNote, ?$factuareaVersion) |
+| `PATCH /companies/{company}/delivery-notes/{delivery_note}/presentation` | `public-api.v1.delivery_notes.assign_presentation` | `$sdk->deliveryNotes->publicApiV1DeliveryNotesAssignPresentation` | `Operations\PublicApiV1DeliveryNotesAssignPresentationRequest` |
+| `GET /companies/{company}/delivery-notes/{delivery_note}/presentation-history` | `public-api.v1.delivery_notes.list_presentations` | `$sdk->deliveryNotes->publicApiV1DeliveryNotesListPresentations` | `Operations\PublicApiV1DeliveryNotesListPresentationsRequest` |
+| `POST /companies/{company}/delivery-notes/{delivery_note}/presentation-revisions` | `public-api.v1.delivery_notes.revise_presentation` | `$sdk->deliveryNotes->publicApiV1DeliveryNotesRevisePresentation` | `Operations\PublicApiV1DeliveryNotesRevisePresentationRequest` |
+| `GET /companies/{company}/invoices/{invoice}/administrative-revisions` | `public-api.v1.invoices.administrative_revisions.index` | `$sdk->invoices->administrativeRevisions->publicApiV1InvoicesAdministrativeRevisionsIndex` | ($company, $invoice, ?$factuareaVersion) |
+| `POST /companies/{company}/invoices/{invoice}/administrative-revisions` | `public-api.v1.invoices.administrative_revisions.store` | `$sdk->invoices->administrativeRevisions->publicApiV1InvoicesAdministrativeRevisionsStore` | `Operations\PublicApiV1InvoicesAdministrativeRevisionsStoreRequest` |
+| `GET /companies/{company}/invoices/{invoice}/presentation` | `public-api.v1.invoices.get_presentation` | `$sdk->invoices->publicApiV1InvoicesGetPresentation` | ($company, $invoice, ?$factuareaVersion) |
+| `PATCH /companies/{company}/invoices/{invoice}/presentation` | `public-api.v1.invoices.assign_presentation` | `$sdk->invoices->publicApiV1InvoicesAssignPresentation` | `Operations\PublicApiV1InvoicesAssignPresentationRequest` |
+| `GET /companies/{company}/invoices/{invoice}/presentation-history` | `public-api.v1.invoices.list_presentations` | `$sdk->invoices->publicApiV1InvoicesListPresentations` | `Operations\PublicApiV1InvoicesListPresentationsRequest` |
+| `POST /companies/{company}/invoices/{invoice}/presentation-revisions` | `public-api.v1.invoices.revise_presentation` | `$sdk->invoices->publicApiV1InvoicesRevisePresentation` | `Operations\PublicApiV1InvoicesRevisePresentationRequest` |
+| `POST /companies/{company}/pdf-artifacts` | `public-api.v1.pdf_artifacts.prepare` | `$sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare` | ($body, $company, $idempotencyKey, ?$factuareaVersion) |
+| `GET /companies/{company}/pdf-artifacts/{artifact}` | `public-api.v1.pdf_artifacts.show` | `$sdk->pdfArtifacts->publicApiV1PdfArtifactsShow` | ($company, $artifact, ?$factuareaVersion) |
+| `GET /companies/{company}/pdf-artifacts/{artifact}/download` | `public-api.v1.pdf_artifacts.download` | `$sdk->pdfArtifacts->publicApiV1PdfArtifactsDownload` | ($company, $artifact, ?$ifNoneMatch, ?$factuareaVersion) |
+| `POST /companies/{company}/pdf-artifacts/{artifact}/render` | `public-api.v1.pdf_artifacts.render` | `$sdk->pdfArtifacts->publicApiV1PdfArtifactsRender` | `Operations\PublicApiV1PdfArtifactsRenderRequest` |
+| `GET /companies/{company}/pdf-commercial-identities` | `public-api.v1.pdf_commercial_identities.list` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesList` | `Operations\PublicApiV1PdfCommercialIdentitiesListRequest` |
+| `POST /companies/{company}/pdf-commercial-identities` | `public-api.v1.pdf_commercial_identities.create` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesCreate` | ($body, $company, ?$idempotencyKey, ?$factuareaVersion) |
+| `GET /companies/{company}/pdf-commercial-identities/{identity}` | `public-api.v1.pdf_commercial_identities.find` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesFind` | ($company, $identity, ?$factuareaVersion) |
+| `PATCH /companies/{company}/pdf-commercial-identities/{identity}` | `public-api.v1.pdf_commercial_identities.update` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesUpdate` | `Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequest` |
+| `POST /companies/{company}/pdf-commercial-identities/{identity}/archive` | `public-api.v1.pdf_commercial_identities.archive` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesArchive` | `Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequest` |
+| `GET /companies/{company}/pdf-commercial-identities/{identity}/impact` | `public-api.v1.pdf_commercial_identities.impact` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesImpact` | ($company, $identity, $action, ?$factuareaVersion) |
+| `POST /companies/{company}/pdf-commercial-identities/{identity}/restore` | `public-api.v1.pdf_commercial_identities.restore` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesRestore` | `Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest` |
+| `POST /companies/{company}/pdf-commercial-identities/{identity}/revisions` | `public-api.v1.pdf_commercial_identities.publish_revision` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesPublishRevision` | `Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequest` |
+| `GET /companies/{company}/pdf-commercial-identities/{identity}/revisions/{revision}` | `public-api.v1.pdf_commercial_identities.revision` | `$sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesRevision` | ($company, $identity, $revision, ?$factuareaVersion) |
+| `POST /companies/{company}/pdf-template-previews` | `public-api.v1.pdf_template_previews.create` | `$sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate` | ($body, $company, $idempotencyKey, ?$factuareaVersion) |
+| `GET /companies/{company}/pdf-templates` | `public-api.v1.pdf_templates.list` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesList` | `Operations\PublicApiV1PdfTemplatesListRequest` |
+| `POST /companies/{company}/pdf-templates` | `public-api.v1.pdf_templates.create` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesCreate` | ($body, $company, ?$idempotencyKey, ?$factuareaVersion) |
+| `POST /companies/{company}/pdf-templates/assets` | `public-api.v1.pdf_templates.asset_upload` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesAssetUpload` | ($body, $company, $idempotencyKey, ?$factuareaVersion) |
+| `GET /companies/{company}/pdf-templates/assets/{asset}` | `public-api.v1.pdf_templates.asset_get` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesAssetGet` | ($company, $asset, ?$factuareaVersion) |
+| `GET /companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}` | `public-api.v1.pdf_templates.contact_default_get` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesContactDefaultGet` | `Operations\PublicApiV1PdfTemplatesContactDefaultGetRequest` |
+| `PATCH /companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}` | `public-api.v1.pdf_templates.contact_default_set` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesContactDefaultSet` | `Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest` |
+| `GET /companies/{company}/pdf-templates/defaults` | `public-api.v1.pdf_templates.defaults_get` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesDefaultsGet` | ($company, ?$factuareaVersion) |
+| `PATCH /companies/{company}/pdf-templates/defaults` | `public-api.v1.pdf_templates.defaults_set` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesDefaultsSet` | `Operations\PublicApiV1PdfTemplatesDefaultsSetRequest` |
+| `GET /companies/{company}/pdf-templates/{template}` | `public-api.v1.pdf_templates.find` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesFind` | ($company, $template, ?$factuareaVersion) |
+| `PATCH /companies/{company}/pdf-templates/{template}` | `public-api.v1.pdf_templates.update` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesUpdate` | `Operations\PublicApiV1PdfTemplatesUpdateRequest` |
+| `POST /companies/{company}/pdf-templates/{template}/archive` | `public-api.v1.pdf_templates.archive` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesArchive` | `Operations\PublicApiV1PdfTemplatesArchiveRequest` |
+| `POST /companies/{company}/pdf-templates/{template}/duplicate` | `public-api.v1.pdf_templates.duplicate` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesDuplicate` | `Operations\PublicApiV1PdfTemplatesDuplicateRequest` |
+| `GET /companies/{company}/pdf-templates/{template}/impact` | `public-api.v1.pdf_templates.impact` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesImpact` | ($company, $template, $action, ?$factuareaVersion) |
+| `POST /companies/{company}/pdf-templates/{template}/restore` | `public-api.v1.pdf_templates.restore` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesRestore` | `Operations\PublicApiV1PdfTemplatesRestoreRequest` |
+| `POST /companies/{company}/pdf-templates/{template}/revisions` | `public-api.v1.pdf_templates.publish_revision` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision` | `Operations\PublicApiV1PdfTemplatesPublishRevisionRequest` |
+| `GET /companies/{company}/pdf-templates/{template}/revisions/{revision}` | `public-api.v1.pdf_templates.revision` | `$sdk->pdfTemplates->publicApiV1PdfTemplatesRevision` | ($company, $template, $revision, ?$factuareaVersion) |
+| `GET /companies/{company}/proformas/{proforma}/presentation` | `public-api.v1.proformas.get_presentation` | `$sdk->proformas->publicApiV1ProformasGetPresentation` | ($company, $proforma, ?$factuareaVersion) |
+| `PATCH /companies/{company}/proformas/{proforma}/presentation` | `public-api.v1.proformas.assign_presentation` | `$sdk->proformas->publicApiV1ProformasAssignPresentation` | `Operations\PublicApiV1ProformasAssignPresentationRequest` |
+| `GET /companies/{company}/proformas/{proforma}/presentation-history` | `public-api.v1.proformas.list_presentations` | `$sdk->proformas->publicApiV1ProformasListPresentations` | `Operations\PublicApiV1ProformasListPresentationsRequest` |
+| `POST /companies/{company}/proformas/{proforma}/presentation-revisions` | `public-api.v1.proformas.revise_presentation` | `$sdk->proformas->publicApiV1ProformasRevisePresentation` | `Operations\PublicApiV1ProformasRevisePresentationRequest` |
+| `GET /companies/{company}/quotes/{quote}/presentation` | `public-api.v1.quotes.get_presentation` | `$sdk->quotes->publicApiV1QuotesGetPresentation` | ($company, $quote, ?$factuareaVersion) |
+| `PATCH /companies/{company}/quotes/{quote}/presentation` | `public-api.v1.quotes.assign_presentation` | `$sdk->quotes->publicApiV1QuotesAssignPresentation` | `Operations\PublicApiV1QuotesAssignPresentationRequest` |
+| `GET /companies/{company}/quotes/{quote}/presentation-history` | `public-api.v1.quotes.list_presentations` | `$sdk->quotes->publicApiV1QuotesListPresentations` | `Operations\PublicApiV1QuotesListPresentationsRequest` |
+| `POST /companies/{company}/quotes/{quote}/presentation-revisions` | `public-api.v1.quotes.revise_presentation` | `$sdk->quotes->publicApiV1QuotesRevisePresentation` | `Operations\PublicApiV1QuotesRevisePresentationRequest` |
+| `GET /companies/{company}/series/{series}/pdf-template` | `public-api.v1.series.get_pdf_template` | `$sdk->series->publicApiV1SeriesGetPdfTemplate` | ($company, $series, ?$factuareaVersion) |
+| `PATCH /companies/{company}/series/{series}/pdf-template` | `public-api.v1.series.assign_pdf_template` | `$sdk->series->publicApiV1SeriesAssignPdfTemplate` | `Operations\PublicApiV1SeriesAssignPdfTemplateRequest` |
+
+### Existing methods whose signature changed (15)
+
+The contract adds a request body or a parameter to operations that already had a
+typed method, which breaks positional callers (record it in the release notes).
+Measured by comparing every `public function publicApi…(…)` of the `0.8.0`
+generation with this one:
+
+- **Positional → request object** (`Operations\…Request`), because the operation
+  gains an optional request body: `Invoices::publicApiV1InvoicesIssue`,
+  `InvoicesFaceSubmissions::publicApiV1InvoicesFaceSubmissionsSubmit` and the four
+  `…Duplicate` methods of `Invoices`, `Quotes`, `Proformas` and `DeliveryNotes`.
+- **Positional → request object**, because the operation gains the
+  `If-None-Match` header: `Quotes::publicApiV1QuotesPdf`,
+  `Proformas::publicApiV1ProformasPdf` and `DeliveryNotes::publicApiV1DeliveryNotesPdf`
+  (`Invoices::publicApiV1InvoicesPdf` already took a request object, which gains
+  `ifNoneMatch`).
+- **Positional → request object**, because the operation gains query or header
+  parameters published after the document-template pin:
+  `Products::publicApiV1ProductsShow` (`ifNoneMatch`, `date`, `view`) and
+  `EmployeeSeats::publicApiV1EmployeeSeatsPreview` (`contractedSeats`).
+- **A new optional argument before `$factuareaVersion`**:
+  `Invoices::publicApiV1InvoicesFacturae` (`?string $submissionId`),
+  `TaxCatalog::publicApiV1TaxCatalogShow` (`?string $ifNoneMatch`, first argument),
+  `Products::publicApiV1ProductsSearch` (`?string $date`) and
+  `EmployeeSeats::publicApiV1EmployeeSeatsCancel`
+  (`?Components\CancelEmployeeSeatAddonV1Request $body`).
+
+No other method changes its signature. `Quotes::publicApiV1QuotesAccept` and
+`Proformas::publicApiV1ProformasAccept` already take a request object: the pin
+only adds two optional fields, `presentation_precondition` and
+`expected_presentation_uuid` (the retained capture that was reviewed; if it is no
+longer the current one the acceptance is refused with `409` and nothing is
+written), to `Components\AcceptQuoteRequest` and `Components\AcceptProformaRequest`.
+
+The request bodies of `issue`, `duplicate` and FACe `submit`, the `If-None-Match`
+of the downloads and the tax catalog, and the `submission_id` of Facturae have
+typed parameters: they no longer need `RawRequest` or `RequestOverrides`.
+
+The 44 existing operations whose request body gained fields carry them in their
+generated request models: the presentation preconditions
+(`presentation_precondition(s)`, `expected_selection_version`,
+`expected_source_token`, `expected_presentation_uuid`, …) of `send`, `issue`,
+`duplicate`, `convert`, `sign`, the bulk actions and `quotes`/`proformas`
+`accept`; `pdf_template_id` on documents and series; payment terms and recurring
+presentation policies on `create`/`update`; the administrative centres, business
+references, invoicing period and legal literals of `invoices.create`;
+`dir3_proponent` of the customer profile; and the public link `publish` action.
+To send one of them as an explicit `null` (for example
+`expected_template_revision_id`, or `include_non_invoiced_charges` of
+`quarterly.download_zip`), use `RequestOverrides::run(clear: [...])`: the
+generated models omit `null`. The generated `pdf_link` method accepts both
+`202` bodies of the contract (with and without `pdf_path`) in `->oneOf`.
+
+### Statuses of the changed operations
+
+- `202` JSON from the four `.../pdf` downloads (invoices, quotes, proformas,
+  delivery notes) is a typed response: `bytes` is `null`,
+  `->object->data->pdfOutputState` says where the render is (`prepared`,
+  `queued`, `processing`) and `Retry-After` how long to wait
+  (`ResponseMeta::fromResponse($response->rawResponse)->retryAfter`). The PDF is
+  still rendering, or a failed render that can be retried was claimed again
+  (`failed_render_claimed_again`).
+- `200` from FACe submit is a typed response
+  (`->twoHundredApplicationJsonObject`): the replay of an already accepted
+  submission. A new one is a `201` (`->twoHundredAndOneApplicationJsonObject`).
+- `428`, `409`, `410`, `412`, `422`, `500`, `502`, `503` on the changed operations
+  raise `ErrorThrowable` when the operation declares them (`->container->error`
+  and `->container->rawResponse`) and `APIException` otherwise (generic 4XX/5XX
+  branch, read it with `ResponseMeta::fromException()`); the status and body are
+  available in both. `idempotency_key_reused` is a
+  `422`. Many document writes and downloads declare `409`
+  `pdf_presentation_conflict` and `pdf_presentation_context_changed`: reread the
+  presentation and retry with its current state. `invoices.create`,
+  `invoices.issue`, `invoices.schedule` and `invoices.reschedule` declare `422`
+  `invoice_due_date_not_last_instalment`: with instalments the invoice falls due
+  on the last one, and issuing or scheduling it with another `due_on` (or none)
+  is refused.
+- `500` with `pdf_original_unavailable`, `pdf_original_corrupt` or
+  `pdf_original_layout_unavailable` on the PDF operations (downloads, `pdf-link`,
+  presentation revisions, previews, artifact `prepare`, `render` and `download`):
+  the stored original cannot be served. `pdf_original_layout_unavailable` means
+  the original is intact but this API version no longer serves its layout; it is
+  a platform failure, so retrying does not help: contact support.
+- `503 pdf_artifact_not_ready` with `Retry-After` on the four `.../pdf` downloads,
+  `pdf-link`, previews, `prepare` and `render`: another request is still preparing
+  the same PDF and nothing was created. The generated download methods retry it
+  with their 5XX backoff; `RawRequest` never retries, so read
+  `ResponseMeta::fromResponse($response)->retryAfter` and repeat the same request
+  with the same `Idempotency-Key`.
+
+### Overlays against the pin
+
+`workflow.yaml` applies, in this order: `retry-status-code-casing.yaml`,
+`product-options-namespace.yaml`, `drop-speakeasy-pagination.yaml`,
+`face-no-retry.yaml`. Matched nodes in the pinned spec:
+
+| Overlay | Target | Matches |
+| --- | --- | --- |
+| `retry-status-code-casing.yaml` | `$.paths[*][*].x-speakeasy-retries` (and its `statusCodes`) | 734 of 736 operations (the two FACe operations declare none) |
+| `product-options-namespace.yaml` | `GET /companies/{company}/products/{product}/options` | 1 |
+| `drop-speakeasy-pagination.yaml` | `$.paths[*][*].x-speakeasy-pagination` | 1 (`GET /companies/{company}/stores`) |
+| `face-no-retry.yaml` | `x-speakeasy-retries` of the two FACe operations | 0 (the operations exist; the extension does not, see above) |
+
+No new overlay was needed. The new groups are `pdfTemplates`,
+`pdfCommercialIdentities`, `pdfTemplatePreviews`, `pdfArtifacts`, `packs`,
+`promotions`, `additionalNifSeats`, the seat offer redemptions and the nested
+`invoices.administrativeRevisions` and `packs.images`, which Speakeasy flattens
+into `AdministrativeRevisions` and `Images` classes. None clashes with a short
+name the generated classes import: PHP loads them and PHPStan passes. Check for
+a clash after every regeneration that adds a group, as happened with
+`products.options`.
+
+### Changes already published by the API
+
+The regeneration also picks up API changes that were already live in production
+when `0.8.0` was generated. They are not part of the document-template contract:
+
+- Connected Stripe accounts: `ConnectedAccount` gains `fee_expenses_enabled`,
+  `fee_expenses_tax_treatment` and `fee_expenses_since` (always present in the
+  response; the last two may be `null`), `UpdateConnectedAccountRequest` accepts
+  them, and `connection_method` gains the value `platform`. Turning on
+  `subscription_autoinvoicing_enabled` for a `platform` account is a `422`
+  `parameter_invalid_value` with subcode
+  `platform_account_subscriptions_owned_by_billing`.
+- Payouts: `StripePayout.composition` gains `refunds_total`,
+  `standalone_fee_total` and `other_total`, also in the `payout.reconciled` event.
+- `PurchaseInvoice`: the descriptions of `total` and `taxes_total` cover
+  self-assessed VAT.
+
+The `ConnectionMethod` enum of `0.8.0` had no `platform` case, so `0.8.0` cannot
+deserialize a connected account linked as `platform`; the regenerated enum can.
+Every other change of the contract since the document-template pin (packs,
+promotions, products on the web, `pack_group` on document lines, price list
+filters, seat previews) is listed in the `[Unreleased]` entry of `CHANGELOG.md`.
+
+### After the regeneration
+
+State of the follow-ups on 2026-11-04:
+
+- (a) Done for `issue`, the downloads and FACe: `examples/document-templates.php`
+  and the README use their typed methods. Templates, presentations and
+  artifacts keep `RawRequest` in the example, which stays as the escape hatch for
+  bodies sent unchanged.
+- (b) Done where the generation changed the behaviour:
+  `Tests/Custom/Client/DocumentTemplateContractTest.php` measures `issue`, FACe,
+  the downloads, `pdf_link` and the typed `202`/`503` through the generated
+  methods, with the same wire assertions; the `RawRequest` flows stay.
+- (c) Done: the two FACe methods carry no retry, and the docs no longer ask for
+  `NoRetry` on them.
+- (d) Pending: the incomplete test in `Tests/Custom/Request/PresenceWireTest.php`,
+  until Speakeasy emits a tri-state.
+- (e) Still applies: the generated enums are strict (`from()`; an unknown value
+  fails as `PropertyMissingException`). FACe `status` is an enum (`prepared`,
+  `transmission_uncertain`, `submitted`, `registered_rcf`, `accounted`, `paid`,
+  `rejected`, `cancellation_requested`, `cancelled`, `error`), so a status added
+  later breaks a deserialization until the SDK is regenerated.
+- (f) Done in `0.9.0`: `php.version` set in `.speakeasy/gen.yaml`, the SDK
+  regenerated so its version and the User-Agent report it, and the changelog
+  entry released as `[0.9.0]`.
+
+### Client flow coverage (CE01-CE25)
+
+`Tests/Custom/Client/DocumentTemplateContractTest.php` covers, with a mocked
+transport, the wire (method, path, query, headers, body, `null` versus omitted
+versus `[]`), the `ETag`/`If-Match`/`If-None-Match` round trips, `Idempotency-Key`,
+the `202`/`304`/`503`/`409`/`410`/`428` handling and the FACe single call for:
+CE01-CE06, CE08, CE09, CE11, CE12, CE14-CE17, CE21-CE25 (the document-template
+operations through `RawRequest`, the existing ones through their generated
+methods). Not repeated, with the reason:
+
+- CE02, CE07, CE10, CE13: server rules (brand fields, example/draft authority,
+  line UUIDs, recurrence policies) over the same request shapes already measured
+  (`RawRequest` sends the body unchanged; nothing in the SDK interprets it).
+- CE18, CE19: public links and the Stripe return are browser URLs, not SDK
+  operations; the SDK builds no URL of its own.
+- CE20: `sign` keeps its generated model; its `forget` counterpart (CE21) is
+  covered. Roles, tenants, privacy and quota outcomes (the 401/403/404 matrix per
+  actor) are server behaviour: the SDK test only proves each status surfaces once.
+- CE23 partial rows and CE25 paging by cursor: the SDK relays the headers and
+  bytes; there is no client-side aggregation.
 
 ## Fallback: openapi-generator
 

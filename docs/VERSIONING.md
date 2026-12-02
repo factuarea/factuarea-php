@@ -73,8 +73,11 @@ or renamed, its concrete replacement.
 | `0.5.0`     | `2026-10-01`        | Tasks and projects: +81 operations (80 of Tasks, Projects, Task labels, Task timers, Users, Notifications and Agenda, plus `invoices.issue`). |
 | `0.6.0`     | `2026-10-01`        | Unattended checkout, VeriFactu representation and series update: +7 operations (contact imports, VeriFactu representation, blocked-record retry, `series.update`). |
 | `0.7.0`     | `2026-10-01`        | Transport control document (DeCA), Stripe charge rules and employee batches: +41 operations in the spec, 29 generated (17 of Transport documents, 6 of Stripe charge rules and non-invoiced charges, 6 of Employee batches; the 12 seat offer redemption operations are not generated). |
-| `0.8.0`     | `2026-10-01`        | Axis contract (published 2026-10-17): 664 operations over 534 paths, 652 generated. Company resources under `/v1/companies/{company}/…`, account resources under `/v1/accounts/{account}/…`, contacts replace clients and suppliers. |
-| `0.9.0`     | `2026-10-01`        | Orders, stock and purchasing: 851 operations over 687 paths, 839 generated (the 12 seat offer redemption operations are not generated). Sales orders, purchase orders, warehouses, goods receipts, stock transfers, stock reservations, returns, stock movements and warehouse stock, with the 20 import operations. |
+| `0.8.0`     | `2026-10-01`        | Company axis: every company resource under `/v1/companies/{company}/…`; +57/−5 operations, 652 generated (the 12 seat offer redemption operations are not generated). |
+| `0.9.0`     | `2026-10-01`        | Document templates, packs, promotions, products on the web and account seats: +72/−0 operations, all 736 generated (the 12 seat offer redemption operations included). |
+| `0.10.0`    | `2026-10-01`        | Legacy client events retired and contact types aligned with the contract: +0/−0 operations, all 736 generated; 19 generated classes removed and 4 renamed. |
+| `0.11.0`    | `2026-10-01`        | Rectification chain of an invoice (`superseded_by`, `credited_amount`, `inherited_paid_amount`) and the exemption cause of the Stripe charge rules: +0/−0 operations, all 736 generated; 2 classes added, none removed, 1 request class of the PDF template preview re-pointed. |
+| `0.12.0`    | `2026-10-01`        | Investment goods, expense category management, the Modelo 130 filing mark, the VAT registers and the Stripe auto-invoicing settings for customers outside Spain: +15/−0 operations, all 751 generated; 3 resource classes and 98 model classes added, none removed, 2 renamed, 1 request class of the PDF template preview re-pointed back. |
 
 When a new spec is pinned (see [`SPEC_SYNC.md`](SPEC_SYNC.md)):
 

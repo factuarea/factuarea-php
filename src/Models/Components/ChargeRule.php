@@ -56,6 +56,14 @@ class ChargeRule
     public ChargeRuleOutcome $outcome;
 
     /**
+     * Whether the rule also applies to the invoices Stripe creates for subscriptions (sign-up, renewal, plan change and usage threshold charge). `false` by default: a rule left at `false` is never evaluated on a subscription invoice. It is valid with both outcomes.
+     *
+     * @var bool $appliesToSubscriptions
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('applies_to_subscriptions')]
+    public bool $appliesToSubscriptions;
+
+    /**
      * When the rule was created (ISO 8601).
      *
      * @var \DateTime $createdAt
@@ -97,29 +105,42 @@ class ChargeRule
     public ?float $vatRate;
 
     /**
+     * Cause of exemption (`E1`–`E6`) or non-subjection (`N1`, `N2`) that the invoice lines produced by the rule carry. Only with `invoice` and a `vat_rate` of 0; `null` otherwise, and the lines then carry no cause.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ChargeRuleExemptionReason $exemptionReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('exemption_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ChargeRuleExemptionReason|null')]
+    public ?ChargeRuleExemptionReason $exemptionReason;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ChargeRuleObject  $object
      * @param  int  $position
      * @param  \Factuarea\Sdk\Models\Components\ChargeRuleCondition  $condition
      * @param  \Factuarea\Sdk\Models\Components\ChargeRuleOutcome  $outcome
+     * @param  bool  $appliesToSubscriptions
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
      * @param  ?\Factuarea\Sdk\Models\Components\ChargeRuleNonInvoiceReason  $nonInvoiceReason
      * @param  ?string  $concept
      * @param  ?float  $vatRate
+     * @param  ?\Factuarea\Sdk\Models\Components\ChargeRuleExemptionReason  $exemptionReason
      * @phpstan-pure
      */
-    public function __construct(string $id, ChargeRuleObject $object, int $position, ChargeRuleCondition $condition, ChargeRuleOutcome $outcome, \DateTime $createdAt, \DateTime $updatedAt, ?ChargeRuleNonInvoiceReason $nonInvoiceReason = null, ?string $concept = null, ?float $vatRate = null)
+    public function __construct(string $id, ChargeRuleObject $object, int $position, ChargeRuleCondition $condition, ChargeRuleOutcome $outcome, bool $appliesToSubscriptions, \DateTime $createdAt, \DateTime $updatedAt, ?ChargeRuleNonInvoiceReason $nonInvoiceReason = null, ?string $concept = null, ?float $vatRate = null, ?ChargeRuleExemptionReason $exemptionReason = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->position = $position;
         $this->condition = $condition;
         $this->outcome = $outcome;
+        $this->appliesToSubscriptions = $appliesToSubscriptions;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
         $this->nonInvoiceReason = $nonInvoiceReason;
         $this->concept = $concept;
         $this->vatRate = $vatRate;
+        $this->exemptionReason = $exemptionReason;
     }
 }

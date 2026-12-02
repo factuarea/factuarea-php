@@ -54,11 +54,12 @@ class TaxCatalog
      * - No company data or custom taxes (see `GET /v1/companies/{company}/taxes`); withholding rates are POSITIVE.
      * - Labels in es/en/ca; cacheable via `ETag` (304 on `If-None-Match`).
      *
+     * @param  ?string  $ifNoneMatch
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1TaxCatalogShowResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1TaxCatalogShow(?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1TaxCatalogShowResponse
+    public function publicApiV1TaxCatalogShow(?string $ifNoneMatch = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1TaxCatalogShowResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -86,6 +87,7 @@ class TaxCatalog
             ];
         }
         $request = new Operations\PublicApiV1TaxCatalogShowRequest(
+            ifNoneMatch: $ifNoneMatch,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();

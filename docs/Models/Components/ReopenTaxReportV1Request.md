@@ -1,0 +1,11 @@
+# ReopenTaxReportV1Request
+
+Reopen a filed quarter of the Modelo 130. `year` and `quarter` are required. Only the last filed quarter of the year can be reopened. The model is always the Modelo 130 and the company comes from the path, so any other key returns 400 `parameter_unknown`.
+
+
+## Fields
+
+| Field                                                                                                                       | Type                                                                                                                        | Required                                                                                                                    | Description                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `year`                                                                                                                      | *int*                                                                                                                       | :heavy_check_mark:                                                                                                          | Fiscal year of the quarter to reopen. An integer from 2024 up to the year after the current one.                            |
+| `quarter`                                                                                                                   | *int*                                                                                                                       | :heavy_check_mark:                                                                                                          | Quarter to reopen, from 1 to 4. It must be the last filed quarter of that year (422 `tax_report_reopen_blocked` otherwise). |

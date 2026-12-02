@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
+use Brick\DateTime\LocalDate;
 class CreatePurchaseInvoiceRequestLine
 {
     /**
@@ -247,6 +247,57 @@ class CreatePurchaseInvoiceRequestLine
     public ?bool $optionAdjustmentsAbsorbed = null;
 
     /**
+     *
+     * @var ?string $promotionUuidSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('promotion_uuid_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $promotionUuidSnapshot = null;
+
+    /**
+     *
+     * @var ?string $promotionNameSnapshot
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('promotion_name_snapshot')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $promotionNameSnapshot = null;
+
+    /**
+     *
+     * @var ?float $regularUnitPrice
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('regular_unit_price')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $regularUnitPrice = null;
+
+    /**
+     *
+     * @var ?LocalDate $soldOn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sold_on')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?LocalDate $soldOn = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestChannel $channel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('channel')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestChannel|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreatePurchaseInvoiceRequestChannel $channel = null;
+
+    /**
+     * Optional. Makes the line an investment good (bien de inversión): the server creates the fixed asset, whose cost is deducted gradually in yearly quotas instead of in full, and its quota feeds the Modelo 130. Send the type, the start of use, the depreciation rate and the business use; the amortizable value is DERIVED by the server from the line (base after discount plus the VAT that is not deductible) and any value sent is ignored. Omitted or `null`, the line is an ordinary expense. An empty object is rejected with 422.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestFixedAsset $fixedAsset
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fixed_asset')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestFixedAsset|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreatePurchaseInvoiceRequestFixedAsset $fixedAsset = null;
+
+    /**
      * @param  float  $quantity
      * @param  float  $taxRate
      * @param  ?\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestPurchaseMeasurement  $purchaseMeasurement
@@ -275,9 +326,15 @@ class CreatePurchaseInvoiceRequestLine
      * @param  ?\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestPriceSemantics  $priceSemantics
      * @param  ?float  $priceAdjustmentTotal
      * @param  ?bool  $optionAdjustmentsAbsorbed
+     * @param  ?string  $promotionUuidSnapshot
+     * @param  ?string  $promotionNameSnapshot
+     * @param  ?float  $regularUnitPrice
+     * @param  ?LocalDate  $soldOn
+     * @param  ?\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestChannel  $channel
+     * @param  ?\Factuarea\Sdk\Models\Components\CreatePurchaseInvoiceRequestFixedAsset  $fixedAsset
      * @phpstan-pure
      */
-    public function __construct(float $quantity, float $taxRate, ?CreatePurchaseInvoiceRequestPurchaseMeasurement $purchaseMeasurement = null, ?string $description = null, ?float $discountPercent = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?string $supplierOfferId = null, ?float $confirmedBaseQuantity = null, ?string $unit = null, ?float $retentionRate = null, ?bool $vatDeductible = null, ?float $surchargeRate = null, ?CreatePurchaseInvoiceRequestExemptionReason $exemptionReason = null, ?CreatePurchaseInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?CreatePurchaseInvoiceRequestPriceSource $priceSource = null, ?int $sourceLineIndex = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?CreatePurchaseInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null)
+    public function __construct(float $quantity, float $taxRate, ?CreatePurchaseInvoiceRequestPurchaseMeasurement $purchaseMeasurement = null, ?string $description = null, ?float $discountPercent = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?string $supplierOfferId = null, ?float $confirmedBaseQuantity = null, ?string $unit = null, ?float $retentionRate = null, ?bool $vatDeductible = null, ?float $surchargeRate = null, ?CreatePurchaseInvoiceRequestExemptionReason $exemptionReason = null, ?CreatePurchaseInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?CreatePurchaseInvoiceRequestPriceSource $priceSource = null, ?int $sourceLineIndex = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?CreatePurchaseInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?CreatePurchaseInvoiceRequestChannel $channel = null, ?CreatePurchaseInvoiceRequestFixedAsset $fixedAsset = null)
     {
         $this->quantity = $quantity;
         $this->taxRate = $taxRate;
@@ -307,5 +364,11 @@ class CreatePurchaseInvoiceRequestLine
         $this->priceSemantics = $priceSemantics;
         $this->priceAdjustmentTotal = $priceAdjustmentTotal;
         $this->optionAdjustmentsAbsorbed = $optionAdjustmentsAbsorbed;
+        $this->promotionUuidSnapshot = $promotionUuidSnapshot;
+        $this->promotionNameSnapshot = $promotionNameSnapshot;
+        $this->regularUnitPrice = $regularUnitPrice;
+        $this->soldOn = $soldOn;
+        $this->channel = $channel;
+        $this->fixedAsset = $fixedAsset;
     }
 }

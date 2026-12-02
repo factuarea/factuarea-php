@@ -13,6 +13,94 @@ use Brick\DateTime\LocalDate;
 class UpdateRecurringInvoiceRequest
 {
     /**
+     * Body CAS required on update/existing external_id upsert when policy, terms, governing client or series is provided, even null/no-op. Missing=428, stale=409. Fresh creation rejects this field; from-invoice does not accept it. Unrelated edits preserve this version. No parent If-Match or other version substitutes it. This field only takes effect when revisioned presentation is enabled for the company; otherwise it is ignored.
+     *
+     * @var ?int $expectedPresentationPolicyVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_presentation_policy_version')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $expectedPresentationPolicyVersion = null;
+
+    /**
+     *
+     * @var mixed $recurringIntent
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recurring_intent')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $recurringIntent = null;
+
+    /**
+     *
+     * @var mixed $recurringPresentationIntent
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recurringPresentationIntent')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $recurringPresentationIntent = null;
+
+    /**
+     *
+     * @var mixed $generationDate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('generation_date')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $generationDate = null;
+
+    /**
+     *
+     * @var mixed $attemptKey
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('attempt_key')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $attemptKey = null;
+
+    /**
+     *
+     * @var mixed $childUuid
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('child_uuid')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $childUuid = null;
+
+    /**
+     *
+     * @var mixed $expectedPolicyVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_policy_version')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $expectedPolicyVersion = null;
+
+    /**
+     *
+     * @var mixed $sourceContextHash
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('source_context_hash')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $sourceContextHash = null;
+
+    /**
+     *
+     * @var ?string $expectedSourceContextHash
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_source_context_hash')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $expectedSourceContextHash = null;
+
+    /**
+     *
+     * @var ?string $recovery
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recovery')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $recovery = null;
+
+    /**
      *
      * @var ?string $clientId
      */
@@ -64,15 +152,6 @@ class UpdateRecurringInvoiceRequest
     public ?bool $sendAutomatically = null;
 
     /**
-     *
-     * @var ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestAutoDelivery $autoDelivery
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('auto_delivery')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestAutoDelivery|null')]
-    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?UpdateRecurringInvoiceRequestAutoDelivery $autoDelivery = null;
-
-    /**
      * $lines
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestLine> $lines
@@ -81,6 +160,44 @@ class UpdateRecurringInvoiceRequest
     #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestLine>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?array $lines = null;
+
+    /**
+     *
+     * @var mixed $presentationPolicyVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation_policy_version')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $presentationPolicyVersion = null;
+
+    /**
+     *
+     * @var mixed $presentationPauseReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation_pause_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('mixed')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public mixed $presentationPauseReason = null;
+
+    /**
+     * Create omitted/null means latest inherited. Update omitted preserves; null resets inheritance; a complete object replaces the policy. {} and partial objects are invalid. This field only takes effect when revisioned presentation is enabled for the company; otherwise it is ignored.
+     *
+     * @var \Factuarea\Sdk\Models\Components\RecurringPresentationPolicy1|\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy2|\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy3|null $presentationPolicy
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('presentation_policy')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy1|\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy2|\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy3|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public RecurringPresentationPolicy1|RecurringPresentationPolicy2|RecurringPresentationPolicy3|null $presentationPolicy = null;
+
+    /**
+     * null means unknown, [] means explicitly no calendar, a list replaces the whole relative calendar. No row id or due_date is accepted. Each new invoice receives fresh instalment UUIDs and dates from its fixed generation date; a replay creates none.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\RecurringPaymentTermsEntry> $paymentTermsTemplate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('payment_terms_template')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\RecurringPaymentTermsEntry>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $paymentTermsTemplate = null;
 
     /**
      *
@@ -123,6 +240,7 @@ class UpdateRecurringInvoiceRequest
     public ?LocalDate $endOn = null;
 
     /**
+     * Accepts period variables, replaced when each invoice is generated using its date and the issuing language: `{mes}`, `{mesAnterior}`, `{mesSiguiente}`, `{anio}`, `{anioMesAnterior}`, `{anioMesSiguiente}`, `{trimestre}`, `{trimestreAnterior}` and `{anioTrimestreAnterior}`. A capitalised first letter (for example `{Mes}`) capitalises the value. On save each variable counts as its longest value (month 10 characters, year 4, quarter 14) against the field limit; a 422 is returned if it does not fit.
      *
      * @var ?string $notes
      */
@@ -206,14 +324,36 @@ class UpdateRecurringInvoiceRequest
     public ?UpdateRecurringInvoiceRequestGenerationMode $generationMode = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestAutoDelivery $autoDelivery
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('auto_delivery')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestAutoDelivery|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateRecurringInvoiceRequestAutoDelivery $autoDelivery = null;
+
+    /**
+     * @param  ?int  $expectedPresentationPolicyVersion
+     * @param  mixed  $recurringIntent
+     * @param  mixed  $recurringPresentationIntent
+     * @param  mixed  $generationDate
+     * @param  mixed  $attemptKey
+     * @param  mixed  $childUuid
+     * @param  mixed  $expectedPolicyVersion
+     * @param  mixed  $sourceContextHash
+     * @param  ?string  $expectedSourceContextHash
+     * @param  ?string  $recovery
      * @param  ?string  $clientId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestRepriceStrategy  $repriceStrategy
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestFrequency  $frequency
      * @param  ?string  $holidayHandling
      * @param  ?LocalDate  $startOn
      * @param  ?bool  $sendAutomatically
-     * @param  ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestAutoDelivery  $autoDelivery
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestLine>  $lines
+     * @param  mixed  $presentationPolicyVersion
+     * @param  mixed  $presentationPauseReason
+     * @param  \Factuarea\Sdk\Models\Components\RecurringPresentationPolicy1|\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy2|\Factuarea\Sdk\Models\Components\RecurringPresentationPolicy3|null  $presentationPolicy
+     * @param  ?array<\Factuarea\Sdk\Models\Components\RecurringPaymentTermsEntry>  $paymentTermsTemplate
      * @param  ?string  $seriesId
      * @param  ?string  $priceListId
      * @param  ?string  $name
@@ -228,18 +368,32 @@ class UpdateRecurringInvoiceRequest
      * @param  ?int  $maxOccurrences
      * @param  ?string  $emailTo
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestGenerationMode  $generationMode
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateRecurringInvoiceRequestAutoDelivery  $autoDelivery
      * @phpstan-pure
      */
-    public function __construct(?string $clientId = null, ?UpdateRecurringInvoiceRequestRepriceStrategy $repriceStrategy = null, ?UpdateRecurringInvoiceRequestFrequency $frequency = null, ?string $holidayHandling = null, ?LocalDate $startOn = null, ?bool $sendAutomatically = null, ?UpdateRecurringInvoiceRequestAutoDelivery $autoDelivery = null, ?array $lines = null, ?string $seriesId = null, ?string $priceListId = null, ?string $name = null, ?string $description = null, ?LocalDate $endOn = null, ?string $notes = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?string $externalId = null, ?int $daysBeforeDue = null, ?int $maxOccurrences = null, ?string $emailTo = null, ?UpdateRecurringInvoiceRequestGenerationMode $generationMode = null)
+    public function __construct(?int $expectedPresentationPolicyVersion = null, mixed $recurringIntent = null, mixed $recurringPresentationIntent = null, mixed $generationDate = null, mixed $attemptKey = null, mixed $childUuid = null, mixed $expectedPolicyVersion = null, mixed $sourceContextHash = null, ?string $expectedSourceContextHash = null, ?string $recovery = null, ?string $clientId = null, ?UpdateRecurringInvoiceRequestRepriceStrategy $repriceStrategy = null, ?UpdateRecurringInvoiceRequestFrequency $frequency = null, ?string $holidayHandling = null, ?LocalDate $startOn = null, ?bool $sendAutomatically = null, ?array $lines = null, mixed $presentationPolicyVersion = null, mixed $presentationPauseReason = null, RecurringPresentationPolicy1|RecurringPresentationPolicy2|RecurringPresentationPolicy3|null $presentationPolicy = null, ?array $paymentTermsTemplate = null, ?string $seriesId = null, ?string $priceListId = null, ?string $name = null, ?string $description = null, ?LocalDate $endOn = null, ?string $notes = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?string $externalId = null, ?int $daysBeforeDue = null, ?int $maxOccurrences = null, ?string $emailTo = null, ?UpdateRecurringInvoiceRequestGenerationMode $generationMode = null, ?UpdateRecurringInvoiceRequestAutoDelivery $autoDelivery = null)
     {
+        $this->expectedPresentationPolicyVersion = $expectedPresentationPolicyVersion;
+        $this->recurringIntent = $recurringIntent;
+        $this->recurringPresentationIntent = $recurringPresentationIntent;
+        $this->generationDate = $generationDate;
+        $this->attemptKey = $attemptKey;
+        $this->childUuid = $childUuid;
+        $this->expectedPolicyVersion = $expectedPolicyVersion;
+        $this->sourceContextHash = $sourceContextHash;
+        $this->expectedSourceContextHash = $expectedSourceContextHash;
+        $this->recovery = $recovery;
         $this->clientId = $clientId;
         $this->repriceStrategy = $repriceStrategy;
         $this->frequency = $frequency;
         $this->holidayHandling = $holidayHandling;
         $this->startOn = $startOn;
         $this->sendAutomatically = $sendAutomatically;
-        $this->autoDelivery = $autoDelivery;
         $this->lines = $lines;
+        $this->presentationPolicyVersion = $presentationPolicyVersion;
+        $this->presentationPauseReason = $presentationPauseReason;
+        $this->presentationPolicy = $presentationPolicy;
+        $this->paymentTermsTemplate = $paymentTermsTemplate;
         $this->seriesId = $seriesId;
         $this->priceListId = $priceListId;
         $this->name = $name;
@@ -254,5 +408,6 @@ class UpdateRecurringInvoiceRequest
         $this->maxOccurrences = $maxOccurrences;
         $this->emailTo = $emailTo;
         $this->generationMode = $generationMode;
+        $this->autoDelivery = $autoDelivery;
     }
 }

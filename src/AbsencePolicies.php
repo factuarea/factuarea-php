@@ -176,7 +176,7 @@ class AbsencePolicies
     /**
      * Assign a policy to employees
      *
-     * Assign the absence policy to one or more employees. `employee_ids` (a non-empty list of UUID v7, each belonging to your company) is required; an unknown employee returns 422. Returns the policy with its updated assigned-employee count.
+     * Assign the absence policy to one or more employees. `employee_ids` (a non-empty list of UUID v7, each belonging to your company) is required; an unknown employee returns 422, and a terminated employee returns 422 `business_rule_violation` (`employee_inactive`) without assigning anyone. Returns the policy with its updated assigned-employee count.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1AbsencePoliciesAssignRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1AbsencePoliciesAssignResponse

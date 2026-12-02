@@ -395,7 +395,7 @@ class PurchaseScans
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error|\Factuarea\Sdk\Models\Errors\ResponseBodyException', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error|\Factuarea\Sdk\Models\Errors\PublicApiV1PurchaseScansCreateResponseBodyException', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $obj->rawResponse = $httpResponse;
                 throw $obj->toException();
             } else {
