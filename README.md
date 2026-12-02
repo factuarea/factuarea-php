@@ -7,9 +7,10 @@
 Official PHP SDK for the [Factuarea](https://factuarea.com) public API — invoicing,
 quotes, proformas, delivery notes, products, contacts, taxes, VeriFactu
 and webhooks for Spanish businesses, plus the ERP resources: sales orders,
-purchase orders, warehouses, goods receipts, stock transfers, stock reservations,
-returns and stock movements, with bulk imports of warehouses, opening stock,
-sales orders and purchase orders.
+purchase orders, warehouses, stock availability, goods receipts, stock transfers,
+stock reservations, returns, carriers and shipments, stock movements and the
+storefront API, with bulk imports of warehouses, opening stock, sales orders and
+purchase orders. All 969 operations of the public API have a typed method.
 
 Type-safe, PSR-4, built on Guzzle, with automatic retries, automatic idempotency,
 cursor auto-pagination, typed errors and a webhook signature verifier.
