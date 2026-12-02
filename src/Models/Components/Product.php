@@ -60,7 +60,7 @@ class Product
     public PackSeo $seo;
 
     /**
-     * Availability of a product, a variant with its own stock or a presentation. In the `all` view `quantity` is always present when stock is tracked. In the `storefront` view it follows the `web_stock_display` setting of the company: `status` shows only `status`; `low_only` (default) adds `quantity` only when `status` is `low`; `exact` adds `quantity` whenever there is one. A presentation counts in its commercial units, `floor(stock / conversion_factor)`.
+     * Availability of a product, a variant with its own stock or a presentation. In the `all` view `quantity` is always present when stock is tracked. In the `storefront` view it follows the `web_stock_display` setting of the company: `status` shows only `status`; `low_only` (default) adds `quantity` only when `status` is `low`; `exact` adds `quantity` whenever there is one. Everything is measured on the AVAILABLE stock, never the physical one: physical stock minus active reservations and undelivered sales-order delivery notes, so an article whose stock is fully reserved is `out_of_stock`. A presentation counts in its commercial units, `floor(available / conversion_factor)`.
      *
      * @var \Factuarea\Sdk\Models\Components\ProductAvailability $availability
      */
@@ -313,7 +313,7 @@ class Product
     public ?array $configurations = null;
 
     /**
-     * Indicates whether the current stock is below the configured threshold.
+     * Indicates whether the stock is low: `true` when `stock_summary.state` is `below_minimum`, `out_of_stock` or `negative`, that is, when the worst of the stock destinations of the product (its own stock and each active variant with stock of its own) is at or below its minimum. The minimum of a destination is its own `low_stock_threshold` when greater than zero and, if it has none, the default low-stock threshold of the company.
      *
      * @var ?bool $isLowStock
      */
@@ -338,7 +338,17 @@ class Product
     public ?\DateTime $updatedAt;
 
     /**
-     * Whether the base unit of the product can be edited in place. `mode` is `direct` exactly when there are no blockers; with blockers it is `replacement` and the base unit is changed by replacing the product (`POST /v1/companies/{company}/products/{product}/base-unit-replacement`); an already replaced product is `unavailable` with no blockers. Attempting to edit `base_unit` with blockers is rejected with 422 `business_rule_violation`, subcode `product_base_unit_locked`, and the same `blockers` in `details`. Only calculated on single-product reads (show, create, update, replacement): list responses omit the key.
+     * Price range of a product counting its variants (``), NET per base unit: without VAT, price list or promotion. Each ACTIVE variant is worth its own `base_price_override` or, if it has none, the `price` of the product. Presentations and configurations are not counted: their price is per package. Always present.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ProductPriceSummary $priceSummary
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('price_summary')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ProductPriceSummary|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ProductPriceSummary $priceSummary = null;
+
+    /**
+     * Whether the base unit of the product can be edited in place. `mode` is `direct` exactly when there are no blockers; with blockers it is `replacement` and the base unit is changed by replacing the product (`POST /v1/companies/{company}/products/{product}/base-unit-replacement`); an already replaced product is `unavailable` with no blockers. Attempting to edit `base_unit` with blockers is rejected with 422 `business_rule_violation`, subcode `product_base_unit_locked`, and the same `blockers` in `details`. Calculated on the reads of ONE product in the `all` view (show, create, update, toggle active, stock update, video upload and replacement), which always carry `base_unit_change`, `replaces` and `replaced_by` (a link is `null` when there is none). The list, the search, the low stock report, the lookups by SKU and by external id and the `storefront` view omit the three keys.
      *
      * @var ?\Factuarea\Sdk\Models\Components\BaseUnitChange $baseUnitChange
      */
@@ -367,6 +377,24 @@ class Product
     public ?string $grossWeightKg = null;
 
     /**
+     * Opaque identifier (UUID v7) of the PREFERRED warehouse of the product, or `null` when it has none. It is the product step of the warehouse resolution chain (document line, then document, then this preference, then the default warehouse of the company), and an archived preference stops counting so the chain goes on with the next step. It can be set, changed or cleared when the product is created or updated; leaving the field out does not touch it.
+     *
+     * @var ?string $defaultWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $defaultWarehouseId = null;
+
+    /**
+     * Name of that warehouse, or `null` when there is none.
+     *
+     * @var ?string $defaultWarehouseName
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_name')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $defaultWarehouseName = null;
+
+    /**
      * Threshold below which stock is considered low, or `null` if not configured.
      *
      * @var ?string $lowStockThreshold
@@ -374,6 +402,24 @@ class Product
     #[\Speakeasy\Serializer\Annotation\SerializedName('low_stock_threshold')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $lowStockThreshold = null;
+
+    /**
+     * Reorder point in BASE units (decimal string, four decimals, never negative): when the physical stock is at or below it, the article enters the reorder suggestion. `null` when not configured, in which case the suggestion falls back to `low_stock_threshold`. Independent from `low_stock_threshold`, which only drives the low-stock alert. Only an article that manages stock can declare it.
+     *
+     * @var ?string $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reorderPoint = null;
+
+    /**
+     * Quantity to replenish in BASE units when the reorder point is crossed (decimal string, four decimals, never negative). `null` when not configured: the suggestion then proposes the missing quantity. Only an article that manages stock can declare it.
+     *
+     * @var ?string $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reorderQuantity = null;
 
     /**
      *
@@ -412,6 +458,16 @@ class Product
     #[\Speakeasy\Serializer\Annotation\SerializedName('created_at')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?\DateTime $createdAt = null;
+
+    /**
+     * Stock of the product counting its variants, calculated by the server with one definition (`all` view only). It sums every ACTIVE variant with its own stock plus the shared stock of the product, which counts when the product manages stock and some active variant uses it (has no stock of its own), its balance is not zero, or no active variant has stock of its own. `null` when neither the product nor any active variant manages stock (a service). `stock` keeps being the balance of the product itself.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ProductStockSummary $stockSummary
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock_summary')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ProductStockSummary|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ProductStockSummary $stockSummary = null;
 
     /**
      *
@@ -480,19 +536,25 @@ class Product
      * @param  ?bool  $isLowStock
      * @param  ?bool  $isInStock
      * @param  ?\DateTime  $updatedAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ProductPriceSummary  $priceSummary
      * @param  ?\Factuarea\Sdk\Models\Components\BaseUnitChange  $baseUnitChange
      * @param  ?\Factuarea\Sdk\Models\Components\CatalogSalePrice  $salePriceFrom
      * @param  ?string  $grossWeightKg
+     * @param  ?string  $defaultWarehouseId
+     * @param  ?string  $defaultWarehouseName
      * @param  ?string  $lowStockThreshold
+     * @param  ?string  $reorderPoint
+     * @param  ?string  $reorderQuantity
      * @param  ?string  $preferredSupplierOfferId
      * @param  ?array<string, string>  $metadata
      * @param  ?string  $externalId
      * @param  ?\DateTime  $createdAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ProductStockSummary  $stockSummary
      * @param  ?\Factuarea\Sdk\Models\Components\ProductReplacementLink  $replaces
      * @param  ?\Factuarea\Sdk\Models\Components\ProductReplacementLink  $replacedBy
      * @phpstan-pure
      */
-    public function __construct(string $id, ProductObject $object, string $name, string $currency, array $previousSlugs, PackSeo $seo, ProductAvailability $availability, ProductItemKind $itemKind, ProductBaseUnit $baseUnit, array $gallery, array $tags, int $presentationCount, int $variantCount, int $optionGroupCount, int $configurationCount, array $specifications, ?string $sku = null, ?string $price = null, ?ProductChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CatalogSalePrice $salePrice = null, ?CatalogPromotion $promotion = null, ?TaxRateRef $taxRate = null, ?string $stock = null, ?ProductVideo $video = null, ?bool $isActive = null, ?string $description = null, ?int $supplierOfferCount = null, ?ProductCatalogAvailabilityMode $catalogAvailabilityMode = null, ?array $presentations = null, ?array $variants = null, ?array $supplierOffers = null, ?array $optionGroups = null, ?array $configurations = null, ?bool $isLowStock = null, ?bool $isInStock = null, ?\DateTime $updatedAt = null, ?BaseUnitChange $baseUnitChange = null, ?CatalogSalePrice $salePriceFrom = null, ?string $grossWeightKg = null, ?string $lowStockThreshold = null, ?string $preferredSupplierOfferId = null, ?array $metadata = null, ?string $externalId = null, ?\DateTime $createdAt = null, ?ProductReplacementLink $replaces = null, ?ProductReplacementLink $replacedBy = null, ?bool $manageStock = false)
+    public function __construct(string $id, ProductObject $object, string $name, string $currency, array $previousSlugs, PackSeo $seo, ProductAvailability $availability, ProductItemKind $itemKind, ProductBaseUnit $baseUnit, array $gallery, array $tags, int $presentationCount, int $variantCount, int $optionGroupCount, int $configurationCount, array $specifications, ?string $sku = null, ?string $price = null, ?ProductChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CatalogSalePrice $salePrice = null, ?CatalogPromotion $promotion = null, ?TaxRateRef $taxRate = null, ?string $stock = null, ?ProductVideo $video = null, ?bool $isActive = null, ?string $description = null, ?int $supplierOfferCount = null, ?ProductCatalogAvailabilityMode $catalogAvailabilityMode = null, ?array $presentations = null, ?array $variants = null, ?array $supplierOffers = null, ?array $optionGroups = null, ?array $configurations = null, ?bool $isLowStock = null, ?bool $isInStock = null, ?\DateTime $updatedAt = null, ?ProductPriceSummary $priceSummary = null, ?BaseUnitChange $baseUnitChange = null, ?CatalogSalePrice $salePriceFrom = null, ?string $grossWeightKg = null, ?string $defaultWarehouseId = null, ?string $defaultWarehouseName = null, ?string $lowStockThreshold = null, ?string $reorderPoint = null, ?string $reorderQuantity = null, ?string $preferredSupplierOfferId = null, ?array $metadata = null, ?string $externalId = null, ?\DateTime $createdAt = null, ?ProductStockSummary $stockSummary = null, ?ProductReplacementLink $replaces = null, ?ProductReplacementLink $replacedBy = null, ?bool $manageStock = false)
     {
         $this->id = $id;
         $this->object = $object;
@@ -532,14 +594,20 @@ class Product
         $this->isLowStock = $isLowStock;
         $this->isInStock = $isInStock;
         $this->updatedAt = $updatedAt;
+        $this->priceSummary = $priceSummary;
         $this->baseUnitChange = $baseUnitChange;
         $this->salePriceFrom = $salePriceFrom;
         $this->grossWeightKg = $grossWeightKg;
+        $this->defaultWarehouseId = $defaultWarehouseId;
+        $this->defaultWarehouseName = $defaultWarehouseName;
         $this->lowStockThreshold = $lowStockThreshold;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
         $this->preferredSupplierOfferId = $preferredSupplierOfferId;
         $this->metadata = $metadata;
         $this->externalId = $externalId;
         $this->createdAt = $createdAt;
+        $this->stockSummary = $stockSummary;
         $this->replaces = $replaces;
         $this->replacedBy = $replacedBy;
         $this->manageStock = $manageStock;

@@ -42,12 +42,12 @@ class BusinessContactImportError
     /**
      * Only present on warnings; errors omit it.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\OutcomeSeverity $severity
+     * @var ?\Factuarea\Sdk\Models\Components\BusinessContactImportOutcomeSeverity $severity
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('severity')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\OutcomeSeverity|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BusinessContactImportOutcomeSeverity|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?OutcomeSeverity $severity = null;
+    public ?BusinessContactImportOutcomeSeverity $severity = null;
 
     /**
      * $params
@@ -81,13 +81,13 @@ class BusinessContactImportError
      * @param  string  $code
      * @param  string  $message
      * @param  ?string  $field
-     * @param  ?\Factuarea\Sdk\Models\Components\OutcomeSeverity  $severity
+     * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactImportOutcomeSeverity  $severity
      * @param  ?array<string, mixed>  $params
      * @param  ?string  $receivedValue
      * @param  ?string  $column
      * @phpstan-pure
      */
-    public function __construct(int $row, string $code, string $message, ?string $field = null, ?OutcomeSeverity $severity = null, ?array $params = null, ?string $receivedValue = null, ?string $column = null)
+    public function __construct(int $row, string $code, string $message, ?string $field = null, ?BusinessContactImportOutcomeSeverity $severity = null, ?array $params = null, ?string $receivedValue = null, ?string $column = null)
     {
         $this->row = $row;
         $this->code = $code;

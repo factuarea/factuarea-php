@@ -61,15 +61,26 @@ class Parameter
     public string $description;
 
     /**
+     * Kind of company record an identifier parameter points to, so a client can offer a picker of that record instead of a free-text identifier. Present only on parameters that reference one of these records, as the last key of the descriptor; absent (never `null`) on every other parameter. It does not replace the ownership check: a value that does not belong to your company is still rejected when the rule is saved.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AutomationCatalogEntityType $entityType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('entity_type')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AutomationCatalogEntityType|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?AutomationCatalogEntityType $entityType = null;
+
+    /**
      * @param  string  $name
      * @param  string  $type
      * @param  bool  $required
      * @param  array<string>  $allowedValues
      * @param  string  $label
      * @param  string  $description
+     * @param  ?\Factuarea\Sdk\Models\Components\AutomationCatalogEntityType  $entityType
      * @phpstan-pure
      */
-    public function __construct(string $name, string $type, bool $required, array $allowedValues, string $label, string $description)
+    public function __construct(string $name, string $type, bool $required, array $allowedValues, string $label, string $description, ?AutomationCatalogEntityType $entityType = null)
     {
         $this->name = $name;
         $this->type = $type;
@@ -77,5 +88,6 @@ class Parameter
         $this->allowedValues = $allowedValues;
         $this->label = $label;
         $this->description = $description;
+        $this->entityType = $entityType;
     }
 }

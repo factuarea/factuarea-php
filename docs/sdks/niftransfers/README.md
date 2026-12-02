@@ -88,42 +88,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.accept" method="post" path="/accounts/{account}/nif-transfers/accept" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\AcceptNifTransferV1Request(
-    secret: '<value>',
-);
-
-$response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersAccept(
-    account: '3f5f6e27-6973-445c-88fc-32477ce5c156',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.accept" method="post" path="/accounts/{account}/nif-transfers/accept" example="invalid_api_key" -->
@@ -222,78 +186,6 @@ $body = new Components\AcceptNifTransferV1Request(
 
 $response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersAccept(
     account: '52446704',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.accept" method="post" path="/accounts/{account}/nif-transfers/accept" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\AcceptNifTransferV1Request(
-    secret: '<value>',
-);
-
-$response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersAccept(
-    account: '8a74bb4d-222f-4042-8183-8163004f84ea',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.accept" method="post" path="/accounts/{account}/nif-transfers/accept" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\AcceptNifTransferV1Request(
-    secret: '<value>',
-);
-
-$response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersAccept(
-    account: '583ebd23-2837-47bc-a07f-6286358ba584',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -405,42 +297,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.create" method="post" path="/accounts/{account}/nif-transfers" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateNifTransferV1Request(
-    companyId: '77b702f0-7a64-41e9-a51f-99c0514b498d',
-);
-
-$response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersCreate(
-    account: '8822b899-d863-4174-a7f2-92f3be989b98',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.create" method="post" path="/accounts/{account}/nif-transfers" example="invalid_api_key" -->
@@ -539,78 +395,6 @@ $body = new Components\CreateNifTransferV1Request(
 
 $response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersCreate(
     account: '86018095',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.create" method="post" path="/accounts/{account}/nif-transfers" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateNifTransferV1Request(
-    companyId: '77b702f0-7a64-41e9-a51f-99c0514b498d',
-);
-
-$response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersCreate(
-    account: '77b702f0-7a64-41e9-a51f-99c0514b498d',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.nif_transfers.create" method="post" path="/accounts/{account}/nif-transfers" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateNifTransferV1Request(
-    companyId: '77b702f0-7a64-41e9-a51f-99c0514b498d',
-);
-
-$response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersCreate(
-    account: '2c71f563-706d-49a3-a5ec-351bd018c7c4',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -735,6 +519,9 @@ $request = new Operations\PublicApiV1AccountNifTransfersRevokeRequest(
     nifTransfer: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RevokeNifTransferV1Request(
+        reason: 'La gestoría receptora ya no gestiona este NIF.',
+    ),
 );
 
 $response = $sdk->account->nifTransfers->publicApiV1AccountNifTransfersRevoke(

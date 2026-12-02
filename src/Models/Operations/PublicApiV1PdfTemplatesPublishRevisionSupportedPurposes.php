@@ -52,17 +52,41 @@ class PublicApiV1PdfTemplatesPublishRevisionSupportedPurposes
     public ?array $deliveryNote = null;
 
     /**
+     * $salesOrder
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionSalesOrder> $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionSalesOrder>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $salesOrder = null;
+
+    /**
+     * $purchaseOrder
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionPurchaseOrder> $purchaseOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionPurchaseOrder>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $purchaseOrder = null;
+
+    /**
      * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionInvoice>  $invoice
      * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionQuote>  $quote
      * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionProforma>  $proforma
      * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionDeliveryNote>  $deliveryNote
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionSalesOrder>  $salesOrder
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesPublishRevisionPurchaseOrder>  $purchaseOrder
      * @phpstan-pure
      */
-    public function __construct(?array $invoice = null, ?array $quote = null, ?array $proforma = null, ?array $deliveryNote = null)
+    public function __construct(?array $invoice = null, ?array $quote = null, ?array $proforma = null, ?array $deliveryNote = null, ?array $salesOrder = null, ?array $purchaseOrder = null)
     {
         $this->invoice = $invoice;
         $this->quote = $quote;
         $this->proforma = $proforma;
         $this->deliveryNote = $deliveryNote;
+        $this->salesOrder = $salesOrder;
+        $this->purchaseOrder = $purchaseOrder;
     }
 }

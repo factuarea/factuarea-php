@@ -14,11 +14,11 @@ class LatestActivity
 {
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\BusinessContactType $type
+     * @var \Factuarea\Sdk\Models\Components\LatestActivityType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BusinessContactType')]
-    public BusinessContactType $type;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\LatestActivityType')]
+    public LatestActivityType $type;
 
     /**
      *
@@ -57,7 +57,7 @@ class LatestActivity
     public string $relatedResourceUuid;
 
     /**
-     * @param  \Factuarea\Sdk\Models\Components\BusinessContactType  $type
+     * @param  \Factuarea\Sdk\Models\Components\LatestActivityType  $type
      * @param  \Factuarea\Sdk\Models\Components\BusinessContactDirection  $direction
      * @param  string  $amount
      * @param  string  $currency
@@ -65,7 +65,7 @@ class LatestActivity
      * @param  string  $relatedResourceUuid
      * @phpstan-pure
      */
-    public function __construct(BusinessContactType $type, BusinessContactDirection $direction, string $amount, string $currency, \DateTime $occurredAt, string $relatedResourceUuid)
+    public function __construct(LatestActivityType $type, BusinessContactDirection $direction, string $amount, string $currency, \DateTime $occurredAt, string $relatedResourceUuid)
     {
         $this->type = $type;
         $this->direction = $direction;

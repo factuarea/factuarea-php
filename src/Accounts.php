@@ -418,10 +418,10 @@ class Accounts
      * Update a connected Stripe account
      *
      * Updates a connected Stripe account; omitted fields keep their value.
-     * - Editable: `name`, `series_id` (`null` uses the company default series) and the per-account fiscal policy.
-     * - `invoice_note` (up to 500 characters) goes in auto-created invoices; `null` clears it.
-     * - `email_invoice_to_payer` emails each auto-created invoice to the address that comes with the charge.
-     * - Document settings: `simplified_series_id` and `document_language` (`null` clears them), `cross_border_supply` (`services` or `goods`) and `apply_customer_withholding`.
+     * - Editable: `name`, `series_id` (`null` = default series) and the fiscal policy.
+     * - Document settings: `simplified_series_id`, `corrective_series_id`, `simplified_corrective_series_id`, `document_language` (`null` clears each), `cross_border_supply`, `apply_customer_withholding`.
+     * - `invoice_note` (≤ 500 chars; `null` clears it) goes in automatic invoices; `email_invoice_to_payer` emails each to the charge's email.
+     * - Without the module, a body that only turns `*_enabled` or `email_invoice_to_payer` off is accepted.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1StripeAutoinvoicingAccountsUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1StripeAutoinvoicingAccountsUpdateResponse

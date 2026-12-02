@@ -1,0 +1,11 @@
+# ShipmentPackageContent
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `pickingLineId`                                                                               | *string*                                                                                      | :heavy_check_mark:                                                                            | Opaque identifier of the line of the picking list of the SAME delivery note.                  |
+| `position`                                                                                    | *int*                                                                                         | :heavy_check_mark:                                                                            | Position of that line inside the picking list.                                                |
+| `description`                                                                                 | *string*                                                                                      | :heavy_check_mark:                                                                            | Description of that line.                                                                     |
+| `quantity`                                                                                    | *string*                                                                                      | :heavy_check_mark:                                                                            | Units of that line that travel in this package, as a decimal string with four decimal places. |

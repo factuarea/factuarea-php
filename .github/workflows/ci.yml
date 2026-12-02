@@ -26,9 +26,9 @@ jobs:
           coverage: none
           tools: composer:v2
 
-      # Install from the committed lockfile so every PHP version resolves the
-      # exact same dependency set (PHPUnit 11, locked on PHP 8.2 and compatible
-      # with 8.2/8.3/8.4). See docs/REGENERATION.md.
+      # composer.lock is not committed (.gitignore): each PHP version of the
+      # matrix resolves its own dependency set from composer.json, so PHPUnit
+      # differs between 8.2 and 8.3/8.4. See docs/REGENERATION.md.
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 

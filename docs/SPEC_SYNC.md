@@ -7,6 +7,33 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
+## Wave note — 2026-12-02
+
+The pinned `spec/openapi.json` of this wave (`0.13.0`) is the **final contract of
+the ERP release**: a byte-for-byte copy of `backend/api.json` of the private
+repository (SHA-256
+`a98bde4ca6f0655ac5881f9001486aa22561a0770818997e9416f3a7a6430ee4`, 969
+operations over 774 paths), which is the document the portal publishes with that
+release. Its canonical fingerprint is
+`48bc6beea682ea62900693aa13aef0569ab5e9e359d6642854ae39b741ed6c37`. It comes from
+the JavaScript procedure of `factuarea-node`; the `jq` digests of the compare step
+are comparable only with each other, never with this value.
+
+State of the three pieces:
+
+- **Emitter** (`SDK Spec Dispatch` in the private repo): active; every `v*` tag of
+  that repo dispatches here.
+- **`schedule`** of this receiver: active (restored 2026-11-05, evidence in the
+  workflow header).
+- **Until the ERP is deployed and the portal publishes it**, the document served at
+  `$SPEC_URL` is still the earlier contract, so a run that fires before that moment
+  opens a `spec-sync/update` pull request that would replace this pin with an
+  older one. Do not merge it: close it, or leave it unmerged. Once the published
+  document and the pinned copy have the same canonical digest (the two `jq`
+  commands of the workflow header), the compare step reports nothing to sync.
+
+---
+
 ## Receiver side (implemented here)
 
 [`.github/workflows/spec-sync.yml`](../.github/workflows/spec-sync.yml) is the

@@ -37,15 +37,26 @@ class Template
     public bool $available;
 
     /**
+     * Document types this template can print.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\AccountPersonalizationTemplatesDocumentType> $documentTypes
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_types')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\AccountPersonalizationTemplatesDocumentType>')]
+    public array $documentTypes;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\Slug  $slug
      * @param  string  $label
      * @param  bool  $available
+     * @param  array<\Factuarea\Sdk\Models\Components\AccountPersonalizationTemplatesDocumentType>  $documentTypes
      * @phpstan-pure
      */
-    public function __construct(Slug $slug, string $label, bool $available)
+    public function __construct(Slug $slug, string $label, bool $available, array $documentTypes)
     {
         $this->slug = $slug;
         $this->label = $label;
         $this->available = $available;
+        $this->documentTypes = $documentTypes;
     }
 }

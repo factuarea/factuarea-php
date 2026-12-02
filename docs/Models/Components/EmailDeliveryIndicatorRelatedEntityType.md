@@ -13,3 +13,7 @@ Document type RESOLVED for this id. It is always reported, even when you did not
 | `DeliveryNote`     | delivery_note      |
 | `PurchaseInvoice`  | purchase_invoice   |
 | `RecurringInvoice` | recurring_invoice  |
+| `SalesOrder`       | sales_order        |
+| `PurchaseOrder`    | purchase_order     |
+| `StockTransfer`    | stock_transfer     |
+| `ReturnOrder`      | return_order       |

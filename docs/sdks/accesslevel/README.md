@@ -85,42 +85,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.access_level.update" method="patch" path="/accounts/{account}/access-level" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ChangeManagedAccountAccessLevelV1Request(
-    level: Components\ChangeManagedAccountAccessLevelV1RequestLevel::View,
-);
-
-$response = $sdk->managedAccounts->accessLevel->publicApiV1ManagedAccountsAccessLevelUpdate(
-    account: '5d6b3344-b5e7-44d9-982a-fac5f28aec29',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.access_level.update" method="patch" path="/accounts/{account}/access-level" example="invalid_api_key" -->
@@ -219,78 +183,6 @@ $body = new Components\ChangeManagedAccountAccessLevelV1Request(
 
 $response = $sdk->managedAccounts->accessLevel->publicApiV1ManagedAccountsAccessLevelUpdate(
     account: '86876120',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.access_level.update" method="patch" path="/accounts/{account}/access-level" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ChangeManagedAccountAccessLevelV1Request(
-    level: Components\ChangeManagedAccountAccessLevelV1RequestLevel::View,
-);
-
-$response = $sdk->managedAccounts->accessLevel->publicApiV1ManagedAccountsAccessLevelUpdate(
-    account: '56dbc002-32da-4eba-9241-b85d245abe07',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.access_level.update" method="patch" path="/accounts/{account}/access-level" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ChangeManagedAccountAccessLevelV1Request(
-    level: Components\ChangeManagedAccountAccessLevelV1RequestLevel::View,
-);
-
-$response = $sdk->managedAccounts->accessLevel->publicApiV1ManagedAccountsAccessLevelUpdate(
-    account: 'f6eb759e-be1e-4054-bc14-b99d5d39707a',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

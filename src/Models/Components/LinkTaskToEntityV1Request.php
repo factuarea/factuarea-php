@@ -12,7 +12,7 @@ namespace Factuarea\Sdk\Models\Components;
 class LinkTaskToEntityV1Request
 {
     /**
-     * Entity type: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product` or `employee`.
+     * Entity type: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product`, `employee`, `sales_order`, `purchase_order`, `return_order`, `goods_receipt` or `stock_transfer`.
      *
      * @var \Factuarea\Sdk\Models\Components\LinkTaskToEntityV1RequestEntityType $entityType
      */
@@ -21,7 +21,7 @@ class LinkTaskToEntityV1Request
     public LinkTaskToEntityV1RequestEntityType $entityType;
 
     /**
-     * Public identifier (UUID v7) of the company entity.
+     * Public identifier of the company entity. Any UUID version is accepted: a sales order from a connected store carries a deterministic UUID v5.
      *
      * @var string $entityId
      */

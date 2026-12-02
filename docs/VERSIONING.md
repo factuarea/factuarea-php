@@ -25,6 +25,17 @@ The pinned value must be one of the versions the API accepts: an unknown one is
 rejected with 400 `unsupported_api_version`. Releases up to `0.4.1` pinned
 `2026-06-04`, which the API never accepted.
 
+### Request versions newer than the pin
+
+The API accepts `2026-06-01`, `2026-09-01`, `2026-10-01` and `2026-11-01` as
+request versions. The newest one, `2026-11-01`, changes one observable value:
+the `paused` status of an online store. A request sent with an earlier version
+reads a paused store as `active`; a request sent with `2026-11-01` reads it as
+`paused` (`Components\StoreStatus::Paused`). The SDK's default pin
+(`FactuareaVersionHook::DEFAULT_VERSION`, `2026-10-01`) does not change with
+this release. To read the `paused` status, set `Factuarea-Version: 2026-11-01`
+on the client or on the call, as described below.
+
 ### Overriding the pinned version
 
 A caller can send a different `Factuarea-Version` (e.g. to try a newer API
@@ -67,6 +78,7 @@ or renamed, its concrete replacement.
 | `0.10.0`    | `2026-10-01`        | Legacy client events retired and contact types aligned with the contract: +0/−0 operations, all 736 generated; 19 generated classes removed and 4 renamed. |
 | `0.11.0`    | `2026-10-01`        | Rectification chain of an invoice (`superseded_by`, `credited_amount`, `inherited_paid_amount`) and the exemption cause of the Stripe charge rules: +0/−0 operations, all 736 generated; 2 classes added, none removed, 1 request class of the PDF template preview re-pointed. |
 | `0.12.0`    | `2026-10-01`        | Investment goods, expense category management, the Modelo 130 filing mark, the VAT registers and the Stripe auto-invoicing settings for customers outside Spain: +15/−0 operations, all 751 generated; 3 resource classes and 98 model classes added, none removed, 2 renamed, 1 request class of the PDF template preview re-pointed back. |
+| `0.13.0`    | `2026-10-01`        | Orders, stock, purchasing, returns, carriers and storefront (the ERP release): +218/−0 operations, 969 over 774 paths, all 969 generated; 52 resource classes and 1,579 model classes added, 24 classes replaced by renamed ones, 42 webhook events and 33 API key scopes added. |
 
 When a new spec is pinned (see [`SPEC_SYNC.md`](SPEC_SYNC.md)):
 

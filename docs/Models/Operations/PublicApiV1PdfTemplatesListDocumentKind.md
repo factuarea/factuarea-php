@@ -1,6 +1,6 @@
 # PublicApiV1PdfTemplatesListDocumentKind
 
-Only templates of this kind: `commercial` or `transport-document`. Omitted lists every kind.
+Only templates of this kind: `commercial`, `transport-document` or `logistic-sheet`. Omitted lists every kind.
 
 
 ## Values
@@ -9,3 +9,4 @@ Only templates of this kind: `commercial` or `transport-document`. Omitted lists
 | ------------------- | ------------------- |
 | `Commercial`        | commercial          |
 | `TransportDocument` | transport-document  |
+| `LogisticSheet`     | logistic-sheet      |

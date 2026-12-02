@@ -10,9 +10,9 @@
 
 Render an illustrative or draft PDF to try a template before using it. `document_type` and `source` select what is previewed: `example` data, an `unsaved_form`, a `persisted_draft`, a `presentation_revision` or an `invoice_substitution`. It returns the metadata of a preview artifact; read and download it with the PDF artifact operations. A preview never changes a document, numbering or the retained presentation. It counts against the PDF generation budget, so a request without `Idempotency-Key` is rejected. Requires `pdfs:read` and `pdf_templates:read`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -33,14 +33,14 @@ $sdk = Sdk\Factuarea::builder()
 
 
 $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
-    company: '241235e2-1d60-4a42-8745-43cc722a2355',
+    company: 'b9351321-8ad0-4ce2-9412-35e21d60a427',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: new Components\CreatePdfTemplatePreviewRequest12(
-        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType2::Quote,
-        purpose: Components\CreatePdfTemplatePreviewRequestPurpose2::Corrective,
-        format: Components\CreatePdfTemplatePreviewRequestFormat2::A4,
-        locale: Components\CreatePdfTemplatePreviewRequestLocale2::Es,
-        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset2::Classic,
+    body: new Components\CreatePdfTemplatePreviewRequest14(
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType5::DeliveryNote,
+        purpose: Components\CreatePdfTemplatePreviewRequestPurpose5::SimplifiedCorrective,
+        format: Components\CreatePdfTemplatePreviewRequestFormat5::A4,
+        locale: Components\CreatePdfTemplatePreviewRequestLocale5::Es,
+        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset4::Corporative,
         configuration: new Components\PdfTemplateConfiguration(
             branding: new Components\PdfTemplateConfigurationBranding(
                 mode: Components\PdfTemplateConfigurationBrandingMode::Imago,
@@ -112,7 +112,444 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
             ),
             columns: [
                 new Components\PdfTemplateConfigurationColumn(
-                    id: Components\PdfTemplateConfigurationId::TotalWithTax,
+                    id: Components\PdfTemplateConfigurationId::SupplierSku,
+                    visible: false,
+                    labels: new Components\PdfTemplateConfigurationLabels(
+                        es: '<value>',
+                        en: '<value>',
+                        ca: '<value>',
+                    ),
+                ),
+            ],
+            companyFields: new Components\PdfTemplateConfigurationCompanyFields(
+                name: true,
+                taxId: false,
+                address: false,
+                email: false,
+                phone: true,
+                website: false,
+            ),
+            clientFields: new Components\PdfTemplateConfigurationClientFields(
+                name: false,
+                taxId: true,
+                address: true,
+                email: true,
+                phone: true,
+            ),
+            customFieldDefinitions: [
+                new Components\PdfTemplateConfigurationCustomFieldDefinition(
+                    key: '<key>',
+                    label: new Components\PdfTemplateConfigurationLabel(
+                        es: '<value>',
+                        en: '<value>',
+                        ca: '<value>',
+                    ),
+                    visible: false,
+                ),
+            ],
+            sections: new Components\PdfTemplateConfigurationSections(
+                notesMode: Components\PdfTemplateConfigurationNotesMode::Auto,
+                footerText: new Components\PdfTemplateConfigurationFooterText(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                conditionsText: new Components\PdfTemplateConfigurationConditionsText(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                commercialRegisterText: new Components\PdfTemplateConfigurationCommercialRegisterText(
+                    es: '<value>',
+                    en: null,
+                    ca: '<value>',
+                ),
+                showPaymentInfo: false,
+                showBankDetails: false,
+            ),
+        ),
+        source: new Components\PdfPreviewPresentationRevisionSource(
+            documentId: '<id>',
+            parentId: '<id>',
+            templateId: '<id>',
+            sourcePolicy: Components\PdfPreviewPresentationRevisionSourceSourcePolicy::Captured,
+            expectedVersion: 523779,
+        ),
+    ),
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
+    company: '17daee70-8b19-4722-968c-8dac9af432d3',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: new Components\CreatePdfTemplatePreviewRequestA4(
+        locale: Components\CreatePdfTemplatePreviewRequestLocale7::En,
+        source: new Components\PdfPreviewInvoiceSubstitutionSource(
+            documentId: 'e948f360-e214-44c0-8d33-76462c9a503b',
+            sourceInvoiceUuids: [
+                '39e8e1ff-7bd4-4ac1-a83c-92c3d0d21a03',
+            ],
+            lineUuids: [],
+            clientUuid: '9221a792-b333-43a0-a163-da12ca5e371c',
+            notes: '<value>',
+            preparedDate: LocalDate::parse('2025-08-13'),
+            templateId: 'dce0696c-a9e2-4972-86a9-cab82f1c2ba1',
+        ),
+    ),
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
+    company: 'c7487f6a-9c5d-47b1-942e-be68789a2a26',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: new Components\CreatePdfTemplatePreviewRequest2(
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType6::Invoice,
+        purpose: Components\CreatePdfTemplatePreviewRequestPurpose6::SimplifiedCorrective,
+        format: Components\CreatePdfTemplatePreviewRequestFormat6::Ticket58,
+        locale: Components\CreatePdfTemplatePreviewRequestLocale6::Es,
+        source: new Components\PdfPreviewPresentationRevisionSource(
+            documentId: '<id>',
+            parentId: '<id>',
+            templateId: '<id>',
+            sourcePolicy: Components\PdfPreviewPresentationRevisionSourceSourcePolicy::Captured,
+            expectedVersion: 523779,
+        ),
+    ),
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
+    company: '43cc722a-2355-41bf-811a-61571619921a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: new Components\CreatePdfTemplatePreviewRequest13(
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType3::PurchaseOrder,
+        purpose: Components\CreatePdfTemplatePreviewRequestPurpose3::Complete,
+        format: Components\CreatePdfTemplatePreviewRequestFormat3::Ticket80,
+        locale: Components\CreatePdfTemplatePreviewRequestLocale3::Ca,
+        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset3::Classic,
+        configuration: new Components\PdfTemplateConfiguration(
+            branding: new Components\PdfTemplateConfigurationBranding(
+                mode: Components\PdfTemplateConfigurationBrandingMode::Imago,
+                size: Components\PdfTemplateConfigurationSize::Inherit,
+            ),
+            typography: new Components\PdfTemplateConfigurationTypography(
+                fontFamily: Components\PdfTemplateConfigurationFontFamily::Calibri,
+                fontSize: 3922.2,
+            ),
+            colors: new Components\PdfTemplateConfigurationColors(
+                text: '<value>',
+                line: '<value>',
+                primary: '<value>',
+                secondary: '<value>',
+                tableHeaderBg: '<value>',
+                tableBorder: '<value>',
+                alternateRow: '<value>',
+            ),
+            page: new Components\PdfTemplateConfigurationPage(
+                orientation: Components\PdfTemplateConfigurationOrientation::Portrait,
+                marginsMm: new Components\PdfTemplateConfigurationMarginsMm(
+                    top: 303797,
+                    right: 308859,
+                    bottom: 302020,
+                    left: 505957,
+                ),
+                showPageNumbers: false,
+            ),
+            watermark: new Components\PdfTemplateConfigurationWatermark(
+                enabled: true,
+                text: '<value>',
+            ),
+            titles: new Components\PdfTemplateConfigurationTitles(
+                invoice: new Components\PdfTemplateConfigurationInvoice(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                simplified: new Components\PdfTemplateConfigurationSimplified(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                corrective: new Components\PdfTemplateConfigurationCorrective(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                f3: new Components\PdfTemplateConfigurationF3(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                quote: new Components\PdfTemplateConfigurationQuote(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                proforma: new Components\PdfTemplateConfigurationProforma(
+                    es: null,
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                deliveryNote: new Components\PdfTemplateConfigurationDeliveryNote(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+            ),
+            columns: [
+                new Components\PdfTemplateConfigurationColumn(
+                    id: Components\PdfTemplateConfigurationId::SupplierSku,
+                    visible: false,
+                    labels: new Components\PdfTemplateConfigurationLabels(
+                        es: '<value>',
+                        en: '<value>',
+                        ca: '<value>',
+                    ),
+                ),
+            ],
+            companyFields: new Components\PdfTemplateConfigurationCompanyFields(
+                name: true,
+                taxId: false,
+                address: false,
+                email: false,
+                phone: true,
+                website: false,
+            ),
+            clientFields: new Components\PdfTemplateConfigurationClientFields(
+                name: false,
+                taxId: true,
+                address: true,
+                email: true,
+                phone: true,
+            ),
+            customFieldDefinitions: [
+                new Components\PdfTemplateConfigurationCustomFieldDefinition(
+                    key: '<key>',
+                    label: new Components\PdfTemplateConfigurationLabel(
+                        es: '<value>',
+                        en: '<value>',
+                        ca: '<value>',
+                    ),
+                    visible: false,
+                ),
+            ],
+            sections: new Components\PdfTemplateConfigurationSections(
+                notesMode: Components\PdfTemplateConfigurationNotesMode::Auto,
+                footerText: new Components\PdfTemplateConfigurationFooterText(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                conditionsText: new Components\PdfTemplateConfigurationConditionsText(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                commercialRegisterText: new Components\PdfTemplateConfigurationCommercialRegisterText(
+                    es: '<value>',
+                    en: null,
+                    ca: '<value>',
+                ),
+                showPaymentInfo: false,
+                showBankDetails: false,
+            ),
+        ),
+        source: new Components\PdfPreviewPersistedDraftSource(
+            documentId: '<id>',
+        ),
+    ),
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
+    company: '2e7c3382-dbb8-449d-bc45-d6b58b196736',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: new Components\CreatePdfTemplatePreviewRequest12(
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType2::PurchaseOrder,
+        purpose: Components\CreatePdfTemplatePreviewRequestPurpose2::SimplifiedCorrective,
+        format: Components\CreatePdfTemplatePreviewRequestFormat2::Ticket80,
+        locale: Components\CreatePdfTemplatePreviewRequestLocale2::En,
+        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset2::Modern,
+        configuration: new Components\PdfTemplateConfiguration(
+            branding: new Components\PdfTemplateConfigurationBranding(
+                mode: Components\PdfTemplateConfigurationBrandingMode::Imago,
+                size: Components\PdfTemplateConfigurationSize::Inherit,
+            ),
+            typography: new Components\PdfTemplateConfigurationTypography(
+                fontFamily: Components\PdfTemplateConfigurationFontFamily::Calibri,
+                fontSize: 3922.2,
+            ),
+            colors: new Components\PdfTemplateConfigurationColors(
+                text: '<value>',
+                line: '<value>',
+                primary: '<value>',
+                secondary: '<value>',
+                tableHeaderBg: '<value>',
+                tableBorder: '<value>',
+                alternateRow: '<value>',
+            ),
+            page: new Components\PdfTemplateConfigurationPage(
+                orientation: Components\PdfTemplateConfigurationOrientation::Portrait,
+                marginsMm: new Components\PdfTemplateConfigurationMarginsMm(
+                    top: 303797,
+                    right: 308859,
+                    bottom: 302020,
+                    left: 505957,
+                ),
+                showPageNumbers: false,
+            ),
+            watermark: new Components\PdfTemplateConfigurationWatermark(
+                enabled: true,
+                text: '<value>',
+            ),
+            titles: new Components\PdfTemplateConfigurationTitles(
+                invoice: new Components\PdfTemplateConfigurationInvoice(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                simplified: new Components\PdfTemplateConfigurationSimplified(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                corrective: new Components\PdfTemplateConfigurationCorrective(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                f3: new Components\PdfTemplateConfigurationF3(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                quote: new Components\PdfTemplateConfigurationQuote(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                proforma: new Components\PdfTemplateConfigurationProforma(
+                    es: null,
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                deliveryNote: new Components\PdfTemplateConfigurationDeliveryNote(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+            ),
+            columns: [
+                new Components\PdfTemplateConfigurationColumn(
+                    id: Components\PdfTemplateConfigurationId::SupplierSku,
                     visible: false,
                     labels: new Components\PdfTemplateConfigurationLabels(
                         es: '<value>',
@@ -170,33 +607,33 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
         ),
         source: new Components\PdfPreviewUnsavedFormSource(
             form: new Components\PdfPreviewForm(
-                seriesId: '4e0e1205-17a1-4e2a-8191-ac41fc8249b1',
-                contactId: '22a6b3ca-51d4-4653-a935-e3a591d7f074',
-                selection: new Components\Selection(
+                seriesId: 'd40d153a-ad91-4828-867a-47b120d4e0e1',
+                contactId: null,
+                selection: new Components\PdfPreviewFormSelection(
                     mode: Components\PdfPreviewFormMode::Inherit,
-                    templateId: '19c26eaa-8146-4a8f-98a5-a0a6ae14c70a',
+                    templateId: null,
                 ),
                 document: new Components\PdfPreviewFormDocument(
-                    date: LocalDate::parse('2025-07-01'),
-                    dueDate: LocalDate::parse('2026-05-07'),
-                    expiryDate: null,
-                    deliveryDate: null,
+                    date: LocalDate::parse('2025-12-15'),
+                    dueDate: LocalDate::parse('2026-09-23'),
+                    expiryDate: LocalDate::parse('2025-12-03'),
+                    deliveryDate: LocalDate::parse('2025-10-19'),
                     number: '<value>',
                     notes: '<value>',
                     terms: '<value>',
                     paymentMethod: '<value>',
                     paymentReference: '<value>',
-                    operationDate: LocalDate::parse('2024-04-16'),
+                    operationDate: LocalDate::parse('2026-05-12'),
                     operationRegime: '<value>',
                     legalType: '<value>',
-                    isCorrective: false,
+                    isCorrective: true,
                     correctionNature: '<value>',
                     correctionType: '<value>',
                     correctionReason: '<value>',
-                    originalInvoiceId: '2d57fdc0-145d-45be-880c-3b4a5eb2e7c3',
+                    originalInvoiceId: '322a6b3c-a51d-4465-9393-5e3a591d7f07',
                     originalInvoiceNumber: '<value>',
-                    originalInvoiceDate: LocalDate::parse('2026-07-06'),
-                    baseRectificada: '<value>',
+                    originalInvoiceDate: LocalDate::parse('2026-08-19'),
+                    baseRectificada: null,
                     cuotaRectificada: '<value>',
                     recargoRectificado: '<value>',
                     substitutedInvoices: [],
@@ -205,84 +642,18 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
                 recipient: new Components\PdfPreviewFormRecipient(
                     name: '<value>',
                     taxId: '<id>',
-                    address: '473 Ratke Club',
-                    postalCode: '42498',
-                    city: 'Sandy',
+                    address: '34659 O\'Keefe Grove',
+                    postalCode: '63690',
+                    city: 'Kunzeton',
                     province: '<value>',
-                    country: 'Guinea',
-                    email: 'Itzel.Lowe@hotmail.com',
-                    phone: '(838) 571-2197 x8354',
+                    country: 'Finland',
+                    email: 'Oswaldo_Bernhard25@hotmail.com',
+                    phone: '502-364-5851 x83498',
                     website: '<value>',
-                    displayName: 'Marques.Oberbrunner39',
+                    displayName: null,
                 ),
-                delivery: new Components\Delivery(
-                    address: '95259 Hans Brooks',
-                    postalCode: '02280',
-                    city: 'East Jess',
-                    province: '<value>',
-                    country: 'Haiti',
-                    transportDetails: '<value>',
-                ),
-                lines: [
-                    new Components\PdfPreviewFormLine(
-                        rowKey: '<value>',
-                        description: 'for unfurl the when rationalize commercial at',
-                        additionalDescription: '<value>',
-                        notes: '<value>',
-                        lineType: Components\PdfPreviewFormLineType::Suplido,
-                        unit: null,
-                        quantity: '<value>',
-                        unitPrice: '<value>',
-                        discount: '<value>',
-                        vatRate: '<value>',
-                        retentionRate: '<value>',
-                        surchargeRate: '<value>',
-                        indirectTaxRegime: '<value>',
-                        regimeKey: null,
-                        exemptionReason: '<value>',
-                        exemptionReasonText: '<value>',
-                        businessReferences: new Components\LineBusinessReferences(
-                            issuerContractReference: '<value>',
-                            issuerContractDate: LocalDate::parse('2024-09-19'),
-                            issuerTransactionReference: '<value>',
-                            issuerTransactionDate: null,
-                            receiverContractReference: '<value>',
-                            receiverContractDate: LocalDate::parse('2026-04-30'),
-                            receiverTransactionReference: '<value>',
-                            receiverTransactionDate: LocalDate::parse('2026-07-08'),
-                            fileReference: '<value>',
-                            fileDate: LocalDate::parse('2024-01-03'),
-                        ),
-                        deliveryNotesReferences: [],
-                        sequenceNumber: 388892,
-                        commercialDisplay: new Components\CommercialDisplay(
-                            sku: '<value>',
-                            unitCode: '<value>',
-                            unitLabel: '<value>',
-                            variantLabel: '<value>',
-                            packQuantity: '<value>',
-                            unitsPerPack: '<value>',
-                            commercialWeight: '<value>',
-                            photoAssetId: '6a9cab82-f1c2-4ba1-8117-daee708b1972',
-                            batchNumber: '<value>',
-                            expiryDate: LocalDate::parse('2026-05-14'),
-                            commercialWeightUnit: '<value>',
-                            presentationLabel: '<value>',
-                            priceUnitCode: '<value>',
-                            optionSnapshots: [
-                                new Components\OptionSnapshots(
-                                    groupName: '<value>',
-                                    valueName: '<value>',
-                                    priceAdjustment: '<value>',
-                                    applied: true,
-                                ),
-                            ],
-                            optionAdjustmentsAbsorbed: true,
-                            isPack: false,
-                            totalUnits: '<value>',
-                        ),
-                    ),
-                ],
+                delivery: null,
+                lines: [],
                 businessData: new Components\PdfPreviewFormBusinessData(
                     businessReferences: new Components\BusinessDataBusinessReferences(
                         receiverContractReference: '<value>',
@@ -290,20 +661,13 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
                         fileReference: '<value>',
                     ),
                     invoicingPeriod: new Components\InvoicingPeriod(
-                        startDate: LocalDate::parse('2024-09-25'),
-                        endDate: LocalDate::parse('2025-01-11'),
+                        startDate: LocalDate::parse('2024-01-03'),
+                        endDate: LocalDate::parse('2026-05-29'),
                     ),
                     legalLiterals: [],
                 ),
                 administrativeCentres: [],
-                paymentTerms: [
-                    new Components\PaymentTerms(
-                        dueDate: LocalDate::parse('2025-11-18'),
-                        amount: '818.93',
-                        paymentMeans: '<value>',
-                        account: null,
-                    ),
-                ],
+                paymentTerms: [],
                 customFields: [
                     new Components\PdfPreviewFormCustomField(
                         field: '<value>',
@@ -313,7 +677,6 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
                 legalMentions: [
                     '<value 1>',
                     '<value 2>',
-                    '<value 3>',
                 ],
             ),
         ),
@@ -349,395 +712,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
-    company: 'ae187dc8-5ad1-415b-bbab-2300c12001ff',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: new Components\CreatePdfTemplatePreviewRequestA4(
-        locale: Components\CreatePdfTemplatePreviewRequestLocale7::Ca,
-        source: new Components\PdfPreviewInvoiceSubstitutionSource(
-            documentId: 'fe7084ab-a152-4b7b-9b5a-a03f23e98a8d',
-            sourceInvoiceUuids: [],
-            lineUuids: [],
-            clientUuid: '99997671-5caf-488e-8fb5-0798f6aac90e',
-            notes: '<value>',
-            preparedDate: LocalDate::parse('2026-03-05'),
-            templateId: '36e2f154-39a2-4484-ae5c-49dc997f9bf1',
-        ),
-    ),
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: prepared_persisted_draft
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="prepared_persisted_draft" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-
-
-$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
-    company: 'a11c7a2b-8953-44b3-ae64-b8c1937ea00e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: new Components\CreatePdfTemplatePreviewRequest13(
-        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType3::DeliveryNote,
-        purpose: Components\CreatePdfTemplatePreviewRequestPurpose3::Complete,
-        format: Components\CreatePdfTemplatePreviewRequestFormat3::Ticket80,
-        locale: Components\CreatePdfTemplatePreviewRequestLocale3::Ca,
-        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset3::Classic,
-        configuration: new Components\PdfTemplateConfiguration(
-            branding: new Components\PdfTemplateConfigurationBranding(
-                mode: Components\PdfTemplateConfigurationBrandingMode::Imago,
-                size: Components\PdfTemplateConfigurationSize::Inherit,
-            ),
-            typography: new Components\PdfTemplateConfigurationTypography(
-                fontFamily: Components\PdfTemplateConfigurationFontFamily::Calibri,
-                fontSize: 3922.2,
-            ),
-            colors: new Components\PdfTemplateConfigurationColors(
-                text: '<value>',
-                line: '<value>',
-                primary: '<value>',
-                secondary: '<value>',
-                tableHeaderBg: '<value>',
-                tableBorder: '<value>',
-                alternateRow: '<value>',
-            ),
-            page: new Components\PdfTemplateConfigurationPage(
-                orientation: Components\PdfTemplateConfigurationOrientation::Portrait,
-                marginsMm: new Components\PdfTemplateConfigurationMarginsMm(
-                    top: 303797,
-                    right: 308859,
-                    bottom: 302020,
-                    left: 505957,
-                ),
-                showPageNumbers: false,
-            ),
-            watermark: new Components\PdfTemplateConfigurationWatermark(
-                enabled: true,
-                text: '<value>',
-            ),
-            titles: new Components\PdfTemplateConfigurationTitles(
-                invoice: new Components\PdfTemplateConfigurationInvoice(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: null,
-                ),
-                simplified: new Components\PdfTemplateConfigurationSimplified(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                corrective: new Components\PdfTemplateConfigurationCorrective(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: null,
-                ),
-                f3: new Components\PdfTemplateConfigurationF3(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                quote: new Components\PdfTemplateConfigurationQuote(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                proforma: new Components\PdfTemplateConfigurationProforma(
-                    es: null,
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                deliveryNote: new Components\PdfTemplateConfigurationDeliveryNote(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-            ),
-            columns: [
-                new Components\PdfTemplateConfigurationColumn(
-                    id: Components\PdfTemplateConfigurationId::TotalWithTax,
-                    visible: false,
-                    labels: new Components\PdfTemplateConfigurationLabels(
-                        es: '<value>',
-                        en: '<value>',
-                        ca: '<value>',
-                    ),
-                ),
-            ],
-            companyFields: new Components\PdfTemplateConfigurationCompanyFields(
-                name: true,
-                taxId: false,
-                address: false,
-                email: false,
-                phone: true,
-                website: false,
-            ),
-            clientFields: new Components\PdfTemplateConfigurationClientFields(
-                name: false,
-                taxId: true,
-                address: true,
-                email: true,
-                phone: true,
-            ),
-            customFieldDefinitions: [
-                new Components\PdfTemplateConfigurationCustomFieldDefinition(
-                    key: '<key>',
-                    label: new Components\PdfTemplateConfigurationLabel(
-                        es: '<value>',
-                        en: '<value>',
-                        ca: '<value>',
-                    ),
-                    visible: false,
-                ),
-            ],
-            sections: new Components\PdfTemplateConfigurationSections(
-                notesMode: Components\PdfTemplateConfigurationNotesMode::Auto,
-                footerText: new Components\PdfTemplateConfigurationFooterText(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                conditionsText: new Components\PdfTemplateConfigurationConditionsText(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: null,
-                ),
-                commercialRegisterText: new Components\PdfTemplateConfigurationCommercialRegisterText(
-                    es: '<value>',
-                    en: null,
-                    ca: '<value>',
-                ),
-                showPaymentInfo: false,
-                showBankDetails: false,
-            ),
-        ),
-        source: new Components\PdfPreviewPersistedDraftSource(
-            documentId: '<id>',
-        ),
-    ),
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: ready
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="ready" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-
-
-$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
-    company: 'af32bd74-5751-4881-ab26-26749e028599',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: new Components\CreatePdfTemplatePreviewRequest13(
-        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType3::DeliveryNote,
-        purpose: Components\CreatePdfTemplatePreviewRequestPurpose3::Complete,
-        format: Components\CreatePdfTemplatePreviewRequestFormat3::Ticket80,
-        locale: Components\CreatePdfTemplatePreviewRequestLocale3::Ca,
-        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset3::Classic,
-        configuration: new Components\PdfTemplateConfiguration(
-            branding: new Components\PdfTemplateConfigurationBranding(
-                mode: Components\PdfTemplateConfigurationBrandingMode::Imago,
-                size: Components\PdfTemplateConfigurationSize::Inherit,
-            ),
-            typography: new Components\PdfTemplateConfigurationTypography(
-                fontFamily: Components\PdfTemplateConfigurationFontFamily::Calibri,
-                fontSize: 3922.2,
-            ),
-            colors: new Components\PdfTemplateConfigurationColors(
-                text: '<value>',
-                line: '<value>',
-                primary: '<value>',
-                secondary: '<value>',
-                tableHeaderBg: '<value>',
-                tableBorder: '<value>',
-                alternateRow: '<value>',
-            ),
-            page: new Components\PdfTemplateConfigurationPage(
-                orientation: Components\PdfTemplateConfigurationOrientation::Portrait,
-                marginsMm: new Components\PdfTemplateConfigurationMarginsMm(
-                    top: 303797,
-                    right: 308859,
-                    bottom: 302020,
-                    left: 505957,
-                ),
-                showPageNumbers: false,
-            ),
-            watermark: new Components\PdfTemplateConfigurationWatermark(
-                enabled: true,
-                text: '<value>',
-            ),
-            titles: new Components\PdfTemplateConfigurationTitles(
-                invoice: new Components\PdfTemplateConfigurationInvoice(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: null,
-                ),
-                simplified: new Components\PdfTemplateConfigurationSimplified(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                corrective: new Components\PdfTemplateConfigurationCorrective(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: null,
-                ),
-                f3: new Components\PdfTemplateConfigurationF3(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                quote: new Components\PdfTemplateConfigurationQuote(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                proforma: new Components\PdfTemplateConfigurationProforma(
-                    es: null,
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                deliveryNote: new Components\PdfTemplateConfigurationDeliveryNote(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-            ),
-            columns: [
-                new Components\PdfTemplateConfigurationColumn(
-                    id: Components\PdfTemplateConfigurationId::TotalWithTax,
-                    visible: false,
-                    labels: new Components\PdfTemplateConfigurationLabels(
-                        es: '<value>',
-                        en: '<value>',
-                        ca: '<value>',
-                    ),
-                ),
-            ],
-            companyFields: new Components\PdfTemplateConfigurationCompanyFields(
-                name: true,
-                taxId: false,
-                address: false,
-                email: false,
-                phone: true,
-                website: false,
-            ),
-            clientFields: new Components\PdfTemplateConfigurationClientFields(
-                name: false,
-                taxId: true,
-                address: true,
-                email: true,
-                phone: true,
-            ),
-            customFieldDefinitions: [
-                new Components\PdfTemplateConfigurationCustomFieldDefinition(
-                    key: '<key>',
-                    label: new Components\PdfTemplateConfigurationLabel(
-                        es: '<value>',
-                        en: '<value>',
-                        ca: '<value>',
-                    ),
-                    visible: false,
-                ),
-            ],
-            sections: new Components\PdfTemplateConfigurationSections(
-                notesMode: Components\PdfTemplateConfigurationNotesMode::Auto,
-                footerText: new Components\PdfTemplateConfigurationFooterText(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: '<value>',
-                ),
-                conditionsText: new Components\PdfTemplateConfigurationConditionsText(
-                    es: '<value>',
-                    en: '<value>',
-                    ca: null,
-                ),
-                commercialRegisterText: new Components\PdfTemplateConfigurationCommercialRegisterText(
-                    es: '<value>',
-                    en: null,
-                    ca: '<value>',
-                ),
-                showPaymentInfo: false,
-                showBankDetails: false,
-            ),
-        ),
-        source: new Components\PdfPreviewPersistedDraftSource(
-            documentId: '<id>',
-        ),
-    ),
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-
-
-$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
-    company: '6aa7863f-f585-4cd4-a0d1-53aad9182867',
+    company: 'ad115bba-b230-40c1-a200-1ffe4a11c7a2',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: new Components\CreatePdfTemplatePreviewRequest1(
-        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType1::Invoice,
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType1::DeliveryNote,
         purpose: Components\CreatePdfTemplatePreviewRequestPurpose1::Simplified,
         format: Components\CreatePdfTemplatePreviewRequestFormat1::Ticket58,
         locale: Components\CreatePdfTemplatePreviewRequestLocale1::Ca,
@@ -813,7 +791,7 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
             ),
             columns: [
                 new Components\PdfTemplateConfigurationColumn(
-                    id: Components\PdfTemplateConfigurationId::TotalWithTax,
+                    id: Components\PdfTemplateConfigurationId::SupplierSku,
                     visible: false,
                     labels: new Components\PdfTemplateConfigurationLabels(
                         es: '<value>',
@@ -870,7 +848,7 @@ $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
             ),
         ),
         source: new Components\PdfPreviewExampleSource(
-            scenario: Components\Scenario::SimplifiedCorrective,
+            scenario: Components\Scenario::Simplified,
         ),
     ),
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -881,9 +859,9 @@ if ($response->twoHundredApplicationJsonObject !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: prepared_persisted_draft
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="prepared_persisted_draft" -->
 ```php
 declare(strict_types=1);
 
@@ -904,19 +882,185 @@ $sdk = Sdk\Factuarea::builder()
 
 
 $response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
-    company: '71619921-a2e1-416a-806d-4a5d6d3073e5',
+    company: 'b3e64b8c-1937-4ea0-90eb-026dc8a6aa78',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: new Components\CreatePdfTemplatePreviewRequest2(
-        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType6::DeliveryNote,
-        purpose: Components\CreatePdfTemplatePreviewRequestPurpose6::Complete,
-        format: Components\CreatePdfTemplatePreviewRequestFormat6::A4,
-        locale: Components\CreatePdfTemplatePreviewRequestLocale6::Ca,
-        source: new Components\PdfPreviewPresentationRevisionSource(
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType4::DeliveryNote,
+        purpose: Components\CreatePdfTemplatePreviewRequestPurpose4::Simplified,
+        format: Components\CreatePdfTemplatePreviewRequestFormat4::A4,
+        locale: Components\CreatePdfTemplatePreviewRequestLocale4::Es,
+        source: new Components\PdfPreviewPersistedDraftSource(
             documentId: '<id>',
-            parentId: '<id>',
-            templateId: '<id>',
-            sourcePolicy: Components\PdfPreviewPresentationRevisionSourceSourcePolicy::Captured,
-            expectedVersion: 347246,
+        ),
+    ),
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: ready
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_template_previews.create" method="post" path="/companies/{company}/pdf-template-previews" example="ready" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate(
+    company: 'e2f15439-a248-44e5-bc49-dc997f9bf18a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: new Components\CreatePdfTemplatePreviewRequest13(
+        documentType: Components\CreatePdfTemplatePreviewRequestDocumentType3::PurchaseOrder,
+        purpose: Components\CreatePdfTemplatePreviewRequestPurpose3::Complete,
+        format: Components\CreatePdfTemplatePreviewRequestFormat3::Ticket80,
+        locale: Components\CreatePdfTemplatePreviewRequestLocale3::Ca,
+        basePreset: Components\CreatePdfTemplatePreviewRequestBasePreset3::Classic,
+        configuration: new Components\PdfTemplateConfiguration(
+            branding: new Components\PdfTemplateConfigurationBranding(
+                mode: Components\PdfTemplateConfigurationBrandingMode::Imago,
+                size: Components\PdfTemplateConfigurationSize::Inherit,
+            ),
+            typography: new Components\PdfTemplateConfigurationTypography(
+                fontFamily: Components\PdfTemplateConfigurationFontFamily::Calibri,
+                fontSize: 3922.2,
+            ),
+            colors: new Components\PdfTemplateConfigurationColors(
+                text: '<value>',
+                line: '<value>',
+                primary: '<value>',
+                secondary: '<value>',
+                tableHeaderBg: '<value>',
+                tableBorder: '<value>',
+                alternateRow: '<value>',
+            ),
+            page: new Components\PdfTemplateConfigurationPage(
+                orientation: Components\PdfTemplateConfigurationOrientation::Portrait,
+                marginsMm: new Components\PdfTemplateConfigurationMarginsMm(
+                    top: 303797,
+                    right: 308859,
+                    bottom: 302020,
+                    left: 505957,
+                ),
+                showPageNumbers: false,
+            ),
+            watermark: new Components\PdfTemplateConfigurationWatermark(
+                enabled: true,
+                text: '<value>',
+            ),
+            titles: new Components\PdfTemplateConfigurationTitles(
+                invoice: new Components\PdfTemplateConfigurationInvoice(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                simplified: new Components\PdfTemplateConfigurationSimplified(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                corrective: new Components\PdfTemplateConfigurationCorrective(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                f3: new Components\PdfTemplateConfigurationF3(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                quote: new Components\PdfTemplateConfigurationQuote(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                proforma: new Components\PdfTemplateConfigurationProforma(
+                    es: null,
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                deliveryNote: new Components\PdfTemplateConfigurationDeliveryNote(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+            ),
+            columns: [
+                new Components\PdfTemplateConfigurationColumn(
+                    id: Components\PdfTemplateConfigurationId::SupplierSku,
+                    visible: false,
+                    labels: new Components\PdfTemplateConfigurationLabels(
+                        es: '<value>',
+                        en: '<value>',
+                        ca: '<value>',
+                    ),
+                ),
+            ],
+            companyFields: new Components\PdfTemplateConfigurationCompanyFields(
+                name: true,
+                taxId: false,
+                address: false,
+                email: false,
+                phone: true,
+                website: false,
+            ),
+            clientFields: new Components\PdfTemplateConfigurationClientFields(
+                name: false,
+                taxId: true,
+                address: true,
+                email: true,
+                phone: true,
+            ),
+            customFieldDefinitions: [
+                new Components\PdfTemplateConfigurationCustomFieldDefinition(
+                    key: '<key>',
+                    label: new Components\PdfTemplateConfigurationLabel(
+                        es: '<value>',
+                        en: '<value>',
+                        ca: '<value>',
+                    ),
+                    visible: false,
+                ),
+            ],
+            sections: new Components\PdfTemplateConfigurationSections(
+                notesMode: Components\PdfTemplateConfigurationNotesMode::Auto,
+                footerText: new Components\PdfTemplateConfigurationFooterText(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: '<value>',
+                ),
+                conditionsText: new Components\PdfTemplateConfigurationConditionsText(
+                    es: '<value>',
+                    en: '<value>',
+                    ca: null,
+                ),
+                commercialRegisterText: new Components\PdfTemplateConfigurationCommercialRegisterText(
+                    es: '<value>',
+                    en: null,
+                    ca: '<value>',
+                ),
+                showPaymentInfo: false,
+                showBankDetails: false,
+            ),
+        ),
+        source: new Components\PdfPreviewPersistedDraftSource(
+            documentId: '<id>',
         ),
     ),
     factuareaVersion: LocalDate::parse('2026-06-01')

@@ -176,6 +176,7 @@ class Contacts
      * Archive a contact: a reversible removal that keeps it fully readable (`is_archived: true`).
      * - Always allowed and idempotent: archiving again returns 200 and keeps the first `archived_at`.
      * - Requires `contacts:delete`; undo with `POST /companies/{company}/contacts/{contact}/restore`.
+     * - The generic buyer contact of a sales channel is never archived: 422 `contact_is_channel_holder`.
      *
      * @param  string  $company
      * @param  string  $contact
@@ -301,6 +302,7 @@ class Contacts
      * Assign a contact role
      *
      * Assign `customer`, `supplier`, or `lead` to a contact without changing its other roles. Assigning an already-present role is idempotent and returns the canonical contact.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsAssignContactRoleRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsAssignContactRoleResponse
@@ -418,7 +420,7 @@ class Contacts
      *
      * Archive up to 500 contacts by `ids` with partial success.
      * - Always allowed and reversible, one by one, with `POST /companies/{company}/contacts/{contact}/restore`.
-     * - Only per-row failure: a UUID the company does not own (`contact_not_found`); the rest still succeed.
+     * - Per-row failures: a UUID the company does not own (`contact_not_found`) and the generic buyer contact of a sales channel, never archived (`business_rule_violation`); the rest still succeed.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkArchiveBusinessContactsV1Request  $body
      * @param  string  $company
@@ -549,6 +551,7 @@ class Contacts
      * Change contact role status in bulk
      *
      * Set one customer, supplier or fiscal lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
+     * - The generic buyer contact of a sales channel is never modified: it fails in `failures` with `business_rule_violation` and the rest still succeed.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkChangeContactRoleStatusV1Request  $body
      * @param  string  $company
@@ -679,6 +682,7 @@ class Contacts
      * Create contacts in bulk
      *
      * Create or upsert up to 500 canonical contacts. Each row accepts the same identity, cumulative roles and directional profiles as `POST /companies/{company}/contacts`. With `dry_run=true`, validate every row without persisting and return its classification.
+     * - A row whose `external_id` starts with the reserved prefix `channel-holder:` fails with `validation_failed` on `external_id`; the other rows go on.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkCreateBusinessContactsV1Request  $body
      * @param  string  $company
@@ -810,7 +814,7 @@ class Contacts
      *
      * Delete up to 500 contacts by `ids` with partial success, applying the same soft delete as the single delete.
      * - Irreversible through the API; for a reversible one use `POST /companies/{company}/contacts/bulk/archive`.
-     * - Only per-row failure is `contact_not_found`, returned with `id`, `error_code` and `error_message`.
+     * - Per-row failures, with `id`, `error_code` and `error_message`: `contact_not_found`, and `business_rule_violation` for the generic buyer contact of a sales channel, never deleted.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkDeleteBusinessContactsV1Request  $body
      * @param  string  $company
@@ -941,6 +945,7 @@ class Contacts
      * Change a contact role status
      *
      * Set one commercial role to `active` or `inactive`. The other role and the platform RBAC role of every user remain unchanged.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsChangeContactRoleStatusRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsChangeContactRoleStatusResponse
@@ -1064,6 +1069,7 @@ class Contacts
      * Create one canonical contact with no role or any combination of `customer`, `supplier` and `lead`; the response `id` is a UUID v7.
      * - A repeated `Idempotency-Key` replays the original response without duplicating the contact.
      * - An existing `external_id` is updated idempotently within the company.
+     * - An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateBusinessContactV1Request  $body
      * @param  string  $company
@@ -1145,7 +1151,7 @@ class Contacts
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1ContactsCreateResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -1163,7 +1169,7 @@ class Contacts
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1ContactsCreateResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -1214,6 +1220,7 @@ class Contacts
      * Soft delete a contact: it disappears from every read surface and its detail answers 404 `contact_not_found`.
      * - Irreversible through the API (`restore` only unarchives); documents that reference it are preserved.
      * - Releases the tax ID and `external_id`; emits `contact.deleted`. Use `archive` to keep it readable.
+     * - The generic buyer contact of a sales channel is never deleted: 422 `contact_is_channel_holder`.
      *
      * @param  string  $company
      * @param  string  $contact
@@ -1598,6 +1605,7 @@ class Contacts
      * - Returns an `import_uuid` with 200 (sync) or 202 (queued); `dry_run` is synchronous and uses no quota.
      * - Exhausted allowance returns 429 `import_row_quota_exceeded`; an empty file 422 subcode `empty_import`.
      * - CSV, TXT, XLSX or XLS up to 10 MB.
+     * - A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
      *
      * @param  \Factuarea\Sdk\Models\Components\ImportBusinessContactsV1Request  $body
      * @param  string  $company
@@ -1843,7 +1851,7 @@ class Contacts
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -2120,6 +2128,7 @@ class Contacts
      * Preview a contact import
      *
      * Validate a contact import without writing. Each row is classified as `create`, `update`, `add_role`, `merge_candidate`, `skip`, `conflict` or `invalid`; ambiguous identities are never merged automatically. A file containing only column headers returns 200 with total 0, no rows and source_headers preserved in their original order, so clients can inspect template columns before adding data.
+     * - A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
      *
      * @param  \Factuarea\Sdk\Models\Components\PreviewBusinessContactImportV1Request  $body
      * @param  string  $company
@@ -2250,6 +2259,7 @@ class Contacts
      * Remove a contact role
      *
      * Remove one role and its directional profile only when it has no historical or active references. A referenced role returns 422 and can be deactivated instead; removing the final role leaves the contact as unassigned while preserving its identity and history.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsRemoveContactRoleRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsRemoveContactRoleResponse
@@ -2368,6 +2378,7 @@ class Contacts
      * Undo the archival of a contact; nothing else changes and roles keep their previous status.
      * - Idempotent: restoring a contact that is not archived returns 200 and writes nothing.
      * - Needs `contacts:write`, not `contacts:delete`.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  string  $company
      * @param  string  $contact
@@ -2856,6 +2867,8 @@ class Contacts
      * Update a contact
      *
      * Update only the common identity and contact fields. Roles and directional profiles have explicit endpoints so changing customer data can never overwrite supplier defaults. A duplicate fiscal identity or external ID returns 409.
+     * - An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateResponse
@@ -2978,6 +2991,7 @@ class Contacts
      * Replace the ENTIRE set of bank accounts of a contact; single accounts cannot be added or dropped.
      * - `bank_accounts` is required: an empty list deletes every account, and omitting it returns 422.
      * - Set invariants: one default collection and one default payment account, no repeated IBAN.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateBankAccountsRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateBankAccountsResponse
@@ -3099,6 +3113,7 @@ class Contacts
      * Update a customer profile
      *
      * Update sales, collection, tax and DIR3 defaults for the customer role. Supplier defaults are never changed. The contact must already have the customer role.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateCustomerProfileRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateCustomerProfileResponse
@@ -3219,6 +3234,7 @@ class Contacts
      * Update a supplier profile
      *
      * Update purchase, payment and tax defaults for the supplier role. Customer defaults are never changed. The contact must already have the supplier role.
+     * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateSupplierProfileRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsUpdateSupplierProfileResponse

@@ -151,44 +151,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.create" method="post" path="/accounts" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ProvisionManagedAccountV1Request(
-    externalRef: '<value>',
-    plan: Components\ProvisionManagedAccountV1RequestPlan::Enterprise,
-    taxId: '<id>',
-    legalName: '<value>',
-);
-
-$response = $sdk->managedAccounts->publicApiV1ManagedAccountsCreate(
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.create" method="post" path="/accounts" example="invalid_api_key" -->
@@ -268,82 +230,6 @@ if ($response->object !== null) {
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.create" method="post" path="/accounts" example="missing_api_key" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ProvisionManagedAccountV1Request(
-    externalRef: '<value>',
-    plan: Components\ProvisionManagedAccountV1RequestPlan::Enterprise,
-    taxId: '<id>',
-    legalName: '<value>',
-);
-
-$response = $sdk->managedAccounts->publicApiV1ManagedAccountsCreate(
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.create" method="post" path="/accounts" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ProvisionManagedAccountV1Request(
-    externalRef: '<value>',
-    plan: Components\ProvisionManagedAccountV1RequestPlan::Enterprise,
-    taxId: '<id>',
-    legalName: '<value>',
-);
-
-$response = $sdk->managedAccounts->publicApiV1ManagedAccountsCreate(
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.create" method="post" path="/accounts" example="unsupported_api_version" -->
 ```php
 declare(strict_types=1);
 

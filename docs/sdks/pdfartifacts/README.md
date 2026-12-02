@@ -296,9 +296,9 @@ if ($response->object !== null) {
 
 Reserve the artifact of one retained presentation of a document without rendering it. Send `document_type`, `document_id`, `presentation_id`, `purpose`, `format` and `variant` (`official` or `alternative`); every field is required and unknown fields are rejected. Repeating the same selection returns the same artifact. Render it afterwards with the render operation. Requires `pdfs:read` and `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -317,7 +317,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\PreparePdfArtifactRequest(
-    documentType: Components\PreparePdfArtifactRequestDocumentType::Quote,
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
     documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
     presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
     purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
@@ -326,7 +326,171 @@ $body = new Components\PreparePdfArtifactRequest(
 );
 
 $response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
-    company: '840c16f2-42f3-494b-8d10-43c6a26e373d',
+    company: 'c97943ad-f132-4c27-895e-582faa63f71e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreparePdfArtifactRequest(
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
+    documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
+    presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
+    purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
+    format: Components\PreparePdfArtifactRequestFormat::A4,
+    variant: Components\PreparePdfArtifactRequestVariant::Alternative,
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
+    company: 'ce076c27-431d-46b4-8f5e-27082cad505f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreparePdfArtifactRequest(
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
+    documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
+    presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
+    purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
+    format: Components\PreparePdfArtifactRequestFormat::A4,
+    variant: Components\PreparePdfArtifactRequestVariant::Alternative,
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
+    company: '483b765c-c98b-4efe-a6ae-72ae45f02e83',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreparePdfArtifactRequest(
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
+    documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
+    presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
+    purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
+    format: Components\PreparePdfArtifactRequestFormat::A4,
+    variant: Components\PreparePdfArtifactRequestVariant::Alternative,
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
+    company: '5e129222-c260-452a-b0ab-14c403b57e42',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreparePdfArtifactRequest(
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
+    documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
+    presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
+    purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
+    format: Components\PreparePdfArtifactRequestFormat::A4,
+    variant: Components\PreparePdfArtifactRequestVariant::Alternative,
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
+    company: '813333c4-e5ad-462a-b2b9-10c88494f37b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -358,7 +522,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\PreparePdfArtifactRequest(
-    documentType: Components\PreparePdfArtifactRequestDocumentType::Quote,
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
     documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
     presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
     purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
@@ -367,7 +531,7 @@ $body = new Components\PreparePdfArtifactRequest(
 );
 
 $response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
-    company: 'b9dd5dad-0209-47bb-ada1-b80dfa39b5e7',
+    company: 'ba7861bb-bb66-4688-bd77-43c0f7f19129',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -399,7 +563,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\PreparePdfArtifactRequest(
-    documentType: Components\PreparePdfArtifactRequestDocumentType::Quote,
+    documentType: Components\PreparePdfArtifactRequestDocumentType::Proforma,
     documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
     presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
     purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
@@ -408,89 +572,7 @@ $body = new Components\PreparePdfArtifactRequest(
 );
 
 $response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
-    company: 'bfc23f64-4227-42ab-8df8-6f86777e5e6f',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreparePdfArtifactRequest(
-    documentType: Components\PreparePdfArtifactRequestDocumentType::Quote,
-    documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
-    presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
-    purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
-    format: Components\PreparePdfArtifactRequestFormat::A4,
-    variant: Components\PreparePdfArtifactRequestVariant::Alternative,
-);
-
-$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
-    company: '7ddfaf49-1989-4f2b-990a-89fe49de4cc3',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.prepare" method="post" path="/companies/{company}/pdf-artifacts" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreparePdfArtifactRequest(
-    documentType: Components\PreparePdfArtifactRequestDocumentType::Quote,
-    documentId: '1082db28-d449-4a11-a017-4cdad5a2ce7d',
-    presentationId: '6b14dc97-bfb4-4a2f-82c6-d588d6d33608',
-    purpose: Components\PreparePdfArtifactRequestPurpose::Corrective,
-    format: Components\PreparePdfArtifactRequestFormat::A4,
-    variant: Components\PreparePdfArtifactRequestVariant::Alternative,
-);
-
-$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsPrepare(
-    company: '8eb68f38-3eeb-4ba7-9861-bbbb66688d77',
+    company: '94bd1043-c6a2-46e3-a73d-38eb68f383ee',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -527,9 +609,9 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 
 Render a prepared artifact. `mode` is required: `sync` waits for the result and `async` queues it. The artifact is returned in state `ready` (200) or still pending (202); poll the show operation while it is `queued` or `processing`. Rendering an artifact that is already ready changes nothing. It counts against the PDF generation budget. Requires `pdfs:read` and `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -549,8 +631,164 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
-    company: 'fddf1ade-6a80-4816-84be-4a1e267ea3cc',
-    artifact: '4f0aa2e8-2798-4c11-86b4-67bd26a0a661',
+    company: 'c4e0353e-ccb7-4544-bcee-36c360cdc909',
+    artifact: 'c1d7d589-b534-4c67-b443-f631a62cf550',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RenderPdfArtifactRequest(
+        mode: Components\RenderPdfArtifactRequestMode::Async,
+    ),
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsRender(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
+    company: '041fd19e-ac7a-41d0-89ea-cf9f77fa9726',
+    artifact: '20bd96a5-ae67-4709-8c84-65d70d601919',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RenderPdfArtifactRequest(
+        mode: Components\RenderPdfArtifactRequestMode::Async,
+    ),
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsRender(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
+    company: '45768083-e5eb-49db-96d9-a5e1accbb748',
+    artifact: 'a3975182-f9ed-43f5-9ab5-1180a1dba887',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RenderPdfArtifactRequest(
+        mode: Components\RenderPdfArtifactRequestMode::Async,
+    ),
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsRender(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
+    company: '640fc1ce-1ae4-41f4-8e62-441f82d9fdfa',
+    artifact: 'd317122e-a1d5-455f-a9f8-74f878321c95',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RenderPdfArtifactRequest(
+        mode: Components\RenderPdfArtifactRequestMode::Async,
+    ),
+);
+
+$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsRender(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
+    company: '76dad5f2-6755-4fc5-80c1-f3322662f108',
+    artifact: '363c51a2-5332-4e74-9c62-c92cc9209778',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RenderPdfArtifactRequest(
@@ -588,8 +826,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
-    company: '43b98850-281f-4c03-a71c-abb5c799ef18',
-    artifact: '40bf1071-aa02-4f47-a6fc-faa0da37be04',
+    company: 'a808164b-e4a1-4e26-87ea-3cc04f0aa2e8',
+    artifact: '798c116b-467b-4d26-9a0a-6612b0a4ccae',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RenderPdfArtifactRequest(
@@ -627,8 +865,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
-    company: 'd1f448a3-339d-43ba-a142-f996ae7c9fd4',
-    artifact: '8e191186-2368-4b41-8b82-110c81ea3561',
+    company: 'a2d3e68c-5315-4f64-988f-76beef01316f',
+    artifact: '022625d4-70e9-4fd5-9982-ec46fddf1ade',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RenderPdfArtifactRequest(
@@ -666,86 +904,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
-    company: '1a2031c9-f666-4d7d-b3ae-f02df1285bc2',
-    artifact: '44378e87-2c5e-4067-9805-a3a588013aae',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RenderPdfArtifactRequest(
-        mode: Components\RenderPdfArtifactRequestMode::Async,
-    ),
-);
-
-$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsRender(
-    request: $request
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
-    company: 'f633dcf2-4a2d-43e6-b8c5-315f6488f76b',
-    artifact: 'ef01316f-4022-4625-9d47-0e9fd5982ec4',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RenderPdfArtifactRequest(
-        mode: Components\RenderPdfArtifactRequestMode::Async,
-    ),
-);
-
-$response = $sdk->pdfArtifacts->publicApiV1PdfArtifactsRender(
-    request: $request
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_artifacts.render" method="post" path="/companies/{company}/pdf-artifacts/{artifact}/render" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PdfArtifactsRenderRequest(
-    company: 'b0a4ccae-776d-4ad5-8f26-755fc50c1f33',
-    artifact: '2662f108-2363-4c51-ba25-332e74c62c92',
+    company: '81fc0371-cabb-45c7-a99e-f18a40bf1071',
+    artifact: 'a02f476f-cfaa-40da-937b-e049f633dcf2',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RenderPdfArtifactRequest(

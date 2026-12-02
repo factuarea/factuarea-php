@@ -149,6 +149,22 @@ class PurchaseScanExtraction
 
     /**
      *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField $orderReference
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('order_reference')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseScanExtractedField')]
+    public PurchaseScanExtractedField $orderReference;
+
+    /**
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField $purchaseOrderId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_id')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseScanExtractedField')]
+    public PurchaseScanExtractedField $purchaseOrderId;
+
+    /**
+     *
      * @var \Factuarea\Sdk\Models\Components\PurchaseScanTotals $totals
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('totals')]
@@ -173,6 +189,15 @@ class PurchaseScanExtraction
     public ?PurchaseScanExtractedField $detectedDocumentType = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseScanExtractedField $suggestedPurchaseOrderId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('suggested_purchase_order_id')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseScanExtractedField|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PurchaseScanExtractedField $suggestedPurchaseOrderId = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $supplierId
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $supplierName
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $supplierTaxId
@@ -190,12 +215,15 @@ class PurchaseScanExtraction
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $recipientTaxId
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $totalsConfirmed
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $extractionConfirmed
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $orderReference
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $purchaseOrderId
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanTotals  $totals
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanPrintedTotals  $printedTotals
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $detectedDocumentType
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanExtractedField  $suggestedPurchaseOrderId
      * @phpstan-pure
      */
-    public function __construct(PurchaseScanExtractedField $supplierId, PurchaseScanExtractedField $supplierName, PurchaseScanExtractedField $supplierTaxId, PurchaseScanExtractedField $isSimplified, PurchaseScanExtractedField $documentNumber, PurchaseScanExtractedField $issueDate, PurchaseScanExtractedField $receptionDate, PurchaseScanExtractedField $dueDate, PurchaseScanExtractedField $currency, PurchaseScanExtractedField $paymentMethod, PurchaseScanExtractedField $expenseCategory, PurchaseScanExtractedField $operationClass, PurchaseScanExtractedField $notes, PurchaseScanExtractedField $issuerTaxId, PurchaseScanExtractedField $recipientTaxId, PurchaseScanExtractedField $totalsConfirmed, PurchaseScanExtractedField $extractionConfirmed, PurchaseScanTotals $totals, PurchaseScanPrintedTotals $printedTotals, ?PurchaseScanExtractedField $detectedDocumentType = null)
+    public function __construct(PurchaseScanExtractedField $supplierId, PurchaseScanExtractedField $supplierName, PurchaseScanExtractedField $supplierTaxId, PurchaseScanExtractedField $isSimplified, PurchaseScanExtractedField $documentNumber, PurchaseScanExtractedField $issueDate, PurchaseScanExtractedField $receptionDate, PurchaseScanExtractedField $dueDate, PurchaseScanExtractedField $currency, PurchaseScanExtractedField $paymentMethod, PurchaseScanExtractedField $expenseCategory, PurchaseScanExtractedField $operationClass, PurchaseScanExtractedField $notes, PurchaseScanExtractedField $issuerTaxId, PurchaseScanExtractedField $recipientTaxId, PurchaseScanExtractedField $totalsConfirmed, PurchaseScanExtractedField $extractionConfirmed, PurchaseScanExtractedField $orderReference, PurchaseScanExtractedField $purchaseOrderId, PurchaseScanTotals $totals, PurchaseScanPrintedTotals $printedTotals, ?PurchaseScanExtractedField $detectedDocumentType = null, ?PurchaseScanExtractedField $suggestedPurchaseOrderId = null)
     {
         $this->supplierId = $supplierId;
         $this->supplierName = $supplierName;
@@ -214,8 +242,11 @@ class PurchaseScanExtraction
         $this->recipientTaxId = $recipientTaxId;
         $this->totalsConfirmed = $totalsConfirmed;
         $this->extractionConfirmed = $extractionConfirmed;
+        $this->orderReference = $orderReference;
+        $this->purchaseOrderId = $purchaseOrderId;
         $this->totals = $totals;
         $this->printedTotals = $printedTotals;
         $this->detectedDocumentType = $detectedDocumentType;
+        $this->suggestedPurchaseOrderId = $suggestedPurchaseOrderId;
     }
 }

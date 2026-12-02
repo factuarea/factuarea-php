@@ -16,3 +16,8 @@ Type of the linked entity.
 | `Contact`          | contact            |
 | `Product`          | product            |
 | `Employee`         | employee           |
+| `SalesOrder`       | sales_order        |
+| `PurchaseOrder`    | purchase_order     |
+| `ReturnOrder`      | return_order       |
+| `GoodsReceipt`     | goods_receipt      |
+| `StockTransfer`    | stock_transfer     |

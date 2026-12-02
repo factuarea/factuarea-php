@@ -10,6 +10,8 @@
 | `BasePrice`         | base_price          |
 | `VariantCost`       | variant_cost        |
 | `LowStockThreshold` | low_stock_threshold |
+| `ReorderPoint`      | reorder_point       |
+| `ReorderQuantity`   | reorder_quantity    |
 | `TransportWeight`   | transport_weight    |
 | `Presentation`      | presentation        |
 | `Variant`           | variant             |

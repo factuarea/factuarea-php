@@ -20,7 +20,7 @@ use Speakeasy\Serializer\DeserializationContext;
 class Packs
 {
     private SDKConfiguration $sdkConfiguration;
-    public Images $images;
+    public PacksImages $images;
 
     /**
      * @param  SDKConfiguration  $sdkConfig
@@ -28,7 +28,7 @@ class Packs
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
-        $this->images = new Images($this->sdkConfiguration);
+        $this->images = new PacksImages($this->sdkConfiguration);
     }
     /**
      * @param  string  $baseUrl

@@ -20,6 +20,14 @@ class Field
     public string $path;
 
     /**
+     * Human-readable name of the field, already translated to the language negotiated for the request. A field without a name of its own is labelled by its `path`, so it is never empty.
+     *
+     * @var string $label
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('label')]
+    public string $label;
+
+    /**
      * Type token of the field.
      *
      * @var \Factuarea\Sdk\Models\Components\AutomationTriggerFieldsType $type
@@ -46,17 +54,30 @@ class Field
     public array $operators;
 
     /**
+     * Kind of record the field references, so a client can offer a picker instead of a free-text value: `warehouse` (its value is the UUID v7 of one of your warehouses) or `channel` (a sales-order channel such as `manual`, `store`, `storefront` or `api`). `null` for a free value. Always present.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AutomationTriggerFieldsEntityType $entityType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('entity_type')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AutomationTriggerFieldsEntityType|null')]
+    public ?AutomationTriggerFieldsEntityType $entityType;
+
+    /**
      * @param  string  $path
+     * @param  string  $label
      * @param  \Factuarea\Sdk\Models\Components\AutomationTriggerFieldsType  $type
      * @param  string  $typeLabel
      * @param  array<\Factuarea\Sdk\Models\Components\AutomationTriggerFieldsOperator>  $operators
+     * @param  ?\Factuarea\Sdk\Models\Components\AutomationTriggerFieldsEntityType  $entityType
      * @phpstan-pure
      */
-    public function __construct(string $path, AutomationTriggerFieldsType $type, string $typeLabel, array $operators)
+    public function __construct(string $path, string $label, AutomationTriggerFieldsType $type, string $typeLabel, array $operators, ?AutomationTriggerFieldsEntityType $entityType = null)
     {
         $this->path = $path;
+        $this->label = $label;
         $this->type = $type;
         $this->typeLabel = $typeLabel;
         $this->operators = $operators;
+        $this->entityType = $entityType;
     }
 }

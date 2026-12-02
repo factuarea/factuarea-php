@@ -558,6 +558,15 @@ class Invoice
     public ?string $sourceStoreId;
 
     /**
+     * Sales order this invoice comes from, as `{id, number}`, or `null` when it does not come from one. Informational: it is not part of the VERI*FACTU fingerprint nor of the record sent to the tax agency.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceSalesOrder|null')]
+    public ?InvoiceSalesOrder $salesOrder;
+
+    /**
      * Own language of the invoice (`es`, `en` or `ca`): fixed when the account's automatic invoicing creates it and read-only, so no write operation accepts it. `null` when the invoice has no language of its own, which is the common case: its PDF and its email then come out in the company's issuing language.
      *
      * @var ?\Factuarea\Sdk\Models\Components\InvoiceDocumentLanguage $documentLanguage
@@ -724,6 +733,7 @@ class Invoice
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceScheduledAction  $scheduledAction
      * @param  ?string  $channel
      * @param  ?string  $sourceStoreId
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceSalesOrder  $salesOrder
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceDocumentLanguage  $documentLanguage
      * @param  ?\Factuarea\Sdk\Models\Components\DocumentPresentationState  $presentation
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceHeaderReferences  $businessReferences
@@ -737,7 +747,7 @@ class Invoice
      * @param  ?\DateTime  $paymentTermsFrozenAt
      * @phpstan-pure
      */
-    public function __construct(string $id, InvoiceObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoicePayments $payments, bool $isCorrective, bool $isSent, InvoiceOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoicePaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, string $paymentTermsCurrency = 'EUR')
+    public function __construct(string $id, InvoiceObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoicePayments $payments, bool $isCorrective, bool $isSent, InvoiceOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoicePaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceSalesOrder $salesOrder = null, ?InvoiceDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, string $paymentTermsCurrency = 'EUR')
     {
         $this->id = $id;
         $this->object = $object;
@@ -806,6 +816,7 @@ class Invoice
         $this->scheduledAction = $scheduledAction;
         $this->channel = $channel;
         $this->sourceStoreId = $sourceStoreId;
+        $this->salesOrder = $salesOrder;
         $this->documentLanguage = $documentLanguage;
         $this->presentation = $presentation;
         $this->businessReferences = $businessReferences;

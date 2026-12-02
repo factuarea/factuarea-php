@@ -54,7 +54,8 @@ class Runs
      * List automation runs
      *
      * List automation runs of the company with cursor pagination, oldest first.
-     * - Filter by `status`, `automation_rule_id` or creation window; use `ending_before` to go backwards.
+     * - Filter by `status`, `automation_rule_id`, `document` or creation window; use `ending_before` to go backwards.
+     * - `document` is the exact number of the document that triggered the run and only matches within the 30-day retention of the event; each run carries that `document` (`type`, `id`, `number`, `origin`) or `null`.
      * - Needs the dedicated `automation_runs:read` scope, because runs embed the triggering event data.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1AutomationsRunsListRequest  $request

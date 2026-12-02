@@ -165,6 +165,24 @@ class SavePurchaseScanReviewV1RequestFields
     public ?ExtractionConfirmed $extractionConfirmed = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\OrderReference $orderReference
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('order_reference')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\OrderReference|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?OrderReference $orderReference = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseOrderId $purchaseOrderId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_id')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseOrderId|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PurchaseOrderId $purchaseOrderId = null;
+
+    /**
      * @param  ?\Factuarea\Sdk\Models\Components\SupplierId  $supplierId
      * @param  ?\Factuarea\Sdk\Models\Components\SupplierName  $supplierName
      * @param  ?\Factuarea\Sdk\Models\Components\SupplierTaxId  $supplierTaxId
@@ -182,9 +200,11 @@ class SavePurchaseScanReviewV1RequestFields
      * @param  ?\Factuarea\Sdk\Models\Components\RecipientTaxId  $recipientTaxId
      * @param  ?\Factuarea\Sdk\Models\Components\TotalsConfirmed  $totalsConfirmed
      * @param  ?\Factuarea\Sdk\Models\Components\ExtractionConfirmed  $extractionConfirmed
+     * @param  ?\Factuarea\Sdk\Models\Components\OrderReference  $orderReference
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseOrderId  $purchaseOrderId
      * @phpstan-pure
      */
-    public function __construct(?SupplierId $supplierId = null, ?SupplierName $supplierName = null, ?SupplierTaxId $supplierTaxId = null, ?IsSimplified $isSimplified = null, ?DocumentNumber $documentNumber = null, ?IssueDate $issueDate = null, ?ReceptionDate $receptionDate = null, ?DueDate $dueDate = null, ?SavePurchaseScanReviewV1RequestCurrency $currency = null, ?SavePurchaseScanReviewV1RequestPaymentMethod $paymentMethod = null, ?SavePurchaseScanReviewV1RequestExpenseCategory $expenseCategory = null, ?SavePurchaseScanReviewV1RequestOperationClass $operationClass = null, ?Notes $notes = null, ?IssuerTaxId $issuerTaxId = null, ?RecipientTaxId $recipientTaxId = null, ?TotalsConfirmed $totalsConfirmed = null, ?ExtractionConfirmed $extractionConfirmed = null)
+    public function __construct(?SupplierId $supplierId = null, ?SupplierName $supplierName = null, ?SupplierTaxId $supplierTaxId = null, ?IsSimplified $isSimplified = null, ?DocumentNumber $documentNumber = null, ?IssueDate $issueDate = null, ?ReceptionDate $receptionDate = null, ?DueDate $dueDate = null, ?SavePurchaseScanReviewV1RequestCurrency $currency = null, ?SavePurchaseScanReviewV1RequestPaymentMethod $paymentMethod = null, ?SavePurchaseScanReviewV1RequestExpenseCategory $expenseCategory = null, ?SavePurchaseScanReviewV1RequestOperationClass $operationClass = null, ?Notes $notes = null, ?IssuerTaxId $issuerTaxId = null, ?RecipientTaxId $recipientTaxId = null, ?TotalsConfirmed $totalsConfirmed = null, ?ExtractionConfirmed $extractionConfirmed = null, ?OrderReference $orderReference = null, ?PurchaseOrderId $purchaseOrderId = null)
     {
         $this->supplierId = $supplierId;
         $this->supplierName = $supplierName;
@@ -203,5 +223,7 @@ class SavePurchaseScanReviewV1RequestFields
         $this->recipientTaxId = $recipientTaxId;
         $this->totalsConfirmed = $totalsConfirmed;
         $this->extractionConfirmed = $extractionConfirmed;
+        $this->orderReference = $orderReference;
+        $this->purchaseOrderId = $purchaseOrderId;
     }
 }

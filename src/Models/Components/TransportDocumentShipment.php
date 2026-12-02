@@ -30,7 +30,7 @@ class TransportDocumentShipment
     public array $goods;
 
     /**
-     * `true` when the delivery note changed (lines, quantities, delivery address or date) after the current version. Delivering or invoicing the delivery note does not count.
+     * `true` when the source of the shipment changed after the current version: for a delivery note, its lines, quantities, delivery address or date (delivering or invoicing it does not count); for a stock transfer, its origin or destination warehouse, dispatch date or lines (dispatching or receiving it does not count).
      *
      * @var bool $sourceChanged
      */
@@ -38,7 +38,7 @@ class TransportDocumentShipment
     public bool $sourceChanged;
 
     /**
-     * What changed in the delivery note compared with the shipment; empty when `source_changed` is `false`.
+     * What changed in the source (delivery note or stock transfer) compared with the shipment; empty when `source_changed` is `false`.
      *
      * @var array<\Factuarea\Sdk\Models\Components\TransportDocumentChange> $sourceChanges
      */
@@ -47,7 +47,7 @@ class TransportDocumentShipment
     public array $sourceChanges;
 
     /**
-     * `true` when the delivery note was cancelled or deleted.
+     * `true` when the source of the shipment no longer exists: the delivery note was cancelled or deleted, or the stock transfer was cancelled or deleted.
      *
      * @var bool $sourceMissing
      */
@@ -96,6 +96,31 @@ class TransportDocumentShipment
     public ?string $deliveryNoteId;
 
     /**
+     * Source the shipment was built from: `delivery_note`, `stock_transfer` (a stock transfer between warehouses) or `null` when it has no source.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\TransportDocumentShipmentSourceType $sourceType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('source_type')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\TransportDocumentShipmentSourceType|null')]
+    public ?TransportDocumentShipmentSourceType $sourceType;
+
+    /**
+     * Stock transfer between warehouses (UUID v7) the shipment was built from, or `null`. A shipment has at most one source: never a delivery note and a stock transfer at the same time.
+     *
+     * @var ?string $stockTransferId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock_transfer_id')]
+    public ?string $stockTransferId;
+
+    /**
+     * Public ID of the warehouse of your company the shipment origin was copied from, or `null` when the origin is a free address.
+     *
+     * @var ?string $originWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('origin_warehouse_id')]
+    public ?string $originWarehouseId;
+
+    /**
      *
      * @var ?string $observations
      */
@@ -113,10 +138,13 @@ class TransportDocumentShipment
      * @param  ?LocalDate  $transportDate
      * @param  ?\Factuarea\Sdk\Models\Components\TransportDocumentShipmentDeclaredMeasure  $declaredMeasure
      * @param  ?string  $deliveryNoteId
+     * @param  ?\Factuarea\Sdk\Models\Components\TransportDocumentShipmentSourceType  $sourceType
+     * @param  ?string  $stockTransferId
+     * @param  ?string  $originWarehouseId
      * @param  ?string  $observations
      * @phpstan-pure
      */
-    public function __construct(string $id, array $goods, bool $sourceChanged, array $sourceChanges, bool $sourceMissing, ?TransportAddress $origin = null, ?TransportAddress $destination = null, ?LocalDate $transportDate = null, ?TransportDocumentShipmentDeclaredMeasure $declaredMeasure = null, ?string $deliveryNoteId = null, ?string $observations = null)
+    public function __construct(string $id, array $goods, bool $sourceChanged, array $sourceChanges, bool $sourceMissing, ?TransportAddress $origin = null, ?TransportAddress $destination = null, ?LocalDate $transportDate = null, ?TransportDocumentShipmentDeclaredMeasure $declaredMeasure = null, ?string $deliveryNoteId = null, ?TransportDocumentShipmentSourceType $sourceType = null, ?string $stockTransferId = null, ?string $originWarehouseId = null, ?string $observations = null)
     {
         $this->id = $id;
         $this->goods = $goods;
@@ -128,6 +156,9 @@ class TransportDocumentShipment
         $this->transportDate = $transportDate;
         $this->declaredMeasure = $declaredMeasure;
         $this->deliveryNoteId = $deliveryNoteId;
+        $this->sourceType = $sourceType;
+        $this->stockTransferId = $stockTransferId;
+        $this->originWarehouseId = $originWarehouseId;
         $this->observations = $observations;
     }
 }

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** CreateTransportDocumentRequest - Create a transport control document (DeCA) in `draft`. Only `company_role` (`shipper` or `carrier`) is required: a draft admits incomplete data and the minimum data is enforced when issuing. Your own party is filled with your company data; the other one comes from `contact_id` or from the fields you send. `delivery_note_ids` (1 to 50 of your delivery notes, without repetition) pre-fills one shipment per delivery note. Every reference is a UUID of your company (`*_id`); `shipments[].loading_place_id` is not accepted in the public API. A shipment that omits `origin` gets your default loading place or, without one, your registered address (role `shipper`) or the address of the shipper contact (role `carrier`); an explicit `origin: null` leaves the shipment without origin. `shipments[].id` is optional: an identifier already in use, in this or any other company, returns 422 on `shipments.N.id`. Every UUID is normalised to lower case before validating. */
+/** CreateTransportDocumentRequest - Create a transport control document (DeCA) in `draft`. Only `company_role` (`shipper` or `carrier`) is required: a draft admits incomplete data and the minimum data is enforced when issuing. Your own party is filled with your company data; the other one comes from `contact_id` or from the fields you send. `delivery_note_ids` and `stock_transfer_ids` (together 1 to 50 of your delivery notes and stock transfers, without repetition) pre-fill one shipment per delivery note or stock transfer; a stock transfer needs the `warehouses` module and the `warehouses:read` scope (403 `feature_not_available_in_plan` without the module, 422 on the field for a stock transfer that is not yours or does not exist). `shipments[].stock_transfer_id` states an explicit shipment from a stock transfer and excludes `shipments[].delivery_note_id` in the same shipment (422 on `shipments.N.stock_transfer_id`). Proposing only creates a draft and the response lists non-blocking `warnings`; a delivery note handed to one of your own-fleet carriers (`is_own_fleet`) does not propose that carrier and reports `own_fleet_source` on its shipment, because carriage with your own vehicles does not need a DeCA. Every reference is a UUID of your company (`*_id`); A shipment states its origin with `origin` (an address) or with `shipments[].origin_warehouse_id` (UUID of a Spanish, active, non-transit warehouse of your company; any other returns 422 on `shipments.N.origin_warehouse_id`). `shipments[].loading_place_id` is still not accepted (422). A shipment that omits both gets your default origin, which is your default warehouse when it is eligible and, without one, your registered address (role `shipper`) or the address of the shipper contact (role `carrier`); an explicit `origin: null` leaves the shipment without origin. `shipments[].id` is optional: an identifier already in use, in this or any other company, returns 422 on `shipments.N.id`. Every UUID is normalised to lower case before validating. */
 class CreateTransportDocumentRequest
 {
     /**
@@ -29,6 +29,16 @@ class CreateTransportDocumentRequest
     #[\Speakeasy\Serializer\Annotation\Type('array<string>|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?array $deliveryNoteIds = null;
+
+    /**
+     * $stockTransferIds
+     *
+     * @var ?array<string> $stockTransferIds
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('stock_transfer_ids')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $stockTransferIds = null;
 
     /**
      *
@@ -94,6 +104,7 @@ class CreateTransportDocumentRequest
     /**
      * @param  \Factuarea\Sdk\Models\Components\CreateTransportDocumentRequestCompanyRole  $companyRole
      * @param  ?array<string>  $deliveryNoteIds
+     * @param  ?array<string>  $stockTransferIds
      * @param  ?string  $specialAuthorization
      * @param  ?LocalDate  $transportDate
      * @param  ?string  $observations
@@ -103,10 +114,11 @@ class CreateTransportDocumentRequest
      * @param  ?\Factuarea\Sdk\Models\Components\CreateTransportDocumentRequestCarrier  $carrier
      * @phpstan-pure
      */
-    public function __construct(CreateTransportDocumentRequestCompanyRole $companyRole, ?array $deliveryNoteIds = null, ?string $specialAuthorization = null, ?LocalDate $transportDate = null, ?string $observations = null, ?CreateTransportDocumentRequestVehicle $vehicle = null, ?array $shipments = null, ?CreateTransportDocumentRequestShipper $shipper = null, ?CreateTransportDocumentRequestCarrier $carrier = null)
+    public function __construct(CreateTransportDocumentRequestCompanyRole $companyRole, ?array $deliveryNoteIds = null, ?array $stockTransferIds = null, ?string $specialAuthorization = null, ?LocalDate $transportDate = null, ?string $observations = null, ?CreateTransportDocumentRequestVehicle $vehicle = null, ?array $shipments = null, ?CreateTransportDocumentRequestShipper $shipper = null, ?CreateTransportDocumentRequestCarrier $carrier = null)
     {
         $this->companyRole = $companyRole;
         $this->deliveryNoteIds = $deliveryNoteIds;
+        $this->stockTransferIds = $stockTransferIds;
         $this->specialAuthorization = $specialAuthorization;
         $this->transportDate = $transportDate;
         $this->observations = $observations;

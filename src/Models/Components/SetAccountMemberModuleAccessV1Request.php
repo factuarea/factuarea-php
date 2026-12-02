@@ -20,12 +20,12 @@ class SetAccountMemberModuleAccessV1Request
     public string $companyId;
 
     /**
-     * Map of section to WITHDRAWN capabilities (`access`, `create`, `edit`, `delete`, `send`, `export`). Required; it can be empty.
+     * Map of section to WITHDRAWN capabilities (`access`, `create`, `edit`, `delete`, `send`, `export`). The key is the section (lowercase letters, digits and underscores, up to 50 characters) and the value the list of capabilities withdrawn from it. Required; it can be an empty object, which leaves the member with no restriction.
      *
-     * @var array<array<\Factuarea\Sdk\Models\Components\SetAccountMemberModuleAccessV1RequestRestriction>> $restrictions
+     * @var array<string, array<\Factuarea\Sdk\Models\Components\SetAccountMemberModuleAccessV1RequestRestriction>> $restrictions
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('restrictions')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<array<\Factuarea\Sdk\Models\Components\SetAccountMemberModuleAccessV1RequestRestriction>>')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string, array<\Factuarea\Sdk\Models\Components\SetAccountMemberModuleAccessV1RequestRestriction>>')]
     public array $restrictions;
 
     /**
@@ -40,7 +40,7 @@ class SetAccountMemberModuleAccessV1Request
 
     /**
      * @param  string  $companyId
-     * @param  array<array<\Factuarea\Sdk\Models\Components\SetAccountMemberModuleAccessV1RequestRestriction>>  $restrictions
+     * @param  array<string, array<\Factuarea\Sdk\Models\Components\SetAccountMemberModuleAccessV1RequestRestriction>>  $restrictions
      * @param  ?array<string>  $grants
      * @phpstan-pure
      */

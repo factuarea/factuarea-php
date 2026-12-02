@@ -82,9 +82,91 @@ Create a pack: a set of catalog products sold together at one price.
 - The tax breakdown and the saving against buying the components separately are calculated for you.
 - Returns 409 if the `sku` or the `slug` is already used by another product or pack.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePackV1Request(
+    name: '<value>',
+    pricing: new Components\CreatePackV1RequestPricing(
+        mode: Components\CreatePackV1RequestMode::PercentOff,
+        basis: Components\CreatePackV1RequestBasis::Net,
+    ),
+    components: [],
+);
+
+$response = $sdk->packs->publicApiV1PacksCreate(
+    company: '5261fe30-ce2e-4ccb-884d-800af193cc5e',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePackV1Request(
+    name: '<value>',
+    pricing: new Components\CreatePackV1RequestPricing(
+        mode: Components\CreatePackV1RequestMode::PercentOff,
+        basis: Components\CreatePackV1RequestBasis::Net,
+    ),
+    components: [],
+);
+
+$response = $sdk->packs->publicApiV1PacksCreate(
+    company: 'a45f1a01-6595-4ac8-b1ad-2fdce032ad35',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -123,9 +205,50 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePackV1Request(
+    name: '<value>',
+    pricing: new Components\CreatePackV1RequestPricing(
+        mode: Components\CreatePackV1RequestMode::PercentOff,
+        basis: Components\CreatePackV1RequestBasis::Net,
+    ),
+    components: [],
+);
+
+$response = $sdk->packs->publicApiV1PacksCreate(
+    company: '7644b9e4-e5d4-496a-b33d-f127b5ed2d03',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -195,47 +318,6 @@ $body = new Components\CreatePackV1Request(
 
 $response = $sdk->packs->publicApiV1PacksCreate(
     company: '61e5be25-f297-4159-bf57-ec48212bc17d',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreatePackV1Request(
-    name: '<value>',
-    pricing: new Components\CreatePackV1RequestPricing(
-        mode: Components\CreatePackV1RequestMode::PercentOff,
-        basis: Components\CreatePackV1RequestBasis::Net,
-    ),
-    components: [],
-);
-
-$response = $sdk->packs->publicApiV1PacksCreate(
-    company: 'a45f1a01-6595-4ac8-b1ad-2fdce032ad35',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

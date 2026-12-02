@@ -106,43 +106,6 @@ if ($response->bytes !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.download_zip" method="post" path="/companies/{company}/invoices/quarterly/download-zip" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\QuarterlyDownloadV1Request(
-    year: 105193,
-    quarter: 852790,
-);
-
-$response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlyDownloadZip(
-    company: '934ef2da-84ee-41a6-bed4-604ecf66fb25',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->bytes !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.download_zip" method="post" path="/companies/{company}/invoices/quarterly/download-zip" example="invalid_api_key" -->
@@ -217,80 +180,6 @@ if ($response->bytes !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.download_zip" method="post" path="/companies/{company}/invoices/quarterly/download-zip" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\QuarterlyDownloadV1Request(
-    year: 105193,
-    quarter: 852790,
-);
-
-$response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlyDownloadZip(
-    company: '1d8d2eb8-e19d-444a-a79b-4877103ecea2',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->bytes !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.download_zip" method="post" path="/companies/{company}/invoices/quarterly/download-zip" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\QuarterlyDownloadV1Request(
-    year: 105193,
-    quarter: 852790,
-);
-
-$response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlyDownloadZip(
-    company: '1e403848-ee73-4df4-bbeb-caecf5415a55',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->bytes !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -346,43 +235,6 @@ $body = new Components\QuarterlyDownloadV1Request(
 
 $response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlySendEmail(
     company: '13acc70b-48b5-40b0-b27e-2e901e688791',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.send_email" method="post" path="/companies/{company}/invoices/quarterly/send-email" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\QuarterlyDownloadV1Request(
-    year: 96908,
-    quarter: 230067,
-);
-
-$response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlySendEmail(
-    company: '01cf0a16-95f3-4bf6-85d2-226bcedf047d',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -467,43 +319,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.send_email" method="post" path="/companies/{company}/invoices/quarterly/send-email" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\QuarterlyDownloadV1Request(
-    year: 96908,
-    quarter: 230067,
-);
-
-$response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlySendEmail(
-    company: '13acc70b-48b5-40b0-b27e-2e901e688791',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.send_email" method="post" path="/companies/{company}/invoices/quarterly/send-email" example="success" -->
@@ -531,43 +346,6 @@ $body = new Components\QuarterlyDownloadV1Request(
 
 $response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlySendEmail(
     company: 'Schmidt, Kuhic and Bechtelar',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.quarterly.send_email" method="post" path="/companies/{company}/invoices/quarterly/send-email" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\QuarterlyDownloadV1Request(
-    year: 96908,
-    quarter: 230067,
-);
-
-$response = $sdk->invoices->quarterly->publicApiV1InvoicesQuarterlySendEmail(
-    company: 'fd6d9522-d7f7-4e0b-ab93-d41e61d194c9',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

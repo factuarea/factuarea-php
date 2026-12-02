@@ -12,6 +12,7 @@
 * [publicApiV1ProformasBulkSend](#publicapiv1proformasbulksend) - Bulk send proformas
 * [publicApiV1ProformasBulkStatus](#publicapiv1proformasbulkstatus) - Bulk change proforma status
 * [publicApiV1ProformasConvert](#publicapiv1proformasconvert) - Convert proforma to invoice
+* [publicApiV1ProformasConvertToSalesOrder](#publicapiv1proformasconverttosalesorder) - Convert proforma to sales order
 * [publicApiV1ProformasCreate](#publicapiv1proformascreate) - Create a proforma
 * [publicApiV1ProformasList](#publicapiv1proformaslist) - List all proformas
 * [publicApiV1ProformasDelete](#publicapiv1proformasdelete) - Delete a proforma
@@ -57,48 +58,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasAcceptRequest(
     company: 'e8d21b98-c5ed-4d81-a3f0-0d2c0f319122',
     proforma: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\AcceptProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasAccept(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.accept" method="post" path="/companies/{company}/proformas/{proforma}/accept" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasAcceptRequest(
-    company: '1f2795a4-d8dd-4e03-9f8c-b9c82e40448c',
-    proforma: 'c5382249-41ba-42bf-82a5-1df54e705a40',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AcceptProformaRequest(
@@ -289,48 +248,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.accept" method="post" path="/companies/{company}/proformas/{proforma}/accept" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasAcceptRequest(
-    company: '98f34dd8-9550-4da1-88eb-4847952e68a2',
-    proforma: '77b36ddf-8c23-4c1b-9970-1551eb626056',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\AcceptProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasAccept(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.accept" method="post" path="/companies/{company}/proformas/{proforma}/accept" example="success" -->
@@ -373,48 +290,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.accept" method="post" path="/companies/{company}/proformas/{proforma}/accept" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasAcceptRequest(
-    company: '4c16530f-1f8b-4762-bbbf-5c3c668f7c9c',
-    proforma: 'cc2621a0-0258-4bb9-b1b6-f95aa2ab0c01',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\AcceptProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasAccept(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -438,46 +313,6 @@ if ($response->object !== null) {
 
 Set an explicit tenant template or null inheritance without changing numbering, totals, references, payment terms or the existing capture. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.assign_presentation" method="patch" path="/companies/{company}/proformas/{proforma}/presentation" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasAssignPresentationRequest(
-    company: '2dcdf308-4104-494a-9cc6-d18d9e49c161',
-    proforma: 'b52299b2-298a-45ab-a6a2-b4639e492382',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\AssignDocumentPresentationRequest(
-        templateId: null,
-        expectedVersion: 1,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasAssignPresentation(
-    request: $request
-);
-
-if ($response->documentPresentationStateEnvelope !== null) {
-    // handle response
-}
-```
 ### Example Usage: inherit
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.assign_presentation" method="patch" path="/companies/{company}/proformas/{proforma}/presentation" example="inherit" -->
@@ -518,9 +353,9 @@ if ($response->documentPresentationStateEnvelope !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: missing_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.assign_presentation" method="patch" path="/companies/{company}/proformas/{proforma}/presentation" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.assign_presentation" method="patch" path="/companies/{company}/proformas/{proforma}/presentation" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -542,46 +377,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasAssignPresentationRequest(
     company: '5b6219ad-8abe-4e68-be96-91487d2baedc',
     proforma: 'ac60f8c5-de75-4052-9811-ebd19e790dad',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\AssignDocumentPresentationRequest(
-        templateId: null,
-        expectedVersion: 1,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasAssignPresentation(
-    request: $request
-);
-
-if ($response->documentPresentationStateEnvelope !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.assign_presentation" method="patch" path="/companies/{company}/proformas/{proforma}/presentation" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasAssignPresentationRequest(
-    company: 'a6f14980-a0f8-4731-9815-f1cef3c88fb0',
-    proforma: '318bf24e-2523-4dd7-9f75-c85b807056f9',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AssignDocumentPresentationRequest(
@@ -785,46 +580,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_delete" method="post" path="/companies/{company}/proformas/bulk-delete" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkDeleteProformasV1Request(
-    ids: [
-        '39679e50-1bdf-443e-bfba-629c7ec14b49',
-        '92a1863d-93ca-431b-a06c-ad39de040d63',
-        '4fbbc939-d13c-4a24-bafb-1f3cccf1ab4b',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkDelete(
-    company: 'f92a1863-d93c-4a31-8b06-cad39de040d6',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_delete" method="post" path="/companies/{company}/proformas/bulk-delete" example="invalid_api_key" -->
@@ -905,46 +660,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_delete" method="post" path="/companies/{company}/proformas/bulk-delete" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkDeleteProformasV1Request(
-    ids: [
-        '39679e50-1bdf-443e-bfba-629c7ec14b49',
-        '92a1863d-93ca-431b-a06c-ad39de040d63',
-        '4fbbc939-d13c-4a24-bafb-1f3cccf1ab4b',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkDelete(
-    company: 'e39679e5-01bd-4f43-aefb-a629c7ec14b4',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_delete" method="post" path="/companies/{company}/proformas/bulk-delete" example="success" -->
@@ -975,46 +690,6 @@ $body = new Components\BulkDeleteProformasV1Request(
 
 $response = $sdk->proformas->publicApiV1ProformasBulkDelete(
     company: 'Mitchell and Sons',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_delete" method="post" path="/companies/{company}/proformas/bulk-delete" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkDeleteProformasV1Request(
-    ids: [
-        '39679e50-1bdf-443e-bfba-629c7ec14b49',
-        '92a1863d-93ca-431b-a06c-ad39de040d63',
-        '4fbbc939-d13c-4a24-bafb-1f3cccf1ab4b',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkDelete(
-    company: 'a4fbbc93-9d13-4ca2-a4af-b1f3cccf1ab4',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1081,46 +756,6 @@ $body = new Components\BulkPdfProformasV1Request(
 
 $response = $sdk->proformas->publicApiV1ProformasBulkPdf(
     company: 'c06da3fc-ec25-4254-af27-116f04877733',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->bytes !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_pdf" method="post" path="/companies/{company}/proformas/bulk-pdf" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkPdfProformasV1Request(
-    ids: [
-        '06da3fce-c252-454f-a271-16f048777338',
-        'cf679d7a-a886-4246-b1f1-c9a42d972f34',
-        '9662f509-4ab1-454c-8eea-224d8a833a4d',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkPdf(
-    company: '2335a09c-c8c5-4fdd-97e7-0e89b37032a2',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1211,86 +846,6 @@ if ($response->bytes !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_pdf" method="post" path="/companies/{company}/proformas/bulk-pdf" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkPdfProformasV1Request(
-    ids: [
-        '06da3fce-c252-454f-a271-16f048777338',
-        'cf679d7a-a886-4246-b1f1-c9a42d972f34',
-        '9662f509-4ab1-454c-8eea-224d8a833a4d',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkPdf(
-    company: '8db1c278-a1fa-4cc0-97d7-b0649efac048',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->bytes !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_pdf" method="post" path="/companies/{company}/proformas/bulk-pdf" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkPdfProformasV1Request(
-    ids: [
-        '06da3fce-c252-454f-a271-16f048777338',
-        'cf679d7a-a886-4246-b1f1-c9a42d972f34',
-        '9662f509-4ab1-454c-8eea-224d8a833a4d',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkPdf(
-    company: '011b91bc-c442-4223-9b39-f60816a4327e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->bytes !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -1347,46 +902,6 @@ $body = new Components\BulkSendProformasV1Request(
 
 $response = $sdk->proformas->publicApiV1ProformasBulkSend(
     company: 'f74f133a-1583-4f56-b4e7-28364ffc2ad0',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_send" method="post" path="/companies/{company}/proformas/bulk-send" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkSendProformasV1Request(
-    ids: [
-        '74f133a1-583f-4564-ae72-8364ffc2ad0f',
-        '57b10cae-f8b3-4a55-b882-600388396437',
-        '0251ac7e-34b1-4e41-9cf9-47c4fe335677',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkSend(
-    company: 'c0251ac7-e34b-41e4-91cf-947c4fe33567',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1506,46 +1021,6 @@ $body = new Components\BulkSendProformasV1Request(
 );
 
 $response = $sdk->proformas->publicApiV1ProformasBulkSend(
-    company: 'f74f133a-1583-4f56-b4e7-28364ffc2ad0',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_send" method="post" path="/companies/{company}/proformas/bulk-send" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkSendProformasV1Request(
-    ids: [
-        '74f133a1-583f-4564-ae72-8364ffc2ad0f',
-        '57b10cae-f8b3-4a55-b882-600388396437',
-        '0251ac7e-34b1-4e41-9cf9-47c4fe335677',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkSend(
     company: 'a57b10ca-ef8b-43a5-9588-260038839643',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
@@ -1587,46 +1062,6 @@ $body = new Components\BulkSendProformasV1Request(
 
 $response = $sdk->proformas->publicApiV1ProformasBulkSend(
     company: 'Kuhlman, Haag and Zieme',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_send" method="post" path="/companies/{company}/proformas/bulk-send" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkSendProformasV1Request(
-    ids: [
-        '74f133a1-583f-4564-ae72-8364ffc2ad0f',
-        '57b10cae-f8b3-4a55-b882-600388396437',
-        '0251ac7e-34b1-4e41-9cf9-47c4fe335677',
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkSend(
-    company: '4f8ed15c-5a95-46c9-b079-e8c7f406bb64',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1700,45 +1135,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_status" method="post" path="/companies/{company}/proformas/bulk-status" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkStatusProformasV1Request(
-    ids: [
-        '1e72765b-0908-44d3-9121-4c4080e99e54',
-    ],
-    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Rejected,
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkStatus(
-    company: '5a93d905-596b-4e75-a61f-be72c1ae615f',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_status" method="post" path="/companies/{company}/proformas/bulk-status" example="invalid_api_key" -->
@@ -1797,10 +1193,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\BulkStatusProformasV1Request(
-    ids: [
-        '1e72765b-0908-44d3-9121-4c4080e99e54',
-    ],
-    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Rejected,
+    ids: [],
+    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Accepted,
 );
 
 $response = $sdk->proformas->publicApiV1ProformasBulkStatus(
@@ -1836,49 +1230,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\BulkStatusProformasV1Request(
-    ids: [
-        '1e72765b-0908-44d3-9121-4c4080e99e54',
-    ],
-    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Rejected,
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkStatus(
-    company: '51e72765-b090-484d-9312-14c4080e99e5',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_status" method="post" path="/companies/{company}/proformas/bulk-status" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkStatusProformasV1Request(
-    ids: [
-        '1e72765b-0908-44d3-9121-4c4080e99e54',
-    ],
-    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Rejected,
+    ids: [],
+    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Accepted,
 );
 
 $response = $sdk->proformas->publicApiV1ProformasBulkStatus(
@@ -1914,53 +1267,12 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\BulkStatusProformasV1Request(
-    ids: [
-        '1e72765b-0908-44d3-9121-4c4080e99e54',
-    ],
-    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Rejected,
+    ids: [],
+    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Accepted,
 );
 
 $response = $sdk->proformas->publicApiV1ProformasBulkStatus(
     company: 'Boyle and Sons',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.bulk_status" method="post" path="/companies/{company}/proformas/bulk-status" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkStatusProformasV1Request(
-    ids: [
-        '1e72765b-0908-44d3-9121-4c4080e99e54',
-    ],
-    newStatus: Components\BulkStatusProformasV1RequestNewStatus::Rejected,
-);
-
-$response = $sdk->proformas->publicApiV1ProformasBulkStatus(
-    company: '1e6289a1-32f9-431e-9af7-e26e30417d18',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2060,45 +1372,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasConvertRequest(
     company: 'Funk, Watsica and Towne',
     proforma: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertProformaRequest(
-        target: Components\ConvertProformaRequestTarget::Invoice,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasConvert(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert" method="post" path="/companies/{company}/proformas/{proforma}/convert" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasConvertRequest(
-    company: '0db37831-f94f-4ca7-a49d-9cd80beba9ec',
-    proforma: '91ca60e6-d284-4f1e-a4fd-bf810de5343b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ConvertProformaRequest(
@@ -2270,9 +1543,9 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: pdf_presentation_conflict
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert" method="post" path="/companies/{company}/proformas/{proforma}/convert" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert" method="post" path="/companies/{company}/proformas/{proforma}/convert" example="pdf_presentation_conflict" -->
 ```php
 declare(strict_types=1);
 
@@ -2294,6 +1567,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasConvertRequest(
     company: '2f58acd4-eea9-45d1-98ea-89af408c02e7',
     proforma: 'f0059b6c-98ce-47d6-add4-2dc3c249e059',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaRequest(
+        target: Components\ConvertProformaRequestTarget::Invoice,
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvert(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: pdf_presentation_context_changed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert" method="post" path="/companies/{company}/proformas/{proforma}/convert" example="pdf_presentation_context_changed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertRequest(
+    company: '0db37831-f94f-4ca7-a49d-9cd80beba9ec',
+    proforma: '91ca60e6-d284-4f1e-a4fd-bf810de5343b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ConvertProformaRequest(
@@ -2348,45 +1660,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert" method="post" path="/companies/{company}/proformas/{proforma}/convert" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasConvertRequest(
-    company: '1c1274ee-a3fe-46d2-b3c7-b2501f534141',
-    proforma: '445d88c0-a68c-4af0-9257-8958d5e391b9',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ConvertProformaRequest(
-        target: Components\ConvertProformaRequestTarget::Invoice,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasConvert(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -2406,9 +1679,327 @@ if ($response->object !== null) {
 | Errors\Error                           | 500                                    | application/json                       |
 | Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
+## publicApiV1ProformasConvertToSalesOrder
+
+Turn a proforma into a sales order; the body carries at most the destination series, with no partial line selection, and the response is the created order with its lines.
+- Needs two scopes: `sales_orders:write` (the route) and `proformas:read` over the source proforma.
+- Irreversible: the proforma moves to `converted` and no operation takes it back.
+- If the plan of the company caps the monthly number of sales orders, once the cap is reached this returns 402 and nothing is created.
+
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: 'cc1c9501-f583-42dc-ad16-ead82d30ab75',
+    proforma: '07ff98ee-5f9c-44a2-87cc-e3cfa4ed56e9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        buyerContact: new Components\ConvertProformaToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: '49275c75-9dae-4034-b6d6-e9b700fe305e',
+    proforma: 'e504ba96-411e-4091-8480-8b72c6016b7e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        buyerContact: new Components\ConvertProformaToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: 'be607941-e272-47c7-bc2d-e0b425e4f365',
+    proforma: '48477b4c-df88-4fc9-b552-5e6116fa902c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        buyerContact: new Components\ConvertProformaToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: 'c85ca91f-ced9-4f06-bd2a-39ca4393e9f5',
+    proforma: 'bd0433ae-3da8-48d3-bfbe-50e7ef8604f5',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        buyerContact: new Components\ConvertProformaToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: 'cf211e08-1acf-4028-a82a-7bcfbb7b477b',
+    proforma: '3ea5d2d8-24e5-4be7-9ab3-10df0fb11c45',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        buyerContact: new Components\ConvertProformaToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: with_buyer_contact
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="with_buyer_contact" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: 'cf211e08-1acf-4028-a82a-7bcfbb7b477b',
+    proforma: '3ea5d2d8-24e5-4be7-9ab3-10df0fb11c45',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        buyerContact: new Components\ConvertProformaToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: with_series
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.convert_to_sales_order" method="post" path="/companies/{company}/proformas/{proforma}/convert-to-sales-order" example="with_series" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ProformasConvertToSalesOrderRequest(
+    company: '74f0c842-f72e-45d9-a63f-a35e82968a15',
+    proforma: 'd724144b-3ae3-4098-a599-be91d1fa1392',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertProformaToSalesOrderV1Request(
+        targetSeriesId: '01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8b21',
+    ),
+);
+
+$response = $sdk->proformas->publicApiV1ProformasConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                              | Type                                                                                                                                   | Required                                                                                                                               | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `$request`                                                                                                                             | [Operations\PublicApiV1ProformasConvertToSalesOrderRequest](../../Models/Operations/PublicApiV1ProformasConvertToSalesOrderRequest.md) | :heavy_check_mark:                                                                                                                     | The request object to use for the request.                                                                                             |
+
+### Response
+
+**[?Operations\PublicApiV1ProformasConvertToSalesOrderResponse](../../Models/Operations/PublicApiV1ProformasConvertToSalesOrderResponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
+| Errors\Error                           | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
+
 ## publicApiV1ProformasCreate
 
 Create a new proforma invoice in `draft` status. Proformas can later be converted to final invoices.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 
@@ -2442,52 +2033,6 @@ $body = new Components\CreateProformaRequest(
 
 $response = $sdk->proformas->publicApiV1ProformasCreate(
     company: '29001df6-dee3-421e-8e33-e940f39892c2',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.create" method="post" path="/companies/{company}/proformas" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
-    issuedOn: LocalDate::parse('2024-06-19'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
-    ],
-    lines: [
-        new Components\CreateProformaRequestLine(
-            quantity: 1263.51,
-        ),
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasCreate(
-    company: '511e7ccd-461a-4b2a-8974-39206dbfb949',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2634,52 +2179,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.create" method="post" path="/companies/{company}/proformas" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
-    issuedOn: LocalDate::parse('2024-06-19'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
-    ],
-    lines: [
-        new Components\CreateProformaRequestLine(
-            quantity: 1263.51,
-        ),
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasCreate(
-    company: '00a98a3e-4105-4306-8ff9-7ee06727c859',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.create" method="post" path="/companies/{company}/proformas" example="success" -->
@@ -2716,52 +2215,6 @@ $body = new Components\CreateProformaRequest(
 
 $response = $sdk->proformas->publicApiV1ProformasCreate(
     company: 'Bergstrom - Stark',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.create" method="post" path="/companies/{company}/proformas" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
-    issuedOn: LocalDate::parse('2024-06-19'),
-    metadata: [
-        'erp_code' => 'IVA-GEN',
-        'ledger_account' => '477000',
-    ],
-    lines: [
-        new Components\CreateProformaRequestLine(
-            quantity: 1263.51,
-        ),
-    ],
-);
-
-$response = $sdk->proformas->publicApiV1ProformasCreate(
-    company: '2fdb1b8c-0073-4a96-881d-112597d944b0',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2973,6 +2426,7 @@ if ($response->object !== null) {
 ## publicApiV1ProformasUpdate
 
 Update a draft proforma. Once converted, the proforma becomes immutable.
+- The generic buyer contact of a sales channel is never accepted as `client_id`: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_revoked
 
@@ -2998,48 +2452,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasUpdateRequest(
     company: '6642d2ea-419d-4e35-9226-c0f9f82a6a4f',
     proforma: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.update" method="patch" path="/companies/{company}/proformas/{proforma}" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasUpdateRequest(
-    company: 'b2bb9000-0531-429b-aa06-2bf1d8893b6a',
-    proforma: '322dde0f-25ad-446c-89f7-4c5dfc0db7a0',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateProformaRequest(
@@ -3142,48 +2554,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.update" method="patch" path="/companies/{company}/proformas/{proforma}" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasUpdateRequest(
-    company: '9ea4ff04-2a2f-45fb-8807-8c9c68617094',
-    proforma: '581cf339-4436-4db2-99b1-76389dbcc724',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.update" method="patch" path="/companies/{company}/proformas/{proforma}" example="success" -->
@@ -3208,48 +2578,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasUpdateRequest(
     company: 'Stoltenberg - Cummerata',
     proforma: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.update" method="patch" path="/companies/{company}/proformas/{proforma}" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasUpdateRequest(
-    company: '792db681-0ccb-4dcd-bc11-77f405384210',
-    proforma: '3818b510-b5fe-40f1-a0f4-76974839e4e6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateProformaRequest(
@@ -3480,41 +2808,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.find_by_external_id" method="post" path="/companies/{company}/proformas/find-by-external-id" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindProformaByExternalIdRequest(
-    externalId: '<id>',
-);
-
-$response = $sdk->proformas->publicApiV1ProformasFindByExternalId(
-    company: '4dd64f04-0089-4881-894e-9617a4cf8585',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.find_by_external_id" method="post" path="/companies/{company}/proformas/find-by-external-id" example="invalid_api_key" -->
@@ -3585,41 +2878,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.find_by_external_id" method="post" path="/companies/{company}/proformas/find-by-external-id" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindProformaByExternalIdRequest(
-    externalId: '<id>',
-);
-
-$response = $sdk->proformas->publicApiV1ProformasFindByExternalId(
-    company: '74013919-fd02-472c-99f4-bb04707e8734',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.find_by_external_id" method="post" path="/companies/{company}/proformas/find-by-external-id" example="success" -->
@@ -3646,41 +2904,6 @@ $body = new Components\FindProformaByExternalIdRequest(
 
 $response = $sdk->proformas->publicApiV1ProformasFindByExternalId(
     company: 'Gottlieb Group',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.find_by_external_id" method="post" path="/companies/{company}/proformas/find-by-external-id" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindProformaByExternalIdRequest(
-    externalId: '<id>',
-);
-
-$response = $sdk->proformas->publicApiV1ProformasFindByExternalId(
-    company: '0d01aa09-f50b-4761-8c0c-d3095cc6b63f',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -3812,45 +3035,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.public_link_update" method="patch" path="/companies/{company}/proformas/{proforma}/public-link" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasPublicLinkUpdateRequest(
-    company: '8b4b7866-eea7-4905-8834-d88c9da99ebc',
-    proforma: '559aa917-9944-434d-8d59-9531e0352284',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateProformaPublicLinkRequest(
-        action: Components\UpdateProformaPublicLinkRequestAction::Reset,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasPublicLinkUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.public_link_update" method="patch" path="/companies/{company}/proformas/{proforma}/public-link" example="invalid_api_key" -->
@@ -3929,45 +3113,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.public_link_update" method="patch" path="/companies/{company}/proformas/{proforma}/public-link" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasPublicLinkUpdateRequest(
-    company: 'dcc90b95-6c1f-4376-8b4a-d4ad7d488e9d',
-    proforma: '2aed079b-f09a-4fe7-9754-3b276ef2fd78',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateProformaPublicLinkRequest(
-        action: Components\UpdateProformaPublicLinkRequestAction::Reset,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasPublicLinkUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.public_link_update" method="patch" path="/companies/{company}/proformas/{proforma}/public-link" example="success" -->
@@ -3992,45 +3137,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasPublicLinkUpdateRequest(
     company: 'Rogahn - Monahan',
     proforma: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateProformaPublicLinkRequest(
-        action: Components\UpdateProformaPublicLinkRequestAction::Reset,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasPublicLinkUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.public_link_update" method="patch" path="/companies/{company}/proformas/{proforma}/public-link" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasPublicLinkUpdateRequest(
-    company: 'f69f8b27-9fca-4956-aac0-89556901f7b4',
-    proforma: 'c7af0712-48a1-4178-b7f5-6a86eed6117e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateProformaPublicLinkRequest(
@@ -4281,48 +3387,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.reject" method="post" path="/companies/{company}/proformas/{proforma}/reject" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasRejectRequest(
-    company: '6fc12c38-63d7-4033-ba4a-571e1c2a62a1',
-    proforma: '3f1d7cf3-168f-450c-b356-a44d8e7a96f9',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RejectProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasReject(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.reject" method="post" path="/companies/{company}/proformas/{proforma}/reject" example="invalid_api_key" -->
@@ -4407,48 +3471,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.reject" method="post" path="/companies/{company}/proformas/{proforma}/reject" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasRejectRequest(
-    company: 'c2eb9f61-8e2e-461e-9ba9-d4f17c963907',
-    proforma: '6825ea9b-4117-49f8-b82d-ac0158deb503',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RejectProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasReject(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.proformas.reject" method="post" path="/companies/{company}/proformas/{proforma}/reject" example="success" -->
@@ -4473,48 +3495,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasRejectRequest(
     company: 'Ratke and Sons',
     proforma: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RejectProformaRequest(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasReject(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.reject" method="post" path="/companies/{company}/proformas/{proforma}/reject" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasRejectRequest(
-    company: '5bbb41f8-a621-48a2-9df6-f5655b3c6974',
-    proforma: 'a4475fa8-9c67-4615-97da-97cf8ca0fc46',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RejectProformaRequest(
@@ -4604,57 +3584,9 @@ if ($response->documentPresentationRevisionEnvelope !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: missing_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.revise_presentation" method="post" path="/companies/{company}/proformas/{proforma}/presentation-revisions" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasRevisePresentationRequest(
-    company: 'a4f73356-f9b4-4cc0-bdc3-99db4f1bc334',
-    proforma: '89329a70-82b0-4d40-bb68-f97bbd2524f7',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ReviseDocumentPresentationRequest(
-        parentId: '019e0000-0000-7000-8000-000000000201',
-        templateId: null,
-        expectedVersion: 1,
-        reason: 'Actualizar la presentación conservando el contenido.',
-        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
-        expectedTemplateRevisionId: null,
-        expectedCommercialIdentityRevisionId: null,
-        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
-        format: Components\ReviseDocumentPresentationRequestFormat::A4,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasRevisePresentation(
-    request: $request
-);
-
-if ($response->documentPresentationRevisionEnvelope !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.revise_presentation" method="post" path="/companies/{company}/proformas/{proforma}/presentation-revisions" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.revise_presentation" method="post" path="/companies/{company}/proformas/{proforma}/presentation-revisions" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -4676,54 +3608,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ProformasRevisePresentationRequest(
     company: 'cb939404-011f-4b44-a0bc-80600f8cb738',
     proforma: '5d4ab00d-6a99-435d-98c3-bc5d3d6b35f4',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ReviseDocumentPresentationRequest(
-        parentId: '019e0000-0000-7000-8000-000000000201',
-        templateId: null,
-        expectedVersion: 1,
-        reason: 'Actualizar la presentación conservando el contenido.',
-        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
-        expectedTemplateRevisionId: null,
-        expectedCommercialIdentityRevisionId: null,
-        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
-        format: Components\ReviseDocumentPresentationRequestFormat::A4,
-    ),
-);
-
-$response = $sdk->proformas->publicApiV1ProformasRevisePresentation(
-    request: $request
-);
-
-if ($response->documentPresentationRevisionEnvelope !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.proformas.revise_presentation" method="post" path="/companies/{company}/proformas/{proforma}/presentation-revisions" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ProformasRevisePresentationRequest(
-    company: 'd93fc0c4-0009-4b33-862d-4954b8df74d4',
-    proforma: 'b256592e-3fa0-450f-a475-c016691518b1',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ReviseDocumentPresentationRequest(

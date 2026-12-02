@@ -1106,7 +1106,7 @@ class Tasks
     /**
      * List tasks linked to an entity
      *
-     * List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`); archived tasks are included and flagged.
+     * List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt or stock transfer; archived tasks are included and flagged.
      * - An entity that does not exist or belongs to another company returns an empty list.
      * - Cursor-paginated: pass `next_cursor` as `starting_after`; `has_more` tells if there are more.
      *

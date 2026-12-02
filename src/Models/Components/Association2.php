@@ -102,6 +102,25 @@ class Association2
     public ?string $pinnedCommercialIdentityRevisionId;
 
     /**
+     * Only on `contact_default` associations: the role the preference is addressed to, `supplier` for `purchase-order` and `customer` for every other document type. Absent on every other kind.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ContactRole $contactRole
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('contact_role')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ContactRole|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ContactRole $contactRole = null;
+
+    /**
+     * Only on `contact_default` associations: UUID v7 of the contact that holds the preference (its surviving contact when it was merged), so the same contact with preferences for several document types counts once. `null` only when the contact no longer exists. Absent on every other kind.
+     *
+     * @var ?string $contactId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('contact_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $contactId = null;
+
+    /**
      * @param  string  $key
      * @param  string  $id
      * @param  int  $version
@@ -114,9 +133,11 @@ class Association2
      * @param  ?string  $commercialIdentityId
      * @param  ?string  $pinnedTemplateRevisionId
      * @param  ?string  $pinnedCommercialIdentityRevisionId
+     * @param  ?\Factuarea\Sdk\Models\Components\ContactRole  $contactRole
+     * @param  ?string  $contactId
      * @phpstan-pure
      */
-    public function __construct(string $key, string $id, int $version, array $formats, AssociationAction2 $action, PdfLibraryImpactKind2 $kind, PdfLibraryImpactDocumentType $documentType, PdfLibraryImpactPurpose $purpose, ?string $templateId = null, ?string $commercialIdentityId = null, ?string $pinnedTemplateRevisionId = null, ?string $pinnedCommercialIdentityRevisionId = null)
+    public function __construct(string $key, string $id, int $version, array $formats, AssociationAction2 $action, PdfLibraryImpactKind2 $kind, PdfLibraryImpactDocumentType $documentType, PdfLibraryImpactPurpose $purpose, ?string $templateId = null, ?string $commercialIdentityId = null, ?string $pinnedTemplateRevisionId = null, ?string $pinnedCommercialIdentityRevisionId = null, ?ContactRole $contactRole = null, ?string $contactId = null)
     {
         $this->key = $key;
         $this->id = $id;
@@ -130,5 +151,7 @@ class Association2
         $this->commercialIdentityId = $commercialIdentityId;
         $this->pinnedTemplateRevisionId = $pinnedTemplateRevisionId;
         $this->pinnedCommercialIdentityRevisionId = $pinnedCommercialIdentityRevisionId;
+        $this->contactRole = $contactRole;
+        $this->contactId = $contactId;
     }
 }

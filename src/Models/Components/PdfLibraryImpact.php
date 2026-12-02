@@ -58,6 +58,7 @@ class PdfLibraryImpact
     public array $associations;
 
     /**
+     * What the documents of your company retain with this template. Each figure is `null` when it could not be read; a template of another company or one nobody used reads as zeros. Only templates have figures: for a commercial identity all of them are `null`.
      *
      * @var \Factuarea\Sdk\Models\Components\RetainedCounts $retainedCounts
      */

@@ -12,46 +12,6 @@
 
 Link a task to a Factuarea entity (`entity_type` + `entity_id`). An entity that does not exist, belongs to another company or whose module is not accessible returns 404 `linked_entity_not_found`. Linking it again returns the existing link.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.create" method="post" path="/companies/{company}/tasks/{task}/entity-links" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1TasksEntityLinksCreateRequest(
-    company: '93b99fbb-7db2-4ae7-8fa5-9686fd77d6f0',
-    task: '49225acd-f9ea-421e-9e6b-bffdea88fdb8',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\LinkTaskToEntityV1Request(
-        entityType: Components\LinkTaskToEntityV1RequestEntityType::Proforma,
-        entityId: '8a0e4354-9976-4c41-9b0b-7fe92de33c71',
-    ),
-);
-
-$response = $sdk->tasks->entityLinks->publicApiV1TasksEntityLinksCreate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.create" method="post" path="/companies/{company}/tasks/{task}/entity-links" example="missing_api_key" -->
@@ -79,47 +39,7 @@ $request = new Operations\PublicApiV1TasksEntityLinksCreateRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\LinkTaskToEntityV1Request(
-        entityType: Components\LinkTaskToEntityV1RequestEntityType::Proforma,
-        entityId: '8a0e4354-9976-4c41-9b0b-7fe92de33c71',
-    ),
-);
-
-$response = $sdk->tasks->entityLinks->publicApiV1TasksEntityLinksCreate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.create" method="post" path="/companies/{company}/tasks/{task}/entity-links" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1TasksEntityLinksCreateRequest(
-    company: '48a0e435-4997-46c4-81b0-b7fe92de33c7',
-    task: '40996e5a-616d-44e2-a170-59ca91998f48',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\LinkTaskToEntityV1Request(
-        entityType: Components\LinkTaskToEntityV1RequestEntityType::Proforma,
+        entityType: Components\LinkTaskToEntityV1RequestEntityType::DeliveryNote,
         entityId: '8a0e4354-9976-4c41-9b0b-7fe92de33c71',
     ),
 );
@@ -159,7 +79,7 @@ $request = new Operations\PublicApiV1TasksEntityLinksCreateRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\LinkTaskToEntityV1Request(
-        entityType: Components\LinkTaskToEntityV1RequestEntityType::Proforma,
+        entityType: Components\LinkTaskToEntityV1RequestEntityType::DeliveryNote,
         entityId: '8a0e4354-9976-4c41-9b0b-7fe92de33c71',
     ),
 );
@@ -172,9 +92,9 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: success_sales_order
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.create" method="post" path="/companies/{company}/tasks/{task}/entity-links" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.create" method="post" path="/companies/{company}/tasks/{task}/entity-links" example="success_sales_order" -->
 ```php
 declare(strict_types=1);
 
@@ -194,12 +114,12 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1TasksEntityLinksCreateRequest(
-    company: '4c866302-aea2-4ef1-90b2-e39e5ffe910c',
-    task: '1bd9516f-8856-42f2-be71-459c79c21963',
+    company: '9225acdf-9ea2-41ee-96bb-ffdea88fdb85',
+    task: 'c866302a-ea2e-4f10-8b2e-39e5ffe910c5',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\LinkTaskToEntityV1Request(
-        entityType: Components\LinkTaskToEntityV1RequestEntityType::Proforma,
+        entityType: Components\LinkTaskToEntityV1RequestEntityType::DeliveryNote,
         entityId: '8a0e4354-9976-4c41-9b0b-7fe92de33c71',
     ),
 );
@@ -236,7 +156,7 @@ if ($response->object !== null) {
 List the Factuarea entities a task is linked to (invoices, quotes, contacts, products…), with their display label. Plain list, no pagination.
 - A link is always returned; if its entity is deleted, its module is inaccessible or the key lacks the entity read scope, it has `available: false` and `summary: null`.
 
-### Example Usage
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.list" method="get" path="/companies/{company}/tasks/{task}/entity-links" example="success" -->
 ```php
@@ -261,6 +181,39 @@ $sdk = Sdk\Factuarea::builder()
 $response = $sdk->tasks->entityLinks->publicApiV1TasksEntityLinksList(
     company: 'Reichel, Frami and Olson',
     task: '<value>',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->taskEntityLinkList !== null) {
+    // handle response
+}
+```
+### Example Usage: success_sales_order
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.tasks.entity_links.list" method="get" path="/companies/{company}/tasks/{task}/entity-links" example="success_sales_order" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->tasks->entityLinks->publicApiV1TasksEntityLinksList(
+    company: 'fb3a9725-065c-4675-8ce9-a121f18d4ad8',
+    task: '8ff82a67-fd79-4586-b7f3-99bcc89c8c28',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );

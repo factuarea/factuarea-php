@@ -52,17 +52,41 @@ class PdfTemplateRevisionSupportedPurposes
     public ?array $deliveryNote = null;
 
     /**
+     * $salesOrder
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionSalesOrder> $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionSalesOrder>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $salesOrder = null;
+
+    /**
+     * $purchaseOrder
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionPurchaseOrder> $purchaseOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase-order')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionPurchaseOrder>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $purchaseOrder = null;
+
+    /**
      * @param  ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionInvoice>  $invoice
      * @param  ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionQuote>  $quote
      * @param  ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionProforma>  $proforma
      * @param  ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionDeliveryNote>  $deliveryNote
+     * @param  ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionSalesOrder>  $salesOrder
+     * @param  ?array<\Factuarea\Sdk\Models\Components\PdfTemplateRevisionPurchaseOrder>  $purchaseOrder
      * @phpstan-pure
      */
-    public function __construct(?array $invoice = null, ?array $quote = null, ?array $proforma = null, ?array $deliveryNote = null)
+    public function __construct(?array $invoice = null, ?array $quote = null, ?array $proforma = null, ?array $deliveryNote = null, ?array $salesOrder = null, ?array $purchaseOrder = null)
     {
         $this->invoice = $invoice;
         $this->quote = $quote;
         $this->proforma = $proforma;
         $this->deliveryNote = $deliveryNote;
+        $this->salesOrder = $salesOrder;
+        $this->purchaseOrder = $purchaseOrder;
     }
 }

@@ -153,12 +153,22 @@ class BusinessContact
     public ?string $vatId;
 
     /**
+     * Alternative tax identification, mutually exclusive with `tax_id`. A person registered without any identifier has the type `not_registered` with `value` and `country_code` set to `null`: invoices to that contact can only be simplified ones.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\AlternativeId $alternativeId
+     * @var ?\Factuarea\Sdk\Models\Components\BusinessContactAlternativeId $alternativeId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('alternative_id')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AlternativeId|null')]
-    public ?AlternativeId $alternativeId;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BusinessContactAlternativeId|null')]
+    public ?BusinessContactAlternativeId $alternativeId;
+
+    /**
+     * Delivery address of the contact when it differs from the postal one, or `null` when the contact has none. Sales orders converted from a quote or a proforma ship to it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\BusinessContactDeliveryAddress $deliveryAddress
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_address')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BusinessContactDeliveryAddress|null')]
+    public ?BusinessContactDeliveryAddress $deliveryAddress;
 
     /**
      *
@@ -288,7 +298,8 @@ class BusinessContact
      * @param  ?string  $commercialName
      * @param  ?string  $taxId
      * @param  ?string  $vatId
-     * @param  ?\Factuarea\Sdk\Models\Components\AlternativeId  $alternativeId
+     * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactAlternativeId  $alternativeId
+     * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactDeliveryAddress  $deliveryAddress
      * @param  ?string  $contactPerson
      * @param  ?string  $email
      * @param  ?string  $phone
@@ -305,7 +316,7 @@ class BusinessContact
      * @param  ?\DateTime  $archivedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, BusinessContactObject $object, BusinessContactKind $kind, string $name, BusinessContactAddress $address, array $billingEmails, array $tags, bool $accumulate347, array $roles, array $bankAccounts, FinancialSummary $financialSummary, bool $isArchived, \DateTime $createdAt, \DateTime $updatedAt, ?string $businessName = null, ?string $commercialName = null, ?string $taxId = null, ?string $vatId = null, ?AlternativeId $alternativeId = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?Coordinates $coordinates = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?BusinessContactCustomerProfile $customerProfile = null, ?BusinessContactSupplierProfile $supplierProfile = null, ?LatestActivity $latestActivity = null, ?\DateTime $archivedAt = null)
+    public function __construct(string $id, BusinessContactObject $object, BusinessContactKind $kind, string $name, BusinessContactAddress $address, array $billingEmails, array $tags, bool $accumulate347, array $roles, array $bankAccounts, FinancialSummary $financialSummary, bool $isArchived, \DateTime $createdAt, \DateTime $updatedAt, ?string $businessName = null, ?string $commercialName = null, ?string $taxId = null, ?string $vatId = null, ?BusinessContactAlternativeId $alternativeId = null, ?BusinessContactDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?Coordinates $coordinates = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?BusinessContactCustomerProfile $customerProfile = null, ?BusinessContactSupplierProfile $supplierProfile = null, ?LatestActivity $latestActivity = null, ?\DateTime $archivedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -326,6 +337,7 @@ class BusinessContact
         $this->taxId = $taxId;
         $this->vatId = $vatId;
         $this->alternativeId = $alternativeId;
+        $this->deliveryAddress = $deliveryAddress;
         $this->contactPerson = $contactPerson;
         $this->email = $email;
         $this->phone = $phone;

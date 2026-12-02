@@ -220,6 +220,22 @@ class ConnectedAccount
     public ?ConnectedAccountDocumentLanguage $documentLanguage;
 
     /**
+     * UUID v7 of the document series used to number the corrective invoices that auto-invoicing creates from this account when a charge invoiced with a complete invoice is refunded, or `null` when none is configured (the default): they are then numbered in the company default series for corrective invoices. It is always a series of corrective invoices (`invoice_kind` `corrective`) of your company. A PDF template assigned to the series applies to those corrective invoices. Editable with `PATCH /v1/companies/{company}/connected-accounts/{account}`; `null` goes back to the default.
+     *
+     * @var ?string $correctiveSeriesId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('corrective_series_id')]
+    public ?string $correctiveSeriesId;
+
+    /**
+     * UUID v7 of the document series used to number the corrective invoices (`R5`) that auto-invoicing creates from this account when a charge invoiced with a simplified invoice is refunded, or `null` when none is configured (the default): they are then numbered in the company default series for corrective invoices of simplified invoices. It is always a series of `invoice_kind` `simplified_corrective` of your company. Editable with `PATCH /v1/companies/{company}/connected-accounts/{account}`; `null` goes back to the default.
+     *
+     * @var ?string $simplifiedCorrectiveSeriesId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('simplified_corrective_series_id')]
+    public ?string $simplifiedCorrectiveSeriesId;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ConnectedAccountObject  $object
      * @param  string  $name
@@ -245,9 +261,11 @@ class ConnectedAccount
      * @param  ?string  $feeExpensesSince
      * @param  ?string  $simplifiedSeriesId
      * @param  ?\Factuarea\Sdk\Models\Components\ConnectedAccountDocumentLanguage  $documentLanguage
+     * @param  ?string  $correctiveSeriesId
+     * @param  ?string  $simplifiedCorrectiveSeriesId
      * @phpstan-pure
      */
-    public function __construct(string $id, ConnectedAccountObject $object, string $name, string $externalAccountId, bool $autoinvoicingEnabled, int $simplifiedThresholdCents, bool $requireNif, bool $refundsEnabled, bool $subscriptionAutoinvoicingEnabled, ConnectionMethod $connectionMethod, AuthorizationStatus $authorizationStatus, ConnectedAccountStatus $status, bool $feeExpensesEnabled, bool $emailInvoiceToPayer, ConnectedAccountCrossBorderSupply $crossBorderSupply, bool $applyCustomerWithholding, ?string $externalAccountName = null, ?string $seriesId = null, ?string $defaultLineConcept = null, ?string $invoiceNote = null, ?\DateTime $connectedAt = null, ?FeeExpensesTaxTreatment $feeExpensesTaxTreatment = null, ?string $feeExpensesSince = null, ?string $simplifiedSeriesId = null, ?ConnectedAccountDocumentLanguage $documentLanguage = null)
+    public function __construct(string $id, ConnectedAccountObject $object, string $name, string $externalAccountId, bool $autoinvoicingEnabled, int $simplifiedThresholdCents, bool $requireNif, bool $refundsEnabled, bool $subscriptionAutoinvoicingEnabled, ConnectionMethod $connectionMethod, AuthorizationStatus $authorizationStatus, ConnectedAccountStatus $status, bool $feeExpensesEnabled, bool $emailInvoiceToPayer, ConnectedAccountCrossBorderSupply $crossBorderSupply, bool $applyCustomerWithholding, ?string $externalAccountName = null, ?string $seriesId = null, ?string $defaultLineConcept = null, ?string $invoiceNote = null, ?\DateTime $connectedAt = null, ?FeeExpensesTaxTreatment $feeExpensesTaxTreatment = null, ?string $feeExpensesSince = null, ?string $simplifiedSeriesId = null, ?ConnectedAccountDocumentLanguage $documentLanguage = null, ?string $correctiveSeriesId = null, ?string $simplifiedCorrectiveSeriesId = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -274,5 +292,7 @@ class ConnectedAccount
         $this->feeExpensesSince = $feeExpensesSince;
         $this->simplifiedSeriesId = $simplifiedSeriesId;
         $this->documentLanguage = $documentLanguage;
+        $this->correctiveSeriesId = $correctiveSeriesId;
+        $this->simplifiedCorrectiveSeriesId = $simplifiedCorrectiveSeriesId;
     }
 }

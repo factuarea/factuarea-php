@@ -297,10 +297,10 @@ class TransportDocuments
     /**
      * Create a transport document
      *
-     * Create a transport document (DeCA) in `draft`; the minimum data is only required to issue.
-     * - `company_role` (`shipper`/`carrier`) sets your party; `delivery_note_ids` (1 to 50) pre-fills shipments.
-     * - 422 `delivery_note_cancelled` or `invalid_gross_weight`; 409 `resource_conflict` is retryable.
-     * - Returns 201 with `Location`.
+     * Create a transport document (DeCA) in `draft`; proposing it never issues it, and the minimum data is only required to issue.
+     * - `company_role` (`shipper`/`carrier`) sets your party; `delivery_note_ids` and `stock_transfer_ids` (together up to 50) pre-fill one shipment each; each shipment origin is an address or `origin_warehouse_id`.
+     * - Stock transfers also need `warehouses:read`, and a delivery note with a physical cycle `delivery_notes:read`; the draft lists non-blocking `warnings`.
+     * - Returns 201 with `Location`; the same `Idempotency-Key` returns the same draft.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateTransportDocumentRequest  $body
      * @param  string  $company
@@ -1048,6 +1048,7 @@ class TransportDocuments
      *
      * Modify an `issued` transport document during the service, keeping its number, URL and QR; stores a new PDF version.
      * - Send the changes plus `reason` and `data_origin` (`company`/`carrier_reported`); parties are immutable.
+     * - `shipments[].stock_transfer_id` (needs `warehouses:read`, never with `delivery_note_id`) sets a shipment's source; omitting the key keeps the stored one.
      * - 422 `transport_document_no_changes`; the 49th change returns `transport_document_version_limit_reached`.
      * - Irreversible: requires `Idempotency-Key`.
      *
@@ -2029,6 +2030,7 @@ class TransportDocuments
      *
      * Partially update a transport document in `draft`: an absent field is kept, `null` clears it and `shipments` replaces the whole list.
      * - Any other status returns 422 `transport_document_cannot_be_edited`; use `modify` for an issued document.
+     * - `shipments[].stock_transfer_id` (needs `warehouses:read`, never with `delivery_note_id`) sets a shipment's source; omitting the key keeps the stored one and `null` removes it.
      * - An impossible weight returns 422 `invalid_gross_weight`; an identifier collision returns 409 `resource_conflict` (retryable).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1TransportDocumentsUpdateRequest  $request

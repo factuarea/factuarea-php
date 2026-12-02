@@ -50,7 +50,7 @@ class UpdateAutomationRuleV1Request
     public ?array $actions = null;
 
     /**
-     * New description. Send it empty to clear the current one; omit it to keep it.
+     * New description. Send it empty to clear the current one; omit it to keep it. At most 16,383 characters.
      *
      * @var ?string $description
      */

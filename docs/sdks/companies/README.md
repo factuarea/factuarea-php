@@ -146,46 +146,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.companies.activate_batch" method="post" path="/accounts/{account}/companies/activate" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ActivateCompaniesBatchV1Request(
-    companyIds: [
-        '<value 1>',
-        '<value 2>',
-        '<value 3>',
-    ],
-);
-
-$response = $sdk->companies->publicApiV1CompaniesActivateBatch(
-    account: 'c874712f-7f26-4521-a33c-6d0cc268f635',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.companies.activate_batch" method="post" path="/accounts/{account}/companies/activate" example="invalid_api_key" -->
@@ -266,46 +226,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.companies.activate_batch" method="post" path="/accounts/{account}/companies/activate" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ActivateCompaniesBatchV1Request(
-    companyIds: [
-        '<value 1>',
-        '<value 2>',
-        '<value 3>',
-    ],
-);
-
-$response = $sdk->companies->publicApiV1CompaniesActivateBatch(
-    account: 'fdf04075-3ebf-454a-a812-1b0a066153fa',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: seat_terms_incompatible
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.companies.activate_batch" method="post" path="/accounts/{account}/companies/activate" example="seat_terms_incompatible" -->
@@ -376,46 +296,6 @@ $body = new Components\ActivateCompaniesBatchV1Request(
 
 $response = $sdk->companies->publicApiV1CompaniesActivateBatch(
     account: '98903043',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.companies.activate_batch" method="post" path="/accounts/{account}/companies/activate" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ActivateCompaniesBatchV1Request(
-    companyIds: [
-        '<value 1>',
-        '<value 2>',
-        '<value 3>',
-    ],
-);
-
-$response = $sdk->companies->publicApiV1CompaniesActivateBatch(
-    account: '46943d9f-1546-439d-a70c-f94940c02bf5',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1183,43 +1063,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.companies.create" method="post" path="/accounts/{account}/companies" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateCompanyV1Request(
-    name: '<value>',
-    taxId: '<id>',
-);
-
-$response = $sdk->companies->publicApiV1CompaniesCreate(
-    account: '0bd48ab3-5790-4593-a186-2fea3ea3248c',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.companies.create" method="post" path="/accounts/{account}/companies" example="invalid_api_key" -->
@@ -1331,43 +1174,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.companies.create" method="post" path="/accounts/{account}/companies" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateCompanyV1Request(
-    name: '<value>',
-    taxId: '<id>',
-);
-
-$response = $sdk->companies->publicApiV1CompaniesCreate(
-    account: 'fdf7ebe5-50d3-4f03-92d0-30380ff2d56d',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: seat_terms_incompatible
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.companies.create" method="post" path="/accounts/{account}/companies" example="seat_terms_incompatible" -->
@@ -1432,43 +1238,6 @@ $body = new Components\CreateCompanyV1Request(
 
 $response = $sdk->companies->publicApiV1CompaniesCreate(
     account: '98949793',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.companies.create" method="post" path="/accounts/{account}/companies" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateCompanyV1Request(
-    name: '<value>',
-    taxId: '<id>',
-);
-
-$response = $sdk->companies->publicApiV1CompaniesCreate(
-    account: 'df310318-9bd8-41f1-9943-2e41b6f56aba',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

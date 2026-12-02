@@ -24,10 +24,10 @@ class AutomationCatalog
     /**
      * Events your company can subscribe an automation to, already filtered by the modules your plan includes: a trigger governed by a module you have not contracted is not offered at all. Returned in catalogue order.
      *
-     * @var array<\Factuarea\Sdk\Models\Components\Trigger> $triggers
+     * @var array<\Factuarea\Sdk\Models\Components\AutomationCatalogTrigger> $triggers
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('triggers')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\Trigger>')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\AutomationCatalogTrigger>')]
     public array $triggers;
 
     /**
@@ -68,7 +68,7 @@ class AutomationCatalog
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\AutomationCatalogObject  $object
-     * @param  array<\Factuarea\Sdk\Models\Components\Trigger>  $triggers
+     * @param  array<\Factuarea\Sdk\Models\Components\AutomationCatalogTrigger>  $triggers
      * @param  array<\Factuarea\Sdk\Models\Components\AutomationCatalogOperator>  $operators
      * @param  array<\Factuarea\Sdk\Models\Components\Combinator>  $combinators
      * @param  array<\Factuarea\Sdk\Models\Components\AutomationCatalogAction>  $actions

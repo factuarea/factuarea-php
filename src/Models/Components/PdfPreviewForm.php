@@ -14,11 +14,11 @@ class PdfPreviewForm
 {
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\Selection $selection
+     * @var \Factuarea\Sdk\Models\Components\PdfPreviewFormSelection $selection
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('selection')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Selection')]
-    public Selection $selection;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfPreviewFormSelection')]
+    public PdfPreviewFormSelection $selection;
 
     /**
      *
@@ -79,11 +79,11 @@ class PdfPreviewForm
 
     /**
      *
-     * @var ?\Factuarea\Sdk\Models\Components\Delivery $delivery
+     * @var ?\Factuarea\Sdk\Models\Components\PdfPreviewFormDelivery $delivery
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('delivery')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Delivery|null')]
-    public ?Delivery $delivery;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PdfPreviewFormDelivery|null')]
+    public ?PdfPreviewFormDelivery $delivery;
 
     /**
      *
@@ -112,7 +112,7 @@ class PdfPreviewForm
     public ?array $paymentTerms;
 
     /**
-     * @param  \Factuarea\Sdk\Models\Components\Selection  $selection
+     * @param  \Factuarea\Sdk\Models\Components\PdfPreviewFormSelection  $selection
      * @param  \Factuarea\Sdk\Models\Components\PdfPreviewFormDocument  $document
      * @param  array<\Factuarea\Sdk\Models\Components\PdfPreviewFormLine>  $lines
      * @param  array<\Factuarea\Sdk\Models\Components\PdfPreviewFormCustomField>  $customFields
@@ -120,13 +120,13 @@ class PdfPreviewForm
      * @param  ?string  $seriesId
      * @param  ?string  $contactId
      * @param  ?\Factuarea\Sdk\Models\Components\PdfPreviewFormRecipient  $recipient
-     * @param  ?\Factuarea\Sdk\Models\Components\Delivery  $delivery
+     * @param  ?\Factuarea\Sdk\Models\Components\PdfPreviewFormDelivery  $delivery
      * @param  ?\Factuarea\Sdk\Models\Components\PdfPreviewFormBusinessData  $businessData
      * @param  ?array<\Factuarea\Sdk\Models\Components\AdministrativeCentres>  $administrativeCentres
      * @param  ?array<\Factuarea\Sdk\Models\Components\PaymentTerms>  $paymentTerms
      * @phpstan-pure
      */
-    public function __construct(Selection $selection, PdfPreviewFormDocument $document, array $lines, array $customFields, array $legalMentions, ?string $seriesId = null, ?string $contactId = null, ?PdfPreviewFormRecipient $recipient = null, ?Delivery $delivery = null, ?PdfPreviewFormBusinessData $businessData = null, ?array $administrativeCentres = null, ?array $paymentTerms = null)
+    public function __construct(PdfPreviewFormSelection $selection, PdfPreviewFormDocument $document, array $lines, array $customFields, array $legalMentions, ?string $seriesId = null, ?string $contactId = null, ?PdfPreviewFormRecipient $recipient = null, ?PdfPreviewFormDelivery $delivery = null, ?PdfPreviewFormBusinessData $businessData = null, ?array $administrativeCentres = null, ?array $paymentTerms = null)
     {
         $this->selection = $selection;
         $this->document = $document;

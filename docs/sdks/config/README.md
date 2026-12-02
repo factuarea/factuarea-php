@@ -70,6 +70,7 @@ if ($response->object !== null) {
 Partially updates auto-invoicing of Stripe Connect charges: `enabled`, series and fiscal policy; omitted fields keep their value.
 - `simplified_threshold_cents` accepts [0, 300000].
 - With several connected accounts it returns 422 `per_account_config_required`.
+- Without the module in the plan (403 `feature_not_available_in_plan`), a body that only sets `enabled`, `refunds_enabled` or `subscription_autoinvoicing_enabled` to `false` is still accepted, so auto-invoicing can be stopped after a downgrade.
 
 ### Example Usage: api_key_revoked
 

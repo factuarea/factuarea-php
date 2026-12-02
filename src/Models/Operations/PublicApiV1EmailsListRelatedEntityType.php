@@ -18,4 +18,8 @@ enum PublicApiV1EmailsListRelatedEntityType: string
     case DeliveryNote = 'delivery_note';
     case PurchaseInvoice = 'purchase_invoice';
     case RecurringInvoice = 'recurring_invoice';
+    case SalesOrder = 'sales_order';
+    case PurchaseOrder = 'purchase_order';
+    case StockTransfer = 'stock_transfer';
+    case ReturnOrder = 'return_order';
 }

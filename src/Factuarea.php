@@ -67,6 +67,10 @@ class Factuarea
 
     public Proformas $proformas;
 
+    public PurchaseInvoices $purchaseInvoices;
+
+    public PurchaseReorderSuggestions $purchaseReorderSuggestions;
+
     public Quotes $quotes;
 
     public Automations $automations;
@@ -77,6 +81,14 @@ class Factuarea
 
     public RecurringInvoices $recurringInvoices;
 
+    public PurchaseOrders $purchaseOrders;
+
+    public SalesOrders $salesOrders;
+
+    public DeliveryNotes $deliveryNotes;
+
+    public StockTransfers $stockTransfers;
+
     public Tasks $tasks;
 
     public Invoices $invoices;
@@ -84,6 +96,8 @@ class Factuarea
     public ManagedAccounts $managedAccounts;
 
     public AbsenceRequests $absenceRequests;
+
+    public Returns $returns;
 
     public TimeCorrections $timeCorrections;
 
@@ -95,8 +109,6 @@ class Factuarea
 
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
-    public PurchaseInvoices $purchaseInvoices;
-
     public Packs $packs;
 
     public Projects $projects;
@@ -107,11 +119,17 @@ class Factuarea
 
     public PdfTemplates $pdfTemplates;
 
+    public Warehouses $warehouses;
+
     public WorkSchedules $workSchedules;
 
-    public DeliveryNotes $deliveryNotes;
+    public StockAvailability $stockAvailability;
 
     public Products $products;
+
+    public Storefront $storefront;
+
+    public GoodsReceipts $goodsReceipts;
 
     public Taxes $taxes;
 
@@ -137,6 +155,8 @@ class Factuarea
 
     public Stores $stores;
 
+    public Carriers $carriers;
+
     public StripeAutoinvoicing $stripeAutoinvoicing;
 
     public Employees $employees;
@@ -147,9 +167,15 @@ class Factuarea
 
     public PriceLists $priceLists;
 
+    public StockReservations $stockReservations;
+
+    public StorefrontKeys $storefrontKeys;
+
     public TaskLabels $taskLabels;
 
     public WebhookEndpoints $webhookEndpoints;
+
+    public WarehouseStock $warehouseStock;
 
     public PdfArtifacts $pdfArtifacts;
 
@@ -184,6 +210,8 @@ class Factuarea
     public AbsenceBalances $absenceBalances;
 
     public Developers $developers;
+
+    public StockMovements $stockMovements;
 
     public EventCatalog $eventCatalog;
 
@@ -223,29 +251,38 @@ class Factuarea
     ) {
         $this->account = new Account($this->sdkConfiguration);
         $this->proformas = new Proformas($this->sdkConfiguration);
+        $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
+        $this->purchaseReorderSuggestions = new PurchaseReorderSuggestions($this->sdkConfiguration);
         $this->quotes = new Quotes($this->sdkConfiguration);
         $this->automations = new Automations($this->sdkConfiguration);
         $this->companies = new Companies($this->sdkConfiguration);
         $this->verifactu = new Verifactu($this->sdkConfiguration);
         $this->recurringInvoices = new RecurringInvoices($this->sdkConfiguration);
+        $this->purchaseOrders = new PurchaseOrders($this->sdkConfiguration);
+        $this->salesOrders = new SalesOrders($this->sdkConfiguration);
+        $this->deliveryNotes = new DeliveryNotes($this->sdkConfiguration);
+        $this->stockTransfers = new StockTransfers($this->sdkConfiguration);
         $this->tasks = new Tasks($this->sdkConfiguration);
         $this->invoices = new Invoices($this->sdkConfiguration);
         $this->managedAccounts = new ManagedAccounts($this->sdkConfiguration);
         $this->absenceRequests = new AbsenceRequests($this->sdkConfiguration);
+        $this->returns = new Returns($this->sdkConfiguration);
         $this->timeCorrections = new TimeCorrections($this->sdkConfiguration);
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
         $this->contacts = new Contacts($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
-        $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
         $this->purchaseScans = new PurchaseScans($this->sdkConfiguration);
         $this->series = new Series($this->sdkConfiguration);
         $this->pdfTemplates = new PdfTemplates($this->sdkConfiguration);
+        $this->warehouses = new Warehouses($this->sdkConfiguration);
         $this->workSchedules = new WorkSchedules($this->sdkConfiguration);
-        $this->deliveryNotes = new DeliveryNotes($this->sdkConfiguration);
+        $this->stockAvailability = new StockAvailability($this->sdkConfiguration);
         $this->products = new Products($this->sdkConfiguration);
+        $this->storefront = new Storefront($this->sdkConfiguration);
+        $this->goodsReceipts = new GoodsReceipts($this->sdkConfiguration);
         $this->taxes = new Taxes($this->sdkConfiguration);
         $this->employeeBatches = new EmployeeBatches($this->sdkConfiguration);
         $this->employeeInvitations = new EmployeeInvitations($this->sdkConfiguration);
@@ -258,13 +295,17 @@ class Factuarea
         $this->timeEntries = new TimeEntries($this->sdkConfiguration);
         $this->monthlyTimeRecordCloses = new MonthlyTimeRecordCloses($this->sdkConfiguration);
         $this->stores = new Stores($this->sdkConfiguration);
+        $this->carriers = new Carriers($this->sdkConfiguration);
         $this->stripeAutoinvoicing = new StripeAutoinvoicing($this->sdkConfiguration);
         $this->employees = new Employees($this->sdkConfiguration);
         $this->fixedAssets = new FixedAssets($this->sdkConfiguration);
         $this->pdfTemplatePreviews = new PdfTemplatePreviews($this->sdkConfiguration);
         $this->priceLists = new PriceLists($this->sdkConfiguration);
+        $this->stockReservations = new StockReservations($this->sdkConfiguration);
+        $this->storefrontKeys = new StorefrontKeys($this->sdkConfiguration);
         $this->taskLabels = new TaskLabels($this->sdkConfiguration);
         $this->webhookEndpoints = new WebhookEndpoints($this->sdkConfiguration);
+        $this->warehouseStock = new WarehouseStock($this->sdkConfiguration);
         $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);
         $this->taxReports = new TaxReports($this->sdkConfiguration);
         $this->vatRegisters = new VatRegisters($this->sdkConfiguration);
@@ -282,6 +323,7 @@ class Factuarea
         $this->timeTrackingSettings = new TimeTrackingSettings($this->sdkConfiguration);
         $this->absenceBalances = new AbsenceBalances($this->sdkConfiguration);
         $this->developers = new Developers($this->sdkConfiguration);
+        $this->stockMovements = new StockMovements($this->sdkConfiguration);
         $this->eventCatalog = new EventCatalog($this->sdkConfiguration);
         $this->events = new Events($this->sdkConfiguration);
         $this->holidays = new Holidays($this->sdkConfiguration);

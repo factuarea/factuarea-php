@@ -10,7 +10,10 @@
 
 ## publicApiV1IntegrationsEventsList
 
-Browse everything the payment gateways have sent to Factuarea. This is the inbox to open when a charge did not generate its invoice: every discarded event carries a typed `discard_reason` and whether it can be reprocessed. Newest first, and scoped to the authenticated company. The raw content of the event is never returned.
+Browse everything the payment gateways and the connected stores have sent to Factuarea: the inbox to open when a charge or a store order did not produce its document.
+- Every discarded event carries a typed `discard_reason` and whether it can be reprocessed.
+- A store event also carries its store, the visible order number and the sales order or invoice it produced; filter by `store_id`.
+- Newest first, scoped to the authenticated company; the raw content is never returned.
 
 ### Example Usage
 
@@ -35,6 +38,7 @@ $sdk = Sdk\Factuarea::builder()
 
 $request = new Operations\PublicApiV1IntegrationsEventsListRequest(
     company: 'Reichel Inc',
+    storeId: '0192e3a4-5b6c-7d8e-9f01-23456789abcd',
     startingAfter: '91544',
     factuareaVersion: LocalDate::parse('2026-06-01'),
 );

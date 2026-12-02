@@ -221,6 +221,30 @@ class PublicApiV1PurchaseInvoicesListRequest
     public ?string $tagsIn = null;
 
     /**
+     * Public ID of a purchase order of the company: only the expenses matched against it. An order outside the company is rejected with 422. Exact match on `purchase_order_id`.
+     *
+     * @var ?string $purchaseOrderId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=purchase_order_id')]
+    public ?string $purchaseOrderId = null;
+
+    /**
+     * Three-way match status: `not_applicable`, `pending`, `matched`, `deviation` or `rejected`. Other values are rejected with 422. Exact match on `match_status`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\MatchStatus $matchStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=match_status')]
+    public ?MatchStatus $matchStatus = null;
+
+    /**
+     * Only expenses whose match status is ANY of these comma-separated values: `not_applicable`, `pending`, `matched`, `deviation`, `rejected`.
+     *
+     * @var ?string $matchStatusIn
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=match_status[in]')]
+    public ?string $matchStatusIn = null;
+
+    /**
      * Sort order: `created`, `total`, `issued_on`, `due_on` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesListSort $sort
@@ -288,13 +312,16 @@ class PublicApiV1PurchaseInvoicesListRequest
      * @param  ?string  $externalInvoiceNumberContains
      * @param  ?string  $tags
      * @param  ?string  $tagsIn
+     * @param  ?string  $purchaseOrderId
+     * @param  ?\Factuarea\Sdk\Models\Operations\MatchStatus  $matchStatus
+     * @param  ?string  $matchStatusIn
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesListSort  $sort
      * @param  ?string  $search
      * @param  ?array<string, string>  $metadata
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $supplierIdIn = null, ?string $expenseCategoryId = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $issuedOnGte = null, ?LocalDate $issuedOnLte = null, ?LocalDate $issuedOnGt = null, ?LocalDate $issuedOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $externalInvoiceNumber = null, ?string $externalInvoiceNumberContains = null, ?string $tags = null, ?string $tagsIn = null, ?PublicApiV1PurchaseInvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $supplierIdIn = null, ?string $expenseCategoryId = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $issuedOnGte = null, ?LocalDate $issuedOnLte = null, ?LocalDate $issuedOnGt = null, ?LocalDate $issuedOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $externalInvoiceNumber = null, ?string $externalInvoiceNumberContains = null, ?string $tags = null, ?string $tagsIn = null, ?string $purchaseOrderId = null, ?MatchStatus $matchStatus = null, ?string $matchStatusIn = null, ?PublicApiV1PurchaseInvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -322,6 +349,9 @@ class PublicApiV1PurchaseInvoicesListRequest
         $this->externalInvoiceNumberContains = $externalInvoiceNumberContains;
         $this->tags = $tags;
         $this->tagsIn = $tagsIn;
+        $this->purchaseOrderId = $purchaseOrderId;
+        $this->matchStatus = $matchStatus;
+        $this->matchStatusIn = $matchStatusIn;
         $this->sort = $sort;
         $this->search = $search;
         $this->metadata = $metadata;

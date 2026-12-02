@@ -122,11 +122,11 @@ class PurchaseInvoice
     /**
      * Derived payment status, NOT a persisted domain state (the model keeps 4 statuses). `overdue` derives from `pending` + `due_date < today` and prevails in presentation.
      *
-     * @var \Factuarea\Sdk\Models\Components\PaymentStatus $paymentStatus
+     * @var \Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentStatus $paymentStatus
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('payment_status')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PaymentStatus')]
-    public PaymentStatus $paymentStatus;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentStatus')]
+    public PurchaseInvoicePaymentStatus $paymentStatus;
 
     /**
      * Operation class for the input VAT of Modelo 303. When omitted on creation it is proposed from the supplier's country and tax identification (see `operation_class_source`) and falls back to `corriente` when there is not enough data. `isp` (domestic reverse charge, Art. 84.Uno.2 LIVA) and `intracomunitaria` are self-assessed: the buyer declares both the output VAT and the deductible input VAT.
@@ -193,6 +193,15 @@ class PurchaseInvoice
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('updated_at')]
     public \DateTime $updatedAt;
+
+    /**
+     * Three-way match status of the invoice: `not_applicable` while it is not linked to an order. The detail of the match is read with the match operation of the invoice.
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchStatus $matchStatus
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('match_status')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchStatus')]
+    public PurchaseInvoiceMatchStatus $matchStatus;
 
     /**
      * The number assigned by the supplier on their invoice. `null` for a simplified expense ticket (`is_simplified`) with no supplier number.
@@ -358,6 +367,30 @@ class PurchaseInvoice
     public ?string $notes;
 
     /**
+     * Opaque identifier (UUID v7) of the purchase order the invoice is linked to for the three-way match, or `null` when it is not linked. It is the same value the `purchase_order_id[eq]` filter accepts.
+     *
+     * @var ?string $purchaseOrderId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_id')]
+    public ?string $purchaseOrderId;
+
+    /**
+     * Number of that purchase order, or `null` when the invoice is not linked.
+     *
+     * @var ?string $purchaseOrderNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_order_number')]
+    public ?string $purchaseOrderNumber;
+
+    /**
+     * Opaque identifier (UUID v7) of the purchase scan the invoice was created from, or `null` when it was not created from the scanner.
+     *
+     * @var ?string $purchaseScanId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_scan_id')]
+    public ?string $purchaseScanId;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceObject  $object
      * @param  bool  $isSimplified
@@ -372,7 +405,7 @@ class PurchaseInvoice
      * @param  string  $currency
      * @param  string  $paidAmount
      * @param  string  $pendingAmount
-     * @param  \Factuarea\Sdk\Models\Components\PaymentStatus  $paymentStatus
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentStatus  $paymentStatus
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceOperationClass  $operationClass
      * @param  bool  $exclude347
      * @param  bool  $isReverseCharge
@@ -381,6 +414,7 @@ class PurchaseInvoice
      * @param  array<\Factuarea\Sdk\Models\Components\PurchaseInvoiceLine>  $lines
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceMatchStatus  $matchStatus
      * @param  ?string  $externalInvoiceNumber
      * @param  ?string  $externalId
      * @param  ?string  $internalCode
@@ -401,9 +435,12 @@ class PurchaseInvoice
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceAttachment  $attachment
      * @param  ?array<string, string>  $metadata
      * @param  ?string  $notes
+     * @param  ?string  $purchaseOrderId
+     * @param  ?string  $purchaseOrderNumber
+     * @param  ?string  $purchaseScanId
      * @phpstan-pure
      */
-    public function __construct(string $id, PurchaseInvoiceObject $object, bool $isSimplified, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $paidAmount, string $pendingAmount, PaymentStatus $paymentStatus, PurchaseInvoiceOperationClass $operationClass, bool $exclude347, bool $isReverseCharge, array $tags, array $customFields, array $lines, \DateTime $createdAt, \DateTime $updatedAt, ?string $externalInvoiceNumber = null, ?string $externalId = null, ?string $internalCode = null, ?SupplierRef $supplier = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, mixed $bankAccount = null, ?string $expenseAccount = null, ?string $expenseCategoryId = null, ?float $deductiblePercentage = null, ?OperationClassSource $operationClassSource = null, ?string $taxPeriod = null, ?string $internalNotes = null, ?PurchaseInvoiceAttachment $attachment = null, ?array $metadata = null, ?string $notes = null)
+    public function __construct(string $id, PurchaseInvoiceObject $object, bool $isSimplified, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $paidAmount, string $pendingAmount, PurchaseInvoicePaymentStatus $paymentStatus, PurchaseInvoiceOperationClass $operationClass, bool $exclude347, bool $isReverseCharge, array $tags, array $customFields, array $lines, \DateTime $createdAt, \DateTime $updatedAt, PurchaseInvoiceMatchStatus $matchStatus, ?string $externalInvoiceNumber = null, ?string $externalId = null, ?string $internalCode = null, ?SupplierRef $supplier = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, mixed $bankAccount = null, ?string $expenseAccount = null, ?string $expenseCategoryId = null, ?float $deductiblePercentage = null, ?OperationClassSource $operationClassSource = null, ?string $taxPeriod = null, ?string $internalNotes = null, ?PurchaseInvoiceAttachment $attachment = null, ?array $metadata = null, ?string $notes = null, ?string $purchaseOrderId = null, ?string $purchaseOrderNumber = null, ?string $purchaseScanId = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -428,6 +465,7 @@ class PurchaseInvoice
         $this->lines = $lines;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
+        $this->matchStatus = $matchStatus;
         $this->externalInvoiceNumber = $externalInvoiceNumber;
         $this->externalId = $externalId;
         $this->internalCode = $internalCode;
@@ -448,5 +486,8 @@ class PurchaseInvoice
         $this->attachment = $attachment;
         $this->metadata = $metadata;
         $this->notes = $notes;
+        $this->purchaseOrderId = $purchaseOrderId;
+        $this->purchaseOrderNumber = $purchaseOrderNumber;
+        $this->purchaseScanId = $purchaseScanId;
     }
 }

@@ -19,6 +19,7 @@ class UpdateProductVariantRequest
     public string $name;
 
     /**
+     * Whether the variant keeps its OWN stock (`true`) or sells from the stock of the product (`false`). Going from `true` to `false` is only accepted when the variant holds no stock: total and every warehouse balance at zero, no live reservation, no uncollected delivery-note commitment and no transfer on its way (422 `variant_stock_mode_change_blocked`, `param` `manage_stock`, with the cause in `subcode`). Going from `false` to `true` is rejected with the same 422 when the variant has live reservations, uncollected delivery-note commitments or stock in transit that it set aside from the stock of the product while it sold from it (`subcode` `has_live_reservations`, `has_open_delivery_notes` or `has_stock_in_transit`); otherwise it leaves the variant with zero own stock, its earlier movements stay on the stock of the product, and a non-zero `stock` sent in the same request is recorded as an entry in the stock ledger (`goods_in`).
      *
      * @var bool $manageStock
      */
@@ -104,6 +105,34 @@ class UpdateProductVariantRequest
     public ?float $lowStockThreshold = null;
 
     /**
+     * Own reorder point of the variant, in BASE units: when its physical stock is at or
+     *
+     * below it, the variant enters the reorder suggestion. It replaces `low_stock_threshold`
+     * as the trigger of the purchase and does NOT inherit the article's. Optional and
+     * nullable; non-negative, up to four decimals. Omit it to keep the current value (`PATCH`)
+     * and send `null` to remove it. Only a variant that manages its own stock can declare it:
+     * otherwise 422 `business_rule_violation` with subcode `product_invalid_reorder_point`
+     * and `param` `reorder_point`.
+     *
+     * @var ?float $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderPoint = null;
+
+    /**
+     * Quantity to replenish, in BASE units, when the variant crosses its reorder point; without
+     *
+     * it the suggestion proposes the missing quantity. Same rules as `reorder_point`, with
+     * `param` `reorder_quantity` on rejection.
+     *
+     * @var ?float $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderQuantity = null;
+
+    /**
      * $specifications
      *
      * @var ?array<string, mixed> $specifications
@@ -140,11 +169,13 @@ class UpdateProductVariantRequest
      * @param  ?float  $priceOverride
      * @param  ?float  $costOverride
      * @param  ?float  $lowStockThreshold
+     * @param  ?float  $reorderPoint
+     * @param  ?float  $reorderQuantity
      * @param  ?array<string, mixed>  $specifications
      * @param  ?float  $grossWeightKg
      * @phpstan-pure
      */
-    public function __construct(string $name, bool $manageStock, float $stock, ?bool $active = null, ?string $sku = null, ?string $barcode = null, ?float $basePriceOverride = null, ?float $unitCostOverride = null, ?float $priceOverride = null, ?float $costOverride = null, ?float $lowStockThreshold = null, ?array $specifications = null, ?float $grossWeightKg = null)
+    public function __construct(string $name, bool $manageStock, float $stock, ?bool $active = null, ?string $sku = null, ?string $barcode = null, ?float $basePriceOverride = null, ?float $unitCostOverride = null, ?float $priceOverride = null, ?float $costOverride = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?array $specifications = null, ?float $grossWeightKg = null)
     {
         $this->name = $name;
         $this->manageStock = $manageStock;
@@ -157,6 +188,8 @@ class UpdateProductVariantRequest
         $this->priceOverride = $priceOverride;
         $this->costOverride = $costOverride;
         $this->lowStockThreshold = $lowStockThreshold;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
         $this->specifications = $specifications;
         $this->grossWeightKg = $grossWeightKg;
     }

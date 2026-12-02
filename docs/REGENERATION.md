@@ -28,32 +28,38 @@ entirely in `src/Custom/` for this reason.
 ## The pinned spec
 
 `spec/openapi.json` is a copy of the Factuarea public OpenAPI document (OpenAPI
-3.1) published at `https://docs.factuarea.com/api/openapi`, pinned the way the
-Spec sync workflow pins it: `x-codeSamples` (docs-only snippets) removed and
-pretty-printed by `jq`. It is committed so the SDK is reproducible from this repo
-alone.
+3.1) published at `https://docs.factuarea.com/api/openapi`, with no `x-codeSamples`
+(docs-only snippets) and pretty-printed, the way the Spec sync workflow pins it. The
+`0.13.0` pin is the final contract of the ERP release, copied byte for byte from
+`backend/api.json` of the private repository, which is the document the portal
+publishes with that release. It is committed so the SDK is reproducible from this
+repo alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **751** over **596** paths: 666 under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `42b1c9c815400456801fe957a8b571118b7bce62d33a37398e95cbc6faa84e1a` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON) | `aba3af7b83046499eeb7008c3392bdd9904538428d9dc434eada1e9768c8d698` |
+| Operations | **969** over **774** paths: 884 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `a98bde4ca6f0655ac5881f9001486aa22561a0770818997e9416f3a7a6430ee4` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `48bc6beea682ea62900693aa13aef0569ab5e9e359d6642854ae39b741ed6c37` |
 
 `src/` is generated from this pin (Speakeasy `1.813.0`, generator `2.969.4`):
-**751 typed methods, one per operation**. Against the 664-operation contract of
-`0.8.0` (652 generated methods) it adds the **50 document-template operations**,
-generates the **12 seat offer redemption operations** that `0.8.0` could not
-(the contract no longer uses JSON Schema `not`) and adds **22 operations** the
-API published since: packs, promotions, product web channels and the account
-seats. No operation is removed. The `0.10.0` pin keeps those 736 operations and
-drops the legacy client events with their models, the `0.11.0` pin keeps them
-again and adds the exemption cause of the Stripe charge rules and the
-rectification chain of an invoice, and the `0.12.0` pin adds **15 operations**
+**969 typed methods, one per operation**, the 12 seat offer redemption operations
+included. Against the 751-operation contract of `0.12.0` it adds **218 operations**
+and removes none: sales orders, purchase orders, warehouses and stock, goods
+receipts, stock transfers, reservations, returns, carriers and shipments, the
+storefront API with its publishable keys, the 20 bulk import operations of the
+four importable families, the matching of purchase invoices and the conversion of
+quotes and proformas into sales orders (see [`CHANGELOG.md`](../CHANGELOG.md)).
+The history of the earlier pins, in short: the `0.9.0` pin added the 50
+document-template operations and 22 more (packs, promotions, product web channels,
+account seats) and generated the 12 seat offer redemption operations that `0.8.0`
+could not; the `0.10.0` pin dropped the legacy client events with their models; the
+`0.11.0` pin added the exemption cause of the Stripe charge rules and the
+rectification chain of an invoice; the `0.12.0` pin added **15 operations**
 (investment goods, expense category management, the Modelo 130 filing mark and
 the VAT registers) and the Stripe auto-invoicing settings for customers outside
-Spain (see [`CHANGELOG.md`](../CHANGELOG.md)). See
+Spain. See
 [Document-template contract](#document-template-contract-regenerated) for the
-signature changes and the checks that were run, and
+signature changes and the checks that were run for that regeneration, and
 [Changes already published by the API](#changes-already-published-by-the-api)
 for the rest.
 
@@ -86,7 +92,8 @@ regenerates `src/`, `docs/`, `composer.json`, `phpunit.xml`, etc. Then:
 # Resolve dependencies on PHP 8.2 so dev deps stay 8.2-compatible (see note).
 composer update
 composer test
-composer stan
+composer stan -- src --level=5
+composer stan -- src/Custom --level=8
 ```
 
 ### Overlay: drop `x-speakeasy-pagination`
@@ -428,8 +435,8 @@ generated models omit `null`. The generated `pdf_link` method accepts both
 
 | Overlay | Target | Matches |
 | --- | --- | --- |
-| `retry-status-code-casing.yaml` | `$.paths[*][*].x-speakeasy-retries` (and its `statusCodes`) | 734 of 736 operations (the two FACe operations declare none) |
-| `product-options-namespace.yaml` | `GET /companies/{company}/products/{product}/options` | 1 |
+| `retry-status-code-casing.yaml` | `$.paths[*][*].x-speakeasy-retries` (and its `statusCodes`) | 967 of 969 operations (the two FACe operations declare none) |
+| `product-options-namespace.yaml` | `GET /companies/{company}/products/{product}/options` and `GET /companies/{company}/storefront/products/{product}/options` | 2 |
 | `drop-speakeasy-pagination.yaml` | `$.paths[*][*].x-speakeasy-pagination` | 1 (`GET /companies/{company}/stores`) |
 | `face-no-retry.yaml` | `x-speakeasy-retries` of the two FACe operations | 0 (the operations exist; the extension does not, see above) |
 
@@ -511,6 +518,41 @@ methods). Not repeated, with the reason:
 - CE23 partial rows and CE25 paging by cursor: the SDK relays the headers and
   bytes; there is no client-side aggregation.
 
+## ERP contract: regenerated (0.13.0)
+
+The `0.13.0` pin (969 operations, see [The pinned spec](#the-pinned-spec)) was
+regenerated locally with Speakeasy `1.813.0` (the version `workflow.lock` records;
+generator `2.969.4`), with the four overlays of `workflow.yaml` in order:
+
+```bash
+speakeasy run --target all --auto-yes --skip-testing --pinned
+```
+
+- **Result:** 969 typed methods, one per operation. 52 root resource classes, 897
+  component models and 682 operation models are added; 24 classes are replaced by
+  renamed ones (the list is in the `0.13.0` entry of [`CHANGELOG.md`](../CHANGELOG.md)).
+  `src/Custom/`, `Tests/` and `examples/` are untouched, and none of them
+  references a class that disappeared.
+- **Overlays:** no new one. The nested groups the ERP adds (`storefront.products.*`,
+  `salesOrders.lines`, `stockTransfers.preparation`, `purchaseInvoices.match` and the
+  others) flatten into root classes without clashing with a short name the
+  generated classes import; the `Options` class of `products.options` is still
+  avoided by `product-options-namespace.yaml`, which now also covers the storefront
+  listing (check `src/Options.php` does not exist).
+- **Files the generator no longer tracks.** The generator removes only the files
+  its previous `gen.lock` tracked. After merging `main` into a branch, compare the
+  tree with the new `gen.lock` and delete by hand what the contract stopped
+  producing and nothing references (here `Components\Delivery` and
+  `Components\Selection` of the PDF preview, renamed to `PdfPreviewFormDelivery`
+  and `PdfPreviewFormSelection`).
+- **Host PHP.** The `composer update` that the generator runs after writing the
+  files stops when the host PHP itself is flagged by `roave/security-advisories`
+  (`dev-latest` conflicts with the PHP versions that carry an open advisory).
+  Running it with the platform requirement of `php` ignored resolves it; `vendor/`
+  and `composer.lock` are not committed, so this changes nothing in the repository.
+
+---
+
 ## Fallback: openapi-generator
 
 If Speakeasy is unavailable, the SDK can be regenerated with the open-source
@@ -543,7 +585,7 @@ hand-written `src/Custom/` layer is generator-independent and keeps working.
    `src/Custom/FactuareaClient.php` (which references the generated builder and
    `Security`) needs adjusting.
 
-4. Run `composer test` and `composer stan` before publishing.
+4. Run `composer test`, `composer stan -- src --level=5` and `composer stan -- src/Custom --level=8` before publishing. The generated `phpstan.neon` declares no level, so a bare `composer stan` stops with «No rules detected»; CI passes the level on the command line.
 
 Because the spec carries vendor-neutral metadata (`x-speakeasy-*` are ignored by
 other generators; pagination/retry semantics are also implemented in

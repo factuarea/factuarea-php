@@ -47,6 +47,34 @@ class BulkPartialSuccessResultFailure
     public ?int $index = null;
 
     /**
+     * Sub-code within `error_code`, the same as `error.subcode` of the single operation. Present only on the rows rejected with one: today the rows of `purchase_orders.bulk_create` whose supplier order reference another purchase order of your company already carries (`purchase_order_already_exists`), the rows of `sales_orders.bulk_create` that a domain rule rejects (for example `tax_rate_mismatch`), and the rows of `delivery_notes.bulk_delete` whose note served goods that an invoice already covers (`delivery_note_service_backed_by_invoice`).
+     *
+     * @var ?string $subcode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('subcode')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $subcode = null;
+
+    /**
+     * Field of the row that caused the rejection, the same as `error.param` of the single operation: `supplier_order_reference` for a repeated supplier order reference, `lines.N.vat_rate` for a sales order line whose tax contradicts its rate. Present only on the rows that carry `subcode`.
+     *
+     * @var ?string $param
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('param')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $param = null;
+
+    /**
+     * Structured context of the rejection, the same as `error.details` of the single operation. Present only on the rows that carry `subcode`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\BulkPartialSuccessResultDetails $details
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('details')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BulkPartialSuccessResultDetails|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?BulkPartialSuccessResultDetails $details = null;
+
+    /**
      * Per-field blocking issues (validate-only / bulk-create flows). Empty or absent for bulk-delete.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\FieldIssue> $errors
@@ -71,16 +99,22 @@ class BulkPartialSuccessResultFailure
      * @param  string  $errorMessage
      * @param  ?string  $id
      * @param  ?int  $index
+     * @param  ?string  $subcode
+     * @param  ?string  $param
+     * @param  ?\Factuarea\Sdk\Models\Components\BulkPartialSuccessResultDetails  $details
      * @param  ?array<\Factuarea\Sdk\Models\Components\FieldIssue>  $errors
      * @param  ?array<\Factuarea\Sdk\Models\Components\FieldIssue>  $warnings
      * @phpstan-pure
      */
-    public function __construct(string $errorCode, string $errorMessage, ?string $id = null, ?int $index = null, ?array $errors = null, ?array $warnings = null)
+    public function __construct(string $errorCode, string $errorMessage, ?string $id = null, ?int $index = null, ?string $subcode = null, ?string $param = null, ?BulkPartialSuccessResultDetails $details = null, ?array $errors = null, ?array $warnings = null)
     {
         $this->errorCode = $errorCode;
         $this->errorMessage = $errorMessage;
         $this->id = $id;
         $this->index = $index;
+        $this->subcode = $subcode;
+        $this->param = $param;
+        $this->details = $details;
         $this->errors = $errors;
         $this->warnings = $warnings;
     }

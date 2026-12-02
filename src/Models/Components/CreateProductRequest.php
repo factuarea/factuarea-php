@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** CreateProductRequest - Create a product in your catalog. Required: `name` and `price`. Optional: `sku` (unique per company), `description`, `tags`, `stock` (initial quantity), `low_stock_threshold`, `manage_stock`, `currency` (`EUR` only — any other code returns 422), `tax_rate_id`, `is_active`, `metadata` and `external_id`. Stock changes after creation are made through `PATCH /v1/companies/{company}/products/{product}/stock`, not through this endpoint. */
+/** CreateProductRequest - Create a product in your catalog. Required: `name` and `price`. Optional: `sku` (unique per company), `description`, `tags`, `stock` (initial quantity), `low_stock_threshold`, `manage_stock`, `default_warehouse_id` (the product's own default warehouse), `currency` (`EUR` only — any other code returns 422), `tax_rate_id`, `is_active`, `metadata` and `external_id`. An initial `stock` leaves its opening movement in the stock ledger, booked to the resolved warehouse: the `default_warehouse_id` you send or, without it, the default warehouse of your company. Stock changes after creation are made through `PATCH /v1/companies/{company}/products/{product}/stock`, not through this endpoint. */
 class CreateProductRequest
 {
     /**
@@ -142,12 +142,39 @@ class CreateProductRequest
     public ?float $lowStockThreshold = null;
 
     /**
+     * Reorder point in BASE units: when the physical stock is at or below it, the article enters the reorder suggestion. Optional and nullable; non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_point`. Independent from `low_stock_threshold`, which only drives the low-stock alert.
+     *
+     * @var ?float $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderPoint = null;
+
+    /**
+     * Quantity to replenish, in BASE units, when the reorder point is crossed; without it the suggestion proposes the missing quantity. Optional and nullable; non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_quantity`.
+     *
+     * @var ?float $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderQuantity = null;
+
+    /**
      *
      * @var ?float $grossWeightKg
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('gross_weight_kg')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?float $grossWeightKg = null;
+
+    /**
+     * Public ID (UUID v7) of an ACTIVE warehouse of your company that becomes the product's own default warehouse: the initial `stock`, the adjustments without a warehouse and the document movements without one are booked there. A warehouse that is archived or not of your company is rejected with 422 on this field. Omitted or empty, the product has no own default and those movements fall back to the default warehouse of your company.
+     *
+     * @var ?string $defaultWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $defaultWarehouseId = null;
 
     /**
      * Whether this product takes part in document-driven stock movements: with `true`, issuing or receiving a document that includes it moves its stock automatically and the movement is recorded in the stock ledger. It only takes effect if your company also has stock management enabled; absent or `null` means `false`.
@@ -250,7 +277,10 @@ class CreateProductRequest
      * @param  ?array<?string>  $specifications
      * @param  ?float  $stock
      * @param  ?float  $lowStockThreshold
+     * @param  ?float  $reorderPoint
+     * @param  ?float  $reorderQuantity
      * @param  ?float  $grossWeightKg
+     * @param  ?string  $defaultWarehouseId
      * @param  ?bool  $manageStock
      * @param  ?\Factuarea\Sdk\Models\Components\CreateProductRequestCurrency  $currency
      * @param  ?string  $taxRateId
@@ -262,7 +292,7 @@ class CreateProductRequest
      * @param  ?string  $impactToken
      * @phpstan-pure
      */
-    public function __construct(string $name, string $price, ?CreateProductRequestItemKind $itemKind = null, ?CreateProductRequestBaseUnit $baseUnit = null, ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?CreateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CreateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $grossWeightKg = null, ?bool $manageStock = null, ?CreateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?bool $isActive = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
+    public function __construct(string $name, string $price, ?CreateProductRequestItemKind $itemKind = null, ?CreateProductRequestBaseUnit $baseUnit = null, ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?CreateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CreateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?bool $manageStock = null, ?CreateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?bool $isActive = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
     {
         $this->name = $name;
         $this->price = $price;
@@ -279,7 +309,10 @@ class CreateProductRequest
         $this->specifications = $specifications;
         $this->stock = $stock;
         $this->lowStockThreshold = $lowStockThreshold;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
         $this->grossWeightKg = $grossWeightKg;
+        $this->defaultWarehouseId = $defaultWarehouseId;
         $this->manageStock = $manageStock;
         $this->currency = $currency;
         $this->taxRateId = $taxRateId;

@@ -1,0 +1,13 @@
+# ChangedLine
+
+
+## Fields
+
+| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `lineId`                                                                | *?string*                                                               | :heavy_minus_sign:                                                      | Public id (UUID v7) of the product of the line; `null` for a free line. |
+| `position`                                                              | *?int*                                                                  | :heavy_minus_sign:                                                      | Position of the line, starting at 1.                                    |
+| `description`                                                           | *?string*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
+| `unitCode`                                                              | *?string*                                                               | :heavy_minus_sign:                                                      | N/A                                                                     |
+| `from`                                                                  | *?string*                                                               | :heavy_minus_sign:                                                      | Previous quantity, decimal string with four decimal places.             |
+| `to`                                                                    | *?string*                                                               | :heavy_minus_sign:                                                      | New quantity, decimal string with four decimal places.                  |

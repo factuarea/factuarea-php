@@ -25,6 +25,88 @@
 
 Archive a template and resolve every association that depends on it in one atomic step. First read the impact of the template with `action=archive`, then send its `expected_impact_fingerprint`, the `expected_version` of the template and one decision per listed association in `replacements` (`replace`, `clear` or `pause`). A changed impact returns 409 `pdf_library_impact_conflict` and nothing is modified. Archived templates keep their revisions and the documents that already used them. Requires `pdf_templates:write` and supports `Idempotency-Key`.
 
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesArchiveRequest(
+    company: 'b24ba33e-341b-4a7e-ada5-8e77396ea159',
+    template: '26ae9a2a-1c82-4c13-836c-082f0ccada2e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesArchiveRequestBody(
+        expectedVersion: 432019,
+        expectedImpactFingerprint: '<value>',
+        replacements: [],
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesArchive(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesArchiveRequest(
+    company: '8875fe89-7560-4450-b91f-d2b714b0d80b',
+    template: 'a6b410d0-cb82-4286-ac54-e0da20db0744',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesArchiveRequestBody(
+        expectedVersion: 432019,
+        expectedImpactFingerprint: '<value>',
+        replacements: [],
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesArchive(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
 ### Example Usage: archived
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="archived" -->
@@ -47,8 +129,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesArchiveRequest(
-    company: '58af7be3-a200-4fcd-a856-b091f938d157',
-    template: 'f1d75813-d184-44e9-b48e-eec1358b7197',
+    company: 'f150193b-f858-461b-b6a5-dd3d9d5a56ed',
+    template: 'bc3f0559-0047-4ee4-a9f8-d2edd881c9d0',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesArchiveRequestBody(
@@ -66,9 +148,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: invalid_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -88,8 +170,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesArchiveRequest(
-    company: 'aa50135b-090f-4732-b692-904df9554cb4',
-    template: '2e209c93-d7b5-4f4c-a3fd-ab25bd09001b',
+    company: 'bf3ae425-7785-48a1-9e07-51471f390d0c',
+    template: '039c86c7-838c-4d51-89a4-bb58c3066e71',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesArchiveRequestBody(
@@ -107,9 +189,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="ip_not_allowed" -->
 ```php
 declare(strict_types=1);
 
@@ -129,8 +211,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesArchiveRequest(
-    company: 'ab72dda1-c662-4293-99ab-a7e5d69119a0',
-    template: 'a119004c-7afd-429f-8a97-e898d254b1c2',
+    company: '31d57c3e-4111-486a-869b-a9eb2f9c95f2',
+    template: '98514332-47cd-4f08-88ee-221c01e6ff02',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesArchiveRequestBody(
@@ -148,9 +230,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: missing_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.archive" method="post" path="/companies/{company}/pdf-templates/{template}/archive" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -170,8 +252,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesArchiveRequest(
-    company: '004319b9-8309-4f91-a7c3-ac791ce98f8a',
-    template: '5d332022-25e1-42f4-8862-01c0485384d2',
+    company: 'd2672f52-686e-4f2f-82a9-9ad0d5fc3d87',
+    template: 'bcbe9bb4-119b-463b-8c0b-948a3d6f70b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesArchiveRequestBody(
@@ -211,10 +293,86 @@ if ($response->tenantPdfTemplate !== null) {
 ## publicApiV1PdfTemplatesCreate
 
 Create a template with its first revision; only `name` is required (optional `id` and `revision_id`, UUID v7). Returns 201.
-- `document_kind` is `commercial` by default or `transport-document` for a transport control document (DeCA) template; it never changes, and a DeCA template accepts only `branding`, `typography` and `colors`.
+- `document_kind` is `commercial` by default, `transport-document` for a DeCA template or `logistic-sheet` for a warehouse sheets template; it never changes, and those two kinds accept only `branding`, `typography` and `colors`.
 - A logo or brand image needs an effective brand; HTML, CSS, scripts, URLs and legal or bank data are rejected.
 - Company administrators only, with `pdf_templates:write`; supports `Idempotency-Key`.
 
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
+    name: '<value>',
+    documentKind: Operations\PublicApiV1PdfTemplatesCreateDocumentKind::Commercial,
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
+    company: '064bedc5-9941-4c62-876e-4d5776455873',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
+    name: '<value>',
+    documentKind: Operations\PublicApiV1PdfTemplatesCreateDocumentKind::Commercial,
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
+    company: '6bb7dbc8-10f8-4931-b9a4-7677580ec102',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
 ### Example Usage: created
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="created" -->
@@ -242,7 +400,7 @@ $body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
 );
 
 $response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
-    company: '09cf2e87-bf0e-4b0e-a5b0-b6b75a60b415',
+    company: 'a6e85939-4844-4f98-aa46-a6293bc590ab',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -253,9 +411,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: created_logistic_sheet
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="created_logistic_sheet" -->
 ```php
 declare(strict_types=1);
 
@@ -280,7 +438,7 @@ $body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
 );
 
 $response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
-    company: '4eb5c424-edd1-4177-99bf-fd89f3a0d8e5',
+    company: 'ac5abbf2-db99-452e-a803-593725128063',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -291,9 +449,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: invalid_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -318,7 +476,7 @@ $body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
 );
 
 $response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
-    company: '02fd5882-d319-41fc-b173-44276e344e92',
+    company: 'a6a38d2a-9858-4f9e-9c27-8f32cefbbdf5',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -329,9 +487,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="ip_not_allowed" -->
 ```php
 declare(strict_types=1);
 
@@ -356,7 +514,45 @@ $body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
 );
 
 $response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
-    company: 'd7770ccc-0cc9-4d96-a9cb-7cb5825bab68',
+    company: 'c5e384ec-464c-44d9-b448-2ca526849ab8',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.create" method="post" path="/companies/{company}/pdf-templates" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfTemplatesCreateRequestBody(
+    name: '<value>',
+    documentKind: Operations\PublicApiV1PdfTemplatesCreateDocumentKind::Commercial,
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesCreate(
+    company: 'f9352332-1c26-469a-9bfb-9b8f36303b7d',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -392,7 +588,7 @@ if ($response->tenantPdfTemplate !== null) {
 ## publicApiV1PdfTemplatesList
 
 List the PDF templates of your company, paginated by `page` and `per_page` (up to 100) and ordered by name, then id.
-- Filters: `q` (name), `state` (`active` by default, `archived` or `all`), `document_kind` (`commercial` or `transport-document`), `document_type`, `purpose` and `format`.
+- Filters: `q` (name), `state` (`active` by default, `archived` or `all`), `document_kind` (`commercial`, `transport-document` or `logistic-sheet`), `document_type`, `purpose` and `format`.
 - A filter or page value out of range returns 422 instead of being trimmed silently.
 - Requires `pdf_templates:read`; employees are not allowed.
 
@@ -452,10 +648,92 @@ if ($response->tenantPdfTemplateList !== null) {
 ## publicApiV1PdfTemplatesDuplicate
 
 Create a new active template from the current configuration of a source template, which may be archived. Returns 201.
-- Send `name` and the `expected_version` of the source in the body; `If-Match` is not accepted.
-- `document_kind` keeps the kind of the source; `transport-document` on a commercial source creates a DeCA template with only its preset, layout, branding, typography (8-11 pt), colors and brand.
-- The copy starts at version 1 without defaults, series or contact preferences. Requires `pdf_templates:write`; supports `Idempotency-Key`.
+- Send `name` and the source `expected_version` in the body; `If-Match` is not accepted.
+- `document_kind` keeps the kind of the source; `transport-document` or `logistic-sheet` on a commercial source creates a DeCA or warehouse sheets template with only its branding, typography, colors and brand (a DeCA also preset, layout, 8-11 pt).
+- The copy starts at version 1 with no defaults, series or contact preferences. Requires `pdf_templates:write`; supports `Idempotency-Key`.
 
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesDuplicateRequest(
+    company: 'cb0a73da-16a4-47a7-8826-4799938f45a4',
+    template: '872ac857-b2aa-443a-a877-49c7877c2c81',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesDuplicateRequestBody(
+        expectedVersion: 646146,
+        name: '<value>',
+        documentKind: Operations\PublicApiV1PdfTemplatesDuplicateDocumentKind::Commercial,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesDuplicate(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesDuplicateRequest(
+    company: 'b5172fb7-25b6-440d-ba87-cae593fadf07',
+    template: '0c2f46fb-0e42-4a29-9365-b2e658f46da1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesDuplicateRequestBody(
+        expectedVersion: 646146,
+        name: '<value>',
+        documentKind: Operations\PublicApiV1PdfTemplatesDuplicateDocumentKind::Commercial,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesDuplicate(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
 ### Example Usage: duplicated
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="duplicated" -->
@@ -478,8 +756,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDuplicateRequest(
-    company: '7dd11c14-2a9a-4efc-a447-a4fca08a0f0b',
-    template: 'c338b626-a011-442e-aff2-db18efac7b97',
+    company: 'b227c773-5469-46ee-8801-84299a3f5c8e',
+    template: '669d8806-e7b2-49cd-80c7-db8581e4efaa',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDuplicateRequestBody(
@@ -497,9 +775,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: invalid_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -519,8 +797,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDuplicateRequest(
-    company: 'a44e138a-369f-4f2b-8b2b-0dfad0320ef4',
-    template: 'e67fc600-cbbc-481a-9a29-4fc320daac56',
+    company: 'd88ea33c-b2c3-4961-8b00-63d34ad05bcf',
+    template: '455d16ba-291c-48ae-9774-37ad993a02e2',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDuplicateRequestBody(
@@ -538,9 +816,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="ip_not_allowed" -->
 ```php
 declare(strict_types=1);
 
@@ -560,8 +838,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDuplicateRequest(
-    company: '883ef0b3-fc94-4a09-a701-34bbb941a137',
-    template: 'c3607191-27c7-48c1-a96a-e26e541d75cd',
+    company: '30e7900f-a3f6-46fe-b5a1-953fbc5355b2',
+    template: '28925a43-97c0-4eab-bc8d-866d876643c3',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDuplicateRequestBody(
@@ -579,9 +857,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: missing_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.duplicate" method="post" path="/companies/{company}/pdf-templates/{template}/duplicate" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -601,8 +879,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDuplicateRequest(
-    company: 'f51be1fe-8007-4163-a143-f4c0ab70b282',
-    template: 'e43801aa-2f23-4ef7-b745-725e32e07c9f',
+    company: '3d31ee14-29fd-48a4-84d5-b2845e8a0d9e',
+    template: '187fca7e-c13e-4808-81fb-f61f6ddcadab',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDuplicateRequestBody(
@@ -701,9 +979,9 @@ if ($response->tenantPdfTemplate !== null) {
 
 Change only the name and the description of a template; the visual content is published with a new revision instead. Send the current `expected_version` in the body or the strong `ETag` of this same template in `If-Match`. A wrong tag returns 412, an outdated version returns 409 with `current_version`, and sending neither returns 428. Omitting the description keeps it; `null` clears it. A request that changes nothing does not create a new version. Requires `pdf_templates:write` and supports `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -723,8 +1001,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesUpdateRequest(
-    company: 'bd065695-1bd6-4189-8e3e-24537ef65a41',
-    template: '1d728f98-ad8e-44e9-acdc-9d980876d048',
+    company: 'bae8cbad-7620-4305-9a2f-72efe6fcbeaf',
+    template: '81f631b7-c1c3-4e90-ab21-6f9ad257d64c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesUpdateRequestBody(),
@@ -738,9 +1016,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: api_key_revoked
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="api_key_revoked" -->
 ```php
 declare(strict_types=1);
 
@@ -760,8 +1038,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesUpdateRequest(
-    company: '22f715f7-3a06-490d-827d-b987918479e7',
-    template: '8cb26823-2a08-4c9e-9841-6979c2eff06b',
+    company: '7fcf36d9-c29d-453b-808f-91f35cf3cc4c',
+    template: '11fd030e-adcc-4f99-b861-ecd47d8f988d',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesUpdateRequestBody(),
@@ -775,9 +1053,9 @@ if ($response->tenantPdfTemplate !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: invalid_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -797,8 +1075,82 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesUpdateRequest(
-    company: '995047fc-a93e-4d58-8023-b32736feac6e',
-    template: '86ffd75a-2a1b-433e-9878-c9277508e1e6',
+    company: 'c775cf3e-a9af-41c2-aee9-abd5afe1abda',
+    template: '564c7d98-b72e-41fe-8709-ba5e0ee70ec1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesUpdateRequestBody(),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesUpdate(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesUpdateRequest(
+    company: '664eb56f-cffc-473c-81c0-9560864c7917',
+    template: '6aaaa944-a854-4638-a580-1cee90575baf',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesUpdateRequestBody(),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesUpdate(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.update" method="patch" path="/companies/{company}/pdf-templates/{template}" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesUpdateRequest(
+    company: 'bc1771d1-51cb-4a48-904a-066af8b02dae',
+    template: 'd293d36f-f404-402f-9d08-cae7b71b52de',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesUpdateRequestBody(),
@@ -834,8 +1186,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesUpdateRequest(
-    company: 'd265c36d-9709-4f1d-a912-12c853c15589',
-    template: '4a77dd48-3a39-4625-a96e-4865b4fb3098',
+    company: '22035ae9-9c39-42d0-b5ac-e1d9c704b3c5',
+    template: 'defcd102-e2e0-4068-8004-31fddfe4c473',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesUpdateRequestBody(),
@@ -870,7 +1222,7 @@ if ($response->tenantPdfTemplate !== null) {
 
 ## publicApiV1PdfTemplatesContactDefaultGet
 
-Retrieve the template that your company prefers for one contact, document type (`invoice`, `quote`, `proforma`, `delivery-note`) and purpose. A merged contact is resolved to its surviving contact. When nothing is stored the response is virtual (version 1, `template_id` null) and nothing is written. An unknown or foreign contact returns 404. Requires `pdf_templates:read`.
+Retrieve the template that your company prefers for one contact, document type (`invoice`, `quote`, `proforma`, `delivery-note`, `sales-order` or `purchase-order`) and purpose. A merged contact is resolved to its surviving contact. When nothing is stored the response is virtual (version 1, `template_id` null) and nothing is written. An unknown or foreign contact returns 404. Requires `pdf_templates:read`.
 
 ### Example Usage
 
@@ -930,11 +1282,11 @@ if ($response->pdfTemplateContactPreference !== null) {
 
 ## publicApiV1PdfTemplatesContactDefaultSet
 
-Set or clear (`template_id: null`) the template used by default for one contact, document type and purpose. The template must be active and compatible with that type and purpose, and the contact must be a customer. Send the current `expected_version` in the body or the strong `ETag` of this preference in `If-Match`. Omitting `template_id` keeps the stored value. Requires `pdf_templates:write` and supports `Idempotency-Key`.
+Set or clear (`template_id: null`) the template used by default for one contact, document type and purpose. The template must be active and compatible with that type and purpose, and the contact must be a customer (a supplier for `purchase-order`). Send the current `expected_version` in the body or the strong `ETag` of this preference in `If-Match`. Omitting `template_id` keeps the stored value. Requires `pdf_templates:write` and supports `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -954,8 +1306,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest(
-    company: '9cc63743-7708-4875-b8a4-8ce8412b4de2',
-    contact: '4aef1949-2b92-4bad-bae8-54e335535ce3',
+    company: '4ae99fb8-f969-4ac9-92cc-f00b6d862b33',
+    contact: '64b18a96-8228-4910-96cc-1d62d566996a',
     documentType: '<value>',
     purpose: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
@@ -971,9 +1323,9 @@ if ($response->pdfTemplateContactPreference !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: api_key_revoked
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="api_key_revoked" -->
 ```php
 declare(strict_types=1);
 
@@ -993,8 +1345,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest(
-    company: '49dc2a09-d952-4271-b435-0d4074f2b9a3',
-    contact: '3debe5c7-58c5-4b4c-ac1d-485210312c31',
+    company: '21acde62-6cc9-4c83-8b3e-da81adcb248a',
+    contact: '91b2cdf2-476f-4fd8-b87e-eb608e252533',
     documentType: '<value>',
     purpose: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
@@ -1010,9 +1362,9 @@ if ($response->pdfTemplateContactPreference !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: invalid_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1032,8 +1384,86 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest(
-    company: '596934cd-369d-4f12-9aca-29e55b48af07',
-    contact: 'b8a593c0-a551-47fe-905f-ce8fdb1a115c',
+    company: 'e2f316ca-0174-4074-a22a-7943f29ad41d',
+    contact: '37c8dcdb-4d61-4cee-b4db-cad1071b8340',
+    documentType: '<value>',
+    purpose: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequestBody(),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesContactDefaultSet(
+    request: $request
+);
+
+if ($response->pdfTemplateContactPreference !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest(
+    company: '8c6f5bbb-78bc-4907-a0ba-330b9c7bfd39',
+    contact: '18fc4b88-ee76-4463-b856-8406b97065e3',
+    documentType: '<value>',
+    purpose: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequestBody(),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesContactDefaultSet(
+    request: $request
+);
+
+if ($response->pdfTemplateContactPreference !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.contact_default_set" method="patch" path="/companies/{company}/pdf-templates/contact-defaults/{contact}/{document_type}/{purpose}" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest(
+    company: '4cd369df-12ac-4a29-ae55-b48af077b8a5',
+    contact: '3c0a5517-fe05-4fce-b8fd-b1a115c581c1',
     documentType: '<value>',
     purpose: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
@@ -1071,8 +1501,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest(
-    company: 'b4ade44f-0cdb-4c36-945f-7e8bfffa1246',
-    contact: 'aa68b5a2-c7fb-4a56-91f8-7b84092bef9a',
+    company: '74377088-758a-448c-8e84-12b4de2d4aef',
+    contact: '9492b92b-adae-4854-8e33-5535ce3c5969',
     documentType: '<value>',
     purpose: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
@@ -1166,13 +1596,13 @@ if ($response->pdfTemplateDefaults !== null) {
 ## publicApiV1PdfTemplatesDefaultsSet
 
 Set the company default template and brand and the per-type defaults. Omitted fields are kept, `null` clears a value and `type_defaults`, when sent, replaces the whole list.
-- `type_defaults` admits `transport-document` with `complete` and an active A4 template of kind `transport-document`.
+- `type_defaults` admits `sales-order` and `purchase-order` with `complete` and an active A4 commercial template, and `transport-document` or `logistic-sheet` with `complete` and an active A4 template of that same kind.
 - Send the current `expected_version` in the body or the strong `ETag` of the defaults in `If-Match`.
 - Company administrators only, with `pdf_templates:write`; supports `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -1192,7 +1622,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDefaultsSetRequest(
-    company: 'df13f20c-e760-40d7-9060-8ea3c796210a',
+    company: '16cfb651-0f68-4d49-a8c3-8b5945cf02ab',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDefaultsSetRequestBody(),
@@ -1206,9 +1636,9 @@ if ($response->pdfTemplateDefaults !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: api_key_revoked
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="api_key_revoked" -->
 ```php
 declare(strict_types=1);
 
@@ -1228,7 +1658,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDefaultsSetRequest(
-    company: 'c71324e9-437e-434f-8aff-7fdeec7d85e6',
+    company: 'e61bdab8-6fd2-428f-9ff9-094114bc2c18',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDefaultsSetRequestBody(),
@@ -1242,9 +1672,9 @@ if ($response->pdfTemplateDefaults !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
+### Example Usage: invalid_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="unsupported_api_version" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1265,6 +1695,78 @@ $sdk = Sdk\Factuarea::builder()
 
 $request = new Operations\PublicApiV1PdfTemplatesDefaultsSetRequest(
     company: '88682c06-77db-4126-a6a1-b73f408c1322',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesDefaultsSetRequestBody(),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesDefaultsSet(
+    request: $request
+);
+
+if ($response->pdfTemplateDefaults !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesDefaultsSetRequest(
+    company: '0ed31414-3cd4-4e7d-8b93-f5cab0a2f0b9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesDefaultsSetRequestBody(),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesDefaultsSet(
+    request: $request
+);
+
+if ($response->pdfTemplateDefaults !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.defaults_set" method="patch" path="/companies/{company}/pdf-templates/defaults" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesDefaultsSetRequest(
+    company: 'df13f20c-e760-40d7-9060-8ea3c796210a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDefaultsSetRequestBody(),
@@ -1300,7 +1802,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesDefaultsSetRequest(
-    company: '5ee00bc6-42ae-4cb9-9506-03be00e92a56',
+    company: 'c71324e9-437e-434f-8aff-7fdeec7d85e6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesDefaultsSetRequestBody(),
@@ -1335,7 +1837,10 @@ if ($response->pdfTemplateDefaults !== null) {
 
 ## publicApiV1PdfTemplatesImpact
 
-Read-only preview of what publishing a new revision (`action=publish`) or archiving (`action=archive`) would affect: company and per-type defaults, series, recurring invoices and contact preferences. `action` is required and any other value returns 422. The response carries the `impact_fingerprint` that the publish and archive operations must echo as `expected_impact_fingerprint`. It does not modify anything. Requires `pdf_templates:read`, not write.
+Read-only preview of what publishing a new revision (`action=publish`) or archiving (`action=archive`) would affect: company and per-type defaults, series, recurring invoices and contact preferences.
+- `action` is required; any other value returns 422.
+- Each `contact_default` association names its contact (`contact_id`) and role (`contact_role`), so the affected contacts can be counted per role.
+- Publish and archive must echo the returned `impact_fingerprint` as `expected_impact_fingerprint`. Requires `pdf_templates:read`, not write.
 
 ### Example Usage
 
@@ -1519,9 +2024,9 @@ Append an immutable revision with the new compatibility, base preset, brand or c
 - Objects in `configuration` are merged deeply and lists replaced; the kind is fixed, so `document_kind` is rejected.
 - Earlier revisions and the documents issued with them are not modified. Requires `pdf_templates:write`; supports `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -1541,8 +2046,168 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
-    company: '597eff32-717c-45be-903f-53bc12bff6bb',
-    template: '06018fae-579d-46f7-9fb0-e949b2ce1b35',
+    company: '1a9ef8ef-52bf-49d3-9fa6-ba0a301a1754',
+    template: 'b4fafc85-f5be-4144-b840-6d07481aa74e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
+        expectedVersion: 723746,
+        expectedImpactFingerprint: '<value>',
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfTemplateRevision !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
+    company: '1bfc0ba8-8505-49db-8b99-88289360462c',
+    template: '7db283c6-8571-4aa6-8ccd-8b4a587ca4ce',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
+        expectedVersion: 723746,
+        expectedImpactFingerprint: '<value>',
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfTemplateRevision !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
+    company: '73be83e6-62fd-4bed-bc5d-9d710e577c61',
+    template: '103e8281-d7f9-4011-8e8f-5f01359c2da2',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
+        expectedVersion: 723746,
+        expectedImpactFingerprint: '<value>',
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfTemplateRevision !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
+    company: '2568f5c4-0e14-44ea-b48f-620caec27e85',
+    template: '261b893a-26ab-4bba-ba1d-6fcac7c13047',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
+        expectedVersion: 723746,
+        expectedImpactFingerprint: '<value>',
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfTemplateRevision !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
+    company: 'c239793f-dc43-444b-bdb5-29babd0a4599',
+    template: '721393e4-3fb2-4ea1-8875-52686753c727',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
@@ -1581,88 +2246,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
-    company: '8fe38c76-eeab-4801-af9f-ba6f040adbe2',
-    template: 'a29f023f-e346-4562-9222-d2d686e8e67e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
-        expectedVersion: 723746,
-        expectedImpactFingerprint: '<value>',
-    ),
-);
-
-$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision(
-    request: $request
-);
-
-if ($response->pdfTemplateRevision !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
-    company: 'fac8a5b7-2470-41c1-9109-771327e623b6',
-    template: 'a0aa6e61-1702-4745-9f52-7c0ac2187c17',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
-        expectedVersion: 723746,
-        expectedImpactFingerprint: '<value>',
-    ),
-);
-
-$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesPublishRevision(
-    request: $request
-);
-
-if ($response->pdfTemplateRevision !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.publish_revision" method="post" path="/companies/{company}/pdf-templates/{template}/revisions" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PdfTemplatesPublishRevisionRequest(
-    company: '4d005aba-185b-40da-b6ba-39fec0ae0d19',
-    template: 'e8b1d423-aa56-447d-8a38-44b501bf2650',
+    company: '5647da38-44b5-401b-bf26-501804fe0b80',
+    template: '662d9aad-c084-4f04-ae05-369f951aa0ee',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesPublishRevisionRequestBody(
@@ -1702,9 +2287,9 @@ if ($response->pdfTemplateRevision !== null) {
 
 Make an archived template active again. Send its current `expected_version` in the body; `If-Match` is not accepted on this action. Restoring only changes the state: it does not create a revision and does not re-establish the associations that were replaced when it was archived. Requires `pdf_templates:write` and supports `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="api_key_expired" -->
 ```php
 declare(strict_types=1);
 
@@ -1724,8 +2309,164 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
-    company: '224f0084-a60b-41bb-8bae-daa63869bb33',
-    template: '6f58e44a-a31e-4f9a-967e-b270f7d5765c',
+    company: '86869d43-2d7b-439f-8b18-c8caa597062e',
+    template: '3d6f1516-77b7-470b-a533-b2dca72e51e5',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
+        expectedVersion: 367394,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesRestore(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
+    company: '3f5a5cbb-bfda-4252-acf1-5b8b22a29888',
+    template: 'b6889a6e-a386-456c-8cc1-dda13e293fcc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
+        expectedVersion: 367394,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesRestore(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
+    company: '12ee5b30-fd61-4c68-bdd9-5d02b61ff706',
+    template: '51d153bf-2e0b-432f-99ca-fc2334c9164c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
+        expectedVersion: 367394,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesRestore(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
+    company: '530fef77-2896-4bd2-8d0f-df4b6de005d0',
+    template: '20ad0ae0-9afa-41aa-8554-077b75234c47',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
+        expectedVersion: 367394,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesRestore(
+    request: $request
+);
+
+if ($response->tenantPdfTemplate !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
+    company: '86ef9ef7-3ce2-4408-a44d-25de13fb3c63',
+    template: '47303650-8c95-4417-a425-995455d96ff9',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
@@ -1763,86 +2504,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
-    company: '993a00a2-e7d0-4900-bd8b-ce41749d1e85',
-    template: 'e3137aac-e7d7-499f-b762-0a94ab5871c1',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
-        expectedVersion: 367394,
-    ),
-);
-
-$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesRestore(
-    request: $request
-);
-
-if ($response->tenantPdfTemplate !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
-    company: 'd8a7fad1-f400-4244-8f54-ccca7d1eac8b',
-    template: 'e0ffd339-42e2-46e8-883d-fa2ade917b9b',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
-        expectedVersion: 367394,
-    ),
-);
-
-$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesRestore(
-    request: $request
-);
-
-if ($response->tenantPdfTemplate !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.restore" method="post" path="/companies/{company}/pdf-templates/{template}/restore" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1PdfTemplatesRestoreRequest(
-    company: 'ace39149-2e00-4b32-b864-303a4c7dd3e0',
-    template: '5e7e07ac-ac3a-4e5d-bd05-813e7ed90aa3',
+    company: '5c4967ac-0f63-4a24-a52e-d3409bcbfbf7',
+    template: '832805a2-2fdc-463e-9914-f4b8f065513f',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfTemplatesRestoreRequestBody(
@@ -1881,9 +2544,91 @@ if ($response->tenantPdfTemplate !== null) {
 
 Upload a logo or brand image (`kind`: `logo` or `imago`) as `multipart/form-data` in the `file` field. Accepted formats are JPEG, PNG and WebP up to 2048 KiB, at most 6000 px per side and 24 megapixels. Metadata such as EXIF and GPS is stripped. The asset is private and immutable, and a repeated `id` returns 409 `pdf_template_asset_conflict`. Returns 201 with the asset identifier to use in a brand. Requires `pdf_templates:write` and `Idempotency-Key`.
 
-### Example Usage: factuarea_version_invalid_format
+### Example Usage: api_key_expired
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="factuarea_version_invalid_format" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody(
+    kind: Operations\PublicApiV1PdfTemplatesAssetUploadKind::Imago,
+    file: new Operations\File(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesAssetUpload(
+    company: '60041e95-d584-4ef1-a442-3e4681b1025b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->pdfTemplateAsset !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody(
+    kind: Operations\PublicApiV1PdfTemplatesAssetUploadKind::Imago,
+    file: new Operations\File(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesAssetUpload(
+    company: '0bb22c65-16da-4580-8027-b4207901b0e1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->pdfTemplateAsset !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="invalid_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1922,9 +2667,50 @@ if ($response->pdfTemplateAsset !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: ip_not_allowed
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody(
+    kind: Operations\PublicApiV1PdfTemplatesAssetUploadKind::Imago,
+    file: new Operations\File(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+);
+
+$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesAssetUpload(
+    company: 'a5f16b06-af10-4bf3-b619-4bd8c1443fd3',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->pdfTemplateAsset !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -1953,47 +2739,6 @@ $body = new Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody(
 
 $response = $sdk->pdfTemplates->publicApiV1PdfTemplatesAssetUpload(
     company: 'fcac183f-fa5c-4121-87c2-f9f2155676f5',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->pdfTemplateAsset !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_templates.asset_upload" method="post" path="/companies/{company}/pdf-templates/assets" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody(
-    kind: Operations\PublicApiV1PdfTemplatesAssetUploadKind::Imago,
-    file: new Operations\File(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->pdfTemplates->publicApiV1PdfTemplatesAssetUpload(
-    company: '0bb22c65-16da-4580-8027-b4207901b0e1',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

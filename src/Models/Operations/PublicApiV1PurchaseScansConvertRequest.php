@@ -39,10 +39,10 @@ class PublicApiV1PurchaseScansConvertRequest
 
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\ConvertPurchaseScanRequest $body
+     * @var \Factuarea\Sdk\Models\Components\ConvertPurchaseScanV1Request $body
      */
     #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\ConvertPurchaseScanRequest $body;
+    public Components\ConvertPurchaseScanV1Request $body;
 
     /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
@@ -56,11 +56,11 @@ class PublicApiV1PurchaseScansConvertRequest
      * @param  string  $company
      * @param  string  $purchaseScan
      * @param  string  $idempotencyKey
-     * @param  \Factuarea\Sdk\Models\Components\ConvertPurchaseScanRequest  $body
+     * @param  \Factuarea\Sdk\Models\Components\ConvertPurchaseScanV1Request  $body
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, string $purchaseScan, string $idempotencyKey, Components\ConvertPurchaseScanRequest $body, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $purchaseScan, string $idempotencyKey, Components\ConvertPurchaseScanV1Request $body, ?LocalDate $factuareaVersion = null)
     {
         $this->company = $company;
         $this->purchaseScan = $purchaseScan;

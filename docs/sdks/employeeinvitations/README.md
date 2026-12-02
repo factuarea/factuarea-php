@@ -204,42 +204,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.employee-invitations.send" method="post" path="/companies/{company}/employee-invitations" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\SendEmployeeInvitationRequest(
-    email: 'Guadalupe.Batz@gmail.com',
-);
-
-$response = $sdk->employeeInvitations->publicApiV1EmployeeInvitationsSend(
-    company: 'a7c3e7b2-8727-4ffa-9880-5d732fddb816',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.employee-invitations.send" method="post" path="/companies/{company}/employee-invitations" example="invalid_api_key" -->
@@ -312,42 +276,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.employee-invitations.send" method="post" path="/companies/{company}/employee-invitations" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\SendEmployeeInvitationRequest(
-    email: 'Guadalupe.Batz@gmail.com',
-);
-
-$response = $sdk->employeeInvitations->publicApiV1EmployeeInvitationsSend(
-    company: '0660119c-d2e6-4f8c-9535-5207c1062fc6',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.employee-invitations.send" method="post" path="/companies/{company}/employee-invitations" example="success" -->
@@ -374,42 +302,6 @@ $body = new Components\SendEmployeeInvitationRequest(
 
 $response = $sdk->employeeInvitations->publicApiV1EmployeeInvitationsSend(
     company: 'Blanda - Brekke',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.employee-invitations.send" method="post" path="/companies/{company}/employee-invitations" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\SendEmployeeInvitationRequest(
-    email: 'Guadalupe.Batz@gmail.com',
-);
-
-$response = $sdk->employeeInvitations->publicApiV1EmployeeInvitationsSend(
-    company: 'e239a83c-6057-477f-8f8b-52949015d6ff',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

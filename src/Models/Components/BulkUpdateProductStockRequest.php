@@ -13,7 +13,7 @@ namespace Factuarea\Sdk\Models\Components;
 class BulkUpdateProductStockRequest
 {
     /**
-     * Up to 500 entries `{product_id, stock, operation?, variant_id?}`. `variant_id` targets the own balance of a variant of that product; entries whose product or variant is unknown are skipped silently.
+     * Up to 500 entries `{product_id, stock, operation?, variant_id?, warehouse_id?}`. `variant_id` targets the own balance of a variant of that product; entries whose product, variant or warehouse is unknown are skipped silently.
      *
      * @var array<\Factuarea\Sdk\Models\Components\Update> $updates
      */
@@ -22,11 +22,46 @@ class BulkUpdateProductStockRequest
     public array $updates;
 
     /**
+     * Optional reason common to every entry of the batch, from the same catalog as the single adjustment: `count`, `breakage`, `expired`, `loss`, `own_use`, `entry_error`, `goods_in` or `other`. The `adjustment_reason` of an entry takes precedence. Omitted everywhere, the movements are recorded without a reason.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestAdjustmentReason $adjustmentReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('adjustment_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestAdjustmentReason|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?BulkUpdateProductStockRequestAdjustmentReason $adjustmentReason = null;
+
+    /**
+     * Optional note common to every entry of the batch, up to 255 characters. The `note` of an entry takes precedence.
+     *
+     * @var ?string $note
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('note')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $note = null;
+
+    /**
+     * Optional scope common to every entry: `total` (default) or `warehouse`. The `quantity_scope` of an entry takes precedence; an entry whose effective scope is `warehouse` must carry its own `warehouse_id` (422 on `updates.N.warehouse_id` otherwise).
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestQuantityScope $quantityScope
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity_scope')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestQuantityScope|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?BulkUpdateProductStockRequestQuantityScope $quantityScope = null;
+
+    /**
      * @param  array<\Factuarea\Sdk\Models\Components\Update>  $updates
+     * @param  ?\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestAdjustmentReason  $adjustmentReason
+     * @param  ?string  $note
+     * @param  ?\Factuarea\Sdk\Models\Components\BulkUpdateProductStockRequestQuantityScope  $quantityScope
      * @phpstan-pure
      */
-    public function __construct(array $updates)
+    public function __construct(array $updates, ?BulkUpdateProductStockRequestAdjustmentReason $adjustmentReason = null, ?string $note = null, ?BulkUpdateProductStockRequestQuantityScope $quantityScope = null)
     {
         $this->updates = $updates;
+        $this->adjustmentReason = $adjustmentReason;
+        $this->note = $note;
+        $this->quantityScope = $quantityScope;
     }
 }

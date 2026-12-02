@@ -18,42 +18,6 @@
 
 Look up a VeriFactu record by the `aeat_csv` (Código Seguro de Verificación) returned by AEAT on acceptance, sent in the JSON body. Returns the matching record or 404 `verifactu_record_not_found`.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
-    aeatCsv: 'A1B2C3D4E5F6G7H8',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
-    company: 'f58b21f6-ea1d-4a19-94c3-f61764a11972',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="missing_api_key" -->
@@ -81,42 +45,6 @@ $body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
 
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
     company: 'Leuschke Group',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
-    aeatCsv: 'A1B2C3D4E5F6G7H8',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
-    company: '10c74c78-0623-499f-8585-b544c0ec01d0',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -162,42 +90,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
-    aeatCsv: 'A1B2C3D4E5F6G7H8',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
-    company: 'a4858ab1-f645-41df-bf70-908334b0a8b0',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -223,42 +115,6 @@ if ($response->object !== null) {
 
 Look up a VeriFactu record by its `huella` (the chained SHA-256 fingerprint sent in the JSON body). Returns the matching record or 404 `verifactu_record_not_found` if none exists within your company.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
-    huella: 'a7f392e180c6d45b3e9a21f067d48c5e913ab7260fe854d39ca871b2e6d04f35',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
-    company: 'e04ffc7c-0aa9-4627-8deb-f712d1de7abd',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="missing_api_key" -->
@@ -286,42 +142,6 @@ $body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
 
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
     company: 'Powlowski, Rice and Anderson',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
-    huella: 'a7f392e180c6d45b3e9a21f067d48c5e913ab7260fe854d39ca871b2e6d04f35',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
-    company: '6b9c97bc-bb0a-4bbf-8905-1ace6a748bce',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -367,42 +187,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
-    huella: 'a7f392e180c6d45b3e9a21f067d48c5e913ab7260fe854d39ca871b2e6d04f35',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
-    company: 'db5b7b92-b731-4284-9bcf-3d3835f225e7',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -428,43 +212,6 @@ if ($response->object !== null) {
 
 Look up the VeriFactu record associated with a given invoice number (sent in the JSON body). Returns the matching record or 404 `verifactu_record_not_found` if the invoice has no record within your company.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody(
-    series: 'FAC-2026',
-    number: '00042',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
-    company: '185b3857-c8c1-4981-924f-8b6df89631fa',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="missing_api_key" -->
@@ -502,43 +249,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody(
-    series: 'FAC-2026',
-    number: '00042',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
-    company: 'b9542564-d9c5-454f-946c-b854b373d9ca',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="success" -->
@@ -567,43 +277,6 @@ $body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody
 
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
     company: 'Hahn - Kertzmann',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody(
-    series: 'FAC-2026',
-    number: '00042',
-);
-
-$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
-    company: '16e0ca76-a338-498f-97bf-394910475b3a',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 

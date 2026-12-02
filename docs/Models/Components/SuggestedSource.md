@@ -1,0 +1,9 @@
+# SuggestedSource
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                | Example                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `warehouse`                                                                                | [Components\SuggestedSourceWarehouse](../../Models/Components/SuggestedSourceWarehouse.md) | :heavy_check_mark:                                                                         | The warehouse, with its opaque identifier, code and name.                                  |                                                                                            |
+| `free`                                                                                     | *string*                                                                                   | :heavy_check_mark:                                                                         | Quantity free in the warehouse.                                                            | 5.0000                                                                                     |

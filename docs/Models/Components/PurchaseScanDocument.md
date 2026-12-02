@@ -22,3 +22,5 @@
 | `RecipientTaxId`      | recipient_tax_id      |
 | `TotalsConfirmed`     | totals_confirmed      |
 | `ExtractionConfirmed` | extraction_confirmed  |
+| `OrderReference`      | order_reference       |
+| `PurchaseOrderId`     | purchase_order_id     |

@@ -98,6 +98,24 @@ class AutomationRule
     public ?string $description;
 
     /**
+     * The most recent run of this automation, so a list can say when it last acted without listing its runs. `null` when the automation has never run. Always present.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\LastRun $lastRun
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('last_run')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\LastRun|null')]
+    public ?LastRun $lastRun;
+
+    /**
+     * Why the automation is paused: `manual` when a person paused it, `auto` when the platform paused it after a streak of failed runs. `null` when the automation is not paused, and also for an automation paused before the cause was recorded. Always present.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AutomationRulePause $pause
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pause')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AutomationRulePause|null')]
+    public ?AutomationRulePause $pause;
+
+    /**
      * When the automation was created (ISO 8601).
      *
      * @var ?\DateTime $createdAt
@@ -124,11 +142,13 @@ class AutomationRule
      * @param  \Factuarea\Sdk\Models\Components\AutomationRuleStatus  $status
      * @param  int  $currentVersion
      * @param  ?string  $description
+     * @param  ?\Factuarea\Sdk\Models\Components\LastRun  $lastRun
+     * @param  ?\Factuarea\Sdk\Models\Components\AutomationRulePause  $pause
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, AutomationRuleObject $object, string $name, string $triggerType, AutomationRuleScope $scope, array $conditions, array $actions, AutomationRuleStatus $status, int $currentVersion, ?string $description = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, AutomationRuleObject $object, string $name, string $triggerType, AutomationRuleScope $scope, array $conditions, array $actions, AutomationRuleStatus $status, int $currentVersion, ?string $description = null, ?LastRun $lastRun = null, ?AutomationRulePause $pause = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -140,6 +160,8 @@ class AutomationRule
         $this->status = $status;
         $this->currentVersion = $currentVersion;
         $this->description = $description;
+        $this->lastRun = $lastRun;
+        $this->pause = $pause;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
     }

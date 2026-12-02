@@ -85,42 +85,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.stripe_autoinvoicing.authorizations.create" method="post" path="/companies/{company}/connected-accounts/authorizations" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\StartConnectedAccountAuthorizationV1Request(
-    returnUrl: 'https://buzzing-chiffonier.name/',
-);
-
-$response = $sdk->stripeAutoinvoicing->authorizations->publicApiV1StripeAutoinvoicingAuthorizationsCreate(
-    company: 'dd834b36-5d0f-45c6-b681-4af6905f12b2',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stripe_autoinvoicing.authorizations.create" method="post" path="/companies/{company}/connected-accounts/authorizations" example="invalid_api_key" -->
@@ -229,42 +193,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.stripe_autoinvoicing.authorizations.create" method="post" path="/companies/{company}/connected-accounts/authorizations" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\StartConnectedAccountAuthorizationV1Request(
-    returnUrl: 'https://buzzing-chiffonier.name/',
-);
-
-$response = $sdk->stripeAutoinvoicing->authorizations->publicApiV1StripeAutoinvoicingAuthorizationsCreate(
-    company: '41282f11-09e1-4b8d-8393-bda0b01e9620',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stripe_autoinvoicing.authorizations.create" method="post" path="/companies/{company}/connected-accounts/authorizations" example="success" -->
@@ -291,42 +219,6 @@ $body = new Components\StartConnectedAccountAuthorizationV1Request(
 
 $response = $sdk->stripeAutoinvoicing->authorizations->publicApiV1StripeAutoinvoicingAuthorizationsCreate(
     company: 'Baumbach - Medhurst',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.stripe_autoinvoicing.authorizations.create" method="post" path="/companies/{company}/connected-accounts/authorizations" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\StartConnectedAccountAuthorizationV1Request(
-    returnUrl: 'https://buzzing-chiffonier.name/',
-);
-
-$response = $sdk->stripeAutoinvoicing->authorizations->publicApiV1StripeAutoinvoicingAuthorizationsCreate(
-    company: '48835807-a152-4a74-972a-76cea71158e3',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

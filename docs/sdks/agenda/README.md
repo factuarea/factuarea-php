@@ -8,8 +8,8 @@
 
 ## publicApiV1AgendaList
 
-Return a combined agenda between `from` and `to` (at most 93 days): due tasks plus due dates, expiries, tax deadlines, absences and holidays.
-- `sources` picks the layers; each needs its own read scope, and unreadable layers are left out without error.
+Return a combined agenda between `from` and `to` (at most 93 days): due tasks plus due dates, expiries, tax deadlines, absences, holidays, sales order deliveries and purchase order receipts.
+- `sources` picks the layers; each needs the read scope and module of its resource (`sales_orders:read` for `sales_order_delivery`, `purchase_orders:read` for `purchase_order_receipt`), and unreadable layers are left out without error.
 - The response `sources` lists the layers served; `assignee_id` filters tasks; one page.
 
 ### Example Usage

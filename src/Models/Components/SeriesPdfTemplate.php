@@ -35,6 +35,7 @@ class SeriesPdfTemplate
     public int $version;
 
     /**
+     * PDF family of the series type. Series types without a series template (contract, transport_document, purchase_order and return) are reported by their type name and are never selectable.
      *
      * @var \Factuarea\Sdk\Models\Components\SeriesPdfTemplateDocumentType $documentType
      */

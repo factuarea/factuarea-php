@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** AgendaItem - An item of the combined agenda: a due task, a document due date or expiry, a recurring run, a tax deadline, an absence or a holiday. */
+/** AgendaItem - An item of the combined agenda: a due task, a document due date or expiry, a recurring run, a tax deadline, an absence, a holiday, or the expected delivery of a sales order or receipt of a purchase order. */
 class AgendaItem
 {
     /**

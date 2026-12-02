@@ -21,4 +21,6 @@ enum AgendaItemType: string
     case FiscalDeadline = 'fiscal_deadline';
     case Absence = 'absence';
     case Holiday = 'holiday';
+    case SalesOrderDelivery = 'sales_order_delivery';
+    case PurchaseOrderReceipt = 'purchase_order_receipt';
 }

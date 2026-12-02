@@ -12,4 +12,5 @@ namespace Factuarea\Sdk\Models\Components;
 enum PurchaseScanReadOnly: string
 {
     case DetectedDocumentType = 'detected_document_type';
+    case SuggestedPurchaseOrderId = 'suggested_purchase_order_id';
 }

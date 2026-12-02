@@ -43,12 +43,13 @@ class Quote
     public SeriesRef $series;
 
     /**
+     * Customer of a quote or a proforma, with what converting the document into a sales order reads from the customer record.
      *
-     * @var \Factuarea\Sdk\Models\Components\ClientRef $client
+     * @var \Factuarea\Sdk\Models\Components\ConvertibleClientRef $client
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('client')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ClientRef')]
-    public ClientRef $client;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ConvertibleClientRef')]
+    public ConvertibleClientRef $client;
 
     /**
      * Quote lifecycle status (draft, sent, accepted, rejected, expired, converted, cancelled).
@@ -209,11 +210,20 @@ class Quote
     public ?LocalDate $validUntil;
 
     /**
+     * Instant of the last change of the quote while it is accepted (the document keeps no separate acceptance stamp), or `null` in any other status, `converted` included.
      *
      * @var ?\DateTime $acceptedAt
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('accepted_at')]
     public ?\DateTime $acceptedAt;
+
+    /**
+     * Alias of `accepted_at`, always with the same value, for integrations that speak of approved quotes.
+     *
+     * @var ?\DateTime $approvedAt
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('approved_at')]
+    public ?\DateTime $approvedAt;
 
     /**
      *
@@ -290,6 +300,15 @@ class Quote
     public ?\DateTime $linkExpiresAt;
 
     /**
+     * Sales order this quote was converted into, as `{id, number, status, status_label, created_at}`, or `null` when it was not converted into one. A quote converted into a sales order is in the `converted` status.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\QuoteSalesOrder $salesOrder
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales_order')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\QuoteSalesOrder|null')]
+    public ?QuoteSalesOrder $salesOrder;
+
+    /**
      *
      * @var ?\Factuarea\Sdk\Models\Components\DocumentPresentationState $presentation
      */
@@ -302,7 +321,7 @@ class Quote
      * @param  \Factuarea\Sdk\Models\Components\QuoteObject  $object
      * @param  string  $number
      * @param  \Factuarea\Sdk\Models\Components\SeriesRef  $series
-     * @param  \Factuarea\Sdk\Models\Components\ClientRef  $client
+     * @param  \Factuarea\Sdk\Models\Components\ConvertibleClientRef  $client
      * @param  string  $status
      * @param  LocalDate  $issuedOn
      * @param  string  $subtotal
@@ -324,6 +343,7 @@ class Quote
      * @param  ?string  $priceListName
      * @param  ?LocalDate  $validUntil
      * @param  ?\DateTime  $acceptedAt
+     * @param  ?\DateTime  $approvedAt
      * @param  ?\DateTime  $rejectedAt
      * @param  ?string  $convertedToId
      * @param  ?string  $convertedInvoiceNumber
@@ -333,10 +353,11 @@ class Quote
      * @param  ?string  $externalId
      * @param  ?array<string, string>  $metadata
      * @param  ?\DateTime  $linkExpiresAt
+     * @param  ?\Factuarea\Sdk\Models\Components\QuoteSalesOrder  $salesOrder
      * @param  ?\Factuarea\Sdk\Models\Components\DocumentPresentationState  $presentation
      * @phpstan-pure
      */
-    public function __construct(string $id, QuoteObject $object, string $number, SeriesRef $series, ClientRef $client, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $operationRegime, array $lines, array $tags, array $customFields, bool $linkIsActive, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?\DateTime $rejectedAt = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $notes = null, ?string $terms = null, ?string $reference = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?DocumentPresentationState $presentation = null)
+    public function __construct(string $id, QuoteObject $object, string $number, SeriesRef $series, ConvertibleClientRef $client, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $operationRegime, array $lines, array $tags, array $customFields, bool $linkIsActive, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?\DateTime $approvedAt = null, ?\DateTime $rejectedAt = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $notes = null, ?string $terms = null, ?string $reference = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?QuoteSalesOrder $salesOrder = null, ?DocumentPresentationState $presentation = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -364,6 +385,7 @@ class Quote
         $this->priceListName = $priceListName;
         $this->validUntil = $validUntil;
         $this->acceptedAt = $acceptedAt;
+        $this->approvedAt = $approvedAt;
         $this->rejectedAt = $rejectedAt;
         $this->convertedToId = $convertedToId;
         $this->convertedInvoiceNumber = $convertedInvoiceNumber;
@@ -373,6 +395,7 @@ class Quote
         $this->externalId = $externalId;
         $this->metadata = $metadata;
         $this->linkExpiresAt = $linkExpiresAt;
+        $this->salesOrder = $salesOrder;
         $this->presentation = $presentation;
     }
 }

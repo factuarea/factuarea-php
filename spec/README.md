@@ -1,16 +1,18 @@
 # OpenAPI spec (pinned)
 
 `openapi.json` is a copy of the Factuarea public OpenAPI document, **pinned** to
-commit `0c2bc0e5fc` of the private `factuarea` repository
-(`php artisan public-api:export-spec --api=public-api`), copied byte for byte.
+commit `a01bacfd1d` of the private `factuarea` repository (the merge of the ERP
+release into `develop`; `php artisan public-api:export-spec --api=public-api`),
+copied byte for byte.
 
-- OpenAPI **3.1.0**, **714** operations over **572** paths (633 under
-  `/companies/{company}`, 70 under `/accounts/{account}`, 11 at the root).
-  SHA-256 `0219a93b32c6a223dd6c75b1b97371fa1ec3272ecca1f2da2c9d50b2ca55bf14`.
-- `src/` is still the generation of `0.8.0` (664 operations, 652 generated; the 12
-  seat offer redemption operations use the JSON Schema `not` keyword, which the
-  generator does not support). The 50 document-template operations this pin adds
-  have no typed method until the next regeneration: see
+- OpenAPI **3.1.2**, **969** operations over **774** paths (884 operations under
+  `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root).
+  SHA-256 `a98bde4ca6f0655ac5881f9001486aa22561a0770818997e9416f3a7a6430ee4`.
+- Canonical fingerprint
+  `48bc6beea682ea62900693aa13aef0569ab5e9e359d6642854ae39b741ed6c37` (keys sorted
+  recursively, `x-codeSamples` dropped, serialised without whitespace).
+- `src/` is the generation of this pin: **969 typed methods, one per operation**,
+  the 12 seat offer redemption operations included. See
   [`../docs/REGENERATION.md`](../docs/REGENERATION.md).
 - Committed here so the SDK is fully reproducible from this repository alone.
 - The SDK is generated from this file. To move to a newer API version, replace

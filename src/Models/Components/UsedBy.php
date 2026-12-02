@@ -66,6 +66,14 @@ class UsedBy
     public int $deliveryNoteLines;
 
     /**
+     * Sales order lines that reference the tax as VAT, withholding, surcharge or generic tax.
+     *
+     * @var int $salesOrderLines
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('sales_order_lines')]
+    public int $salesOrderLines;
+
+    /**
      * Recurring invoice templates with at least one line that references the tax (each template counts once).
      *
      * @var int $recurringInvoices
@@ -89,11 +97,12 @@ class UsedBy
      * @param  int  $quoteLines
      * @param  int  $proformaLines
      * @param  int  $deliveryNoteLines
+     * @param  int  $salesOrderLines
      * @param  int  $recurringInvoices
      * @param  int  $companyTaxDefaults
      * @phpstan-pure
      */
-    public function __construct(int $products, int $suppliers, int $supplierProfiles, int $invoiceLines, int $quoteLines, int $proformaLines, int $deliveryNoteLines, int $recurringInvoices, int $companyTaxDefaults)
+    public function __construct(int $products, int $suppliers, int $supplierProfiles, int $invoiceLines, int $quoteLines, int $proformaLines, int $deliveryNoteLines, int $salesOrderLines, int $recurringInvoices, int $companyTaxDefaults)
     {
         $this->products = $products;
         $this->suppliers = $suppliers;
@@ -102,6 +111,7 @@ class UsedBy
         $this->quoteLines = $quoteLines;
         $this->proformaLines = $proformaLines;
         $this->deliveryNoteLines = $deliveryNoteLines;
+        $this->salesOrderLines = $salesOrderLines;
         $this->recurringInvoices = $recurringInvoices;
         $this->companyTaxDefaults = $companyTaxDefaults;
     }

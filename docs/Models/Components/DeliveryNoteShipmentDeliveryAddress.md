@@ -1,0 +1,14 @@
+# DeliveryNoteShipmentDeliveryAddress
+
+Delivery address recorded on the delivery note. The object is always present; each of its keys is `null` when not set.
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `line`                                                                                         | *string*                                                                                       | :heavy_check_mark:                                                                             | Street of the delivery address.                                                                |
+| `city`                                                                                         | *string*                                                                                       | :heavy_check_mark:                                                                             | Town or city of the delivery address.                                                          |
+| `postalCode`                                                                                   | *string*                                                                                       | :heavy_check_mark:                                                                             | Postal code of the delivery address.                                                           |
+| `province`                                                                                     | *string*                                                                                       | :heavy_check_mark:                                                                             | Province of the delivery address, as recorded on the delivery note.                            |
+| `country`                                                                                      | *string*                                                                                       | :heavy_check_mark:                                                                             | Country of the delivery address, as recorded on the delivery note: free text, not an ISO code. |

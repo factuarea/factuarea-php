@@ -12,7 +12,7 @@ use Factuarea\Sdk\Models\Components;
 class PublicApiV1IntegrationsEventsShowResponseBody
 {
     /**
-     * One event a payment gateway sent to Factuarea, with the outcome it produced and, when it produced none, the typed reason why. Read-only and scoped to your own company. The raw content of the event is NEVER exposed: it carries personal data of your end customers and payment details, is stored encrypted only for parked events so they can be reprocessed, and is purged 30 days after being parked.
+     * One event a payment gateway or a connected store sent to Factuarea, with the outcome it produced and, when it produced none, the typed reason why. A store event also carries its store, the visible number of the remote order and the document it produced. Read-only and scoped to your own company. The raw content of the event is NEVER exposed: it carries personal data of your end customers and payment details, is stored encrypted only for parked events so they can be reprocessed, and is purged 30 days after being parked.
      *
      * @var \Factuarea\Sdk\Models\Components\IntegrationEvent $data
      */

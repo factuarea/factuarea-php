@@ -131,6 +131,15 @@ class AutomationRun
     public ?SubjectCompany $subjectCompany;
 
     /**
+     * The document that triggered this run, read from the frozen `event_payload`: what the event said when the rule fired, not the document as it is today. `null` when the trigger is not a document event. Always present. Filter the run list by its number with `?document=`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AutomationRunDocument $document
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AutomationRunDocument|null')]
+    public ?AutomationRunDocument $document;
+
+    /**
      * When the triggering event happened (ISO 8601), or `null` when the emitter did not record it.
      *
      * @var ?\DateTime $eventOccurredOn
@@ -217,6 +226,7 @@ class AutomationRun
      * @param  int  $attempts
      * @param  array<\Factuarea\Sdk\Models\Components\AutomationRunStep>  $steps
      * @param  ?\Factuarea\Sdk\Models\Components\SubjectCompany  $subjectCompany
+     * @param  ?\Factuarea\Sdk\Models\Components\AutomationRunDocument  $document
      * @param  ?\DateTime  $eventOccurredOn
      * @param  ?string  $correlationId
      * @param  ?string  $discardReason
@@ -228,7 +238,7 @@ class AutomationRun
      * @param  ?\DateTime  $updatedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, AutomationRunObject $object, string $automationRuleId, int $ruleVersion, array $ruleSnapshot, string $triggerType, string $eventName, string $eventAggregateId, array $eventPayload, int $chainDepth, AutomationRunStatus $status, int $attempts, array $steps, ?SubjectCompany $subjectCompany = null, ?\DateTime $eventOccurredOn = null, ?string $correlationId = null, ?string $discardReason = null, ?string $discardReasonLabel = null, ?string $lastError = null, ?\DateTime $startedAt = null, ?\DateTime $finishedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, AutomationRunObject $object, string $automationRuleId, int $ruleVersion, array $ruleSnapshot, string $triggerType, string $eventName, string $eventAggregateId, array $eventPayload, int $chainDepth, AutomationRunStatus $status, int $attempts, array $steps, ?SubjectCompany $subjectCompany = null, ?AutomationRunDocument $document = null, ?\DateTime $eventOccurredOn = null, ?string $correlationId = null, ?string $discardReason = null, ?string $discardReasonLabel = null, ?string $lastError = null, ?\DateTime $startedAt = null, ?\DateTime $finishedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -244,6 +254,7 @@ class AutomationRun
         $this->attempts = $attempts;
         $this->steps = $steps;
         $this->subjectCompany = $subjectCompany;
+        $this->document = $document;
         $this->eventOccurredOn = $eventOccurredOn;
         $this->correlationId = $correlationId;
         $this->discardReason = $discardReason;

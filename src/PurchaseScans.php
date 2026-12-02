@@ -1040,15 +1040,16 @@ class PurchaseScans
     /**
      * Retrieve a purchase scan
      *
-     * Retrieve a purchase scan by its public `id` (UUID v7): evidence-first extraction (value, confidence and page/bounding-box evidence per field and line), issues, duplicate match, attempts, linked expense and `available_actions`. The current `version` is required by every mutation.
+     * Retrieve a purchase scan by its public `id` (UUID v7): evidence-first extraction (value, confidence and page/bounding-box evidence per field and line), issues, duplicate match, attempts, linked expense and `available_actions`. The current `version` is required by every mutation. With `include=order_preview`, up to five eligible candidates of `order_matching` carry `preview`, computed on request: it is informative and nothing is saved or linked.
      *
      * @param  string  $company
      * @param  string  $purchaseScan
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseScansShowInclude  $include
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseScansShowResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1PurchaseScansShow(string $company, string $purchaseScan, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseScansShowResponse
+    public function publicApiV1PurchaseScansShow(string $company, string $purchaseScan, ?Operations\PublicApiV1PurchaseScansShowInclude $include = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseScansShowResponse
     {
         $retryConfig = null;
         if ($options) {
@@ -1078,12 +1079,15 @@ class PurchaseScans
         $request = new Operations\PublicApiV1PurchaseScansShowRequest(
             company: $company,
             purchaseScan: $purchaseScan,
+            include: $include,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/purchase-scans/{purchase_scan}', Operations\PublicApiV1PurchaseScansShowRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1PurchaseScansShowRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -1093,6 +1097,7 @@ class PurchaseScans
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_scans.show', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -1127,7 +1132,7 @@ class PurchaseScans
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

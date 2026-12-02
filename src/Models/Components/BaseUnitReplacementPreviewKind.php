@@ -16,6 +16,8 @@ enum BaseUnitReplacementPreviewKind: string
     case BasePrice = 'base_price';
     case VariantCost = 'variant_cost';
     case LowStockThreshold = 'low_stock_threshold';
+    case ReorderPoint = 'reorder_point';
+    case ReorderQuantity = 'reorder_quantity';
     case TransportWeight = 'transport_weight';
     case Presentation = 'presentation';
     case Variant = 'variant';

@@ -158,12 +158,39 @@ class UpdateProductRequest
     public ?float $lowStockThreshold = null;
 
     /**
+     * Reorder point in BASE units: when the physical stock is at or below it, the article enters the reorder suggestion. Partial update: absent leaves it untouched and `null` removes it. Non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_point`.
+     *
+     * @var ?float $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderPoint = null;
+
+    /**
+     * Quantity to replenish, in BASE units, when the reorder point is crossed. Partial update: absent leaves it untouched and `null` removes it. Non-negative, up to four decimals and up to 9999999999.9999 (422 on this field otherwise). Only an article that manages stock can declare it: on one that does not, 422 `business_rule_violation` with subcode `product_invalid_reorder_point` and `param` `reorder_quantity`.
+     *
+     * @var ?float $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $reorderQuantity = null;
+
+    /**
      *
      * @var ?float $grossWeightKg
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('gross_weight_kg')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?float $grossWeightKg = null;
+
+    /**
+     * Public ID (UUID v7) of an ACTIVE warehouse of your company to become the product's own default warehouse. Partial update: absent leaves the current one untouched, while `null` or an empty value removes it (the movements then fall back to the default warehouse of your company). A warehouse that is archived or not of your company is rejected with 422 on this field.
+     *
+     * @var ?string $defaultWarehouseId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('default_warehouse_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $defaultWarehouseId = null;
 
     /**
      * Product amounts are read-only EUR: only `EUR` (or absence/null) is accepted.
@@ -251,7 +278,10 @@ class UpdateProductRequest
      * @param  ?array<?string>  $specifications
      * @param  ?float  $stock
      * @param  ?float  $lowStockThreshold
+     * @param  ?float  $reorderPoint
+     * @param  ?float  $reorderQuantity
      * @param  ?float  $grossWeightKg
+     * @param  ?string  $defaultWarehouseId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateProductRequestCurrency  $currency
      * @param  ?string  $taxRateId
      * @param  ?array<string, string>  $metadata
@@ -261,7 +291,7 @@ class UpdateProductRequest
      * @param  ?string  $impactToken
      * @phpstan-pure
      */
-    public function __construct(?string $name = null, ?string $price = null, ?UpdateProductRequestItemKind $itemKind = null, ?UpdateProductRequestBaseUnit $baseUnit = null, ?bool $manageStock = null, ?bool $isActive = null, ?UpdateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?UpdateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?UpdateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $grossWeightKg = null, ?UpdateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
+    public function __construct(?string $name = null, ?string $price = null, ?UpdateProductRequestItemKind $itemKind = null, ?UpdateProductRequestBaseUnit $baseUnit = null, ?bool $manageStock = null, ?bool $isActive = null, ?UpdateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?UpdateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?UpdateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?UpdateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
     {
         $this->name = $name;
         $this->price = $price;
@@ -280,7 +310,10 @@ class UpdateProductRequest
         $this->specifications = $specifications;
         $this->stock = $stock;
         $this->lowStockThreshold = $lowStockThreshold;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
         $this->grossWeightKg = $grossWeightKg;
+        $this->defaultWarehouseId = $defaultWarehouseId;
         $this->currency = $currency;
         $this->taxRateId = $taxRateId;
         $this->metadata = $metadata;

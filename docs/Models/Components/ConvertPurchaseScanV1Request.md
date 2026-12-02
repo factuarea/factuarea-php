@@ -1,0 +1,10 @@
+# ConvertPurchaseScanV1Request
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `expectedVersion`                                                                          | *int*                                                                                      | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `allowCreateSupplier`                                                                      | *?bool*                                                                                    | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `purchaseOrderId`                                                                          | *?string*                                                                                  | :heavy_minus_sign:                                                                         | Purchase order to link to the created expense. Requires the `purchase_orders:write` scope. |

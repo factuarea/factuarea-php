@@ -97,46 +97,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.create" method="post" path="/accounts/{account}/members" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\AddAccountMemberV1Request(
-    name: '<value>',
-    email: 'Luciano10@gmail.com',
-    password: 'Ynp9gKjYicJQzDC',
-    role: Components\AddAccountMemberV1RequestRole::Member,
-    grants: [],
-);
-
-$response = $sdk->account->members->publicApiV1AccountMembersCreate(
-    account: '65b4df91-42e7-423a-b2b2-a727b36e4a4a',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.members.create" method="post" path="/accounts/{account}/members" example="invalid_api_key" -->
@@ -257,46 +217,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.create" method="post" path="/accounts/{account}/members" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\AddAccountMemberV1Request(
-    name: '<value>',
-    email: 'Luciano10@gmail.com',
-    password: 'Ynp9gKjYicJQzDC',
-    role: Components\AddAccountMemberV1RequestRole::Member,
-    grants: [],
-);
-
-$response = $sdk->account->members->publicApiV1AccountMembersCreate(
-    account: '1a1371c9-dfd4-404b-b07c-19ca4b6f80a0',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.members.create" method="post" path="/accounts/{account}/members" example="success" -->
@@ -327,46 +247,6 @@ $body = new Components\AddAccountMemberV1Request(
 
 $response = $sdk->account->members->publicApiV1AccountMembersCreate(
     account: '61716414',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.create" method="post" path="/accounts/{account}/members" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\AddAccountMemberV1Request(
-    name: '<value>',
-    email: 'Luciano10@gmail.com',
-    password: 'Ynp9gKjYicJQzDC',
-    role: Components\AddAccountMemberV1RequestRole::Member,
-    grants: [],
-);
-
-$response = $sdk->account->members->publicApiV1AccountMembersCreate(
-    account: 'cd6b2f17-c2aa-4847-a88e-496ae172c344',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

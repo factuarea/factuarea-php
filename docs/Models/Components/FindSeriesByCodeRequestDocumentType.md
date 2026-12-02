@@ -10,3 +10,5 @@
 | `DeliveryNote`      | delivery_note       |
 | `Proforma`          | proforma            |
 | `TransportDocument` | transport_document  |
+| `SalesOrder`        | sales_order         |
+| `PurchaseOrder`     | purchase_order      |

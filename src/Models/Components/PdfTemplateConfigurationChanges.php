@@ -58,7 +58,7 @@ class PdfTemplateConfigurationChanges
     public ?PdfTemplateConfigurationChangesWatermark $watermark = null;
 
     /**
-     * Document subtitle per document type and language. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated.
+     * Document subtitle per document type and language. The order types `sales-order` and `purchase-order` (schema_version 2 only) are optional: a revision that does not carry them prints the default subtitle. Besides plain text it may use the tokens `{status}`, `{reference}`, `{title}` and `{number}`, replaced when the document is rendered; a token with no value is removed together with its orphan separators and an unknown brace expression is kept literally. Any language key is accepted and tokens are not validated.
      *
      * @var ?\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesTitles $titles
      */
@@ -68,7 +68,7 @@ class PdfTemplateConfigurationChanges
     public ?PdfTemplateConfigurationChangesTitles $titles = null;
 
     /**
-     * Columns of the lines table, in print order; the list is replaced as a whole. `description` cannot be hidden. The `sku` column is only printed on the pro forma (catalog code); on the other documents it is not printed even when visible, and the SKU appears only with `table.concept_mode` `combined`.
+     * Columns of the lines table, in print order; the list is replaced as a whole. `description` cannot be hidden. The `sku` column is only printed on the pro forma (catalog code); on the other documents it is not printed even when visible, and the SKU appears only with `table.concept_mode` `combined`. The `supplier_sku` column (Supplier ref.) is only printed on the purchase order (schema_version 2 only).
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\PdfTemplateConfigurationChangesColumn> $columns
      */

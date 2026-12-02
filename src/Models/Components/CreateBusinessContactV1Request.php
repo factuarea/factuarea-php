@@ -151,6 +151,18 @@ class CreateBusinessContactV1Request
     public ?string $commercialName = null;
 
     /**
+     * Optional delivery address of the contact. `line_1` accepts 255 characters although the column holds 500;
+     *
+     * the other parts follow the postal address limits, except `line_2` (100) and `postal_code` (10).
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_address')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestDeliveryAddress|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null;
+
+    /**
      *
      * @var ?string $contactPerson
      */
@@ -220,6 +232,7 @@ class CreateBusinessContactV1Request
     public ?array $metadata = null;
 
     /**
+     * Third-party integration key from your ERP/CRM, up to 100 characters and unique per company: creating with one that already exists updates that contact. The prefix `channel-holder:` (in any letter case) is reserved for the generic buyer contacts of the sales channels: a value starting with it is rejected with 422 `validation_failed` (`param` `external_id`).
      *
      * @var ?string $externalId
      */
@@ -278,6 +291,7 @@ class CreateBusinessContactV1Request
      * @param  ?string  $vatId
      * @param  ?string  $businessName
      * @param  ?string  $commercialName
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestDeliveryAddress  $deliveryAddress
      * @param  ?string  $contactPerson
      * @param  ?string  $email
      * @param  ?string  $phone
@@ -293,7 +307,7 @@ class CreateBusinessContactV1Request
      * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestSupplierProfile  $supplierProfile
      * @phpstan-pure
      */
-    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null)
+    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null)
     {
         $this->name = $name;
         $this->kind = $kind;
@@ -311,6 +325,7 @@ class CreateBusinessContactV1Request
         $this->vatId = $vatId;
         $this->businessName = $businessName;
         $this->commercialName = $commercialName;
+        $this->deliveryAddress = $deliveryAddress;
         $this->contactPerson = $contactPerson;
         $this->email = $email;
         $this->phone = $phone;

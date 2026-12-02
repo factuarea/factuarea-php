@@ -20,12 +20,15 @@ use Speakeasy\Serializer\DeserializationContext;
 class Stores
 {
     private SDKConfiguration $sdkConfiguration;
+    public ProductLinks $productLinks;
+
     /**
      * @param  SDKConfiguration  $sdkConfig
      */
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
+        $this->productLinks = new ProductLinks($this->sdkConfiguration);
     }
     /**
      * @param  string  $baseUrl

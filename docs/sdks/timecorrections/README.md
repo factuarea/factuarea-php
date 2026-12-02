@@ -252,44 +252,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.create" method="post" path="/companies/{company}/time-corrections" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\RequestTimeCorrectionRequest(
-    timeEntryId: '4c593fb3-17cc-4190-9b75-e398204e90d7',
-    kind: Components\RequestTimeCorrectionRequestKind::RemoveEntry,
-    reason: '<value>',
-);
-
-$response = $sdk->timeCorrections->publicApiV1TimeCorrectionsCreate(
-    company: 'cb5cc8c3-91e3-4093-a4d2-b1b9207471a6',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.create" method="post" path="/companies/{company}/time-corrections" example="invalid_api_key" -->
@@ -366,44 +328,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.create" method="post" path="/companies/{company}/time-corrections" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\RequestTimeCorrectionRequest(
-    timeEntryId: '4c593fb3-17cc-4190-9b75-e398204e90d7',
-    kind: Components\RequestTimeCorrectionRequestKind::RemoveEntry,
-    reason: '<value>',
-);
-
-$response = $sdk->timeCorrections->publicApiV1TimeCorrectionsCreate(
-    company: '4c593fb3-17cc-4190-9b75-e398204e90d7',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.create" method="post" path="/companies/{company}/time-corrections" example="success" -->
@@ -432,44 +356,6 @@ $body = new Components\RequestTimeCorrectionRequest(
 
 $response = $sdk->timeCorrections->publicApiV1TimeCorrectionsCreate(
     company: 'Emmerich and Sons',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.create" method="post" path="/companies/{company}/time-corrections" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\RequestTimeCorrectionRequest(
-    timeEntryId: '4c593fb3-17cc-4190-9b75-e398204e90d7',
-    kind: Components\RequestTimeCorrectionRequestKind::RemoveEntry,
-    reason: '<value>',
-);
-
-$response = $sdk->timeCorrections->publicApiV1TimeCorrectionsCreate(
-    company: '0952d117-6d85-4cf7-a29c-6450120b0b94',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -530,45 +416,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1TimeCorrectionsRejectRequest(
     company: '58d262ea-e822-4579-91ee-d7aabfd132c9',
     timeCorrection: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RejectTimeCorrectionRequest(
-        reason: '<value>',
-    ),
-);
-
-$response = $sdk->timeCorrections->publicApiV1TimeCorrectionsReject(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.reject" method="post" path="/companies/{company}/time-corrections/{time_correction}/reject" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1TimeCorrectionsRejectRequest(
-    company: '3c940f2b-715a-4a00-bee2-89ae9936091d',
-    timeCorrection: 'a8c15798-84ba-4267-a7e3-4ee59c348c7f',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RejectTimeCorrectionRequest(
@@ -701,45 +548,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.reject" method="post" path="/companies/{company}/time-corrections/{time_correction}/reject" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1TimeCorrectionsRejectRequest(
-    company: '58d262ea-e822-4579-91ee-d7aabfd132c9',
-    timeCorrection: '53a3a05f-4dfc-4ef3-ac1c-4c140a036b7e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RejectTimeCorrectionRequest(
-        reason: '<value>',
-    ),
-);
-
-$response = $sdk->timeCorrections->publicApiV1TimeCorrectionsReject(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.reject" method="post" path="/companies/{company}/time-corrections/{time_correction}/reject" example="success" -->
@@ -764,45 +572,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1TimeCorrectionsRejectRequest(
     company: 'Keeling - Cassin',
     timeCorrection: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\RejectTimeCorrectionRequest(
-        reason: '<value>',
-    ),
-);
-
-$response = $sdk->timeCorrections->publicApiV1TimeCorrectionsReject(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.time_corrections.reject" method="post" path="/companies/{company}/time-corrections/{time_correction}/reject" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1TimeCorrectionsRejectRequest(
-    company: '0d303ff4-4175-4ae1-a8a6-441ddd852cda',
-    timeCorrection: '362c1664-48c4-457d-814d-c1fd84e8ea51',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RejectTimeCorrectionRequest(

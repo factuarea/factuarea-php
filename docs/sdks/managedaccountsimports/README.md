@@ -91,44 +91,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.create" method="post" path="/accounts/imports" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ManagedAccountImportV1Request(
-    accountsFile: new Components\AccountsFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->managedAccounts->imports->publicApiV1ManagedAccountsImportsCreate(
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.create" method="post" path="/accounts/imports" example="invalid_api_key" -->
@@ -208,82 +170,6 @@ if ($response->object !== null) {
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.create" method="post" path="/accounts/imports" example="missing_api_key" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ManagedAccountImportV1Request(
-    accountsFile: new Components\AccountsFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->managedAccounts->imports->publicApiV1ManagedAccountsImportsCreate(
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.create" method="post" path="/accounts/imports" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ManagedAccountImportV1Request(
-    accountsFile: new Components\AccountsFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->managedAccounts->imports->publicApiV1ManagedAccountsImportsCreate(
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.create" method="post" path="/accounts/imports" example="unsupported_api_version" -->
 ```php
 declare(strict_types=1);
 
@@ -476,43 +362,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.preview" method="post" path="/accounts/imports/preview" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ManagedAccountImportV1Request(
-    accountsFile: new Components\AccountsFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->managedAccounts->imports->publicApiV1ManagedAccountsImportsPreview(
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.preview" method="post" path="/accounts/imports/preview" example="invalid_api_key" -->
@@ -590,80 +439,6 @@ if ($response->object !== null) {
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.preview" method="post" path="/accounts/imports/preview" example="missing_api_key" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ManagedAccountImportV1Request(
-    accountsFile: new Components\AccountsFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->managedAccounts->imports->publicApiV1ManagedAccountsImportsPreview(
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.preview" method="post" path="/accounts/imports/preview" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ManagedAccountImportV1Request(
-    accountsFile: new Components\AccountsFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-);
-
-$response = $sdk->managedAccounts->imports->publicApiV1ManagedAccountsImportsPreview(
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.imports.preview" method="post" path="/accounts/imports/preview" example="unsupported_api_version" -->
 ```php
 declare(strict_types=1);
 

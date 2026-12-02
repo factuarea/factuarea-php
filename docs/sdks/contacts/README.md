@@ -37,6 +37,7 @@
 Archive a contact: a reversible removal that keeps it fully readable (`is_archived: true`).
 - Always allowed and idempotent: archiving again returns 200 and keeps the first `archived_at`.
 - Requires `contacts:delete`; undo with `POST /companies/{company}/contacts/{contact}/restore`.
+- The generic buyer contact of a sales channel is never archived: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -97,6 +98,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsAssignContactRole
 
 Assign `customer`, `supplier`, or `lead` to a contact without changing its other roles. Assigning an already-present role is idempotent and returns the canonical contact.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -157,6 +159,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsRemoveContactRole
 
 Remove one role and its directional profile only when it has no historical or active references. A referenced role returns 422 and can be deactivated instead; removing the final role leaves the contact as unassigned while preserving its identity and history.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -218,7 +221,7 @@ if ($response->object !== null) {
 
 Archive up to 500 contacts by `ids` with partial success.
 - Always allowed and reversible, one by one, with `POST /companies/{company}/contacts/{contact}/restore`.
-- Only per-row failure: a UUID the company does not own (`contact_not_found`); the rest still succeed.
+- Per-row failures: a UUID the company does not own (`contact_not_found`) and the generic buyer contact of a sales channel, never archived (`business_rule_violation`); the rest still succeed.
 
 ### Example Usage: api_key_expired
 
@@ -288,45 +291,6 @@ $body = new Components\BulkArchiveBusinessContactsV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsBulkArchive(
     company: 'Stark, Kunde and Bode',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_archive" method="post" path="/companies/{company}/contacts/bulk/archive" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkArchiveBusinessContactsV1Request(
-    ids: [
-        'de1c5d98-5ed7-41c4-a21f-db09ac6ee48e',
-        'f98f0689-23c5-4772-8ea0-b21fc5295ec3',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkArchive(
-    company: '57ed2136-9d27-4522-839d-a4ec13063d14',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -482,7 +446,7 @@ $body = new Components\BulkArchiveBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkArchive(
-    company: 'af98f068-923c-4577-82ea-0b21fc5295ec',
+    company: 'ade1c5d9-85ed-471c-b421-fdb09ac6ee48',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -521,7 +485,7 @@ $body = new Components\BulkArchiveBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkArchive(
-    company: '207def65-b0d4-4eb6-80d5-21bc239d445a',
+    company: 'af98f068-923c-4577-82ea-0b21fc5295ec',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -560,46 +524,7 @@ $body = new Components\BulkArchiveBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkArchive(
-    company: 'ade1c5d9-85ed-471c-b421-fdb09ac6ee48',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_archive" method="post" path="/companies/{company}/contacts/bulk/archive" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkArchiveBusinessContactsV1Request(
-    ids: [
-        'de1c5d98-5ed7-41c4-a21f-db09ac6ee48e',
-        'f98f0689-23c5-4772-8ea0-b21fc5295ec3',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkArchive(
-    company: '82eeedac-62cf-4ef7-86ef-dd4dc5367038',
+    company: '207def65-b0d4-4eb6-80d5-21bc239d445a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -649,45 +574,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_archive" method="post" path="/companies/{company}/contacts/bulk/archive" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkArchiveBusinessContactsV1Request(
-    ids: [
-        'de1c5d98-5ed7-41c4-a21f-db09ac6ee48e',
-        'f98f0689-23c5-4772-8ea0-b21fc5295ec3',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkArchive(
-    company: 'b473d299-2ec3-4ab8-aab8-54729a86d61f',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -713,6 +599,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsBulkChangeContactRoleStatus
 
 Set one customer, supplier or fiscal lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
+- The generic buyer contact of a sales channel is never modified: it fails in `failures` with `business_rule_violation` and the rest still succeed.
 
 ### Example Usage: api_key_expired
 
@@ -788,48 +675,6 @@ $body = new Components\BulkChangeContactRoleStatusV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
     company: 'Rowe, Emmerich and Braun',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_change_contact_role_status" method="post" path="/companies/{company}/contacts/bulk/status" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkChangeContactRoleStatusV1Request(
-    ids: [
-        'f98d71b5-8cec-4317-b5b7-0377da0927ef',
-        'f7f06803-f1fa-4978-823a-2d85ecff1260',
-        'c66c5050-7cf0-4d7b-8259-81c1054574e2',
-    ],
-    role: Components\BulkChangeContactRoleStatusV1RequestRole::Customer,
-    status: Components\BulkChangeContactRoleStatusV1RequestStatus::Active,
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
-    company: '18c69546-3cc1-41d7-91a9-f4cf9c490a36',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -997,7 +842,7 @@ $body = new Components\BulkChangeContactRoleStatusV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
-    company: 'ef7f0680-3f1f-4a97-8823-a2d85ecff126',
+    company: 'cf98d71b-58ce-4c31-b75b-70377da0927e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1039,7 +884,7 @@ $body = new Components\BulkChangeContactRoleStatusV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
-    company: '2c66c505-07cf-40d7-8b25-981c1054574e',
+    company: 'ef7f0680-3f1f-4a97-8823-a2d85ecff126',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1081,49 +926,7 @@ $body = new Components\BulkChangeContactRoleStatusV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
-    company: 'cf98d71b-58ce-4c31-b75b-70377da0927e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_change_contact_role_status" method="post" path="/companies/{company}/contacts/bulk/status" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkChangeContactRoleStatusV1Request(
-    ids: [
-        'f98d71b5-8cec-4317-b5b7-0377da0927ef',
-        'f7f06803-f1fa-4978-823a-2d85ecff1260',
-        'c66c5050-7cf0-4d7b-8259-81c1054574e2',
-    ],
-    role: Components\BulkChangeContactRoleStatusV1RequestRole::Customer,
-    status: Components\BulkChangeContactRoleStatusV1RequestStatus::Active,
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
-    company: '3173b56f-b52b-40ff-9d94-c69015efa157',
+    company: '2c66c505-07cf-40d7-8b25-981c1054574e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1176,48 +979,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_change_contact_role_status" method="post" path="/companies/{company}/contacts/bulk/status" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkChangeContactRoleStatusV1Request(
-    ids: [
-        'f98d71b5-8cec-4317-b5b7-0377da0927ef',
-        'f7f06803-f1fa-4978-823a-2d85ecff1260',
-        'c66c5050-7cf0-4d7b-8259-81c1054574e2',
-    ],
-    role: Components\BulkChangeContactRoleStatusV1RequestRole::Customer,
-    status: Components\BulkChangeContactRoleStatusV1RequestStatus::Active,
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkChangeContactRoleStatus(
-    company: '4b5fa83b-8e38-4ff5-99b6-bd7a67fbe34a',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -1243,6 +1004,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsBulkCreate
 
 Create or upsert up to 500 canonical contacts. Each row accepts the same identity, cumulative roles and directional profiles as `POST /companies/{company}/contacts`. With `dry_run=true`, validate every row without persisting and return its classification.
+- A row whose `external_id` starts with the reserved prefix `channel-holder:` fails with `validation_failed` on `external_id`; the other rows go on.
 
 ### Example Usage: dry_run
 
@@ -1272,7 +1034,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1284,56 +1046,6 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsBulkCreate(
     company: 'Spinka Group',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_create" method="post" path="/companies/{company}/contacts/bulk-create" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkCreateBusinessContactsV1Request(
-    contacts: [
-        new Components\CreateBusinessContactV1Request(
-            name: 'Distribuciones Ejemplo SL',
-            kind: Components\CreateBusinessContactV1RequestKind::Company,
-            taxId: 'B12345674',
-            address: new Components\CreateBusinessContactV1RequestAddress(
-                line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
-            ),
-            roles: [
-                Components\CreateBusinessContactV1RequestRole::Customer,
-                Components\CreateBusinessContactV1RequestRole::Supplier,
-            ],
-        ),
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkCreate(
-    company: '28e66123-72fc-4e95-8f40-55ce365f8718',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1372,7 +1084,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1422,7 +1134,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1433,7 +1145,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkCreate(
-    company: 'aae16118-7eae-4acf-8c05-b13b2fe8b101',
+    company: '3c67d0e0-028e-4e0b-939e-ee40a5b430a6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1472,7 +1184,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1483,7 +1195,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkCreate(
-    company: '1397f45f-1250-4cbf-9267-604f4276b6f5',
+    company: 'aae16118-7eae-4acf-8c05-b13b2fe8b101',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1522,7 +1234,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1533,57 +1245,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkCreate(
-    company: '3c67d0e0-028e-4e0b-939e-ee40a5b430a6',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_create" method="post" path="/companies/{company}/contacts/bulk-create" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkCreateBusinessContactsV1Request(
-    contacts: [
-        new Components\CreateBusinessContactV1Request(
-            name: 'Distribuciones Ejemplo SL',
-            kind: Components\CreateBusinessContactV1RequestKind::Company,
-            taxId: 'B12345674',
-            address: new Components\CreateBusinessContactV1RequestAddress(
-                line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
-            ),
-            roles: [
-                Components\CreateBusinessContactV1RequestRole::Customer,
-                Components\CreateBusinessContactV1RequestRole::Supplier,
-            ],
-        ),
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkCreate(
-    company: '7898daa2-2b71-4777-99bc-2f493322410b',
+    company: '1397f45f-1250-4cbf-9267-604f4276b6f5',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1622,7 +1284,7 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
             taxId: 'B12345674',
             address: new Components\CreateBusinessContactV1RequestAddress(
                 line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+                countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
             ),
             roles: [
                 Components\CreateBusinessContactV1RequestRole::Customer,
@@ -1634,56 +1296,6 @@ $body = new Components\BulkCreateBusinessContactsV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsBulkCreate(
     company: 'Rosenbaum - Jacobson',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_create" method="post" path="/companies/{company}/contacts/bulk-create" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkCreateBusinessContactsV1Request(
-    contacts: [
-        new Components\CreateBusinessContactV1Request(
-            name: 'Distribuciones Ejemplo SL',
-            kind: Components\CreateBusinessContactV1RequestKind::Company,
-            taxId: 'B12345674',
-            address: new Components\CreateBusinessContactV1RequestAddress(
-                line1: 'Calle Mayor',
-                countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
-            ),
-            roles: [
-                Components\CreateBusinessContactV1RequestRole::Customer,
-                Components\CreateBusinessContactV1RequestRole::Supplier,
-            ],
-        ),
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkCreate(
-    company: '87ec4cc7-46f5-4f75-8cc0-453225a038ea',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1720,7 +1332,7 @@ if ($response->object !== null) {
 
 Delete up to 500 contacts by `ids` with partial success, applying the same soft delete as the single delete.
 - Irreversible through the API; for a reversible one use `POST /companies/{company}/contacts/bulk/archive`.
-- Only per-row failure is `contact_not_found`, returned with `id`, `error_code` and `error_message`.
+- Per-row failures, with `id`, `error_code` and `error_message`: `contact_not_found`, and `business_rule_violation` for the generic buyer contact of a sales channel, never deleted.
 
 ### Example Usage: api_key_expired
 
@@ -1788,44 +1400,6 @@ $body = new Components\BulkDeleteBusinessContactsV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsBulkDelete(
     company: 'Quitzon - Lind',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_delete" method="post" path="/companies/{company}/contacts/bulk-delete" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkDeleteBusinessContactsV1Request(
-    ids: [
-        '9ed881bb-b54b-48d1-8e0a-6a09c7dddb1e',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkDelete(
-    company: '838af0e6-6587-4236-ab97-b7ddf300a386',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1977,7 +1551,7 @@ $body = new Components\BulkDeleteBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkDelete(
-    company: '223b27e3-5a32-4d14-a2d9-56f3667418b9',
+    company: '69ed881b-bb54-4b8d-b1e0-a6a09c7dddb1',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2015,7 +1589,7 @@ $body = new Components\BulkDeleteBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkDelete(
-    company: '17a4557d-b710-4f5b-9141-d21b67bfd4ac',
+    company: '223b27e3-5a32-4d14-a2d9-56f3667418b9',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2053,45 +1627,7 @@ $body = new Components\BulkDeleteBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsBulkDelete(
-    company: '69ed881b-bb54-4b8d-b1e0-a6a09c7dddb1',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_delete" method="post" path="/companies/{company}/contacts/bulk-delete" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkDeleteBusinessContactsV1Request(
-    ids: [
-        '9ed881bb-b54b-48d1-8e0a-6a09c7dddb1e',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkDelete(
-    company: 'f86a0e60-7e3b-4168-84b8-d48ef91dc81d',
+    company: '17a4557d-b710-4f5b-9141-d21b67bfd4ac',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2140,44 +1676,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.bulk_delete" method="post" path="/companies/{company}/contacts/bulk-delete" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\BulkDeleteBusinessContactsV1Request(
-    ids: [
-        '9ed881bb-b54b-48d1-8e0a-6a09c7dddb1e',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsBulkDelete(
-    company: 'f5d77af1-06a7-4743-85c9-725435fd8655',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -2203,6 +1701,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsChangeContactRoleStatus
 
 Set one commercial role to `active` or `inactive`. The other role and the platform RBAC role of every user remain unchanged.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 
@@ -2232,7 +1731,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2272,47 +1771,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsChangeContactRoleStatus(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.change_contact_role_status" method="patch" path="/companies/{company}/contacts/{contact}/roles/{role}/status" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
-    company: '5778a98f-a250-41f0-9a58-a34326bf0f12',
-    contact: '78e7cb17-e637-4d38-96b9-fa1783f91615',
-    role: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2352,7 +1811,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2392,7 +1851,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2432,7 +1891,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2466,7 +1925,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
-    company: '2fd0536a-32a7-4932-bdee-18244b46f27e',
+    company: '8579d8e6-1a48-4249-85da-02ede2558a6b',
     contact: '<value>',
     role: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
@@ -2506,7 +1965,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
-    company: '90b61aea-a390-4b56-812a-6204199bf0d6',
+    company: '2fd0536a-32a7-4932-bdee-18244b46f27e',
     contact: '<value>',
     role: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
@@ -2546,48 +2005,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
-    company: '8579d8e6-1a48-4249-85da-02ede2558a6b',
+    company: '90b61aea-a390-4b56-812a-6204199bf0d6',
     contact: '<value>',
-    role: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsChangeContactRoleStatus(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.change_contact_role_status" method="patch" path="/companies/{company}/contacts/{contact}/roles/{role}/status" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
-    company: '53ecbcef-ca28-4c1b-b714-4b749520dfe2',
-    contact: '83c53d7a-0879-4554-b53d-1f931882eb90',
     role: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
@@ -2632,47 +2051,7 @@ $request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsChangeContactRoleStatus(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.change_contact_role_status" method="patch" path="/companies/{company}/contacts/{contact}/roles/{role}/status" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsChangeContactRoleStatusRequest(
-    company: 'bc30da67-92ce-4836-b85f-fe7bc0b40157',
-    contact: '61a3948d-dee9-4006-bbf3-f72f9a231362',
-    role: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ChangeContactRoleStatusV1Request(
-        status: Components\ChangeContactRoleStatusV1RequestStatus::Active,
+        status: Components\ChangeContactRoleStatusV1RequestStatus::Inactive,
     ),
 );
 
@@ -2708,6 +2087,7 @@ if ($response->object !== null) {
 Create one canonical contact with no role or any combination of `customer`, `supplier` and `lead`; the response `id` is a UUID v7.
 - A repeated `Idempotency-Key` replays the original response without duplicating the contact.
 - An existing `external_id` is updated idempotently within the company.
+- An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
 
 ### Example Usage: api_key_expired
 
@@ -2735,7 +2115,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2781,7 +2161,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2847,52 +2227,6 @@ if ($response->twoHundredApplicationJsonObject !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.create" method="post" path="/companies/{company}/contacts" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateBusinessContactV1Request(
-    name: 'Distribuciones Ejemplo SL',
-    kind: Components\CreateBusinessContactV1RequestKind::Company,
-    taxId: 'B12345674',
-    address: new Components\CreateBusinessContactV1RequestAddress(
-        line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
-    ),
-    roles: [
-        Components\CreateBusinessContactV1RequestRole::Customer,
-        Components\CreateBusinessContactV1RequestRole::Supplier,
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsCreate(
-    company: 'e38f0928-24ee-4964-abdd-2a6bba090f79',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.contacts.create" method="post" path="/companies/{company}/contacts" example="invalid_api_key" -->
@@ -2919,7 +2253,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -2965,7 +2299,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3011,7 +2345,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3057,7 +2391,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3066,7 +2400,7 @@ $body = new Components\CreateBusinessContactV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsCreate(
-    company: '6b1384a6-f18d-453e-89c0-6852c71dafb6',
+    company: 'd6518883-78bc-4e46-b538-4ac03f04d318',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -3103,7 +2437,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3112,7 +2446,7 @@ $body = new Components\CreateBusinessContactV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsCreate(
-    company: '28d18e93-3932-47ea-a106-66e2af185c12',
+    company: '6b1384a6-f18d-453e-89c0-6852c71dafb6',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -3149,7 +2483,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3158,53 +2492,7 @@ $body = new Components\CreateBusinessContactV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsCreate(
-    company: 'd6518883-78bc-4e46-b538-4ac03f04d318',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.create" method="post" path="/companies/{company}/contacts" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateBusinessContactV1Request(
-    name: 'Distribuciones Ejemplo SL',
-    kind: Components\CreateBusinessContactV1RequestKind::Company,
-    taxId: 'B12345674',
-    address: new Components\CreateBusinessContactV1RequestAddress(
-        line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
-    ),
-    roles: [
-        Components\CreateBusinessContactV1RequestRole::Customer,
-        Components\CreateBusinessContactV1RequestRole::Supplier,
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsCreate(
-    company: '0cec363b-c9bc-4202-8e52-65cf91bdfd2a',
+    company: '28d18e93-3932-47ea-a106-66e2af185c12',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -3241,7 +2529,7 @@ $body = new Components\CreateBusinessContactV1Request(
     taxId: 'B12345674',
     address: new Components\CreateBusinessContactV1RequestAddress(
         line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
+        countryCode: Components\CreateBusinessContactV1RequestAddressCountryCode::Es,
     ),
     roles: [
         Components\CreateBusinessContactV1RequestRole::Customer,
@@ -3251,52 +2539,6 @@ $body = new Components\CreateBusinessContactV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsCreate(
     company: 'Littel LLC',
-    body: $body,
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.create" method="post" path="/companies/{company}/contacts" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\CreateBusinessContactV1Request(
-    name: 'Distribuciones Ejemplo SL',
-    kind: Components\CreateBusinessContactV1RequestKind::Company,
-    taxId: 'B12345674',
-    address: new Components\CreateBusinessContactV1RequestAddress(
-        line1: 'Calle Mayor',
-        countryCode: Components\CreateBusinessContactV1RequestCountryCode::Es,
-    ),
-    roles: [
-        Components\CreateBusinessContactV1RequestRole::Customer,
-        Components\CreateBusinessContactV1RequestRole::Supplier,
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsCreate(
-    company: '4938dd4c-ec14-42b5-8bdf-e10c91da978a',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -3391,6 +2633,7 @@ if ($response->businessContactList !== null) {
 Soft delete a contact: it disappears from every read surface and its detail answers 404 `contact_not_found`.
 - Irreversible through the API (`restore` only unarchives); documents that reference it are preserved.
 - Releases the tax ID and `external_id`; emits `contact.deleted`. Use `archive` to keep it readable.
+- The generic buyer contact of a sales channel is never deleted: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -3509,6 +2752,8 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdate
 
 Update only the common identity and contact fields. Roles and directional profiles have explicit endpoints so changing customer data can never overwrite supplier defaults. A duplicate fiscal identity or external ID returns 409.
+- An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 
@@ -3576,48 +2821,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ContactsUpdateRequest(
     company: 'Armstrong - Kuphal',
     contact: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateBusinessContactV1Request(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.update" method="patch" path="/companies/{company}/contacts/{contact}" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsUpdateRequest(
-    company: '873d8e02-da5d-4ac0-9dd0-8151dbe3984b',
-    contact: '0ef435e8-105d-4079-b344-a6c9a5c5fcbe',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateBusinessContactV1Request(
@@ -3784,7 +2987,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsUpdateRequest(
-    company: '13d69271-e70e-4c7a-9b4d-8eb7c46c9bab',
+    company: '6b0f5e36-4740-47e6-a966-4b65be8f0b8f',
     contact: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
@@ -3826,7 +3029,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsUpdateRequest(
-    company: '8b384609-e939-4402-a46f-90c16dfe898e',
+    company: '13d69271-e70e-4c7a-9b4d-8eb7c46c9bab',
     contact: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
@@ -3868,50 +3071,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsUpdateRequest(
-    company: '6b0f5e36-4740-47e6-a966-4b65be8f0b8f',
+    company: '8b384609-e939-4402-a46f-90c16dfe898e',
     contact: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateBusinessContactV1Request(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.update" method="patch" path="/companies/{company}/contacts/{contact}" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsUpdateRequest(
-    company: 'd389b09c-5858-4a38-9938-64f2d02cfdff',
-    contact: '07c9774d-17db-4f0d-838b-8bcadc189a32',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateBusinessContactV1Request(
@@ -3954,48 +3115,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ContactsUpdateRequest(
     company: 'Renner Group',
     contact: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateBusinessContactV1Request(
-        metadata: [
-            'erp_code' => 'IVA-GEN',
-            'ledger_account' => '477000',
-        ],
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsUpdate(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.update" method="patch" path="/companies/{company}/contacts/{contact}" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsUpdateRequest(
-    company: 'd9f0b0fc-4bdc-406f-a6f8-34d1bf77d2ed',
-    contact: '0ffe2bdc-bc8f-443c-a087-dbabeb0e8eeb',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateBusinessContactV1Request(
@@ -4086,11 +3205,11 @@ if ($response->res !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1ContactsFindByExternalId
 
@@ -4157,41 +3276,6 @@ $body = new Components\FindBusinessContactByExternalIdV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
     company: 'Dickens LLC',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.find_by_external_id" method="post" path="/companies/{company}/contacts/find-by-external-id" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindBusinessContactByExternalIdV1Request(
-    externalId: '<id>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
-    company: 'bddf5539-6bcd-4d87-a62b-54d105f9488b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4331,7 +3415,7 @@ $body = new Components\FindBusinessContactByExternalIdV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
-    company: '7bef7b77-c34b-4139-bd79-dfc9c922d230',
+    company: '3adc0312-5683-4a67-80a8-1d1f233f9aa0',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4366,7 +3450,7 @@ $body = new Components\FindBusinessContactByExternalIdV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
-    company: 'e5326110-d66a-4f67-a77a-513c9a024e16',
+    company: '7bef7b77-c34b-4139-bd79-dfc9c922d230',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4401,42 +3485,7 @@ $body = new Components\FindBusinessContactByExternalIdV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
-    company: '3adc0312-5683-4a67-80a8-1d1f233f9aa0',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.find_by_external_id" method="post" path="/companies/{company}/contacts/find-by-external-id" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindBusinessContactByExternalIdV1Request(
-    externalId: '<id>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
-    company: '1defdd4b-0d50-482a-a91d-3f0fc7159cd7',
+    company: 'e5326110-d66a-4f67-a77a-513c9a024e16',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4472,41 +3521,6 @@ $body = new Components\FindBusinessContactByExternalIdV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
     company: 'O\'Conner - Steuber',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.find_by_external_id" method="post" path="/companies/{company}/contacts/find-by-external-id" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindBusinessContactByExternalIdV1Request(
-    externalId: '<id>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsFindByExternalId(
-    company: '381c3394-b698-4016-9e9d-2665384d1134',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4602,41 +3616,6 @@ $body = new Components\FindBusinessContactByTaxIdV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
     company: 'Dibbert Inc',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.find_by_tax_id" method="post" path="/companies/{company}/contacts/find-by-tax-id" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindBusinessContactByTaxIdV1Request(
-    taxId: '<id>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
-    company: '3840a0b4-e0ac-4e22-b4e6-cfdb07712384',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4776,7 +3755,7 @@ $body = new Components\FindBusinessContactByTaxIdV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
-    company: '09c53e2c-e1a2-4195-8398-5eb25d4719c6',
+    company: '709fc092-9a92-4559-bf46-a364c2554985',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4811,7 +3790,7 @@ $body = new Components\FindBusinessContactByTaxIdV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
-    company: '0b5e4122-c516-45a9-b4d8-83d5cc41f27b',
+    company: '09c53e2c-e1a2-4195-8398-5eb25d4719c6',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4846,42 +3825,7 @@ $body = new Components\FindBusinessContactByTaxIdV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
-    company: '709fc092-9a92-4559-bf46-a364c2554985',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.find_by_tax_id" method="post" path="/companies/{company}/contacts/find-by-tax-id" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindBusinessContactByTaxIdV1Request(
-    taxId: '<id>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
-    company: '00a0aca6-ea3d-464f-bb84-f8cef80fc0ea',
+    company: '0b5e4122-c516-45a9-b4d8-83d5cc41f27b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -4917,41 +3861,6 @@ $body = new Components\FindBusinessContactByTaxIdV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
     company: 'Bashirian LLC',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.find_by_tax_id" method="post" path="/companies/{company}/contacts/find-by-tax-id" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\FindBusinessContactByTaxIdV1Request(
-    taxId: '<id>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsFindByTaxId(
-    company: '47385f14-982c-4b33-b2c2-d7e401a21783',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -5165,6 +4074,7 @@ Import contacts from CSV with target roles, field mapping, conflict strategy and
 - Returns an `import_uuid` with 200 (sync) or 202 (queued); `dry_run` is synchronous and uses no quota.
 - Exhausted allowance returns 429 `import_row_quota_exceeded`; an empty file 422 subcode `empty_import`.
 - CSV, TXT, XLSX or XLS up to 10 MB.
+- A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
 
 ### Example Usage: api_key_expired
 
@@ -5288,50 +4198,6 @@ $body = new Components\ImportBusinessContactsV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsImport(
     company: 'Kemmer, Kunde and Boehm',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.import" method="post" path="/companies/{company}/contacts/import" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ImportBusinessContactsV1Request(
-    file: new Components\ImportBusinessContactsV1RequestFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-    mapping: [
-        'name' => 'Name',
-        'tax_id' => 'VAT number',
-        'external_id' => 'Id',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsImport(
-    company: '86ccb96e-b598-4fe1-bc78-98d40c071726',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -5551,7 +4417,7 @@ $body = new Components\ImportBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsImport(
-    company: '46a4c7cb-619d-4452-806a-5646d4c3b5d4',
+    company: '036d6710-e39f-4ad7-9f67-3e9ec1f0ea61',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -5595,7 +4461,7 @@ $body = new Components\ImportBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsImport(
-    company: '6fd299d7-6228-41f6-b528-8c5727f95543',
+    company: '46a4c7cb-619d-4452-806a-5646d4c3b5d4',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -5639,51 +4505,7 @@ $body = new Components\ImportBusinessContactsV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsImport(
-    company: '036d6710-e39f-4ad7-9f67-3e9ec1f0ea61',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.import" method="post" path="/companies/{company}/contacts/import" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ImportBusinessContactsV1Request(
-    file: new Components\ImportBusinessContactsV1RequestFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-    mapping: [
-        'name' => 'Name',
-        'tax_id' => 'VAT number',
-        'external_id' => 'Id',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsImport(
-    company: 'f3798778-f69c-4cfd-b395-a7a8e5a12ac3',
+    company: '6fd299d7-6228-41f6-b528-8c5727f95543',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -5738,50 +4560,6 @@ if ($response->twoHundredApplicationJsonObject !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.import" method="post" path="/companies/{company}/contacts/import" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ImportBusinessContactsV1Request(
-    file: new Components\ImportBusinessContactsV1RequestFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-    mapping: [
-        'name' => 'Name',
-        'tax_id' => 'VAT number',
-        'external_id' => 'Id',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsImport(
-    company: 'c2506750-d6ac-405e-af8e-7b5e754d595f',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->twoHundredApplicationJsonObject !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -5807,6 +4585,7 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 ## publicApiV1ContactsPreviewImport
 
 Validate a contact import without writing. Each row is classified as `create`, `update`, `add_role`, `merge_candidate`, `skip`, `conflict` or `invalid`; ambiguous identities are never merged automatically. A file containing only column headers returns 200 with total 0, no rows and source_headers preserved in their original order, so clients can inspect template columns before adding data.
+- A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
 
 ### Example Usage: api_key_expired
 
@@ -5886,50 +4665,6 @@ $body = new Components\PreviewBusinessContactImportV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsPreviewImport(
     company: 'King - Gleichner',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.preview_import" method="post" path="/companies/{company}/contacts/import/preview" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreviewBusinessContactImportV1Request(
-    file: new Components\PreviewBusinessContactImportV1RequestFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-    mapping: [
-        'name' => 'Name',
-        'tax_id' => 'VAT number',
-        'external_id' => 'Id',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsPreviewImport(
-    company: '5a39f2de-2a10-4f55-9b79-0313424f971f',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -6105,7 +4840,7 @@ $body = new Components\PreviewBusinessContactImportV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsPreviewImport(
-    company: '5e0dcbb4-c065-4b56-8f15-f29fb9dab3de',
+    company: '20b9daf7-5747-442c-ba28-259af633718f',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -6149,7 +4884,7 @@ $body = new Components\PreviewBusinessContactImportV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsPreviewImport(
-    company: '91e7e385-49ba-475d-a8c5-312b4c0bc20b',
+    company: '5e0dcbb4-c065-4b56-8f15-f29fb9dab3de',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -6193,51 +4928,7 @@ $body = new Components\PreviewBusinessContactImportV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsPreviewImport(
-    company: '20b9daf7-5747-442c-ba28-259af633718f',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.preview_import" method="post" path="/companies/{company}/contacts/import/preview" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreviewBusinessContactImportV1Request(
-    file: new Components\PreviewBusinessContactImportV1RequestFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-    mapping: [
-        'name' => 'Name',
-        'tax_id' => 'VAT number',
-        'external_id' => 'Id',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsPreviewImport(
-    company: 'ea5fb738-cfa9-42fd-aa55-aab763585aef',
+    company: '91e7e385-49ba-475d-a8c5-312b4c0bc20b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -6292,50 +4983,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.preview_import" method="post" path="/companies/{company}/contacts/import/preview" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\PreviewBusinessContactImportV1Request(
-    file: new Components\PreviewBusinessContactImportV1RequestFile(
-        fileName: 'example.file',
-        content: file_get_contents('example.file');,
-    ),
-    mapping: [
-        'name' => 'Name',
-        'tax_id' => 'VAT number',
-        'external_id' => 'Id',
-    ],
-);
-
-$response = $sdk->contacts->publicApiV1ContactsPreviewImport(
-    company: '2c805d1d-0bb6-4f04-ba29-f2a2f8693be4',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -6363,6 +5010,7 @@ if ($response->object !== null) {
 Undo the archival of a contact; nothing else changes and roles keep their previous status.
 - Idempotent: restoring a contact that is not archived returns 200 and writes nothing.
 - Needs `contacts:write`, not `contacts:delete`.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -6483,6 +5131,7 @@ if ($response->businessContactList !== null) {
 Replace the ENTIRE set of bank accounts of a contact; single accounts cannot be added or dropped.
 - `bank_accounts` is required: an empty list deletes every account, and omitting it returns 422.
 - Set invariants: one default collection and one default payment account, no repeated IBAN.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 
@@ -6547,45 +5196,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
     company: 'Reichel, Ritchie and Lakin',
     contact: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateBusinessContactBankAccountsV1Request(
-        bankAccounts: [],
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsUpdateBankAccounts(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.update_bank_accounts" method="patch" path="/companies/{company}/contacts/{contact}/bank-accounts" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
-    company: 'a8a95c8f-2679-49de-9530-7865376476b4',
-    contact: 'dc50ec12-2c97-4b87-be37-6e95f2000a77',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateBusinessContactBankAccountsV1Request(
@@ -6740,7 +5350,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
-    company: 'f70e2f2c-8e88-48fd-bb96-d487ebe9e810',
+    company: '078f9bcd-d2de-4bb8-97bb-c75a549c1efc',
     contact: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
@@ -6779,7 +5389,7 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
-    company: '073e21fb-c335-44ff-88d2-d151e41ff3bb',
+    company: 'f70e2f2c-8e88-48fd-bb96-d487ebe9e810',
     contact: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
@@ -6818,47 +5428,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
-    company: '078f9bcd-d2de-4bb8-97bb-c75a549c1efc',
+    company: '073e21fb-c335-44ff-88d2-d151e41ff3bb',
     contact: '<value>',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateBusinessContactBankAccountsV1Request(
-        bankAccounts: [],
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsUpdateBankAccounts(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.update_bank_accounts" method="patch" path="/companies/{company}/contacts/{contact}/bank-accounts" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
-    company: '1ececf75-2748-4bcc-b81f-966675ece0d3',
-    contact: 'a492d2e4-b221-4941-ae53-92b1fd041607',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateBusinessContactBankAccountsV1Request(
@@ -6913,45 +5484,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.update_bank_accounts" method="patch" path="/companies/{company}/contacts/{contact}/bank-accounts" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1ContactsUpdateBankAccountsRequest(
-    company: 'babd2b29-b344-4de4-921d-efa06d289d65',
-    contact: 'e02bcd68-060a-48f6-82bb-9eac8c5d9f66',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\UpdateBusinessContactBankAccountsV1Request(
-        bankAccounts: [],
-    ),
-);
-
-$response = $sdk->contacts->publicApiV1ContactsUpdateBankAccounts(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 
 ### Parameters
 
@@ -6974,6 +5506,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdateCustomerProfile
 
 Update sales, collection, tax and DIR3 defaults for the customer role. Supplier defaults are never changed. The contact must already have the customer role.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -7033,6 +5566,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdateSupplierProfile
 
 Update purchase, payment and tax defaults for the supplier role. Customer defaults are never changed. The contact must already have the supplier role.
+- The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
 
@@ -7093,43 +5627,6 @@ if ($response->object !== null) {
 
 Verify a name and Spanish tax identifier against the AEAT census before issuing a document. The operation is stateless and fail-open: AEAT outages return `status: unavailable` rather than a server error.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.verify_census" method="post" path="/companies/{company}/contacts/census-verification" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\VerifyBusinessContactCensusV1Request(
-    taxId: '<id>',
-    name: '<value>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
-    company: '1edf97f7-6ece-486f-9d5a-6eb8997de5c4',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.contacts.verify_census" method="post" path="/companies/{company}/contacts/census-verification" example="missing_api_key" -->
@@ -7193,7 +5690,7 @@ $body = new Components\VerifyBusinessContactCensusV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
-    company: 'f8324608-2b54-4f52-887e-75092481eb49',
+    company: 'f3805233-1d1a-42a6-9d64-37a474e69a61',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -7230,7 +5727,7 @@ $body = new Components\VerifyBusinessContactCensusV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
-    company: '618f8deb-ccb4-4348-b255-b553a4038330',
+    company: 'f8324608-2b54-4f52-887e-75092481eb49',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -7267,44 +5764,7 @@ $body = new Components\VerifyBusinessContactCensusV1Request(
 );
 
 $response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
-    company: 'f3805233-1d1a-42a6-9d64-37a474e69a61',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.verify_census" method="post" path="/companies/{company}/contacts/census-verification" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\VerifyBusinessContactCensusV1Request(
-    taxId: '<id>',
-    name: '<value>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
-    company: '545fa92e-3637-400b-97f7-4131afd55808',
+    company: '618f8deb-ccb4-4348-b255-b553a4038330',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -7342,43 +5802,6 @@ $body = new Components\VerifyBusinessContactCensusV1Request(
 
 $response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
     company: 'Ferry, Lehner and Bartell',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.verify_census" method="post" path="/companies/{company}/contacts/census-verification" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\VerifyBusinessContactCensusV1Request(
-    taxId: '<id>',
-    name: '<value>',
-);
-
-$response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
-    company: 'b7e2710f-c052-4f21-934c-c49277e8d03e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

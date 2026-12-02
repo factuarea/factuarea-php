@@ -14,6 +14,7 @@
 | `Tax`              | tax                |
 | `Total`            | total              |
 | `TotalWithTax`     | total_with_tax     |
+| `SupplierSku`      | supplier_sku       |
 | `Photo`            | photo              |
 | `Variant`          | variant            |
 | `Pack`             | pack               |

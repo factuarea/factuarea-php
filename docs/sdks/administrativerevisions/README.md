@@ -300,68 +300,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.administrative_revisions.store" method="post" path="/companies/{company}/invoices/{invoice}/administrative-revisions" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1InvoicesAdministrativeRevisionsStoreRequest(
-    company: '075b2a88-f880-410d-94b1-e1657b59d380',
-    invoice: '18569bee-cce5-4943-bce5-909e4dacf2b3',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ReviseInvoiceAdministrativeRoutingRequest(
-        administrativeCentres: [
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::One,
-                code: 'L01000001',
-                name: 'Oficina contable',
-            ),
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::Two,
-                code: 'L01000002',
-                name: 'Órgano gestor',
-            ),
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::Three,
-                code: 'L01000003',
-                name: 'Unidad tramitadora',
-            ),
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::Four,
-                code: 'L01000004',
-                name: 'Órgano proponente',
-            ),
-        ],
-        reason: 'Actualizar unidad tramitadora',
-        expectedVersion: 1,
-    ),
-);
-
-$response = $sdk->invoices->administrativeRevisions->publicApiV1InvoicesAdministrativeRevisionsStore(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invoice_administrative_version_conflict
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.invoices.administrative_revisions.store" method="post" path="/companies/{company}/invoices/{invoice}/administrative-revisions" example="invoice_administrative_version_conflict" -->
@@ -424,9 +362,9 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
+### Example Usage: missing_api_key
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.administrative_revisions.store" method="post" path="/companies/{company}/invoices/{invoice}/administrative-revisions" example="retired_active_profile_header" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.administrative_revisions.store" method="post" path="/companies/{company}/invoices/{invoice}/administrative-revisions" example="missing_api_key" -->
 ```php
 declare(strict_types=1);
 
@@ -510,68 +448,6 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1InvoicesAdministrativeRevisionsStoreRequest(
     company: '40c1b16e-e750-4c97-b574-1504013881ec',
     invoice: '08e02d16-b88b-449a-aab6-7f18291e11ea',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    factuareaVersion: LocalDate::parse('2026-06-01'),
-    body: new Components\ReviseInvoiceAdministrativeRoutingRequest(
-        administrativeCentres: [
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::One,
-                code: 'L01000001',
-                name: 'Oficina contable',
-            ),
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::Two,
-                code: 'L01000002',
-                name: 'Órgano gestor',
-            ),
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::Three,
-                code: 'L01000003',
-                name: 'Unidad tramitadora',
-            ),
-            new Components\InvoiceAdministrativeCentre(
-                roleCode: Components\RoleCode::Four,
-                code: 'L01000004',
-                name: 'Órgano proponente',
-            ),
-        ],
-        reason: 'Actualizar unidad tramitadora',
-        expectedVersion: 1,
-    ),
-);
-
-$response = $sdk->invoices->administrativeRevisions->publicApiV1InvoicesAdministrativeRevisionsStore(
-    request: $request
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.administrative_revisions.store" method="post" path="/companies/{company}/invoices/{invoice}/administrative-revisions" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-use Factuarea\Sdk\Models\Operations;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$request = new Operations\PublicApiV1InvoicesAdministrativeRevisionsStoreRequest(
-    company: '5e4434c3-602a-4ded-85c0-c14257575362',
-    invoice: 'a781cd13-f9ff-4ae4-93c7-d1a4f1bbef42',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ReviseInvoiceAdministrativeRoutingRequest(

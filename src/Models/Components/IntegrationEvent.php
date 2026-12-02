@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** IntegrationEvent - One event a payment gateway sent to Factuarea, with the outcome it produced and, when it produced none, the typed reason why. Read-only and scoped to your own company. The raw content of the event is NEVER exposed: it carries personal data of your end customers and payment details, is stored encrypted only for parked events so they can be reprocessed, and is purged 30 days after being parked. */
+/** IntegrationEvent - One event a payment gateway or a connected store sent to Factuarea, with the outcome it produced and, when it produced none, the typed reason why. A store event also carries its store, the visible number of the remote order and the document it produced. Read-only and scoped to your own company. The raw content of the event is NEVER exposed: it carries personal data of your end customers and payment details, is stored encrypted only for parked events so they can be reprocessed, and is purged 30 days after being parked. */
 class IntegrationEvent
 {
     /**
@@ -30,7 +30,7 @@ class IntegrationEvent
     public IntegrationEventObject $object;
 
     /**
-     * Gateway or integration the event came from. Closed set, so it is safe to switch on it.
+     * Gateway, integration or store platform the event came from. Closed set, so it is safe to switch on it.
      *
      * @var \Factuarea\Sdk\Models\Components\IntegrationEventProvider $provider
      */
@@ -121,6 +121,32 @@ class IntegrationEvent
     public ?int $durationMs;
 
     /**
+     * Store the event came from, as `{id, name}`, or `null` when the event is not from a store or the store was disconnected.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\IntegrationEventStore $store
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('store')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\IntegrationEventStore|null')]
+    public ?IntegrationEventStore $store;
+
+    /**
+     * Visible number of the order in the store, or `null` when the event is not about a store order. It is kept after the store is disconnected.
+     *
+     * @var ?string $externalOrderNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('external_order_number')]
+    public ?string $externalOrderNumber;
+
+    /**
+     * Sales order or invoice the store event produced, resolved on read, or `null` when it produced none or the event is not from a store.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ResultDocument $resultDocument
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('result_document')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ResultDocument|null')]
+    public ?ResultDocument $resultDocument;
+
+    /**
      * Next step for this specific discard reason, in Spanish and in the imperative. Present ONLY in the detail and in the 202 of the replay — the listing omits it, because repeating the same sentence across 100 elements is noise. `null` when the reason is merely informative: if there is nothing to do, the contract does not invent an instruction. The sentence tells reproducible reasons ("… y reprocesa el evento") apart from the ones that are not ("… emítela a mano"), so it never points you at a call that would answer 422. When a reason admits BOTH ways out, they are worded as mutually exclusive and the sentence spells out the consequence of doing both: replay idempotency keys on the charge and only recognises invoices issued through that same automatic path, so an invoice created by hand does not stop it — doing both leaves two invoices for one charge, each numbered in its series and filed with VeriFactu.
      *
      * @var ?string $recommendedAction
@@ -143,10 +169,13 @@ class IntegrationEvent
      * @param  ?string  $discardReasonLabel
      * @param  ?string  $errorMessage
      * @param  ?int  $durationMs
+     * @param  ?\Factuarea\Sdk\Models\Components\IntegrationEventStore  $store
+     * @param  ?string  $externalOrderNumber
+     * @param  ?\Factuarea\Sdk\Models\Components\ResultDocument  $resultDocument
      * @param  ?string  $recommendedAction
      * @phpstan-pure
      */
-    public function __construct(string $id, IntegrationEventObject $object, IntegrationEventProvider $provider, string $eventType, string $direction, IntegrationEventStatus $status, bool $isActionable, bool $isReplayable, \DateTime $createdAt, ?IntegrationEventDiscardReason $discardReason = null, ?string $discardReasonLabel = null, ?string $errorMessage = null, ?int $durationMs = null, ?string $recommendedAction = null)
+    public function __construct(string $id, IntegrationEventObject $object, IntegrationEventProvider $provider, string $eventType, string $direction, IntegrationEventStatus $status, bool $isActionable, bool $isReplayable, \DateTime $createdAt, ?IntegrationEventDiscardReason $discardReason = null, ?string $discardReasonLabel = null, ?string $errorMessage = null, ?int $durationMs = null, ?IntegrationEventStore $store = null, ?string $externalOrderNumber = null, ?ResultDocument $resultDocument = null, ?string $recommendedAction = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -161,6 +190,9 @@ class IntegrationEvent
         $this->discardReasonLabel = $discardReasonLabel;
         $this->errorMessage = $errorMessage;
         $this->durationMs = $durationMs;
+        $this->store = $store;
+        $this->externalOrderNumber = $externalOrderNumber;
+        $this->resultDocument = $resultDocument;
         $this->recommendedAction = $recommendedAction;
     }
 }

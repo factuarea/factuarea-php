@@ -111,10 +111,10 @@ class BusinessContactImport
     /**
      * $firstDiagnostics
      *
-     * @var array<\Factuarea\Sdk\Models\Components\FirstDiagnostic> $firstDiagnostics
+     * @var array<\Factuarea\Sdk\Models\Components\BusinessContactImportFirstDiagnostic> $firstDiagnostics
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('first_diagnostics')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\FirstDiagnostic>')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\BusinessContactImportFirstDiagnostic>')]
     public array $firstDiagnostics;
 
     /**
@@ -191,7 +191,7 @@ class BusinessContactImport
      * @param  int  $warningsCount
      * @param  int  $unprocessedCount
      * @param  array<string, int>  $skipReasons
-     * @param  array<\Factuarea\Sdk\Models\Components\FirstDiagnostic>  $firstDiagnostics
+     * @param  array<\Factuarea\Sdk\Models\Components\BusinessContactImportFirstDiagnostic>  $firstDiagnostics
      * @param  array<\Factuarea\Sdk\Models\Components\BusinessContactImportOutcome>  $outcomes
      * @param  bool  $outcomesTruncated
      * @param  \DateTime  $createdAt

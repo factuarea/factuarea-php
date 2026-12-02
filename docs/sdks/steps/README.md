@@ -13,9 +13,9 @@ List the steps of a run in execution order with cursor pagination.
 - Same step documents as the run detail, without the two heavy frozen snapshots; cheaper to poll.
 - `step_index` identifies a step: it is what you replay.
 
-### Example Usage
+### Example Usage: notificacion
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.automations.runs.steps.list" method="get" path="/companies/{company}/automations/runs/{run}/steps" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.runs.steps.list" method="get" path="/companies/{company}/automations/runs/{run}/steps" example="notificacion" -->
 ```php
 declare(strict_types=1);
 
@@ -35,8 +35,43 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $request = new Operations\PublicApiV1AutomationsRunsStepsListRequest(
-    company: 'Hegmann, Bartoletti and Leffler',
-    run: '<value>',
+    company: 'b5085387-6dd0-40b0-868c-30d54bd203d4',
+    run: 'c6fbf821-6083-45fe-a959-954ad5675efd',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->automations->runs->steps->publicApiV1AutomationsRunsStepsList(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+### Example Usage: tarea_creada
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.automations.runs.steps.list" method="get" path="/companies/{company}/automations/runs/{run}/steps" example="tarea_creada" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AutomationsRunsStepsListRequest(
+    company: '6fc51488-32aa-4109-81a6-743d3999d6ef',
+    run: '23e1156e-6e59-4cc6-96d0-924a546fe853',
     factuareaVersion: LocalDate::parse('2026-06-01'),
 );
 

@@ -43,7 +43,7 @@ class Series
     public string $name;
 
     /**
-     * Document type the series numbers: `invoice`, `quote`, `delivery_note`, `proforma` or `transport_document` (transport control documents, default code `DC`, created on the first issuance).
+     * Document type the series numbers. The public API accepts CREATING a series for `invoice`, `quote`, `delivery_note`, `proforma`, `sales_order` and `purchase_order`, whose default codes are `F`, `P`, `ALB`, `PRF`, `PED` and `PC`. Transport control documents (`transport_document`, default code `DC`) are not created through this API: their series is created on the first issuance of a document. A company may also hold series of types this API does not create, so read this field as an open value and not as a closed set.
      *
      * @var string $documentType
      */

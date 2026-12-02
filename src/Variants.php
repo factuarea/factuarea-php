@@ -170,7 +170,7 @@ class Variants
     /**
      * Delete a product variant
      *
-     * Retire a product variant while preserving the immutable snapshots stored on historical documents.
+     * Retire a product variant while preserving the immutable snapshots stored on historical documents. A variant cannot be retired while it is on a stock transfer line (422 `business_rule_violation`, subcode `catalog_selection_referenced_by_stock_transfer`) or while a pack uses it or its combination (subcode `variant_in_packs`).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsVariantsDeleteRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsVariantsDeleteResponse
@@ -396,6 +396,8 @@ class Variants
      * Update a product variant
      *
      * Update the selected product variant and its optional price or stock overrides.
+     * - `manage_stock` sets where the variant takes its stock from: its own (`true`) or the stock of the product (`false`).
+     * - Changing it is rejected with 422 `variant_stock_mode_change_blocked` while stock, reservations, delivery notes or transfers in transit still depend on the current mode; the `subcode` names the cause.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsVariantsUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsVariantsUpdateResponse

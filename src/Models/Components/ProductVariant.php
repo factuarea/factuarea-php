@@ -145,6 +145,24 @@ class ProductVariant
     public ?string $grossWeightKg = null;
 
     /**
+     * Own reorder point of the variant in BASE units (decimal string, four decimals, never negative): when the physical stock of the variant is at or below it, the variant enters the reorder suggestion. `null` when not configured, in which case the suggestion falls back to the variant `low_stock_threshold`. It does NOT inherit the reorder point of the product. Independent from `low_stock_threshold`, which only drives the low-stock alert. Only a variant that manages its own stock can declare it.
+     *
+     * @var ?string $reorderPoint
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_point')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reorderPoint = null;
+
+    /**
+     * Own quantity to replenish of the variant in BASE units when it crosses its reorder point (decimal string, four decimals, never negative); `null` when not configured, in which case the suggestion proposes the missing quantity. A declared `0` counts as not declared. It does NOT inherit the quantity of the product. Only a variant that manages its own stock can declare it.
+     *
+     * @var ?string $reorderQuantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reorder_quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reorderQuantity = null;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ProductVariantObject  $object
      * @param  string  $productId
@@ -162,9 +180,11 @@ class ProductVariant
      * @param  ?\Factuarea\Sdk\Models\Components\CatalogPromotion  $promotion
      * @param  ?\Factuarea\Sdk\Models\Components\ProductAvailability  $availability
      * @param  ?string  $grossWeightKg
+     * @param  ?string  $reorderPoint
+     * @param  ?string  $reorderQuantity
      * @phpstan-pure
      */
-    public function __construct(string $id, ProductVariantObject $object, string $productId, string $name, bool $manageStock, string $stock, array $specifications, bool $active, ?string $sku = null, ?string $barcode = null, ?string $basePriceOverride = null, ?string $unitCostOverride = null, ?string $lowStockThreshold = null, ?CatalogSalePrice $salePrice = null, ?CatalogPromotion $promotion = null, ?ProductAvailability $availability = null, ?string $grossWeightKg = null)
+    public function __construct(string $id, ProductVariantObject $object, string $productId, string $name, bool $manageStock, string $stock, array $specifications, bool $active, ?string $sku = null, ?string $barcode = null, ?string $basePriceOverride = null, ?string $unitCostOverride = null, ?string $lowStockThreshold = null, ?CatalogSalePrice $salePrice = null, ?CatalogPromotion $promotion = null, ?ProductAvailability $availability = null, ?string $grossWeightKg = null, ?string $reorderPoint = null, ?string $reorderQuantity = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -183,5 +203,7 @@ class ProductVariant
         $this->promotion = $promotion;
         $this->availability = $availability;
         $this->grossWeightKg = $grossWeightKg;
+        $this->reorderPoint = $reorderPoint;
+        $this->reorderQuantity = $reorderQuantity;
     }
 }

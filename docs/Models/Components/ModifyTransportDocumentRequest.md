@@ -1,6 +1,6 @@
 # ModifyTransportDocumentRequest
 
-Modify an issued transport document. Required: `reason` (3-500 characters) and `data_origin` (`company` or `carrier_reported`). Send only the data that changes (vehicle, special authorization, dates, observations or the whole `shipments` list); the parties cannot change. Inside `shipments`, `id` only identifies a shipment of this document (any other returns 422 on `shipments.N.id`).
+Modify an issued transport document. Required: `reason` (3-500 characters) and `data_origin` (`company` or `carrier_reported`). Send only the data that changes (vehicle, special authorization, dates, observations or the whole `shipments` list); the parties cannot change. `shipments[].stock_transfer_id` sets the stock transfer source of a shipment and excludes `shipments[].delivery_note_id` in the same shipment (422 on `shipments.N.stock_transfer_id`); a shipment sent with its `id` and without that key keeps its stored source. Inside `shipments`, `id` only identifies a shipment of this document (any other returns 422 on `shipments.N.id`). A shipment states its origin with `origin` or with `shipments[].origin_warehouse_id` (UUID of a Spanish, active, non-transit warehouse of your company; any other returns 422 on `shipments.N.origin_warehouse_id`); `shipments[].loading_place_id` is still not accepted (422) and a shipment that omits both gets your default origin (your default warehouse when it is eligible, otherwise your registered address).
 
 
 ## Fields

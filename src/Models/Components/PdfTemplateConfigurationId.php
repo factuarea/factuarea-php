@@ -20,6 +20,7 @@ enum PdfTemplateConfigurationId: string
     case Tax = 'tax';
     case Total = 'total';
     case TotalWithTax = 'total_with_tax';
+    case SupplierSku = 'supplier_sku';
     case Photo = 'photo';
     case Variant = 'variant';
     case Pack = 'pack';

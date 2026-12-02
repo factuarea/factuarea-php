@@ -60,6 +60,8 @@ enum DiscardReason: string
     case RefundOfNonInvoicedCharge = 'refund_of_non_invoiced_charge';
     case StripeInvoiceWithoutAmount = 'stripe_invoice_without_amount';
     case DeauthorizationNotApplicable = 'deauthorization_not_applicable';
+    case StorefrontOrderPayment = 'storefront_order_payment';
+    case InterposedOrderNotCreatable = 'interposed_order_not_creatable';
     case StripeTaxRateUnresolved = 'stripe_tax_rate_unresolved';
     case StripeTaxabilityReasonUnsupported = 'stripe_taxability_reason_unsupported';
     case StripeForeignVat = 'stripe_foreign_vat';

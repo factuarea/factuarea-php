@@ -55,6 +55,8 @@ Typed reason why the event was discarded, from a CLOSED catalogue, or `null` whe
 | `RefundOfNonInvoicedCharge`                     | refund_of_non_invoiced_charge                   |
 | `StripeInvoiceWithoutAmount`                    | stripe_invoice_without_amount                   |
 | `DeauthorizationNotApplicable`                  | deauthorization_not_applicable                  |
+| `StorefrontOrderPayment`                        | storefront_order_payment                        |
+| `InterposedOrderNotCreatable`                   | interposed_order_not_creatable                  |
 | `StripeTaxRateUnresolved`                       | stripe_tax_rate_unresolved                      |
 | `StripeTaxabilityReasonUnsupported`             | stripe_taxability_reason_unsupported            |
 | `StripeForeignVat`                              | stripe_foreign_vat                              |

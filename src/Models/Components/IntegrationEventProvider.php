@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Gateway or integration the event came from. Closed set, so it is safe to switch on it. */
+/** Gateway, integration or store platform the event came from. Closed set, so it is safe to switch on it. */
 enum IntegrationEventProvider: string
 {
     case Stripe = 'stripe';
@@ -21,4 +21,7 @@ enum IntegrationEventProvider: string
     case Norma43 = 'norma43';
     case Norma19 = 'norma19';
     case Ubl = 'ubl';
+    case Woocommerce = 'woocommerce';
+    case Shopify = 'shopify';
+    case Prestashop = 'prestashop';
 }

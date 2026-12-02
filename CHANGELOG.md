@@ -4,6 +4,205 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.13.0] — 2026-12-02
+
+Pins the **final public contract of the ERP release** on top of `0.12.0`: sales
+and purchase orders, warehouses and stock, goods receipts, stock transfers,
+reservations, returns, carriers and shipments, and the storefront API with its
+publishable keys. The spec declares **969 operations** over **774 paths**
+(+218 / −0; 709 paths under `/companies/{company}`, 55 under
+`/accounts/{account}`, 10 at the root) and every one of them has a typed method.
+52 root resource classes, 897 component models and 682 operation models are
+added, 24 classes are removed in favour of renamed ones, and
+`Errors\ConflictException` is new: see *Changed — breaking*. The default
+`Factuarea-Version` is unchanged (`2026-10-01`; the API still accepts
+`2026-06-01`, `2026-09-01`, `2026-10-01` and `2026-11-01`). In `0.x` a breaking
+change travels in a `minor`.
+
+The order, stock, purchasing and storefront operations belong to the ERP module,
+which the API serves to companies on the Avanzado and Enterprise plans; the online
+stores (Shopify and WooCommerce) belong to Profesional.
+
+### Added
+
+- **Sales orders** (`salesOrders`, 39 operations): create, list, retrieve, update,
+  delete, confirm, close, cancel, send, PDF and its presentations, public link,
+  activity, statuses and stats, bulk create, status and delete, lines
+  (`salesOrders->lines`), buyer and shipping address, and the conversions: from a
+  quote or a proforma (`quotes->publicApiV1QuotesConvertToSalesOrder`,
+  `proformas->publicApiV1ProformasConvertToSalesOrder`) and into an invoice, a
+  delivery note, or several delivery notes served from different warehouses
+  (`publicApiV1SalesOrdersConvertToDeliveryNotes`), with the serving plan that
+  prepares it.
+- **Purchase orders** (`purchaseOrders`, 35 operations): the same lifecycle
+  (confirm, send, mark as sent, close, cancel), lines, PDF and presentations,
+  receiving plan, goods receipts of an order (`purchaseOrders->receipts`) and the
+  three-way match of an order. The reorder suggestions
+  (`purchaseReorderSuggestions`: list, preview and accept, which drafts purchase
+  orders) and the matching of a purchase invoice to an order
+  (`purchaseInvoices->match`: candidates, link, unlink, accept the deviation,
+  reject) complete the purchasing flow.
+  `purchaseInvoices->publicApiV1PurchaseInvoicesUpdatePayment` edits an expense
+  payment and `recurringInvoices->publicApiV1RecurringInvoicesUnskip` undoes the
+  skip of a generation.
+- **Warehouses and stock**: `warehouses` (19 operations: locations, default
+  warehouse, statuses), `warehouseStock`, `stockAvailability` (list, per article,
+  batch and the commitments over an article), `stockReservations` (create, find
+  and release by holder), `stockTransfers` (lines, preparation, dispatch, receive,
+  PDF and send), `goodsReceipts` (register, post, cancel, lines, sheet, stats) and
+  `stockMovements`, the movements of the whole company
+  (`publicApiV1StockMovementsList`), filterable by product, warehouse, direction,
+  reason, source type and period.
+- **Returns** (`returns`, 16 operations): request, approve, reject, receive and
+  refund (with its preview), the returnable origins and lines of a document, and
+  the candidates to correct (`returns->correctiveCandidates`).
+- **Carriers and shipments**: `carriers` (CRUD and find by code) and the
+  fulfilment of a delivery note: `deliveryNotes->fulfilmentStatus` (transition),
+  `shipment`, `packages`, `pickingList`, `pickingLines` and `pickingQueue`, plus
+  the packing list and the shipping label PDFs.
+- **Storefront API** (`storefront`, `storefrontKeys`): publishable keys
+  (create, update, revoke, rotate secret, assignable scopes), catalogue
+  (`storefront->products` with its images, options, presentations and variants,
+  `categories`, `catalogSelections`), `prices`, `availability`, cart `sessions`
+  (create, update, revalidate) and `orders` (create, checkout, confirm payment,
+  tracking, buyer identity). `stores->productLinks` lists the product links of a
+  store.
+- **Imports**: 20 operations over the four importable families (warehouses,
+  warehouse stock, sales orders and purchase orders). Each has an execution, a
+  preview, a template download, a status query and a download of the rows that
+  were not applied (`WarehousesImports`, `WarehouseStockImports`,
+  `SalesOrdersImports`, `PurchaseOrdersImports`).
+- **30 new methods take a required `string $idempotencyKey`**: the imports and
+  their previews, the bulk operations, and the delete, confirm, close, post,
+  cancel, dispatch and release of the new documents, plus opening a picking list,
+  rotating a storefront key secret and accepting a reorder suggestion. Reuse the
+  same key to repeat a call without repeating its effect.
+- **42 new webhook events** (215 in all) for the sales and purchase orders, goods
+  receipts, stock transfers, reservations, warehouses, returns, shipment progress
+  (`fulfilment.*`) and `order.received`, in the `enabledEvents` of the webhook
+  endpoints and in `Event::$data` / `WebhookDelivery::$payload`.
+- **33 new API key scopes** (155 in all): `carriers:*`, `fulfilment:*`,
+  `goods_receipts:*`, `purchase_orders:*`, `returns:*`, `sales_orders:*`,
+  `stock_reservations:*`, `stock_transfers:*`, `storefront_keys:*` and
+  `warehouses:*`.
+- **Existing resources**: `PurchaseOrder` and `SalesOrder` are document types of
+  the series, the PDF templates and the presentations (and `LogisticSheet` a PDF
+  template kind); `SupplierSku` a column of the PDF template; the agenda adds the
+  `sales_order_delivery` and `purchase_order_receipt` items; tasks link to the
+  five new entity types; the automations add eight actions
+  (`reserve_stock`, `release_stock_reservation`, `create_purchase_order`,
+  `create_delivery_note_from_order`, `apply_price_list`, `push_stock_to_store`,
+  `push_price_to_store`, `publish_catalog_to_store`); products carry the reorder
+  point and quantity, the default warehouse and stock and price summaries;
+  contacts a delivery address; the Stripe connected account a corrective series
+  and a simplified corrective series; the DeCA shipment the source stock
+  transfer and warehouse, and the document its warnings; the purchase scanner
+  the order reference and the matched purchase order; the integration events
+  `prestashop`, `shopify` and `woocommerce` providers and the store; and
+  `StoreStatus::Paused` is typed (the API returns it only to requests sent with
+  `Factuarea-Version: 2026-11-01`, see [`docs/VERSIONING.md`](docs/VERSIONING.md)).
+- `Errors\ConflictException`: `purchaseOrders->publicApiV1PurchaseOrdersSend` throws
+  it on a `409` (another request fixed the order's PDF presentation at the same
+  time; nothing was sent, retry).
+
+### Changed — breaking
+
+Regenerating renames or drops some classes. A caller that type-hints, constructs
+or imports one of them has to adapt:
+
+- **Resource classes.** `Images` is now `PacksImages` (`Packs::$images`),
+  `PublicLink` is `DeliveryNotesPublicLink` (`DeliveryNotes::$publicLink`) and
+  `StockMovements`, the class behind `Products::$stockMovements`, is
+  `ProductsStockMovements`: `StockMovements` now carries the listing of the whole
+  company. The properties and the method names do not change.
+- **Component models.** `AlternativeId` → `BusinessContactAlternativeId` (and
+  `AlternativeIdType` → `BusinessContactAlternativeIdType`);
+  `BusinessContactType` → `LatestActivityType`;
+  `ConvertPurchaseScanRequest` → `ConvertPurchaseScanV1Request` (the body of
+  `purchaseScans->publicApiV1PurchaseScansConvert()`);
+  `CreateBusinessContactV1RequestCountryCode` →
+  `CreateBusinessContactV1RequestAddressCountryCode` and
+  `UpdateBusinessContactV1RequestCountryCode` →
+  `UpdateBusinessContactV1RequestAddressCountryCode`;
+  `Delivery` → `PdfPreviewFormDelivery` and `Selection` → `PdfPreviewFormSelection`;
+  `Details` → `ErrorDetails`; `Effect` → `AutomationDryRunEffect`;
+  `FirstDiagnostic` → `BusinessContactImportFirstDiagnostic` (and
+  `FirstDiagnosticSeverity` → `BusinessContactImportFirstDiagnosticSeverity`; the
+  ERP imports bring `ErpImportFirstDiagnostic*`);
+  `Metadata` → `InvoiceActivityMetadata`;
+  `OutcomeSeverity` → `BusinessContactImportOutcomeSeverity` (or
+  `ErpImportOutcomeSeverity`); `Pause` → `RecordManualTimeEntryRequestPause`;
+  `PaymentStatus` → `PurchaseInvoicePaymentStatus` (purchase invoices) or the
+  `Storefront*PaymentStatus` enums (storefront orders);
+  `PendingOptionGroup` → `ResolvedCatalogSelectionPendingOptionGroup` or
+  `StorefrontCatalogSelectionPendingOptionGroup`; `Resolution` →
+  `ResolutionEnum`; `SourceType` → `StockMovementSourceType` (product movements)
+  or `CompanyStockMovementSourceType` (company movements); `Trigger` →
+  `AutomationCatalogTrigger`. `Quote::$client` and `Proforma::$client` are now
+  `ConvertibleClientRef` (they were `ClientRef`).
+- **Operation models.** `Operations\IncludeT` → `PublicApiV1CompaniesListInclude`,
+  and `Operations\PublicApiV1ProductsBulkUpdateStockData` →
+  `Components\ProductStockBulkUpdateResult` (the `data` of the bulk stock update).
+- **Seven responses with two success bodies swap their numbered classes.** For
+  `contacts->create`, `invoices->create`, `employeeBatches` `cancel`/`confirm`
+  and the employee and gestoria seat offer redemptions `cancel`/`confirm`, the
+  numbered `…ResponseBody1` and `…ResponseBody2` change places: the 200 property
+  (`twoHundredApplicationJsonObject`) now holds `…Body2` and the 201 or 202
+  property holds `…Body1`. The property names do not change; type-hints and
+  `instanceof` checks on the numbered classes do. The constructor of
+  `PublicApiV1InvoicesPdfLinkResponse` takes `$oneOf` before `$object`.
+- **`purchaseScans->publicApiV1PurchaseScansShow()` takes `$include` as its third
+  argument**, before `$factuareaVersion`, and the `422` of that operation is a
+  typed error. A call that passed the version by position has to name it.
+- **`loadingPlaceId` is gone from the shipment of the DeCA writes**
+  (`CreateTransportDocumentRequestShipment`, `UpdateTransportDocumentRequestShipment`
+  and `ModifyTransportDocumentRequestShipment`): the contract replaced it by
+  `stockTransferId` and `originWarehouseId`. `DryRunAutomationRuleV1Request::$eventPayload`
+  is nullable.
+- **Constructors that take new arguments before existing ones.** Reading a
+  response is unaffected. Code that builds these classes by hand with positional
+  arguments, such as test doubles, has to pass the new ones, by name:
+  - `AutomationRule`: `lastRun`, `pause`. `AutomationRun`: `document`.
+    `AutomationUsage`: the required `byRule` and `previousPeriod`.
+  - `BaseUnitReplacementPreview`: the required `warehouseStock`.
+  - `BulkPartialSuccessResultFailure`: `subcode`, `param`, `details`.
+  - `BusinessContact`, `CreateBusinessContactV1Request` and
+    `UpdateBusinessContactV1Request`: `deliveryAddress`.
+  - `CreateProductRequest` and `UpdateProductRequest`: `reorderPoint`,
+    `reorderQuantity`, `defaultWarehouseId`. `CreateProductVariantRequest` and
+    `UpdateProductVariantRequest`: `reorderPoint`, `reorderQuantity`.
+  - `CreateTransportDocumentRequest`: `stockTransferIds`. The three `…Shipment`
+    write models: `stockTransferId`, `originWarehouseId`. `TransportDocument`: the
+    required `warnings`. `TransportDocumentShipment`: `sourceType`,
+    `stockTransferId`, `originWarehouseId`.
+  - `DeliveryNote`: the required `fulfilmentStatus` and `fulfilmentStatusLabel`,
+    and `carrier`, `expectedDeliveryDate`, `packagesReference`, `trackingUrl`,
+    `salesOrder`, `warehouse`, `consigneeName`.
+  - `Field`: the required `label`, and `entityType`. `Template`: the required
+    `documentTypes`. `UsedBy`: the required `salesOrderLines`.
+  - `IntegrationEvent`: `store`, `externalOrderNumber`, `resultDocument`.
+  - `Invoice` and `InvoiceWithCheckoutBlocks`: `salesOrder`. `Proforma`:
+    `acceptedAt`, `salesOrder`. `Quote`: `approvedAt`, `salesOrder`.
+  - `PdfTemplateConfigurationColors` and `PdfTemplateConfigurationChangesColors`:
+    `ink`.
+  - `Product`: `priceSummary`, `defaultWarehouseId`, `defaultWarehouseName`,
+    `reorderPoint`, `reorderQuantity`, `stockSummary`.
+  - `PurchaseInvoice`: the required `matchStatus`, and `purchaseOrderId`,
+    `purchaseOrderNumber`, `purchaseScanId`.
+  - `PurchaseScanExtraction` and `PurchaseScanUploadBatchExtraction`: the required
+    `orderReference` and `purchaseOrderId`, and `suggestedPurchaseOrderId`.
+  - `StockMovement`: the required `undone`, and `warehouseId`, `warehouseName`,
+    `warehouseCode`, `warehouseStockAfter`, `adjustmentReason`, `note`.
+  - `UpdateConnectedAccountRequest`: `correctiveSeriesId`,
+    `simplifiedCorrectiveSeriesId`.
+  - `PublicApiV1AutomationsRulesListRequest`: `module`.
+    `PublicApiV1AutomationsRunsListRequest`: `document`.
+    `PublicApiV1DeliveryNotesListRequest`: `externalId`, `externalIdIn`,
+    `fulfilmentStatus`, `fulfilmentStatusIn`, `carrierId`, `carrierIdIn`.
+    `PublicApiV1IntegrationsEventsListRequest`: `storeId`.
+    `PublicApiV1PurchaseInvoicesListRequest`: `purchaseOrderId`, `matchStatus`,
+    `matchStatusIn`. `PublicApiV1PurchaseScansShowRequest`: `include`.
+
 ## [0.12.0] — 2026-11-29
 
 Regenerates the SDK from the published contract (API `v1.17.90`) after two

@@ -170,7 +170,7 @@ class Presentations
     /**
      * Delete a product presentation
      *
-     * Retire a commercial presentation from the product catalog while historical document snapshots remain immutable.
+     * Retire a commercial presentation from the product catalog while historical document snapshots remain immutable. A presentation that a pack uses, or whose combination a pack uses, cannot be retired: 422 `business_rule_violation` with subcode `presentation_in_packs`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsPresentationsDeleteRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsPresentationsDeleteResponse

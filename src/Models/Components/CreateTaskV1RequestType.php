@@ -21,4 +21,9 @@ enum CreateTaskV1RequestType: string
     case Contact = 'contact';
     case Product = 'product';
     case Employee = 'employee';
+    case SalesOrder = 'sales_order';
+    case PurchaseOrder = 'purchase_order';
+    case ReturnOrder = 'return_order';
+    case GoodsReceipt = 'goods_receipt';
+    case StockTransfer = 'stock_transfer';
 }

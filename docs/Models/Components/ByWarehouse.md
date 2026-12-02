@@ -1,0 +1,11 @@
+# ByWarehouse
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `warehouse`                                                                        | [Components\ByWarehouseWarehouse](../../Models/Components/ByWarehouseWarehouse.md) | :heavy_check_mark:                                                                 | The warehouse, by its public identifier, code and name.                            |
+| `physical`                                                                         | *string*                                                                           | :heavy_check_mark:                                                                 | Physical stock in this warehouse.                                                  |
+| `committed`                                                                        | *string*                                                                           | :heavy_check_mark:                                                                 | Committed in this warehouse.                                                       |
+| `available`                                                                        | *string*                                                                           | :heavy_check_mark:                                                                 | Available in this warehouse.                                                       |

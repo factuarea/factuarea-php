@@ -86,42 +86,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.plan.update" method="patch" path="/accounts/{account}/plan" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ChangeManagedAccountPlanV1Request(
-    plan: Components\ChangeManagedAccountPlanV1RequestPlan::Emprendedor,
-);
-
-$response = $sdk->managedAccounts->plan->publicApiV1ManagedAccountsPlanUpdate(
-    account: 'c2ff1c14-9362-4caf-ad92-4490e947dacc',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.plan.update" method="patch" path="/accounts/{account}/plan" example="invalid_api_key" -->
@@ -220,78 +184,6 @@ $body = new Components\ChangeManagedAccountPlanV1Request(
 
 $response = $sdk->managedAccounts->plan->publicApiV1ManagedAccountsPlanUpdate(
     account: '30476289',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.plan.update" method="patch" path="/accounts/{account}/plan" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ChangeManagedAccountPlanV1Request(
-    plan: Components\ChangeManagedAccountPlanV1RequestPlan::Emprendedor,
-);
-
-$response = $sdk->managedAccounts->plan->publicApiV1ManagedAccountsPlanUpdate(
-    account: '20eb3df1-e850-46cb-94de-b37b35d3509e',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.plan.update" method="patch" path="/accounts/{account}/plan" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\ChangeManagedAccountPlanV1Request(
-    plan: Components\ChangeManagedAccountPlanV1RequestPlan::Emprendedor,
-);
-
-$response = $sdk->managedAccounts->plan->publicApiV1ManagedAccountsPlanUpdate(
-    account: 'a29b45e3-4530-4e03-a0f8-c67a1285027a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

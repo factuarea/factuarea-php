@@ -72,45 +72,6 @@ Register the representation that lets Factuarea remit your VeriFactu records to 
 - Required: `kind` (`social_collaboration_annex_i`/`aeat_power_of_attorney`), `signer_name`, `signer_tax_id`, `granted_on`, `document` (PDF, up to 5 MB).
 - An active one is revoked; `remission_mode` may change. Returns 201 with `data`.
 
-### Example Usage: factuarea_version_invalid_format
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.representation.register" method="post" path="/companies/{company}/verifactu/representation" example="factuarea_version_invalid_format" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\RegisterCompanyRepresentationV1Request(
-    kind: Components\RepresentationKind::SocialCollaborationAnnexI,
-    signerName: '<value>',
-    signerTaxId: '<id>',
-    grantedOn: LocalDate::parse('2024-12-14'),
-);
-
-$response = $sdk->verifactu->representation->publicApiV1VerifactuRepresentationRegister(
-    company: '516bc07c-af7c-46ea-9fd1-13298276bc79',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.representation.register" method="post" path="/companies/{company}/verifactu/representation" example="missing_api_key" -->
@@ -150,45 +111,6 @@ if ($response->object !== null) {
     // handle response
 }
 ```
-### Example Usage: retired_active_profile_header
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.representation.register" method="post" path="/companies/{company}/verifactu/representation" example="retired_active_profile_header" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\RegisterCompanyRepresentationV1Request(
-    kind: Components\RepresentationKind::SocialCollaborationAnnexI,
-    signerName: '<value>',
-    signerTaxId: '<id>',
-    grantedOn: LocalDate::parse('2024-12-14'),
-);
-
-$response = $sdk->verifactu->representation->publicApiV1VerifactuRepresentationRegister(
-    company: '553f0c5c-fae0-47a9-b259-bcfd33166821',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.representation.register" method="post" path="/companies/{company}/verifactu/representation" example="success" -->
@@ -218,45 +140,6 @@ $body = new Components\RegisterCompanyRepresentationV1Request(
 
 $response = $sdk->verifactu->representation->publicApiV1VerifactuRepresentationRegister(
     company: 'Hamill Group',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
-    body: $body,
-    factuareaVersion: LocalDate::parse('2026-06-01')
-
-);
-
-if ($response->object !== null) {
-    // handle response
-}
-```
-### Example Usage: unsupported_api_version
-
-<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.representation.register" method="post" path="/companies/{company}/verifactu/representation" example="unsupported_api_version" -->
-```php
-declare(strict_types=1);
-
-require 'vendor/autoload.php';
-
-use Brick\DateTime\LocalDate;
-use Factuarea\Sdk;
-use Factuarea\Sdk\Models\Components;
-
-$sdk = Sdk\Factuarea::builder()
-    ->setSecurity(
-        new Components\Security(
-            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
-        )
-    )
-    ->build();
-
-$body = new Components\RegisterCompanyRepresentationV1Request(
-    kind: Components\RepresentationKind::SocialCollaborationAnnexI,
-    signerName: '<value>',
-    signerTaxId: '<id>',
-    grantedOn: LocalDate::parse('2024-12-14'),
-);
-
-$response = $sdk->verifactu->representation->publicApiV1VerifactuRepresentationRegister(
-    company: '4ecffd32-9858-411f-bbf8-c9fb05e4ef13',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
