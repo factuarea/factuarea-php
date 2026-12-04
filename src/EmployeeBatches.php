@@ -126,7 +126,7 @@ class EmployeeBatches
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesCancelResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesCancelResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1EmployeeBatchesCancelResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -144,7 +144,7 @@ class EmployeeBatches
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesCancelResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesCancelResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1EmployeeBatchesCancelResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -267,7 +267,7 @@ class EmployeeBatches
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesConfirmResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesConfirmResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1EmployeeBatchesConfirmResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -285,7 +285,7 @@ class EmployeeBatches
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesConfirmResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1EmployeeBatchesConfirmResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1EmployeeBatchesConfirmResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,

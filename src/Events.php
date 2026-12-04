@@ -50,7 +50,7 @@ class Events
     /**
      * List all events
      *
-     * List events in your event log with cursor-based pagination. Each event records something that happened in your account (an invoice was paid, a quote accepted, …) and is the same object delivered to your webhook endpoints. Supports filtering by `type[in]` and `created[gte|lte]`.
+     * List events in your event log with cursor-based pagination. Each event records something that happened in your account (an invoice was paid, a quote accepted, …) and is the same object delivered to your webhook endpoints. Supports filtering by `type[in]` and `created[gte|lte]`. `aggregate_id` and `data` are `null` when the credential does not cover the read scope of the document that produced the event.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1EventsListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1EventsListResponse
@@ -169,7 +169,7 @@ class Events
     /**
      * Retrieve an event
      *
-     * Retrieve a single event by its `id`, a UUID v7. Useful for auditing and replaying webhook payloads. Returns `404 event_not_found` if the event does not exist or belongs to another company.
+     * Retrieve a single event by its `id`, a UUID v7. Useful for auditing and replaying webhook payloads. Returns `404 event_not_found` if the event does not exist or belongs to another company. `aggregate_id` and `data` are `null` when the credential does not cover the read scope of the document that produced the event.
      *
      * @param  string  $company
      * @param  string  $event

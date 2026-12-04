@@ -180,6 +180,50 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.create" method="post" path="/companies/{company}/returns" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateReturnRequest(
+    originType: Components\CreateReturnRequestOriginType::DeliveryNote,
+    originId: '98da322c-6ab2-4d75-9059-ea21b535eede',
+    lines: [
+        new Components\CreateReturnRequestLine(
+            originLineId: 617641,
+            quantity: 6397.61,
+            reason: Components\LineReason::MerchandiseReturned,
+        ),
+    ],
+);
+
+$response = $sdk->returns->publicApiV1ReturnsCreate(
+    company: '4f9a01bf-2dd0-4c5c-840f-6e83fbd44ce9',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.returns.create" method="post" path="/companies/{company}/returns" example="invalid_api_key" -->
@@ -302,6 +346,94 @@ $body = new Components\CreateReturnRequest(
 
 $response = $sdk->returns->publicApiV1ReturnsCreate(
     company: '55dac34d-0c6c-40ff-bac3-436b90a0d8b8',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.create" method="post" path="/companies/{company}/returns" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateReturnRequest(
+    originType: Components\CreateReturnRequestOriginType::DeliveryNote,
+    originId: '98da322c-6ab2-4d75-9059-ea21b535eede',
+    lines: [
+        new Components\CreateReturnRequestLine(
+            originLineId: 617641,
+            quantity: 6397.61,
+            reason: Components\LineReason::MerchandiseReturned,
+        ),
+    ],
+);
+
+$response = $sdk->returns->publicApiV1ReturnsCreate(
+    company: '498da322-c6ab-42d7-b505-9ea21b535eed',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.create" method="post" path="/companies/{company}/returns" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateReturnRequest(
+    originType: Components\CreateReturnRequestOriginType::DeliveryNote,
+    originId: '98da322c-6ab2-4d75-9059-ea21b535eede',
+    lines: [
+        new Components\CreateReturnRequestLine(
+            originLineId: 617641,
+            quantity: 6397.61,
+            reason: Components\LineReason::MerchandiseReturned,
+        ),
+    ],
+);
+
+$response = $sdk->returns->publicApiV1ReturnsCreate(
+    company: '60af9488-5129-47ac-9dd0-77cdeec0ecc1',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1111,6 +1243,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.reject" method="post" path="/companies/{company}/returns/{return}/reject" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ReturnsRejectRequest(
+    company: 'fbac0f12-7780-424e-869f-db888c567afd',
+    return: 'a740d116-cef7-4b07-84ad-4b2ccc5a0949',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RejectReturnRequest(
+        rejectionReason: Components\RejectReturnRequestRejectionReason::WindowExpired,
+    ),
+);
+
+$response = $sdk->returns->publicApiV1ReturnsReject(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.returns.reject" method="post" path="/companies/{company}/returns/{return}/reject" example="invalid_api_key" -->
@@ -1213,6 +1384,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1ReturnsRejectRequest(
     company: '8014dd84-7457-414c-84f0-3f2c7d5b1a08',
     return: '3b942b16-54a2-4094-98d2-a719e42b82ae',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RejectReturnRequest(
+        rejectionReason: Components\RejectReturnRequestRejectionReason::WindowExpired,
+    ),
+);
+
+$response = $sdk->returns->publicApiV1ReturnsReject(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.reject" method="post" path="/companies/{company}/returns/{return}/reject" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ReturnsRejectRequest(
+    company: '3f8bbf60-8327-4efd-b608-6300a0d157b2',
+    return: '47d73d32-f913-4e6c-9fbc-9c0be0b43f2f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RejectReturnRequest(
+        rejectionReason: Components\RejectReturnRequestRejectionReason::WindowExpired,
+    ),
+);
+
+$response = $sdk->returns->publicApiV1ReturnsReject(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.returns.reject" method="post" path="/companies/{company}/returns/{return}/reject" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ReturnsRejectRequest(
+    company: '59f4aba5-5441-4588-92b8-014dd8474571',
+    return: 'c4f03f2c-7d5b-41a0-a833-b942b1654a20',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RejectReturnRequest(

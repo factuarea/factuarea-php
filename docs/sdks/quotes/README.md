@@ -26,6 +26,7 @@
 * [publicApiV1QuotesStats](#publicapiv1quotesstats) - Get quote stats
 * [publicApiV1QuotesListPresentations](#publicapiv1quoteslistpresentations) - List retained quote presentations
 * [publicApiV1QuotesStatuses](#publicapiv1quotesstatuses) - List quote statuses
+* [publicApiV1QuotesPublicLinkRegenerate](#publicapiv1quotespubliclinkregenerate) - Regenerate quote public link
 * [publicApiV1QuotesReject](#publicapiv1quotesreject) - Reject a quote
 * [publicApiV1QuotesRevisePresentation](#publicapiv1quotesrevisepresentation) - Create a quote presentation revision
 * [publicApiV1QuotesSend](#publicapiv1quotessend) - Send quote by email
@@ -181,6 +182,46 @@ if ($response->object !== null) {
 
 Set an explicit tenant template or null inheritance without changing numbering, totals, references, payment terms or the existing capture. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.assign_presentation" method="patch" path="/companies/{company}/quotes/{quote}/presentation" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesAssignPresentationRequest(
+    company: '8903a4b1-e4f4-442c-8d8e-127e22100780',
+    quote: 'a7d49554-9114-4787-a283-97fb41fae506',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
 ### Example Usage: inherit
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.assign_presentation" method="patch" path="/companies/{company}/quotes/{quote}/presentation" example="inherit" -->
@@ -245,6 +286,86 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesAssignPresentationRequest(
     company: '8903a4b1-e4f4-442c-8d8e-127e22100780',
     quote: 'a7d49554-9114-4787-a283-97fb41fae506',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.assign_presentation" method="patch" path="/companies/{company}/quotes/{quote}/presentation" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesAssignPresentationRequest(
+    company: '7321b275-09d0-4a99-9f07-78fbb7bc10ae',
+    quote: '62041266-d2f5-4c16-813d-def6a1945751',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.assign_presentation" method="patch" path="/companies/{company}/quotes/{quote}/presentation" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesAssignPresentationRequest(
+    company: '93c96917-c2fb-486f-9345-214e30c63964',
+    quote: '06ae2c41-8f66-4326-9a36-2c677f9fa973',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AssignDocumentPresentationRequest(
@@ -448,6 +569,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_delete" method="post" path="/companies/{company}/quotes/bulk-delete" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeleteQuotesV1Request(
+    ids: [
+        '50c6e87e-3e22-4007-8273-57d60562d3d4',
+        'a866a457-2a8b-47a8-9423-17a9e928ee10',
+        'c7a563c0-6970-4cf1-862a-2ee5c91d01a4',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkDelete(
+    company: '0a866a45-72a8-4b7a-8842-317a9e928ee1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_delete" method="post" path="/companies/{company}/quotes/bulk-delete" example="invalid_api_key" -->
@@ -528,6 +689,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_delete" method="post" path="/companies/{company}/quotes/bulk-delete" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeleteQuotesV1Request(
+    ids: [
+        '50c6e87e-3e22-4007-8273-57d60562d3d4',
+        'a866a457-2a8b-47a8-9423-17a9e928ee10',
+        'c7a563c0-6970-4cf1-862a-2ee5c91d01a4',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkDelete(
+    company: 'f50c6e87-e3e2-4200-9727-357d60562d3d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_delete" method="post" path="/companies/{company}/quotes/bulk-delete" example="success" -->
@@ -558,6 +759,46 @@ $body = new Components\BulkDeleteQuotesV1Request(
 
 $response = $sdk->quotes->publicApiV1QuotesBulkDelete(
     company: 'Waelchi LLC',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_delete" method="post" path="/companies/{company}/quotes/bulk-delete" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeleteQuotesV1Request(
+    ids: [
+        '50c6e87e-3e22-4007-8273-57d60562d3d4',
+        'a866a457-2a8b-47a8-9423-17a9e928ee10',
+        'c7a563c0-6970-4cf1-862a-2ee5c91d01a4',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkDelete(
+    company: '4c7a563c-0697-40cf-9162-a2ee5c91d01a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -624,6 +865,46 @@ $body = new Components\BulkPdfQuotesV1Request(
 
 $response = $sdk->quotes->publicApiV1QuotesBulkPdf(
     company: 'c0c79c3e-a98b-4f24-bca7-ffbf1dc8c9ba',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_pdf" method="post" path="/companies/{company}/quotes/bulk-pdf" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkPdfQuotesV1Request(
+    ids: [
+        '0c79c3ea-98bf-424c-8a7f-fbf1dc8c9bae',
+        'be108833-5a92-4a25-9212-493e66cfbcdd',
+        'e2e9abc5-2772-4592-ab01-a927e3678598',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkPdf(
+    company: '2be10883-35a9-42a2-b521-2493e66cfbcd',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -714,6 +995,86 @@ if ($response->bytes !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_pdf" method="post" path="/companies/{company}/quotes/bulk-pdf" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkPdfQuotesV1Request(
+    ids: [
+        '0c79c3ea-98bf-424c-8a7f-fbf1dc8c9bae',
+        'be108833-5a92-4a25-9212-493e66cfbcdd',
+        'e2e9abc5-2772-4592-ab01-a927e3678598',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkPdf(
+    company: 'c0c79c3e-a98b-4f24-bca7-ffbf1dc8c9ba',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_pdf" method="post" path="/companies/{company}/quotes/bulk-pdf" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkPdfQuotesV1Request(
+    ids: [
+        '0c79c3ea-98bf-424c-8a7f-fbf1dc8c9bae',
+        'be108833-5a92-4a25-9212-493e66cfbcdd',
+        'e2e9abc5-2772-4592-ab01-a927e3678598',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkPdf(
+    company: '6e2e9abc-5277-4259-a2b0-1a927e367859',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -769,6 +1130,45 @@ $body = new Components\BulkSendQuotesV1Request(
 
 $response = $sdk->quotes->publicApiV1QuotesBulkSend(
     company: 'a15eadab-4cf2-4672-9396-b624e564dbfe',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_send" method="post" path="/companies/{company}/quotes/bulk-send" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkSendQuotesV1Request(
+    ids: [
+        '15eadab4-cf26-4723-896b-624e564dbfe7',
+        'fe467341-e47e-4566-9903-ea335213c2d8',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkSend(
+    company: '0fe46734-1e47-4e56-a690-3ea335213c2d',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -896,6 +1296,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_send" method="post" path="/companies/{company}/quotes/bulk-send" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkSendQuotesV1Request(
+    ids: [
+        '15eadab4-cf26-4723-896b-624e564dbfe7',
+        'fe467341-e47e-4566-9903-ea335213c2d8',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkSend(
+    company: 'a15eadab-4cf2-4672-9396-b624e564dbfe',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_send" method="post" path="/companies/{company}/quotes/bulk-send" example="success" -->
@@ -925,6 +1364,45 @@ $body = new Components\BulkSendQuotesV1Request(
 
 $response = $sdk->quotes->publicApiV1QuotesBulkSend(
     company: 'Cartwright Inc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_send" method="post" path="/companies/{company}/quotes/bulk-send" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkSendQuotesV1Request(
+    ids: [
+        '15eadab4-cf26-4723-896b-624e564dbfe7',
+        'fe467341-e47e-4566-9903-ea335213c2d8',
+    ],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkSend(
+    company: '6fc9ad61-049c-4e64-b026-793e206fed21',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -991,6 +1469,46 @@ $body = new Components\BulkStatusQuotesV1Request(
 
 $response = $sdk->quotes->publicApiV1QuotesBulkStatus(
     company: 'bab31b60-f87e-4706-96e4-0c28ff575bd9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_status" method="post" path="/companies/{company}/quotes/bulk-status" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusQuotesV1Request(
+    ids: [
+        'b31b60f8-7e70-466e-940c-28ff575bd969',
+        '2b21a853-578a-4436-9e79-6e2c4f6540f2',
+    ],
+    newStatus: Components\BulkStatusQuotesV1RequestNewStatus::Rejected,
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkStatus(
+    company: '952b21a8-5357-48a4-b36e-796e2c4f6540',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1121,6 +1639,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_status" method="post" path="/companies/{company}/quotes/bulk-status" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusQuotesV1Request(
+    ids: [
+        'b31b60f8-7e70-466e-940c-28ff575bd969',
+        '2b21a853-578a-4436-9e79-6e2c4f6540f2',
+    ],
+    newStatus: Components\BulkStatusQuotesV1RequestNewStatus::Rejected,
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkStatus(
+    company: 'bab31b60-f87e-4706-96e4-0c28ff575bd9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_status" method="post" path="/companies/{company}/quotes/bulk-status" example="success" -->
@@ -1151,6 +1709,46 @@ $body = new Components\BulkStatusQuotesV1Request(
 
 $response = $sdk->quotes->publicApiV1QuotesBulkStatus(
     company: 'O\'Keefe, Reinger and Dietrich',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.bulk_status" method="post" path="/companies/{company}/quotes/bulk-status" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusQuotesV1Request(
+    ids: [
+        'b31b60f8-7e70-466e-940c-28ff575bd969',
+        '2b21a853-578a-4436-9e79-6e2c4f6540f2',
+    ],
+    newStatus: Components\BulkStatusQuotesV1RequestNewStatus::Rejected,
+);
+
+$response = $sdk->quotes->publicApiV1QuotesBulkStatus(
+    company: '27ee5ca3-d323-4020-9615-85bbd421b5fa',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1214,6 +1812,45 @@ $request = new Operations\PublicApiV1QuotesConvertRequest(
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ConvertQuoteRequest(),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvert(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert" method="post" path="/companies/{company}/quotes/{quote}/convert" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertRequest(
+    company: '771640ab-3a22-4380-b68b-cfebef3abfa1',
+    quote: 'e985ab1a-1f7b-491e-b552-219607b83f72',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteRequest(
+        target: Components\ConvertQuoteRequestTarget::Invoice,
+    ),
 );
 
 $response = $sdk->quotes->publicApiV1QuotesConvert(
@@ -1300,6 +1937,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert" method="post" path="/companies/{company}/quotes/{quote}/convert" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertRequest(
+    company: 'd7f415d4-4e1e-4bd0-87b5-50a900edda66',
+    quote: 'e893e883-0962-440f-8f3c-d2c96f1d2b57',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteRequest(
+        target: Components\ConvertQuoteRequestTarget::Invoice,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvert(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert" method="post" path="/companies/{company}/quotes/{quote}/convert" example="success" -->
@@ -1324,6 +2000,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesConvertRequest(
     company: 'Harvey - Shields',
     quote: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteRequest(
+        target: Components\ConvertQuoteRequestTarget::Invoice,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvert(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert" method="post" path="/companies/{company}/quotes/{quote}/convert" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertRequest(
+    company: 'b94dd0e9-9202-4c9b-ab6e-1ac3e609e71d',
+    quote: '00bd5028-c1df-4749-b553-682b275377a7',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ConvertQuoteRequest(
@@ -1431,6 +2146,48 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesConvertToSalesOrderRequest(
     company: '70ddc225-cb7c-410b-8cb6-1afe00e816a1',
     quote: '37138bc5-eeb7-4700-a096-0103cd3854ff',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteToSalesOrderV1Request(
+        buyerContact: new Components\ConvertQuoteToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert_to_sales_order" method="post" path="/companies/{company}/quotes/{quote}/convert-to-sales-order" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertToSalesOrderRequest(
+    company: '967634bc-9cbe-4165-9be3-1fd4f9db10c0',
+    quote: 'a6db8039-3504-4dab-bd69-0be216131eed',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ConvertQuoteToSalesOrderV1Request(
@@ -1557,6 +2314,90 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesConvertToSalesOrderRequest(
     company: '34bc9cbe-165b-4e31-afd4-f9db10c04a6d',
     quote: '80393504-dabd-4690-bbe2-16131eedc7a7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteToSalesOrderV1Request(
+        buyerContact: new Components\ConvertQuoteToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert_to_sales_order" method="post" path="/companies/{company}/quotes/{quote}/convert-to-sales-order" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertToSalesOrderRequest(
+    company: '21d83cd5-80e4-447b-b233-be8ff4e81283',
+    quote: '79c40306-b812-4832-813c-fc73ec4d2e1c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ConvertQuoteToSalesOrderV1Request(
+        buyerContact: new Components\ConvertQuoteToSalesOrderV1RequestBuyerContact(
+            email: 'compras@cliente.test',
+            phone: '600112233',
+        ),
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesConvertToSalesOrder(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.convert_to_sales_order" method="post" path="/companies/{company}/quotes/{quote}/convert-to-sales-order" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesConvertToSalesOrderRequest(
+    company: '7a7e85b7-c918-44c4-bad0-3af027bc49f1',
+    quote: '0e3b4cd2-449f-4f05-8529-c58e375de530',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ConvertQuoteToSalesOrderV1Request(
@@ -1729,6 +2570,49 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.create" method="post" path="/companies/{company}/quotes" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateQuoteRequest(
+    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
+    issuedOn: LocalDate::parse('2026-12-07'),
+    validUntil: LocalDate::parse('2024-11-23'),
+    metadata: [
+        'erp_code' => 'IVA-GEN',
+        'ledger_account' => '477000',
+    ],
+    lines: [],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesCreate(
+    company: '4f4168e4-3413-488e-9b37-e1e2937144bc',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.create" method="post" path="/companies/{company}/quotes" example="invalid_api_key" -->
@@ -1869,6 +2753,49 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.create" method="post" path="/companies/{company}/quotes" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateQuoteRequest(
+    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
+    issuedOn: LocalDate::parse('2026-12-07'),
+    validUntil: LocalDate::parse('2024-11-23'),
+    metadata: [
+        'erp_code' => 'IVA-GEN',
+        'ledger_account' => '477000',
+    ],
+    lines: [],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesCreate(
+    company: 'dbf67ca9-6451-4e67-bcd6-a36a985fcb29',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.create" method="post" path="/companies/{company}/quotes" example="success" -->
@@ -1902,6 +2829,49 @@ $body = new Components\CreateQuoteRequest(
 
 $response = $sdk->quotes->publicApiV1QuotesCreate(
     company: 'Kemmer, Kilback and Schimmel',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.create" method="post" path="/companies/{company}/quotes" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateQuoteRequest(
+    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
+    issuedOn: LocalDate::parse('2026-12-07'),
+    validUntil: LocalDate::parse('2024-11-23'),
+    metadata: [
+        'erp_code' => 'IVA-GEN',
+        'ledger_account' => '477000',
+    ],
+    lines: [],
+);
+
+$response = $sdk->quotes->publicApiV1QuotesCreate(
+    company: '734142ea-5430-4302-8ae6-2edce3d7cb64',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2156,6 +3126,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.update" method="patch" path="/companies/{company}/quotes/{quote}" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesUpdateRequest(
+    company: '889518bf-8221-46bd-8121-1cb685526931',
+    quote: '2a0ea746-5705-41bf-8277-44675b40745e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateQuoteRequest(
+        metadata: [
+            'erp_code' => 'IVA-GEN',
+            'ledger_account' => '477000',
+        ],
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.update" method="patch" path="/companies/{company}/quotes/{quote}" example="invalid_api_key" -->
@@ -2239,6 +3251,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.update" method="patch" path="/companies/{company}/quotes/{quote}" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesUpdateRequest(
+    company: 'ad22c04f-6151-442b-8585-de2a4b09164a',
+    quote: '31cce234-35bc-4df2-9f89-0ded8fd5bc5c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateQuoteRequest(
+        metadata: [
+            'erp_code' => 'IVA-GEN',
+            'ledger_account' => '477000',
+        ],
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.update" method="patch" path="/companies/{company}/quotes/{quote}" example="success" -->
@@ -2263,6 +3317,48 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesUpdateRequest(
     company: 'Schiller - Abernathy',
     quote: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateQuoteRequest(
+        metadata: [
+            'erp_code' => 'IVA-GEN',
+            'ledger_account' => '477000',
+        ],
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.update" method="patch" path="/companies/{company}/quotes/{quote}" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesUpdateRequest(
+    company: 'e04352ff-f0a7-4506-b146-494f3fe1e299',
+    quote: 'ea0bb974-dbd5-4b9b-bb32-4bf3ed6c225c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateQuoteRequest(
@@ -2493,6 +3589,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.find_by_external_id" method="post" path="/companies/{company}/quotes/find-by-external-id" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindQuoteByExternalIdRequest(
+    externalId: '<id>',
+);
+
+$response = $sdk->quotes->publicApiV1QuotesFindByExternalId(
+    company: 'f48948f7-dc1f-4dbb-9aee-7b49685de4bc',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.find_by_external_id" method="post" path="/companies/{company}/quotes/find-by-external-id" example="invalid_api_key" -->
@@ -2563,6 +3694,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.find_by_external_id" method="post" path="/companies/{company}/quotes/find-by-external-id" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindQuoteByExternalIdRequest(
+    externalId: '<id>',
+);
+
+$response = $sdk->quotes->publicApiV1QuotesFindByExternalId(
+    company: '7c339b1f-7803-49f8-8f51-2907595118de',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.find_by_external_id" method="post" path="/companies/{company}/quotes/find-by-external-id" example="success" -->
@@ -2598,6 +3764,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.find_by_external_id" method="post" path="/companies/{company}/quotes/find-by-external-id" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindQuoteByExternalIdRequest(
+    externalId: '<id>',
+);
+
+$response = $sdk->quotes->publicApiV1QuotesFindByExternalId(
+    company: 'bcc5b531-44e5-4c62-9203-92befaa9d10d',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -2621,7 +3822,7 @@ if ($response->object !== null) {
 
 ## publicApiV1QuotesPublicLinkGet
 
-Returns the shareable public URL of the quote along with its status, expiration, and the plan-allowed maximum extension days.
+Returns the shareable public URL of the quote along with its status, expiration, and the plan-allowed maximum extension days. `state` is `never_activated` (the link was never shared and does not open), `active` or `revoked` (switched off by the owner and not reopened by sharing); `enabled` is `true` only when `state` is `active`, and `url` is `null` unless it is. The expiry is always set by the server and bounded by the plan (`max_days`); there is no link without expiry.
 
 ### Example Usage
 
@@ -2680,6 +3881,7 @@ if ($response->object !== null) {
 ## publicApiV1QuotesPublicLinkUpdate
 
 Applies an action to the public link: `revoke`, `activate`, `extend` (with `extend_days`), or `reset` to the plan default.
+- The resulting `state` is `active` or `revoked`; the expiry is set by the server and bounded by the plan (`max_days`), never unlimited.
 
 ### Example Usage: api_key_revoked
 
@@ -2705,6 +3907,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesPublicLinkUpdateRequest(
     company: 'e5888d56-15df-4674-a748-1cc0a082012b',
     quote: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateQuotePublicLinkRequest(
+        action: Components\UpdateQuotePublicLinkRequestAction::Reset,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesPublicLinkUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.public_link_update" method="patch" path="/companies/{company}/quotes/{quote}/public-link" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesPublicLinkUpdateRequest(
+    company: 'b5f12ca4-8624-4d06-a99e-95ac092f417c',
+    quote: 'f5c3dafe-0990-4493-bc21-b89dbe1eee69',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateQuotePublicLinkRequest(
@@ -2798,6 +4039,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.public_link_update" method="patch" path="/companies/{company}/quotes/{quote}/public-link" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesPublicLinkUpdateRequest(
+    company: 'e5888d56-15df-4674-a748-1cc0a082012b',
+    quote: '478cf2db-83d9-487a-b775-18636c434ebd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateQuotePublicLinkRequest(
+        action: Components\UpdateQuotePublicLinkRequestAction::Reset,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesPublicLinkUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.public_link_update" method="patch" path="/companies/{company}/quotes/{quote}/public-link" example="success" -->
@@ -2822,6 +4102,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesPublicLinkUpdateRequest(
     company: 'Smitham Inc',
     quote: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateQuotePublicLinkRequest(
+        action: Components\UpdateQuotePublicLinkRequestAction::Reset,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesPublicLinkUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.public_link_update" method="patch" path="/companies/{company}/quotes/{quote}/public-link" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesPublicLinkUpdateRequest(
+    company: '1e42ab13-2936-47b5-ba1a-629be875af9e',
+    quote: '54b6d641-892b-4867-a847-4ec81936ddb0',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateQuotePublicLinkRequest(
@@ -3026,6 +4345,69 @@ if ($response->object !== null) {
 | Errors\Error            | 500                     | application/json        |
 | Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
+## publicApiV1QuotesPublicLinkRegenerate
+
+Replace the secret that identifies the quote in its public link and return the new URL, with the secret in plaintext exactly once.
+- The previous URL and the public `id` of the quote stop opening it immediately; use it when the link leaked.
+- Only an `active`, unexpired link can be regenerated; otherwise 422 `public_link_not_regenerable`. State and expiry do not change.
+- Irreversible: requires an `Idempotency-Key`; repeating it returns `data.secret` and `data.url` redacted.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.public_link_regenerate" method="post" path="/companies/{company}/quotes/{quote}/public-link/regenerate" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->quotes->publicApiV1QuotesPublicLinkRegenerate(
+    company: '2ffd8de1-dba2-40c4-8fed-39a4db5ac286',
+    quote: 'a13aa6be-6f85-4e4c-9f36-28e3fa8503d2',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `quote`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the quote.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+### Response
+
+**[?Operations\PublicApiV1QuotesPublicLinkRegenerateResponse](../../Models/Operations/PublicApiV1QuotesPublicLinkRegenerateResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1QuotesReject
 
 Mark a quote as rejected by the client. Sets `rejected_at` to the current timestamp.
@@ -3137,6 +4519,54 @@ if ($response->documentPresentationRevisionEnvelope !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.revise_presentation" method="post" path="/companies/{company}/quotes/{quote}/presentation-revisions" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesRevisePresentationRequest(
+    company: '30dddca1-42ae-4c1d-96d5-3c73ddd405f0',
+    quote: 'e54e612c-bcee-4bd5-8b7e-8acff411cc89',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.quotes.revise_presentation" method="post" path="/companies/{company}/quotes/{quote}/presentation-revisions" example="missing_api_key" -->
@@ -3161,6 +4591,102 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1QuotesRevisePresentationRequest(
     company: '30dddca1-42ae-4c1d-96d5-3c73ddd405f0',
     quote: 'e54e612c-bcee-4bd5-8b7e-8acff411cc89',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.revise_presentation" method="post" path="/companies/{company}/quotes/{quote}/presentation-revisions" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesRevisePresentationRequest(
+    company: '6bacf399-e376-4839-829b-7866201f8ce6',
+    quote: 'b126a53f-e63d-4133-9827-8e9a504a83cb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->quotes->publicApiV1QuotesRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.quotes.revise_presentation" method="post" path="/companies/{company}/quotes/{quote}/presentation-revisions" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1QuotesRevisePresentationRequest(
+    company: 'e06ec9b4-49ae-44f9-ad59-34b85a50af71',
+    quote: 'df9a8a1a-98fd-4704-a7e6-aeab021517c1',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ReviseDocumentPresentationRequest(

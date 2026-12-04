@@ -97,6 +97,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.accept" method="post" path="/companies/{company}/purchase-reorder-suggestions/accept" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\AcceptPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\AcceptPurchaseReorderSuggestionRequestItem(
+            productId: 'a4f1b30b-b6ec-45c9-9240-3bede3cf0015',
+            quantity: 6706.55,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsAccept(
+    company: '7a013b7d-fc86-46c7-bdef-a490d908c2b9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.accept" method="post" path="/companies/{company}/purchase-reorder-suggestions/accept" example="invalid_api_key" -->
@@ -210,6 +251,88 @@ $body = new Components\AcceptPurchaseReorderSuggestionRequest(
 
 $response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsAccept(
     company: '31817a0b-244d-4441-9809-c219709d480b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.accept" method="post" path="/companies/{company}/purchase-reorder-suggestions/accept" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\AcceptPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\AcceptPurchaseReorderSuggestionRequestItem(
+            productId: 'a4f1b30b-b6ec-45c9-9240-3bede3cf0015',
+            quantity: 6706.55,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsAccept(
+    company: '9a4f1b30-bb6e-4c5c-9924-03bede3cf001',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.accept" method="post" path="/companies/{company}/purchase-reorder-suggestions/accept" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\AcceptPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\AcceptPurchaseReorderSuggestionRequestItem(
+            productId: 'a4f1b30b-b6ec-45c9-9240-3bede3cf0015',
+            quantity: 6706.55,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsAccept(
+    company: '0e131817-a0b2-444d-a441-809c219709d4',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -390,6 +513,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: '8dfe92fe-adc0-4394-9193-acb232a207ec',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="invalid_api_key" -->
@@ -501,6 +664,86 @@ $body = new Components\PreviewPurchaseReorderSuggestionRequest(
 
 $response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
     company: 'dd429623-ddba-497e-b3c8-bbc89f88a478',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: '8227d133-eb70-4803-87ea-757efaab9849',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_reorder_suggestions.preview" method="post" path="/companies/{company}/purchase-reorder-suggestions/preview" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewPurchaseReorderSuggestionRequest(
+    items: [
+        new Components\PreviewPurchaseReorderSuggestionRequestItem(
+            productId: '227d133e-b708-4037-aea7-57efaab98493',
+            quantity: 8424.09,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseReorderSuggestions->publicApiV1PurchaseReorderSuggestionsPreview(
+    company: 'da5b04b1-21a8-47fa-b8f6-69ea02c76b42',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 

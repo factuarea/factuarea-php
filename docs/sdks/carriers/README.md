@@ -94,6 +94,44 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.create" method="post" path="/companies/{company}/carriers" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateCarrierRequest(
+    name: '<value>',
+    code: '<value>',
+    trackingKind: Components\CreateCarrierRequestTrackingKind::StoreProvided,
+);
+
+$response = $sdk->carriers->publicApiV1CarriersCreate(
+    company: '911e103c-7648-47fe-882e-e017429de9fa',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.carriers.create" method="post" path="/companies/{company}/carriers" example="invalid_api_key" -->
@@ -198,6 +236,82 @@ $body = new Components\CreateCarrierRequest(
 
 $response = $sdk->carriers->publicApiV1CarriersCreate(
     company: '11e103c7-6487-4fe8-b2ee-017429de9fa2',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.create" method="post" path="/companies/{company}/carriers" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateCarrierRequest(
+    name: '<value>',
+    code: '<value>',
+    trackingKind: Components\CreateCarrierRequestTrackingKind::StoreProvided,
+);
+
+$response = $sdk->carriers->publicApiV1CarriersCreate(
+    company: 'b64796c0-ad27-42fa-bc4f-7b3a858e63d9',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.create" method="post" path="/companies/{company}/carriers" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateCarrierRequest(
+    name: '<value>',
+    code: '<value>',
+    trackingKind: Components\CreateCarrierRequestTrackingKind::StoreProvided,
+);
+
+$response = $sdk->carriers->publicApiV1CarriersCreate(
+    company: 'ebd05d47-ab7f-4390-8a98-6f7a7dff14d6',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -591,6 +705,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.find_by_code" method="post" path="/companies/{company}/carriers/find-by-code" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindCarrierByCodeRequest(
+    code: '<value>',
+);
+
+$response = $sdk->carriers->publicApiV1CarriersFindByCode(
+    company: '4518ac45-a7a0-4055-9df9-c8088989a537',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.carriers.find_by_code" method="post" path="/companies/{company}/carriers/find-by-code" example="invalid_api_key" -->
@@ -687,6 +836,76 @@ $body = new Components\FindCarrierByCodeRequest(
 
 $response = $sdk->carriers->publicApiV1CarriersFindByCode(
     company: '4518ac45-a7a0-4055-9df9-c8088989a537',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.find_by_code" method="post" path="/companies/{company}/carriers/find-by-code" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindCarrierByCodeRequest(
+    code: '<value>',
+);
+
+$response = $sdk->carriers->publicApiV1CarriersFindByCode(
+    company: 'b87dad70-143b-4801-bff3-4052bc3c6e8c',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.carriers.find_by_code" method="post" path="/companies/{company}/carriers/find-by-code" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindCarrierByCodeRequest(
+    code: '<value>',
+);
+
+$response = $sdk->carriers->publicApiV1CarriersFindByCode(
+    company: 'ba23ead9-7395-4e0b-9620-dcd56c628548',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 

@@ -93,6 +93,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.lines.create" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/lines" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersLinesCreateRequest(
+    company: 'fc70ef9e-561e-4796-a100-f82e2d8147f7',
+    stockTransfer: 'f0d16f2e-47ee-4d0a-b785-b1cb60ae54eb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddStockTransferLineRequest(
+        productId: '8430e05b-a6b0-4887-a143-e22cb5f403fd',
+        quantity: 986.77,
+    ),
+);
+
+$response = $sdk->stockTransfers->lines->publicApiV1StockTransfersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.lines.create" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/lines" example="invalid_api_key" -->
@@ -197,6 +237,86 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1StockTransfersLinesCreateRequest(
     company: '0d16f2e4-7eed-40a7-885b-1cb60ae54ebc',
     stockTransfer: 'dbfb527d-392f-42f8-8475-e44476f3705e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddStockTransferLineRequest(
+        productId: '8430e05b-a6b0-4887-a143-e22cb5f403fd',
+        quantity: 986.77,
+    ),
+);
+
+$response = $sdk->stockTransfers->lines->publicApiV1StockTransfersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.lines.create" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/lines" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersLinesCreateRequest(
+    company: '8430e05b-a6b0-4887-a143-e22cb5f403fd',
+    stockTransfer: '1d671f5c-991e-4fbd-a159-12f0cf064ccd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddStockTransferLineRequest(
+        productId: '8430e05b-a6b0-4887-a143-e22cb5f403fd',
+        quantity: 986.77,
+    ),
+);
+
+$response = $sdk->stockTransfers->lines->publicApiV1StockTransfersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.lines.create" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/lines" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersLinesCreateRequest(
+    company: '2dbfb527-d392-4f2f-b847-5e44476f3705',
+    stockTransfer: '13a6b76b-1453-4c88-a130-0091f9ffe3d4',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AddStockTransferLineRequest(

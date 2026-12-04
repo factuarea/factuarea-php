@@ -26,6 +26,45 @@
 
 Cancel an `issued` transport document with a `reason` (3–500 characters). It stores a final PDF version marked «ANULADO» that the public URL keeps serving, and the document becomes terminal (`cancelled`). A PDF over 5 MB returns 422 `transport_document_pdf_too_large` and nothing changes. Irreversible: requires `Idempotency-Key`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.cancel" method="post" path="/companies/{company}/transport-documents/{transport_document}/cancel" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsCancelRequest(
+    company: 'b27481bf-4c79-4b18-a968-f57aa89b795d',
+    transportDocument: 'add136aa-ce33-49fb-9460-61988d686d1b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelTransportDocumentRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsCancel(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.cancel" method="post" path="/companies/{company}/transport-documents/{transport_document}/cancel" example="missing_api_key" -->
@@ -65,6 +104,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.cancel" method="post" path="/companies/{company}/transport-documents/{transport_document}/cancel" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsCancelRequest(
+    company: '6068b6b8-3075-4442-ac3b-24a2f8fb2ec2',
+    transportDocument: '5d93c4cf-43d4-4465-b033-606cbad14424',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelTransportDocumentRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsCancel(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.cancel" method="post" path="/companies/{company}/transport-documents/{transport_document}/cancel" example="success" -->
@@ -89,6 +167,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1TransportDocumentsCancelRequest(
     company: '30c66773-d963-4f92-97da-25813844dc5d',
     transportDocument: '33ab7928-cb47-49a2-a164-ffe444a0ddf8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelTransportDocumentRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsCancel(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.cancel" method="post" path="/companies/{company}/transport-documents/{transport_document}/cancel" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsCancelRequest(
+    company: 'ebe279bd-bf93-4e7f-9c25-019711b258a3',
+    transportDocument: '17b64c51-bf7e-4be9-b4d4-5a52b231a90a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CancelTransportDocumentRequest(
@@ -190,6 +307,42 @@ Create a transport document (DeCA) in `draft`; proposing it never issues it, and
 - Stock transfers also need `warehouses:read`, and a delivery note with a physical cycle `delivery_notes:read`; the draft lists non-blocking `warnings`.
 - Returns 201 with `Location`; the same `Idempotency-Key` returns the same draft.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.create" method="post" path="/companies/{company}/transport-documents" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateTransportDocumentRequest(
+    companyRole: Components\CreateTransportDocumentRequestCompanyRole::Shipper,
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsCreate(
+    company: 'baf750c4-6891-4a1a-9298-ca7bbe9559c3',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: from_stock_transfer
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.create" method="post" path="/companies/{company}/transport-documents" example="from_stock_transfer" -->
@@ -262,6 +415,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.create" method="post" path="/companies/{company}/transport-documents" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateTransportDocumentRequest(
+    companyRole: Components\CreateTransportDocumentRequestCompanyRole::Shipper,
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsCreate(
+    company: '06b7faa4-b1d1-45ec-84dc-77b3ca4a95ae',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.create" method="post" path="/companies/{company}/transport-documents" example="success" -->
@@ -288,6 +477,42 @@ $body = new Components\CreateTransportDocumentRequest(
 
 $response = $sdk->transportDocuments->publicApiV1TransportDocumentsCreate(
     company: 'e8384ad4-a4a0-4fa6-a4fb-1841af24dfa2',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.create" method="post" path="/companies/{company}/transport-documents" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateTransportDocumentRequest(
+    companyRole: Components\CreateTransportDocumentRequestCompanyRole::Shipper,
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsCreate(
+    company: 'dbae4d25-6561-43d7-b70d-6ad57f0b5974',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -928,6 +1153,46 @@ Modify an `issued` transport document during the service, keeping its number, UR
 - 422 `transport_document_no_changes`; the 49th change returns `transport_document_version_limit_reached`.
 - Irreversible: requires `Idempotency-Key`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.modify" method="post" path="/companies/{company}/transport-documents/{transport_document}/modify" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsModifyRequest(
+    company: '2d878e99-1b17-4910-b3c8-a4d27fce7563',
+    transportDocument: '1d34f196-ae1a-49fb-adb0-341b33387af7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ModifyTransportDocumentRequest(
+        reason: '<value>',
+        dataOrigin: Components\ModifyTransportDocumentRequestDataOrigin::Company,
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsModify(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.modify" method="post" path="/companies/{company}/transport-documents/{transport_document}/modify" example="missing_api_key" -->
@@ -952,6 +1217,46 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1TransportDocumentsModifyRequest(
     company: '2dc749ad-8e43-4762-bb9d-3f856395cfce',
     transportDocument: '61bf4e2d-cd1d-49bc-b237-a6c51c9f6785',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ModifyTransportDocumentRequest(
+        reason: '<value>',
+        dataOrigin: Components\ModifyTransportDocumentRequestDataOrigin::Company,
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsModify(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.modify" method="post" path="/companies/{company}/transport-documents/{transport_document}/modify" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsModifyRequest(
+    company: '1de9a29d-04ad-4b13-822b-680cc2917ece',
+    transportDocument: '08ad3691-1a8f-4f21-833d-1c5ab836baad',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ModifyTransportDocumentRequest(
@@ -1008,6 +1313,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.modify" method="post" path="/companies/{company}/transport-documents/{transport_document}/modify" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsModifyRequest(
+    company: '391a379e-140b-4002-a97b-e1f784646310',
+    transportDocument: '73c8adb3-a35c-4130-b07c-b03752c41efc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ModifyTransportDocumentRequest(
+        reason: '<value>',
+        dataOrigin: Components\ModifyTransportDocumentRequestDataOrigin::Company,
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsModify(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -1031,6 +1376,45 @@ if ($response->object !== null) {
 
 Reopen a manually `closed` transport document with a `reason` (3–500 characters). It returns to `issued` without creating a version. Allowed only before the automatic-close deadline and never after an automatic close; otherwise 422 `transport_document_cannot_be_reopened`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.reopen" method="post" path="/companies/{company}/transport-documents/{transport_document}/reopen" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsReopenRequest(
+    company: '33b5a790-3444-4d28-8872-25db85516f61',
+    transportDocument: 'b02cac2f-03ad-4ef0-b396-dfaf8d0a9809',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReopenTransportDocumentRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsReopen(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.reopen" method="post" path="/companies/{company}/transport-documents/{transport_document}/reopen" example="missing_api_key" -->
@@ -1070,6 +1454,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.reopen" method="post" path="/companies/{company}/transport-documents/{transport_document}/reopen" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsReopenRequest(
+    company: '1fbad814-5345-4812-a6d0-ac010341b766',
+    transportDocument: 'ac5539be-9616-47b5-bd06-7821336a7f2c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReopenTransportDocumentRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsReopen(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.reopen" method="post" path="/companies/{company}/transport-documents/{transport_document}/reopen" example="success" -->
@@ -1094,6 +1517,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1TransportDocumentsReopenRequest(
     company: '50c658c9-6c1a-4362-94a8-a477bb1ca7f8',
     transportDocument: '64086af0-73f7-42c7-bc57-f5cf4e61139a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReopenTransportDocumentRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsReopen(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.reopen" method="post" path="/companies/{company}/transport-documents/{transport_document}/reopen" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsReopenRequest(
+    company: 'b5a6dcda-a45e-462e-9c6a-f5e808a63bbe',
+    transportDocument: 'b45270cb-8d80-47da-967d-ae78b9ae21f8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ReopenTransportDocumentRequest(
@@ -1195,6 +1657,46 @@ Mark an `issued` transport document as superseded by the carrier's own document;
 - Send `reference` (1-300 characters) and `reason`. A PDF over 5 MB returns 422 `transport_document_pdf_too_large`.
 - Irreversible: requires `Idempotency-Key`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.supersede" method="post" path="/companies/{company}/transport-documents/{transport_document}/supersede" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsSupersedeRequest(
+    company: '9aea0623-30a6-4a32-85af-c34c51b24f08',
+    transportDocument: 'cd4c86cf-ee0a-4e31-a0b5-5053e39710d6',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SupersedeTransportDocumentRequest(
+        reference: '<value>',
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsSupersede(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.supersede" method="post" path="/companies/{company}/transport-documents/{transport_document}/supersede" example="missing_api_key" -->
@@ -1235,6 +1737,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.supersede" method="post" path="/companies/{company}/transport-documents/{transport_document}/supersede" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsSupersedeRequest(
+    company: '96469174-6745-4832-aa7f-0737ffdde110',
+    transportDocument: '245c9764-4c9f-42ca-8427-42a8f736a1e6',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SupersedeTransportDocumentRequest(
+        reference: '<value>',
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsSupersede(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.supersede" method="post" path="/companies/{company}/transport-documents/{transport_document}/supersede" example="success" -->
@@ -1259,6 +1801,46 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1TransportDocumentsSupersedeRequest(
     company: 'e97bc226-ed69-4642-b0ae-bb9131d59c35',
     transportDocument: 'e9f467cc-d937-43e4-91f6-977c79b0d44d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SupersedeTransportDocumentRequest(
+        reference: '<value>',
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->transportDocuments->publicApiV1TransportDocumentsSupersede(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.transport_documents.supersede" method="post" path="/companies/{company}/transport-documents/{transport_document}/supersede" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1TransportDocumentsSupersedeRequest(
+    company: '54ed1a0f-c681-4470-9827-155ae4a341e3',
+    transportDocument: '67842def-8a4e-497b-ac22-6ed696420aeb',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\SupersedeTransportDocumentRequest(

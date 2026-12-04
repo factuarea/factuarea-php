@@ -20,6 +20,8 @@ use Speakeasy\Serializer\DeserializationContext;
 class Contacts
 {
     private SDKConfiguration $sdkConfiguration;
+    public Logo $logo;
+
     public ContactsImports $imports;
 
     /**
@@ -28,6 +30,7 @@ class Contacts
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
+        $this->logo = new Logo($this->sdkConfiguration);
         $this->imports = new ContactsImports($this->sdkConfiguration);
     }
     /**
@@ -1151,7 +1154,7 @@ class Contacts
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1ContactsCreateResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -1169,7 +1172,7 @@ class Contacts
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsCreateResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1ContactsCreateResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,

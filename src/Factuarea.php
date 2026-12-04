@@ -63,6 +63,8 @@ class Factuarea
         'https://api.factuarea.com/v1',
     ];
 
+    public Contacts $contacts;
+
     public Account $account;
 
     public Proformas $proformas;
@@ -104,8 +106,6 @@ class Factuarea
     public AbsencePolicies $absencePolicies;
 
     public AbsenceTypes $absenceTypes;
-
-    public Contacts $contacts;
 
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
@@ -249,6 +249,7 @@ class Factuarea
     public function __construct(
         public SDKConfiguration $sdkConfiguration,
     ) {
+        $this->contacts = new Contacts($this->sdkConfiguration);
         $this->account = new Account($this->sdkConfiguration);
         $this->proformas = new Proformas($this->sdkConfiguration);
         $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
@@ -270,7 +271,6 @@ class Factuarea
         $this->timeCorrections = new TimeCorrections($this->sdkConfiguration);
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
-        $this->contacts = new Contacts($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);

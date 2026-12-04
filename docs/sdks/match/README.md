@@ -96,6 +96,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.accept" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/accept" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchAcceptRequest(
+    company: 'cdf25a6c-1d72-4d8b-b9f9-99ec2ed16c21',
+    purchaseInvoice: 'a46f3b18-a64f-412d-a5a4-8fade58d2fcf',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ResolvePurchaseInvoiceMatchRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchAccept(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.accept" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/accept" example="invalid_api_key" -->
@@ -198,6 +237,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesMatchAcceptRequest(
     company: '8a64f12d-5a48-4fad-8e58-d2fcf9510f49',
     purchaseInvoice: '25cc09ba-cb52-4d6f-839c-2be31bb37a1a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ResolvePurchaseInvoiceMatchRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchAccept(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.accept" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/accept" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchAcceptRequest(
+    company: '454e3934-d276-47ba-86c6-dcd250eb1ac4',
+    purchaseInvoice: 'd071fbd2-c306-462d-9cf8-460dd0d52078',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ResolvePurchaseInvoiceMatchRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchAccept(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.accept" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/accept" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchAcceptRequest(
+    company: '510f4922-5cc0-49ba-acb5-2d6f39c2be31',
+    purchaseInvoice: 'b37a1a3e-f1d6-44f8-bc65-ac1e1822d860',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ResolvePurchaseInvoiceMatchRequest(
@@ -409,6 +526,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.link" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/link" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchLinkRequest(
+    company: '9ee1ef31-2934-49fa-9671-2613817ad2b7',
+    purchaseInvoice: '7ab64836-8b81-4aa3-a808-2f8746a4cd0a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkPurchaseInvoiceToPurchaseOrderRequest(
+        purchaseOrderId: 'cfa9e0d9-bbb8-49bc-b83f-3cb6c733eefc',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchLink(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.link" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/link" example="invalid_api_key" -->
@@ -604,6 +760,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.link" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/link" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchLinkRequest(
+    company: 'cfa9e0d9-bbb8-49bc-b83f-3cb6c733eefc',
+    purchaseInvoice: '8be9a702-c21b-49ca-a551-acac594e22cf',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkPurchaseInvoiceToPurchaseOrderRequest(
+        purchaseOrderId: 'cfa9e0d9-bbb8-49bc-b83f-3cb6c733eefc',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchLink(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: second_invoice_matches
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.link" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/link" example="second_invoice_matches" -->
@@ -628,6 +823,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesMatchLinkRequest(
     company: 'ffecb0ca-fc2d-4e73-903c-293924d514dc',
     purchaseInvoice: '01ce4599-4c03-41cc-b641-81bf5950245f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\LinkPurchaseInvoiceToPurchaseOrderRequest(
+        purchaseOrderId: 'cfa9e0d9-bbb8-49bc-b83f-3cb6c733eefc',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchLink(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.link" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/link" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchLinkRequest(
+    company: '12fc399f-fecb-40ca-9fc2-de7303c29392',
+    purchaseInvoice: 'd514dc70-1ce4-4599-a4c0-31cc64181bf5',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\LinkPurchaseInvoiceToPurchaseOrderRequest(
@@ -804,6 +1038,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.reject" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/reject" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchRejectRequest(
+    company: '89a7ff16-f58f-45a6-b29a-57ad05046891',
+    purchaseInvoice: '239dada8-5245-44a1-94ad-22ba5c3198cb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ResolvePurchaseInvoiceMatchRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchReject(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.reject" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/reject" example="invalid_api_key" -->
@@ -906,6 +1179,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesMatchRejectRequest(
     company: '852454a1-4ad2-42ba-85c3-198cb40a5728',
     purchaseInvoice: 'db35a8d2-d68e-4046-9c87-fc7877f18295',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ResolvePurchaseInvoiceMatchRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchReject(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.reject" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/reject" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchRejectRequest(
+    company: 'c1156e6f-b229-45b0-a2e1-80b243844a5b',
+    purchaseInvoice: '60c30196-ea24-4f2a-9539-dd3930f2c212',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ResolvePurchaseInvoiceMatchRequest(
+        reason: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->match->publicApiV1PurchaseInvoicesMatchReject(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.match.reject" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/match/reject" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesMatchRejectRequest(
+    company: '0a57282d-b35a-48d2-9d68-e046c87fc787',
+    purchaseInvoice: 'f182956a-a38c-404c-b173-5ad6015dab8c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ResolvePurchaseInvoiceMatchRequest(
