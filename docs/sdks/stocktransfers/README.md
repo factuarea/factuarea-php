@@ -161,6 +161,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.create" method="post" path="/companies/{company}/stock-transfers" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStockTransferRequest(
+    originWarehouseId: 'b9b00013-cee5-47f4-9d05-6f020d470c49',
+    destinationWarehouseId: '1bcce32f-123f-458e-b4e2-33f693c95065',
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersCreate(
+    company: '1bcce32f-123f-458e-b4e2-33f693c95065',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.create" method="post" path="/companies/{company}/stock-transfers" example="invalid_api_key" -->
@@ -262,6 +299,80 @@ $body = new Components\CreateStockTransferRequest(
 
 $response = $sdk->stockTransfers->publicApiV1StockTransfersCreate(
     company: '4dc69a38-513c-494d-b08b-0d1a8762167a',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.create" method="post" path="/companies/{company}/stock-transfers" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStockTransferRequest(
+    originWarehouseId: 'b9b00013-cee5-47f4-9d05-6f020d470c49',
+    destinationWarehouseId: '1bcce32f-123f-458e-b4e2-33f693c95065',
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersCreate(
+    company: 'b9b00013-cee5-47f4-9d05-6f020d470c49',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.create" method="post" path="/companies/{company}/stock-transfers" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStockTransferRequest(
+    originWarehouseId: 'b9b00013-cee5-47f4-9d05-6f020d470c49',
+    destinationWarehouseId: '1bcce32f-123f-458e-b4e2-33f693c95065',
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersCreate(
+    company: '68714771-a420-4333-ae82-897c12a25c48',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -627,6 +738,51 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.receive" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/receive" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersReceiveRequest(
+    company: 'f0499819-5a4f-4206-b647-af5c58316344',
+    stockTransfer: '68b87bc8-3356-465e-b7a5-a774cd3ad517',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReceiveStockTransferRequest(
+        lines: [
+            new Components\ReceiveStockTransferRequestLine(
+                stockTransferLineId: '0199aa00-0000-7000-8000-000000000001',
+                quantity: '2.0000',
+                destinationLocationId: '0199aa00-0000-7000-8000-000000000002',
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersReceive(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.receive" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/receive" example="invalid_api_key" -->
@@ -762,6 +918,96 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.receive" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/receive" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersReceiveRequest(
+    company: '58a3ad5b-732d-4454-bc77-c087aaa99f70',
+    stockTransfer: '1053ba41-4db8-43a5-b041-d78ec044da04',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReceiveStockTransferRequest(
+        lines: [
+            new Components\ReceiveStockTransferRequestLine(
+                stockTransferLineId: '0199aa00-0000-7000-8000-000000000001',
+                quantity: '2.0000',
+                destinationLocationId: '0199aa00-0000-7000-8000-000000000002',
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersReceive(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.receive" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/receive" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersReceiveRequest(
+    company: '39d38fb8-1b94-4936-967e-4c28ded5d45b',
+    stockTransfer: 'ab5f0db9-4ada-42a5-ba75-f6b0d00a7038',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReceiveStockTransferRequest(
+        lines: [
+            new Components\ReceiveStockTransferRequestLine(
+                stockTransferLineId: '0199aa00-0000-7000-8000-000000000001',
+                quantity: '2.0000',
+                destinationLocationId: '0199aa00-0000-7000-8000-000000000002',
+            ),
+        ],
+    ),
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersReceive(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -851,6 +1097,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1StockTransfersSendRequest(
     company: 'ed2d7b38-765d-4d0e-9ac3-b747bebccbe5',
     stockTransfer: '471144d8-b270-4e0d-bf5b-2e9afa584479',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SendStockTransferV1Request(
+        to: [],
+    ),
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersSend(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.send" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/send" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersSendRequest(
+    company: 'b1de1b42-326e-45bb-b22c-986f6e7e6816',
+    stockTransfer: '29228267-63b9-46cc-8662-273f743471f0',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\SendStockTransferV1Request(
@@ -968,6 +1253,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1StockTransfersSendRequest(
     company: '1de1b423-26e5-4bb2-82c9-86f6e7e6816c',
     stockTransfer: '92282676-3b96-4cc6-b622-73f743471f01',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SendStockTransferV1Request(
+        to: [],
+    ),
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersSend(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.send" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/send" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersSendRequest(
+    company: '14b0727e-252f-4383-9665-74a0749e2ca6',
+    stockTransfer: 'fc8f5937-8373-4534-9b3e-dee7b48f3d0b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SendStockTransferV1Request(
+        to: [],
+    ),
+);
+
+$response = $sdk->stockTransfers->publicApiV1StockTransfersSend(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_transfers.send" method="post" path="/companies/{company}/stock-transfers/{stock_transfer}/send" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1StockTransfersSendRequest(
+    company: 'f3da195c-a1b7-4f49-8683-d599e7321887',
+    stockTransfer: 'da64cf53-59c0-41c2-a2c3-d7826d6bf262',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\SendStockTransferV1Request(

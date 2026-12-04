@@ -127,7 +127,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -145,7 +145,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -269,7 +269,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -287,7 +287,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,

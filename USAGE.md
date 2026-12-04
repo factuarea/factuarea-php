@@ -18,8 +18,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->contacts->publicApiV1ContactsArchive(
+    company: 'Pollich, Schiller and Kovacek',
+    contact: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );

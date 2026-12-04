@@ -40,35 +40,35 @@ class PublicApiV1GestoriaSeatOfferRedemptionsCancelResponse
     public array $headers;
 
     /**
-     * Accepted; retrieve this operation until terminal.
-     *
-     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1 $twoHundredAndTwoApplicationJsonObject
-     */
-    public ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1 $twoHundredAndTwoApplicationJsonObject = null;
-
-    /**
      * Current durable operation.
      *
-     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2 $twoHundredApplicationJsonObject
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1 $twoHundredApplicationJsonObject
      */
-    public ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2 $twoHundredApplicationJsonObject = null;
+    public ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1 $twoHundredApplicationJsonObject = null;
+
+    /**
+     * Accepted; retrieve this operation until terminal.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2 $twoHundredAndTwoApplicationJsonObject
+     */
+    public ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2 $twoHundredAndTwoApplicationJsonObject = null;
 
     /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
      * @param  array<string, array<string>>  $headers
-     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1  $twoHundredAndTwoApplicationJsonObject
-     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2  $twoHundredApplicationJsonObject
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1  $twoHundredApplicationJsonObject
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2  $twoHundredAndTwoApplicationJsonObject
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1 $twoHundredAndTwoApplicationJsonObject = null, ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2 $twoHundredApplicationJsonObject = null, ?array $headers = [])
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1 $twoHundredApplicationJsonObject = null, ?PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2 $twoHundredAndTwoApplicationJsonObject = null, ?array $headers = [])
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
         $this->rawResponse = $rawResponse;
         $this->headers = $headers;
-        $this->twoHundredAndTwoApplicationJsonObject = $twoHundredAndTwoApplicationJsonObject;
         $this->twoHundredApplicationJsonObject = $twoHundredApplicationJsonObject;
+        $this->twoHundredAndTwoApplicationJsonObject = $twoHundredAndTwoApplicationJsonObject;
     }
 }

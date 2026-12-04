@@ -678,7 +678,7 @@ class InvoiceWithCheckoutBlocks
     public ?Pdf $pdf = null;
 
     /**
-     * Public link of the invoice (`/d/{id}`) from which the end customer downloads it — the same as `public_link.url`. `null` while the invoice is a draft or when its public link is disabled.
+     * Public link of the invoice (`/d/{secret}`) from which the end customer downloads it — the same as `public_link.url`. `{secret}` is an opaque 64-hexadecimal-character identifier, not the `id` of the invoice: whoever has the URL opens the document, so treat it as a credential. `null` while the link is not active (the invoice is a draft, the link was never activated, was revoked or has expired); sharing or sending the invoice activates it.
      *
      * @var ?string $publicUrl
      */
