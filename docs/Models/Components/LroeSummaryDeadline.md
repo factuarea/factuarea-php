@@ -1,0 +1,12 @@
+# LroeSummaryDeadline
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `regime`                                                                           | [Components\LroeSummaryRegime](../../Models/Components/LroeSummaryRegime.md)       | :heavy_check_mark:                                                                 | Regime of the deadline: `quarterly`, `four_day` or `annual`.                       |
+| `dueOn`                                                                            | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                      | :heavy_check_mark:                                                                 | Last day to record the entries.                                                    |
+| `pending`                                                                          | *int*                                                                              | :heavy_check_mark:                                                                 | Entries ready to be submitted that are due that day. It is a count, not an amount. |
+| `needsReview`                                                                      | *int*                                                                              | :heavy_check_mark:                                                                 | Entries that still need a person and are due that day.                             |
+| `overdue`                                                                          | *bool*                                                                             | :heavy_check_mark:                                                                 | Whether the deadline has passed.                                                   |

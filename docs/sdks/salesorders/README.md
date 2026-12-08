@@ -31,6 +31,7 @@
 * [publicApiV1SalesOrdersActivities](#publicapiv1salesordersactivities) - List sales order activity
 * [publicApiV1SalesOrdersStatuses](#publicapiv1salesordersstatuses) - List sales order statuses
 * [publicApiV1SalesOrdersPreviewImport](#publicapiv1salesorderspreviewimport) - Preview an import of sales orders
+* [publicApiV1SalesOrdersPublicLinkRegenerate](#publicapiv1salesorderspubliclinkregenerate) - Regenerate sales order public link
 * [publicApiV1SalesOrdersRevisePresentation](#publicapiv1salesordersrevisepresentation) - Create a sales-order presentation revision
 * [publicApiV1SalesOrdersSend](#publicapiv1salesorderssend) - Send a sales order
 
@@ -3351,6 +3352,100 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: '324bbc08-aa39-417f-a3ae-7d346247b8f7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: 'dc9aea5b-2612-451d-8815-f42f0c26095a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="invalid_api_key" -->
@@ -3482,6 +3577,288 @@ $body = new Components\ImportSalesOrdersV1Request(
 
 $response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
     company: '6b935a96-6dc9-4aea-b5b2-61251d815f42',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: '41191629-c01f-43ba-8b47-dc1e74d5bc20',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: '5c94b047-f726-41b8-9853-0f3b6e40bbbf',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: 'e717e02b-55cf-4326-999e-0179a1860339',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: 'eb49a443-69a3-4ee0-a308-50805c9242f9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: '362f07d1-4ec1-4356-af61-78592f36a26f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.import" method="post" path="/companies/{company}/sales-orders/import" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersImport(
+    company: '1a177d63-e05c-440d-90e0-6b4d6b935a96',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -4091,6 +4468,100 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: 'f6a024b9-a9cf-4569-be7c-41614d59d81d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: 'ec0c9622-19b6-478a-99d5-2512693b2c78',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="invalid_api_key" -->
@@ -4232,6 +4703,288 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: 'f71282b0-a51e-4f92-b4ad-7c751549f238',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: '79d77917-dfe6-4cff-8e71-4de77aa0c33b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: 'f7900b5d-2a64-436a-bb2c-f0a1b3d4375f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: '8820ff9b-58e3-4285-9b6e-d7164e21488e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: '718291f1-1b05-4093-aef2-b940b3a44cc1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.preview_import" method="post" path="/companies/{company}/sales-orders/import/preview" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportSalesOrdersV1Request(
+    file: new Components\ImportSalesOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'Fecha' => 'date',
+        'Cliente' => 'buyer_name',
+        'Concepto' => 'line_description',
+        'Cantidad' => 'line_quantity',
+        'Precio' => 'line_price',
+    ],
+);
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPreviewImport(
+    company: '144d0fd2-e0f2-4e99-953b-0519c83cbe0a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -4245,6 +4998,69 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1SalesOrdersPreviewImportResponse](../../Models/Operations/PublicApiV1SalesOrdersPreviewImportResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1SalesOrdersPublicLinkRegenerate
+
+Replace the secret that identifies the sales order in its public link and return the new URL, with the secret in plaintext exactly once.
+- The previous URL and the public `id` of the sales order stop opening it immediately; use it when the link leaked.
+- Only an `active`, unexpired link can be regenerated; otherwise 422 `public_link_not_regenerable`. State and expiry do not change.
+- Irreversible: requires an `Idempotency-Key`; repeating it returns `data.secret` and `data.url` redacted.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.public_link_regenerate" method="post" path="/companies/{company}/sales-orders/{sales_order}/public-link/regenerate" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->salesOrders->publicApiV1SalesOrdersPublicLinkRegenerate(
+    company: 'cac765ef-bdcb-4264-9699-728cdf6ba5f8',
+    salesOrder: 'a775d1a1-0500-424f-8197-9adee81c4bbd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `salesOrder`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the sales order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+### Response
+
+**[?Operations\PublicApiV1SalesOrdersPublicLinkRegenerateResponse](../../Models/Operations/PublicApiV1SalesOrdersPublicLinkRegenerateResponse.md)**
 
 ### Errors
 

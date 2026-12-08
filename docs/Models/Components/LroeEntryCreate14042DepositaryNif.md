@@ -1,0 +1,12 @@
+# LroeEntryCreate14042DepositaryNif
+
+Spanish tax ID (NIF) of the person.
+
+
+## Fields
+
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                               | [Components\LroeEntryCreate14042DepositaryTypeNif](../../Models/Components/LroeEntryCreate14042DepositaryTypeNif.md) | :heavy_check_mark:                                                                                                   | Kind of identification: the NIF.                                                                                     |
+| `taxId`                                                                                                              | *string*                                                                                                             | :heavy_check_mark:                                                                                                   | NIF of the person.                                                                                                   |
+| `name`                                                                                                               | *string*                                                                                                             | :heavy_check_mark:                                                                                                   | Name or business name of the person.                                                                                 |

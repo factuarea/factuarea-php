@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** UpdateCompanyV1Request - Partial update of the profile of a company (tax ID) of your account (business name, fiscal address, contact details). Omitted fields keep their current value; send `""` to clear a field. `country_aeat_zone` is derived from the postal code, and `tax_id` is immutable after creation (sending it returns 422). */
+/** UpdateCompanyV1Request - Partial update of the profile of a company (tax ID) of your account (business name, fiscal address, contact details). Omitted fields keep their current value; send `""` to clear a field. `country_aeat_zone` is derived from the postal code, `tax_authority` (`aeat`, `araba`, `bizkaia` or `gipuzkoa`) confirms the competent tax authority, and `tax_id` is immutable after creation (sending it returns 422). While TicketBAI is active, changing `tax_authority` returns 422 `tax_authority_locked_by_ticketbai`. */
 class UpdateCompanyV1Request
 {
     /**
@@ -94,6 +94,16 @@ class UpdateCompanyV1Request
     public ?string $phone = null;
 
     /**
+     * Competent tax authority of the company: `aeat`, `araba`, `bizkaia` or `gipuzkoa` (`navarra` is reserved and returns 422). Omitted or `""`, it keeps its current value. While TicketBAI is active, a change returns 422 `tax_authority_locked_by_ticketbai`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateCompanyV1RequestTaxAuthority $taxAuthority
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_authority')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateCompanyV1RequestTaxAuthority|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateCompanyV1RequestTaxAuthority $taxAuthority = null;
+
+    /**
      * @param  ?string  $name
      * @param  ?string  $businessName
      * @param  ?string  $address
@@ -103,9 +113,10 @@ class UpdateCompanyV1Request
      * @param  ?string  $country
      * @param  ?string  $email
      * @param  ?string  $phone
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateCompanyV1RequestTaxAuthority  $taxAuthority
      * @phpstan-pure
      */
-    public function __construct(?string $name = null, ?string $businessName = null, ?string $address = null, ?string $city = null, ?string $postalCode = null, ?string $province = null, ?string $country = null, ?string $email = null, ?string $phone = null)
+    public function __construct(?string $name = null, ?string $businessName = null, ?string $address = null, ?string $city = null, ?string $postalCode = null, ?string $province = null, ?string $country = null, ?string $email = null, ?string $phone = null, ?UpdateCompanyV1RequestTaxAuthority $taxAuthority = null)
     {
         $this->name = $name;
         $this->businessName = $businessName;
@@ -116,5 +127,6 @@ class UpdateCompanyV1Request
         $this->country = $country;
         $this->email = $email;
         $this->phone = $phone;
+        $this->taxAuthority = $taxAuthority;
     }
 }

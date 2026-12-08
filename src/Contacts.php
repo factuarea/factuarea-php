@@ -20,6 +20,8 @@ use Speakeasy\Serializer\DeserializationContext;
 class Contacts
 {
     private SDKConfiguration $sdkConfiguration;
+    public Logo $logo;
+
     public ContactsImports $imports;
 
     /**
@@ -28,6 +30,7 @@ class Contacts
     public function __construct(public SDKConfiguration $sdkConfig)
     {
         $this->sdkConfiguration = $sdkConfig;
+        $this->logo = new Logo($this->sdkConfiguration);
         $this->imports = new ContactsImports($this->sdkConfiguration);
     }
     /**

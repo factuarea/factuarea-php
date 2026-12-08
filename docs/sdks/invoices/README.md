@@ -34,6 +34,7 @@
 * [publicApiV1InvoicesPublicLinkGet](#publicapiv1invoicespubliclinkget) - Retrieve invoice public link
 * [publicApiV1InvoicesPublicLinkUpdate](#publicapiv1invoicespubliclinkupdate) - Update invoice public link
 * [publicApiV1InvoicesStats](#publicapiv1invoicesstats) - Get invoice statistics
+* [publicApiV1InvoicesTicketbaiGet](#publicapiv1invoicesticketbaiget) - Retrieve the TicketBAI record of an invoice
 * [publicApiV1InvoicesIssue](#publicapiv1invoicesissue) - Issue an invoice
 * [publicApiV1InvoicesListPresentations](#publicapiv1invoiceslistpresentations) - List retained invoice presentations
 * [publicApiV1InvoicesActivities](#publicapiv1invoicesactivities) - List invoice activity
@@ -46,6 +47,7 @@
 * [publicApiV1InvoicesPdfPreview](#publicapiv1invoicespdfpreview) - Preview an invoice draft PDF
 * [publicApiV1InvoicesReminderPreview](#publicapiv1invoicesreminderpreview) - Preview a payment reminder email
 * [publicApiV1InvoicesPaymentReceipt](#publicapiv1invoicespaymentreceipt) - Download the receipt PDF of a payment
+* [publicApiV1InvoicesPublicLinkRegenerate](#publicapiv1invoicespubliclinkregenerate) - Regenerate invoice public link
 * [publicApiV1InvoicesReschedule](#publicapiv1invoicesreschedule) - Reschedule an invoice
 * [publicApiV1InvoicesPaymentsRevert](#publicapiv1invoicespaymentsrevert) - Revert an invoice payment
 * [publicApiV1InvoicesRevisePresentation](#publicapiv1invoicesrevisepresentation) - Create an invoice presentation revision
@@ -63,7 +65,7 @@ Withdraw an issued invoice with a required `reason` (3-500 chars); `void` does t
 - Irreversible: status `annulled`, number never reused.
 - VeriFactu cancellation to AEAT is asynchronous.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is annulled: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not annulled: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage: api_key_revoked
 
@@ -1849,7 +1851,7 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesCanAnnul
 
-Check whether an invoice can be annulled and whether a VeriFactu cancellation record will be created; call before `/annul`.
+Check whether an invoice can be annulled and whether a VeriFactu cancellation record (`will_create_verifactu`) or a TicketBAI cancellation file (`will_create_ticketbai_annulment`) will be created; call before `/annul`.
 - `can_annul` is the verdict without `revert_collections`.
 - If only live payments block it, `requires_collection_reversal` is `true` with `active_collections_amount`.
 
@@ -1911,6 +1913,39 @@ $sdk = Sdk\Factuarea::builder()
 $response = $sdk->invoices->publicApiV1InvoicesCanAnnul(
     company: 'Hermiston - Daniel',
     invoice: '<value>',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: ticketbai
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.can_annul" method="get" path="/companies/{company}/invoices/{invoice}/can-annul" example="ticketbai" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesCanAnnul(
+    company: '2521ac1c-c232-4c57-a4bd-b49f74995167',
+    invoice: '6fca0a4d-2b93-4174-9847-4835134110d5',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -2112,7 +2147,7 @@ Issue a corrective invoice amending an issued one; returns 201 with the new invo
 - 422 `series_invoice_kind_mismatch`.
 - `payment_terms` defaults to `[]`; negative instalments must add up exactly to a negative `total_to_pay`.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage: api_key_revoked
 
@@ -2591,7 +2626,7 @@ Create a `draft` invoice, or issue it at once with `options.issue_directly: true
 - `type: F2`, `payment` or `options.register_verifactu` make it a paid one-call checkout.
 - Issuing dates it the day of issue, not `issued_on`.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage: api_key_revoked
 
@@ -3647,7 +3682,7 @@ if ($response->twoHundredApplicationJsonObject !== null) {
 
 ## publicApiV1InvoicesList
 
-List your invoices with cursor-based pagination. Supports filtering by `status[in]`, `client_id`, `series_id`, `issued_on[gte|lte]`, and `total[gte|lte]`.
+List your invoices with cursor-based pagination. Supports filtering by `status[in]`, `client_id`, `series_id`, `issued_on[gte|lte]`, `total[gte|lte]` and `ticketbai_status` (`not_applicable` for invoices with no TicketBAI file).
 
 ### Example Usage
 
@@ -5857,7 +5892,7 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesPublicLinkGet
 
-Returns the shareable public URL of the invoice along with its status, expiration, and the plan-allowed maximum extension days.
+Returns the shareable public URL of the invoice along with its status, expiration, and the plan-allowed maximum extension days. `state` is `never_activated` (the link was never shared and does not open), `active` or `revoked` (switched off by the owner and not reopened by sharing); `enabled` is `true` only when `state` is `active`, and `url` is `null` unless it is. The expiry is always set by the server and bounded by the plan (`max_days`); there is no link without expiry.
 
 ### Example Usage
 
@@ -5916,6 +5951,7 @@ if ($response->object !== null) {
 ## publicApiV1InvoicesPublicLinkUpdate
 
 Applies an action to the public link: `revoke`, `activate`, `extend` (with `extend_days`), or `reset` to the plan default.
+- The resulting `state` is `active` or `revoked`; the expiry is set by the server and bounded by the plan (`max_days`), never unlimited.
 
 ### Example Usage: api_key_revoked
 
@@ -6190,13 +6226,72 @@ if ($response->object !== null) {
 | Errors\Error                 | 500                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
+## publicApiV1InvoicesTicketbaiGet
+
+Return the TicketBAI files of an invoice: `data` (the alta, or `null`), `annulment` (the cancellation file, or `null`) and `ticketbai_enabled`.
+- An invoice of your company with no file answers 200 with `data: null`; an unknown or foreign invoice, 404 `resource_not_found`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.ticketbai_get" method="get" path="/companies/{company}/invoices/{invoice}/ticketbai" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesTicketbaiGet(
+    company: '0b80a2cc-d5c4-4a12-80a9-122e4e245f61',
+    invoice: 'ce698d25-e0aa-4244-a596-74f2760cfa8e',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->invoiceTicketBai !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `invoice`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the invoice.                                                                                                                                                                                                                                                                                                                                  |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1InvoicesTicketbaiGetResponse](../../Models/Operations/PublicApiV1InvoicesTicketbaiGetResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
 ## publicApiV1InvoicesIssue
 
 Issue a draft without sending it, assigning its series number.
 - Irreversible; send an `Idempotency-Key`. Only a `draft`, else 422 `invalid_status_transition`.
-- Dated the day of issue (Europe/Madrid); `issued_on` moves to an empty `operation_on`. A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
+- Dated the day of issue; `issued_on` moves to an empty `operation_on`. A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
 - Freezes `payment_terms`; `due_on` must be the last instalment (422 `invoice_due_date_not_last_instalment`).
-- NO VERI*FACTU: without a valid company certificate, 422 `verifactu_not_eligible` (`signing_certificate_unavailable`); nothing is consumed.
+- No usable signing certificate: 422 `verifactu_not_eligible` (NO VERI*FACTU) or `ticketbai_not_eligible`; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage
 
@@ -6796,7 +6891,7 @@ Record delivery of an invoice; the meaning depends on the API version.
 - Before `2026-10-01` it issues a draft, dated the day of issue.
 - From `2026-10-01` it only sets `is_sent`, on `issued`/`overdue`; else 422 `invoice_cannot_be_marked_as_sent`.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage
 
@@ -7025,6 +7120,69 @@ if ($response->bytes !== null) {
 ### Response
 
 **[?Operations\PublicApiV1InvoicesPaymentReceiptResponse](../../Models/Operations/PublicApiV1InvoicesPaymentReceiptResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1InvoicesPublicLinkRegenerate
+
+Replace the secret that identifies the invoice in its public link and return the new URL, with the secret in plaintext exactly once.
+- The previous URL and the public `id` of the invoice stop opening it immediately; use it when the link leaked.
+- Only an `active`, unexpired link can be regenerated; otherwise 422 `public_link_not_regenerable`. State and expiry do not change.
+- Irreversible: requires an `Idempotency-Key`; repeating it returns `data.secret` and `data.url` redacted.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.invoices.public_link_regenerate" method="post" path="/companies/{company}/invoices/{invoice}/public-link/regenerate" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->invoices->publicApiV1InvoicesPublicLinkRegenerate(
+    company: '8958400f-7db8-452f-a88e-27e8487ab3a5',
+    invoice: '83ea0faf-14ce-48cf-b529-80d4b93b2e14',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Example                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `invoice`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Public identifier (UUID v7) of the invoice.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `idempotencyKey`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Client-generated opaque key (up to 255 characters; UUID v7 recommended) that makes retries safe: the first response is cached and replayed for repeats without re-executing the mutation. Reusing a key with a different body returns `422 idempotency_key_reused`; the values of secret fields (`password`, `secret`…) count as part of the body, so retrying with a corrected secret under the same key is a different request, never the replay of the earlier answer. See the [Idempotency guide](/guides/idempotency). **Required on this operation**: repeating it delivers an effect that cannot be taken back (an email sent, a file generated, a third-party call, a charge), so a request without this header is rejected with `422 idempotency_key_required` before any business logic runs. | 01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+### Response
+
+**[?Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse](../../Models/Operations/PublicApiV1InvoicesPublicLinkRegenerateResponse.md)**
 
 ### Errors
 
@@ -7684,7 +7842,7 @@ Send an invoice to the client by email, to the email on file unless the payload 
 - `attach_facturae: true` attaches the Facturae XML, `submission_id` the exact XML retained for that FACe submission; nothing is submitted to FACe.
 - A draft is issued first, dated the day of issue.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage: document_send_email
 
@@ -7849,7 +8007,7 @@ if ($response->object !== null) {
 
 Groups N simplified invoices (F2) under a single substitutive full invoice (F3) with complete recipient data. Marks the originals as substituted.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage: api_key_revoked
 
@@ -8165,7 +8323,7 @@ Withdraw an issued invoice; it moves to `annulled`.
 - Irreversible; only `sent` or `overdue` invoices qualify, a paid one needs a corrective.
 - The VeriFactu cancellation is queued asynchronously: a 200 is not AEAT acceptance.
 
-**Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is annulled: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+**Fiscal system.** Without a usable signing certificate the invoice is not annulled: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
 
 ### Example Usage
 

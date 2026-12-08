@@ -903,6 +903,98 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: '260469b4-e80c-484a-a297-e2c5015fe064',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: '900f84d0-c3e6-4049-938c-f13af364a15e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="invalid_api_key" -->
@@ -1031,6 +1123,282 @@ $body = new Components\ImportWarehousesV1Request(
 
 $response = $sdk->warehouses->publicApiV1WarehousesImport(
     company: '0469b4e8-0c84-4a29-b7e2-c5015fe06498',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: '8d304443-ad87-4a3f-9f76-1a95a3bcd649',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: '6ddb9da9-e255-470a-a0d4-35d4f7ce97ab',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: 'b54ad06e-c7cf-4f1e-b888-355dab052441',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: 'bac2b81b-6145-415c-8f23-f7f62a7c898b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: 'cb60afc8-a85d-495e-893a-05aacced2a58',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: '40f0170e-bb91-44fe-a9a3-12dd1d46dd0e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1277,6 +1645,98 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: 'f2b31a18-fa7a-4f2b-bd3b-663c4aae59ed',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: '88b4c9c1-15b6-4421-b6a2-61d8965ba581',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="invalid_api_key" -->
@@ -1405,6 +1865,282 @@ $body = new Components\ImportWarehousesV1Request(
 
 $response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
     company: 'e2e2a36f-3414-4098-bb26-b5c99ad78aeb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: '3e692876-2f39-408f-b26c-9a9ca8a3a8d5',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: 'bc545bf4-f428-4be7-9da6-f66ea574cecd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: '0411ea5e-82fa-4a3f-8d75-a4c7496c0f1e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: 'cc72ee21-a8bf-4893-81a8-34314c9e8fdc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: '2fcc3832-e2e2-4a36-af34-14098b26b5c9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: 'ad78aebd-539c-484a-a1e4-166a6761b134',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

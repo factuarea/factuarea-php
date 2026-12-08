@@ -21,4 +21,7 @@ enum BlockerEnum: string
     case CompanyNotOperable = 'company_not_operable';
     case ModuleUnavailable = 'module_unavailable';
     case VerifactuCertificateMissing = 'verifactu_certificate_missing';
+    case TicketbaiNotActivated = 'ticketbai_not_activated';
+    case TicketbaiCertificateMissing = 'ticketbai_certificate_missing';
+    case TicketbaiAuthorizationMissing = 'ticketbai_authorization_missing';
 }

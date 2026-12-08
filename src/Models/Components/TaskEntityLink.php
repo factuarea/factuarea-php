@@ -47,14 +47,6 @@ class TaskEntityLink
     public TaskEntityLinkEntityType $entityType;
 
     /**
-     * UUID of the linked entity.
-     *
-     * @var string $entityId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('entity_id')]
-    public string $entityId;
-
-    /**
      * `false` when the entity was deleted or its module is no longer accessible, or when the key lacks the read scope of the entity resource (for example `invoices:read`); the link is still returned, with `summary: null`.
      *
      * @var bool $available
@@ -71,34 +63,42 @@ class TaskEntityLink
     public \DateTime $createdAt;
 
     /**
+     * UUID of the linked entity. `null` when the credential does not cover the read scope of the linked document (the link is still returned, with its `entity_type`).
+     *
+     * @var ?string $entityId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('entity_id')]
+    public ?string $entityId;
+
+    /**
      * Display data of the entity, or `null` when it is not available.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\Summary $summary
+     * @var ?\Factuarea\Sdk\Models\Components\TaskEntityLinkSummary $summary
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('summary')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Summary|null')]
-    public ?Summary $summary;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\TaskEntityLinkSummary|null')]
+    public ?TaskEntityLinkSummary $summary;
 
     /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\TaskEntityLinkObject  $object
      * @param  string  $taskId
      * @param  \Factuarea\Sdk\Models\Components\TaskEntityLinkEntityType  $entityType
-     * @param  string  $entityId
      * @param  bool  $available
      * @param  \DateTime  $createdAt
-     * @param  ?\Factuarea\Sdk\Models\Components\Summary  $summary
+     * @param  ?string  $entityId
+     * @param  ?\Factuarea\Sdk\Models\Components\TaskEntityLinkSummary  $summary
      * @phpstan-pure
      */
-    public function __construct(string $id, TaskEntityLinkObject $object, string $taskId, TaskEntityLinkEntityType $entityType, string $entityId, bool $available, \DateTime $createdAt, ?Summary $summary = null)
+    public function __construct(string $id, TaskEntityLinkObject $object, string $taskId, TaskEntityLinkEntityType $entityType, bool $available, \DateTime $createdAt, ?string $entityId = null, ?TaskEntityLinkSummary $summary = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->taskId = $taskId;
         $this->entityType = $entityType;
-        $this->entityId = $entityId;
         $this->available = $available;
         $this->createdAt = $createdAt;
+        $this->entityId = $entityId;
         $this->summary = $summary;
     }
 }

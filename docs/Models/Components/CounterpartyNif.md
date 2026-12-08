@@ -1,0 +1,12 @@
+# CounterpartyNif
+
+Spanish tax ID (NIF) of the person.
+
+
+## Fields
+
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                               | [Components\LroeEntrySupplementUpdate14022TypeNif](../../Models/Components/LroeEntrySupplementUpdate14022TypeNif.md) | :heavy_check_mark:                                                                                                   | Kind of identification: the NIF.                                                                                     |
+| `taxId`                                                                                                              | *?string*                                                                                                            | :heavy_minus_sign:                                                                                                   | NIF of the person.                                                                                                   |
+| `name`                                                                                                               | *?string*                                                                                                            | :heavy_minus_sign:                                                                                                   | Name or business name of the person.                                                                                 |

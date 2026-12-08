@@ -1,0 +1,10 @@
+# LroeEntrySupplementUpdate24012Supplement
+
+Fields a person completes in an entry projected from its source (`invoice`). None is required here: send the ones you set.
+
+
+## Fields
+
+| Field                                                                                                                                         | Type                                                                                                                                          | Required                                                                                                                                      | Description                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `otherTaxInformation`                                                                                                                         | [?Components\LroeEntrySupplementUpdate24012OtherTaxInformation](../../Models/Components/LroeEntrySupplementUpdate24012OtherTaxInformation.md) | :heavy_minus_sign:                                                                                                                            | Field `Otra información con trascendencia tributaria`.                                                                                        |

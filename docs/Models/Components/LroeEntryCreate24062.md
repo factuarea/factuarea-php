@@ -1,0 +1,13 @@
+# LroeEntryCreate24062
+
+Body to create the manual entry of chapter 240·6.2 «Operaciones de seguros».
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `model`                                                                                          | [Components\LroeEntryCreate24062Model](../../Models/Components/LroeEntryCreate24062Model.md)     | :heavy_check_mark:                                                                               | Model of the chapter. It selects the variant: it only admits this value.                         |
+| `chapter`                                                                                        | [Components\LroeEntryCreate24062Chapter](../../Models/Components/LroeEntryCreate24062Chapter.md) | :heavy_check_mark:                                                                               | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.            |
+| `fiscalYear`                                                                                     | *int*                                                                                            | :heavy_check_mark:                                                                               | Fiscal year of the entry: four digits, up to the current year.                                   |
+| `data`                                                                                           | [Components\LroeEntryCreate24062Data](../../Models/Components/LroeEntryCreate24062Data.md)       | :heavy_check_mark:                                                                               | Data of the entry, as the descriptor of the chapter declares it.                                 |

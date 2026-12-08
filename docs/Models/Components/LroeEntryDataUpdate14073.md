@@ -1,0 +1,12 @@
+# LroeEntryDataUpdate14073
+
+Body to change the data of the manual entry of chapter 140·7.3 «Transmisiones de inmuebles sujetas a IVA». Send `data` and not `supplement`.
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `model`                                                                                                  | [Components\LroeEntryDataUpdate14073Model](../../Models/Components/LroeEntryDataUpdate14073Model.md)     | :heavy_check_mark:                                                                                       | Model of the chapter of the entry. It selects the variant: it only admits this value.                    |
+| `chapter`                                                                                                | [Components\LroeEntryDataUpdate14073Chapter](../../Models/Components/LroeEntryDataUpdate14073Chapter.md) | :heavy_check_mark:                                                                                       | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.                    |
+| `data`                                                                                                   | [Components\LroeEntryDataUpdate14073Data](../../Models/Components/LroeEntryDataUpdate14073Data.md)       | :heavy_check_mark:                                                                                       | New data of the entry, complete: the descriptor of the chapter declares it.                              |

@@ -2388,6 +2388,96 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: 'edf30984-0311-46cd-a1fc-8a4e095d1dbe',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '4574a131-25f1-4a2e-b041-e61e6bb0b038',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="invalid_api_key" -->
@@ -2513,6 +2603,276 @@ $body = new Components\ImportPurchaseOrdersV1Request(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
     company: 'df309840-3116-4cd1-8fc8-a4e095d1dbea',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '2b83630a-ee2e-4240-b1ed-1f0ea5955e35',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: 'ef6d1699-a517-47ad-a09b-28b9faa142a4',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '73063a1a-d5d8-4252-92cd-f34146309e95',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '4a9bf8cc-06d7-49e7-8918-b9e71ad85145',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '2d54474b-feee-4cc6-a451-df266407bd87',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '48115c7e-2b74-441d-b32d-f765dfa1e9e3',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2880,6 +3240,96 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: 'da728bfc-ed2d-48de-b776-7aba30aefe15',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '3d294861-0140-4da3-afc2-fc0a738673b6',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="invalid_api_key" -->
@@ -3005,6 +3455,276 @@ $body = new Components\ImportPurchaseOrdersV1Request(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
     company: '80fc0085-b3d2-4948-a610-140da3fc2fc0',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '9554d902-439d-4db6-a193-f3f7910b0f9f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: 'f1b7cafb-f501-4228-89a0-aabc2487c4c5',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: 'f7525577-4eb3-4221-92de-a5daed6349a0',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '9593ecbd-72bf-47d2-9da3-2159e6dcf878',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '3280e850-545f-460d-83eb-44a789a8fee7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '9490da60-6928-42b9-a971-a58c80fc0085',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

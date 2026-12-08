@@ -38,6 +38,14 @@ class CanAnnulInvoice
     public bool $willCreateVerifactu;
 
     /**
+     * Indicates whether the cancellation will generate a TicketBAI cancellation file.
+     *
+     * @var bool $willCreateTicketbaiAnnulment
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('will_create_ticketbai_annulment')]
+    public bool $willCreateTicketbaiAnnulment;
+
+    /**
      * Additional informational messages about the cancellation (non-blocking warnings). Empty `[]` when there are none.
      *
      * @var array<string> $info
@@ -66,16 +74,18 @@ class CanAnnulInvoice
      * @param  bool  $canAnnul
      * @param  array<string>  $reasons
      * @param  bool  $willCreateVerifactu
+     * @param  bool  $willCreateTicketbaiAnnulment
      * @param  array<string>  $info
      * @param  bool  $requiresCollectionReversal
      * @param  float  $activeCollectionsAmount
      * @phpstan-pure
      */
-    public function __construct(bool $canAnnul, array $reasons, bool $willCreateVerifactu, array $info, bool $requiresCollectionReversal, float $activeCollectionsAmount)
+    public function __construct(bool $canAnnul, array $reasons, bool $willCreateVerifactu, bool $willCreateTicketbaiAnnulment, array $info, bool $requiresCollectionReversal, float $activeCollectionsAmount)
     {
         $this->canAnnul = $canAnnul;
         $this->reasons = $reasons;
         $this->willCreateVerifactu = $willCreateVerifactu;
+        $this->willCreateTicketbaiAnnulment = $willCreateTicketbaiAnnulment;
         $this->info = $info;
         $this->requiresCollectionReversal = $requiresCollectionReversal;
         $this->activeCollectionsAmount = $activeCollectionsAmount;

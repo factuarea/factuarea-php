@@ -1,0 +1,12 @@
+# InvoiceTicketBai
+
+The TicketBAI files of an invoice. Returned by `GET /v1/companies/{company}/invoices/{invoice}/ticketbai`. An invoice of your company with no file is not an error: `data` is `null`.
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                   | [Components\TicketBaiRecord](../../Models/Components/TicketBaiRecord.md)                                 | :heavy_check_mark:                                                                                       | The alta (the signed file of the invoice), or `null` when the invoice has none.                          |
+| `annulment`                                                                                              | [Components\TicketBaiRecord](../../Models/Components/TicketBaiRecord.md)                                 | :heavy_check_mark:                                                                                       | The cancellation file of the invoice, or `null` when it has none.                                        |
+| `ticketbaiEnabled`                                                                                       | *bool*                                                                                                   | :heavy_check_mark:                                                                                       | Whether TicketBAI is active for the company, so a client can tell «no file yet» from «TicketBAI is off». |

@@ -1,0 +1,13 @@
+# LroeEntryCreate1406
+
+Body to create the manual entry of chapter 140·6 «Provisiones y suplidos».
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `model`                                                                                        | [Components\LroeEntryCreate1406Model](../../Models/Components/LroeEntryCreate1406Model.md)     | :heavy_check_mark:                                                                             | Model of the chapter. It selects the variant: it only admits this value.                       |
+| `chapter`                                                                                      | [Components\LroeEntryCreate1406Chapter](../../Models/Components/LroeEntryCreate1406Chapter.md) | :heavy_check_mark:                                                                             | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.          |
+| `fiscalYear`                                                                                   | *int*                                                                                          | :heavy_check_mark:                                                                             | Fiscal year of the entry: four digits, up to the current year.                                 |
+| `data`                                                                                         | [Components\LroeEntryCreate1406Data](../../Models/Components/LroeEntryCreate1406Data.md)       | :heavy_check_mark:                                                                             | Data of the entry, as the descriptor of the chapter declares it.                               |

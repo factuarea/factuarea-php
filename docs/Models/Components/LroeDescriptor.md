@@ -1,0 +1,11 @@
+# LroeDescriptor
+
+The fields of a chapter, so a client knows what to send. The rules between fields are checked by the server and are not described here.
+
+
+## Fields
+
+| Field                                                                                                                       | Type                                                                                                                        | Required                                                                                                                    | Description                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `fields`                                                                                                                    | array<[Components\LroeDescriptorField](../../Models/Components/LroeDescriptorField.md)>                                     | :heavy_check_mark:                                                                                                          | Top-level fields, in order.                                                                                                 |
+| `uniqueness`                                                                                                                | [Components\Uniqueness](../../Models/Components/Uniqueness.md)                                                              | :heavy_check_mark:                                                                                                          | Scope in which two live entries of the same fiscal year cannot repeat the same values, or `null` when the chapter has none. |

@@ -1,0 +1,12 @@
+# LroeEntryDataUpdate14032
+
+Body to change the data of the manual entry of chapter 140·3.2 «Mejora de bienes». Send `data` and not `supplement`.
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `model`                                                                                                  | [Components\LroeEntryDataUpdate14032Model](../../Models/Components/LroeEntryDataUpdate14032Model.md)     | :heavy_check_mark:                                                                                       | Model of the chapter of the entry. It selects the variant: it only admits this value.                    |
+| `chapter`                                                                                                | [Components\LroeEntryDataUpdate14032Chapter](../../Models/Components/LroeEntryDataUpdate14032Chapter.md) | :heavy_check_mark:                                                                                       | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.                    |
+| `data`                                                                                                   | [Components\LroeEntryDataUpdate14032Data](../../Models/Components/LroeEntryDataUpdate14032Data.md)       | :heavy_check_mark:                                                                                       | New data of the entry, complete: the descriptor of the chapter declares it.                              |

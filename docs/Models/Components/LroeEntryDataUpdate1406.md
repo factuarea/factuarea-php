@@ -1,0 +1,12 @@
+# LroeEntryDataUpdate1406
+
+Body to change the data of the manual entry of chapter 140·6 «Provisiones y suplidos». Send `data` and not `supplement`.
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `model`                                                                                                | [Components\LroeEntryDataUpdate1406Model](../../Models/Components/LroeEntryDataUpdate1406Model.md)     | :heavy_check_mark:                                                                                     | Model of the chapter of the entry. It selects the variant: it only admits this value.                  |
+| `chapter`                                                                                              | [Components\LroeEntryDataUpdate1406Chapter](../../Models/Components/LroeEntryDataUpdate1406Chapter.md) | :heavy_check_mark:                                                                                     | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.                  |
+| `data`                                                                                                 | [Components\LroeEntryDataUpdate1406Data](../../Models/Components/LroeEntryDataUpdate1406Data.md)       | :heavy_check_mark:                                                                                     | New data of the entry, complete: the descriptor of the chapter declares it.                            |

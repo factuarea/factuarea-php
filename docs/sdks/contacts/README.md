@@ -5775,6 +5775,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.verify_census" method="post" path="/companies/{company}/contacts/census-verification" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\VerifyBusinessContactCensusV1Request(
+    taxId: '<id>',
+    name: '<value>',
+);
+
+$response = $sdk->contacts->publicApiV1ContactsVerifyCensus(
+    company: 'f3805233-1d1a-42a6-9d64-37a474e69a61',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.contacts.verify_census" method="post" path="/companies/{company}/contacts/census-verification" example="success" -->

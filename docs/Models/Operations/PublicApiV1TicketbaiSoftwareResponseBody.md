@@ -1,0 +1,10 @@
+# PublicApiV1TicketbaiSoftwareResponseBody
+
+The data of the TicketBAI software of Factuarea and its licence in each territory. The same for every company.
+
+
+## Fields
+
+| Field                                                                                                                                  | Type                                                                                                                                   | Required                                                                                                                               | Description                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                                                 | [Components\TicketBaiSoftware](../../Models/Components/TicketBaiSoftware.md)                                                           | :heavy_check_mark:                                                                                                                     | Data of the TicketBAI software of Factuarea: the same for every company. Returned by `GET /v1/companies/{company}/ticketbai/software`. |

@@ -10,7 +10,7 @@
 
 ## publicApiV1TasksEntityLinksCreate
 
-Link a task to a Factuarea entity (`entity_type` + `entity_id`). An entity that does not exist, belongs to another company or whose module is not accessible returns 404 `linked_entity_not_found`. Linking it again returns the existing link.
+Link a task to a Factuarea entity (`entity_type` + `entity_id`). An entity that does not exist, belongs to another company or whose module is not accessible returns 404 `linked_entity_not_found`. Linking it again returns the existing link. The response `entity_id` is `null` when the credential does not cover the read scope of the linked document.
 
 ### Example Usage: missing_api_key
 
@@ -155,6 +155,7 @@ if ($response->object !== null) {
 
 List the Factuarea entities a task is linked to (invoices, quotes, contacts, products…), with their display label. Plain list, no pagination.
 - A link is always returned; if its entity is deleted, its module is inaccessible or the key lacks the entity read scope, it has `available: false` and `summary: null`.
+- `entity_id` is `null` when the credential does not cover the read scope of the linked document.
 
 ### Example Usage: success
 

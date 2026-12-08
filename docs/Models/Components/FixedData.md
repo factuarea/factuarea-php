@@ -1,0 +1,17 @@
+# FixedData
+
+The data that CANNOT be corrected, read from the signed file; `null` when the record is not correctable. The MCP never returns it (`fixed_data_withheld`).
+
+
+## Fields
+
+| Field                                                                     | Type                                                                      | Required                                                                  | Description                                                               |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `invoiceNumber`                                                           | *string*                                                                  | :heavy_check_mark:                                                        | Invoice number.                                                           |
+| `issueDate`                                                               | [\DateTime](https://www.php.net/manual/en/class.datetime.php)             | :heavy_check_mark:                                                        | Issue date.                                                               |
+| `recipientName`                                                           | *string*                                                                  | :heavy_check_mark:                                                        | Recipient name.                                                           |
+| `recipientTaxId`                                                          | *string*                                                                  | :heavy_check_mark:                                                        | Recipient tax ID.                                                         |
+| `taxableBase`                                                             | *string*                                                                  | :heavy_check_mark:                                                        | Taxable base, decimal string with two decimals.                           |
+| `vatBreakdown`                                                            | array<[Components\VatBreakdown](../../Models/Components/VatBreakdown.md)> | :heavy_check_mark:                                                        | N/A                                                                       |
+| `vatAmount`                                                               | *string*                                                                  | :heavy_check_mark:                                                        | Total VAT quota, decimal string with two decimals.                        |
+| `totalAmount`                                                             | *string*                                                                  | :heavy_check_mark:                                                        | Total of the invoice, decimal string with two decimals.                   |

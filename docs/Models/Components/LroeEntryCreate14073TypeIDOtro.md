@@ -1,0 +1,10 @@
+# LroeEntryCreate14073TypeIDOtro
+
+Kind of identification: a foreign document.
+
+
+## Values
+
+| Name     | Value    |
+| -------- | -------- |
+| `IDOtro` | IDOtro   |

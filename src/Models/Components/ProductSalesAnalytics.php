@@ -62,10 +62,10 @@ class ProductSalesAnalytics
     /**
      * $activity
      *
-     * @var array<\Factuarea\Sdk\Models\Components\Activity> $activity
+     * @var array<\Factuarea\Sdk\Models\Components\ProductSalesAnalyticsActivity> $activity
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('activity')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\Activity>')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ProductSalesAnalyticsActivity>')]
     public array $activity;
 
     /**
@@ -83,7 +83,7 @@ class ProductSalesAnalytics
      * @param  int  $monthOverMonthDeltaPercent
      * @param  array<string>  $trend
      * @param  array<string>  $trendLabels
-     * @param  array<\Factuarea\Sdk\Models\Components\Activity>  $activity
+     * @param  array<\Factuarea\Sdk\Models\Components\ProductSalesAnalyticsActivity>  $activity
      * @param  ?\Factuarea\Sdk\Models\Components\LastBuyer  $lastBuyer
      * @phpstan-pure
      */

@@ -26,6 +26,7 @@ class CreateProductVariantRequest
     public bool $manageStock;
 
     /**
+     * Stock of the variant, in the product base unit (up to 4 decimals). With `manage_stock: true` it is its initial stock: the variant is created with zero and this quantity enters the stock ledger as a goods-in movement in the default warehouse, like any manual adjustment, so it shows up in the stock movements of the product. With `manage_stock: false` it must be `0`. A company that uses warehouses and has none to book it to answers 422 `warehouse_not_resolvable`.
      *
      * @var float $stock
      */

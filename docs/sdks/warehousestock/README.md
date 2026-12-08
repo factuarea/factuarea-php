@@ -162,6 +162,94 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: 'f78fb699-9ec9-4950-b23e-6e11be143660',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: 'b443b5c7-c16e-453f-9c16-e0aab7d99e38',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="invalid_api_key" -->
@@ -294,6 +382,270 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: '351347cd-3cd3-43f7-84b7-29442e316b55',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: 'b2ea494b-d5ce-429b-a03e-b0bc92fb9f00',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: '0a034d54-5a23-4293-b126-f684219a0812',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: 'f3fd990c-a5ff-4eae-a0ad-b68ba0ca3226',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: '0e3de6ee-d6ca-47dd-865f-0660b0909812',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.import" method="post" path="/companies/{company}/warehouse-stock/import" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockImport(
+    company: 'd697d9e8-2f4b-40ca-85ec-212fc3632c6f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -400,6 +752,94 @@ $body = new Components\ImportWarehouseStockV1Request(
 
 $response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
     company: 'd411146b-618d-4609-a0f5-1db2d79f1881',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: company_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="company_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: '0603c797-6e2a-4fb7-8bac-f4ad411146b6',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: company_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="company_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: '191514d0-3562-435f-9cdb-07c2a7ff32ab',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -532,6 +972,270 @@ $body = new Components\ImportWarehouseStockV1Request(
 
 $response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
     company: 'ed83b5fd-de19-4151-b4d0-356235fcdb07',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: '8d6090f5-1db2-4d79-8f18-819e229d14ca',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_monthly_quota_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="portfolio_monthly_quota_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: '1ece99b4-16be-41fa-8092-75c1cb361fd8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: portfolio_rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="portfolio_rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: 'db306b16-8e54-45d2-b027-31f2ef6388da',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: rate_limit_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="rate_limit_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: '8f24cfd4-9952-4463-a2ea-2fef0703cbd5',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: too_many_auth_failures
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="too_many_auth_failures" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: '40a4dc9b-c32e-4458-97d6-54c88752ec0b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: upload_in_flight_budget_exceeded
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouse_stock.preview_import" method="post" path="/companies/{company}/warehouse-stock/import/preview" example="upload_in_flight_budget_exceeded" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehouseStockV1Request(
+    file: new Components\ImportWarehouseStockV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Almacén' => 'warehouse_code',
+        'Referencia' => 'product_sku',
+        'Cantidad' => 'quantity',
+    ],
+);
+
+$response = $sdk->warehouseStock->publicApiV1WarehouseStockPreviewImport(
+    company: 'ef2f61d5-0896-478e-b73c-825ed83b5fdd',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

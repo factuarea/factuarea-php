@@ -21,7 +21,7 @@ class IssuingReadiness
     public bool $canIssue;
 
     /**
-     * Machine-readable reasons the NIF cannot issue, in no particular order. Empty when `can_issue` is `true`. `verifactu_certificate_missing` means VeriFactu is enabled for the NIF but it has no valid certificate (none, revoked or expired). New reasons may be added over time: treat an unknown one as a blocker you cannot fix through the API.
+     * Machine-readable reasons the NIF cannot issue, in no particular order. Empty when `can_issue` is `true`. `verifactu_certificate_missing` means VeriFactu is enabled for the NIF but it has no valid certificate (none, revoked or expired). `ticketbai_not_activated` means the confirmed tax authority of the NIF is a foral one (Araba, Bizkaia or Gipuzkoa) and TicketBAI is not active for it. `ticketbai_certificate_missing` means TicketBAI is active but there is no usable signing credential for its signing mode. `ticketbai_authorization_missing` means TicketBAI is active in third-party mode in a territory that requires a submission authorization (Gipuzkoa, Bizkaia) and none is in force. New reasons may be added over time: treat an unknown one as a blocker you cannot fix through the API.
      *
      * @var array<\Factuarea\Sdk\Models\Components\BlockerEnum> $blockers
      */

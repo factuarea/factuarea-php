@@ -25,6 +25,7 @@ enum Module: string
     case TaxSettings = 'tax_settings';
     case SeriesSettings = 'series_settings';
     case Facturae = 'facturae';
+    case Verifactu = 'verifactu';
     case IntegrationStripe = 'integration_stripe';
     case IntegrationGocardless = 'integration_gocardless';
     case Integrations = 'integrations';

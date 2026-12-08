@@ -21,17 +21,19 @@ class Verifactu
     private SDKConfiguration $sdkConfiguration;
     public Certificates $certificates;
 
-    public Records $records;
+    public RequirementRemissions $requirementRemissions;
+
+    public VerifactuEvents $events;
+
+    public VerifactuRecords $records;
 
     public Representation $representation;
 
     public Declaracion $declaracion;
 
-    public VerifactuEvents $events;
-
     public AeatAccess $aeatAccess;
 
-    public Settings $settings;
+    public VerifactuSettings $settings;
 
     public VerifactuChain $chain;
 
@@ -42,12 +44,13 @@ class Verifactu
     {
         $this->sdkConfiguration = $sdkConfig;
         $this->certificates = new Certificates($this->sdkConfiguration);
-        $this->records = new Records($this->sdkConfiguration);
+        $this->requirementRemissions = new RequirementRemissions($this->sdkConfiguration);
+        $this->events = new VerifactuEvents($this->sdkConfiguration);
+        $this->records = new VerifactuRecords($this->sdkConfiguration);
         $this->representation = new Representation($this->sdkConfiguration);
         $this->declaracion = new Declaracion($this->sdkConfiguration);
-        $this->events = new VerifactuEvents($this->sdkConfiguration);
         $this->aeatAccess = new AeatAccess($this->sdkConfiguration);
-        $this->settings = new Settings($this->sdkConfiguration);
+        $this->settings = new VerifactuSettings($this->sdkConfiguration);
         $this->chain = new VerifactuChain($this->sdkConfiguration);
     }
     /**

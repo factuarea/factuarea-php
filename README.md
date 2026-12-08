@@ -10,7 +10,8 @@ and webhooks for Spanish businesses, plus the ERP resources: sales orders,
 purchase orders, warehouses, stock availability, goods receipts, stock transfers,
 stock reservations, returns, carriers and shipments, stock movements and the
 storefront API, with bulk imports of warehouses, opening stock, sales orders and
-purchase orders. All 969 operations of the public API have a typed method.
+purchase orders, and TicketBAI and the LROE of Batuz for companies of the Basque
+Country. All 1028 operations of the public API have a typed method.
 
 Type-safe, PSR-4, built on Guzzle, with automatic retries, automatic idempotency,
 cursor auto-pagination, typed errors and a webhook signature verifier.
@@ -267,6 +268,145 @@ the contract; and a FACe replay is a typed `200`. All of it is covered in
 [`examples/document-templates.php`](examples/document-templates.php) (analysed by
 PHPStan) and tested in `Tests/Custom/Client/DocumentTemplateContractTest.php`.
 
+### TicketBAI and the LROE of Batuz
+
+TicketBAI is the electronic invoice file that the Basque tax authorities (Araba,
+Bizkaia and Gipuzkoa) require instead of VeriFactu; in Bizkaia it travels inside
+the LROE, the book of Batuz. A company declares its competent `tax_authority`
+(`Company::$taxAuthority`, accepted by `companies->create` and `companies->update`)
+and activates TicketBAI with `ticketbai->settings`; each invoice reports its
+`fiscalSystem` and its `ticketbaiStatus`, and `invoices->publicApiV1InvoicesList`
+filters by `ticketbaiStatus`. Everything lives on the company axis, so each method
+takes the company `id` first, and needs the scope `ticketbai:read` or
+`ticketbai:write` (the LROE uses the same two).
+
+| Area | Classes and methods |
+| --- | --- |
+| Configuration | `$factuarea->ticketbai`: `…TicketbaiConfig`, `…TicketbaiSoftware`, `…TicketbaiStats`; `->settings`: `…TicketbaiSettingsUpdate`; `->chain`: `…TicketbaiChainValidate` |
+| Files | `$factuarea->invoices->publicApiV1InvoicesTicketbaiGet`, and `$factuarea->ticketbai->records`: `…RecordsList`, `…RecordsShow`, `…RecordsRetry`, `…RecordsRetryBlocked`, `…RecordsCorrectableData`, `…RecordsXml`, `…RecordsXmlArchive`; `->records->corrections`: `…RecordsCorrectionsList`, `…RecordsCorrectionsCreate` |
+| Submission authorization | `$factuarea->ticketbai->authorization`: `…AuthorizationShow`, `…AuthorizationRegister`, `…AuthorizationRevoke`, `…AuthorizationDocument`, `…AuthorizationFile` |
+| LROE book | `$factuarea->lroe`: `publicApiV1LroeSummary`; `->profile`, `->chapters`, `->epigraphs`, `->entries`, `->cashReceiptsProposals` |
+| LROE submissions | `$factuarea->lroe->submissions`: `…SubmissionsList`, `…SubmissionsShow`, `…SubmissionsFile`, `…SubmissionsSend`, `…SubmissionsRetry`; `->reconciliations`: `…ReconciliationsCreate` |
+
+```php
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Custom\Idempotency\IdempotencyHook;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+// What the company still needs before it can activate TicketBAI, then activate it.
+$config = $factuarea->ticketbai->publicApiV1TicketbaiConfig($companyId)->object?->data;
+$factuarea->ticketbai->settings->publicApiV1TicketbaiSettingsUpdate(
+    company: $companyId,
+    idempotencyKey: IdempotencyHook::uuidV4(),
+    body: new Components\UpdateTicketBaiSettingsV1Request(
+        enabled: true,
+        signingMode: Components\UpdateTicketBaiSettingsV1RequestSigningMode::OwnCertificate,
+        notificationEmails: ['facturacion@example.com'],
+    ),
+);
+
+// The TicketBAI file of an invoice, and the records that need attention
+// (`status` takes several values, comma separated).
+$file = $factuarea->invoices->publicApiV1InvoicesTicketbaiGet($companyId, $invoiceId)->invoiceTicketBai;
+$page = $factuarea->ticketbai->records->publicApiV1TicketbaiRecordsList(
+    new Operations\PublicApiV1TicketbaiRecordsListRequest(company: $companyId, status: 'rejected,error,blocked'),
+);
+foreach ($page->object->data ?? [] as $record) {
+    echo $record->id, ' ', $record->status->value, PHP_EOL;
+}
+
+// A blocked record waits for a certificate or an authorization: retry them all
+// once it is fixed (202).
+$factuarea->ticketbai->records->publicApiV1TicketbaiRecordsRetryBlocked($companyId, IdempotencyHook::uuidV4());
+
+// The signed XML exactly as stored (`->bytes`), and a ZIP of a period.
+$xml = $factuarea->ticketbai->records->publicApiV1TicketbaiRecordsXml($companyId, $recordId)->bytes;
+```
+
+Where the territory asks for an authorization (Gipuzkoa, or the representation of
+the LROE in Bizkaia), download the PDF with your data already filled in, sign it
+and register it. `…AuthorizationRegister` is a multipart call: the signed PDF
+(up to 10 MB) travels in `RegisterSubmissionAuthorizationV1RequestDocument` as its
+`fileName` and `content`. `…AuthorizationRevoke` and `…RecordsCorrectionsCreate` are
+irreversible and take a required `idempotencyKey`: reuse the same one to repeat a
+call without repeating its effect.
+
+```php
+$template = $factuarea->ticketbai->authorization->publicApiV1TicketbaiAuthorizationDocument($companyId)->bytes; // the PDF to sign
+
+$factuarea->ticketbai->authorization->publicApiV1TicketbaiAuthorizationRegister(
+    body: new Components\RegisterSubmissionAuthorizationV1Request(
+        kind: Components\AuthorizationKind::BizkaiaLroeRepresentation,
+        signerName: 'Ana Pérez',
+        signerTaxId: '12345678Z',
+        grantedOn: LocalDate::parse('2026-12-01'),
+        document: new Components\RegisterSubmissionAuthorizationV1RequestDocument(
+            fileName: 'authorization-signed.pdf',
+            content: (string) file_get_contents('authorization-signed.pdf'),
+        ),
+    ),
+    company: $companyId,
+    idempotencyKey: IdempotencyHook::uuidV4(),
+);
+```
+
+A correction adds a new signed file to the chain of a rejected record, or of one
+accepted with warnings. `…RecordsCorrectableData` tells which `kind` the record
+admits (`subsanacion`, `modificacion` or `subsanacion_anulacion`) and which keys
+`changes` takes; `changes` is the typed `Components\Changes` object with only the
+fields to change (a `subsanacion_anulacion` sends none).
+
+```php
+$factuarea->ticketbai->records->corrections->publicApiV1TicketbaiRecordsCorrectionsCreate(
+    new Operations\PublicApiV1TicketbaiRecordsCorrectionsCreateRequest(
+        company: $companyId,
+        record: $recordId,
+        idempotencyKey: IdempotencyHook::uuidV4(),
+        body: new Components\CreateTicketBaiCorrectionV1Request(
+            kind: 'subsanacion',
+            changes: new Components\Changes(description: 'Servicios de consultoría de marzo de 2026'),
+        ),
+    ),
+);
+```
+
+The LROE is the book of a Bizkaia company, in model 140 or 240. Entries are
+projected from their source (`sourceType`: `ticketbai_record`, `invoice`,
+`purchase_invoice`, `fixed_asset` or `computed`; read them with `entries` `…List`
+and `…FindBySource`), and `entries` `…Create` is only for the chapters that are
+entered by hand. Sending, retrying and reconciling do not return the result: they
+queue a job and answer `202` with a `LroeAcceptedOperation`, and the outcome
+arrives in the status of the submissions and in the `lroe.batch_processed` and
+`lroe.entry_rejected` events.
+
+```php
+// Where the book of the company stands this year, and the entries that need a look.
+$summary = $factuarea->lroe->publicApiV1LroeSummary($companyId, fiscalYear: 2026)->object?->data;
+$entries = $factuarea->lroe->entries->publicApiV1LroeEntriesList(
+    new Operations\PublicApiV1LroeEntriesListRequest(
+        company: $companyId,
+        model: Operations\PublicApiV1LroeEntriesListModel::OneHundredAndForty,
+        fiscalYear: 2026,
+        status: 'needs_review',
+    ),
+);
+
+// Queue the submission of model 140: Batuz has not been called yet when this returns.
+$queued = $factuarea->lroe->submissions->publicApiV1LroeSubmissionsSend(
+    company: $companyId,
+    idempotencyKey: IdempotencyHook::uuidV4(),
+    body: new Components\SendLroeSubmissionsV1Request(
+        model: Components\SendLroeSubmissionsV1RequestModel::OneHundredAndForty,
+        fiscalYear: 2026,
+    ),
+);
+echo $queued->object?->data->status->value; // "accepted"
+
+// What was sent to Batuz (`request`) or what it answered (`response`), as stored.
+$response = $factuarea->lroe->submissions->publicApiV1LroeSubmissionsFile($companyId, $submissionId, 'response')->bytes;
+```
+
 ---
 
 ## API reference
@@ -462,8 +602,8 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->lroe->publicApiV1LroeSummary(
+    company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -506,8 +646,8 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->lroe->publicApiV1LroeSummary(
+    company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -759,6 +899,13 @@ if ($response->object !== null) {
 * [publicApiV1ContactsImportsErrors](docs/sdks/contactsimports/README.md#publicapiv1contactsimportserrors) - Download contact import errors
 * [publicApiV1ContactsImportsShow](docs/sdks/contactsimports/README.md#publicapiv1contactsimportsshow) - Retrieve a contact import
 
+#### [Contacts.Logo](docs/sdks/logo/README.md)
+
+* [publicApiV1ContactsLogoAccept](docs/sdks/logo/README.md#publicapiv1contactslogoaccept) - Accept a suggested contact logo
+* [publicApiV1ContactsLogoRemove](docs/sdks/logo/README.md#publicapiv1contactslogoremove) - Remove a contact logo
+* [publicApiV1ContactsLogoUpload](docs/sdks/logo/README.md#publicapiv1contactslogoupload) - Upload a contact logo
+* [publicApiV1ContactsLogoSearch](docs/sdks/logo/README.md#publicapiv1contactslogosearch) - Look for a contact logo again
+
 ### [DeliveryNotes](docs/sdks/deliverynotes/README.md)
 
 * [publicApiV1DeliveryNotesAssignPresentation](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesassignpresentation) - Assign the delivery-note visual template
@@ -784,6 +931,7 @@ if ($response->object !== null) {
 * [publicApiV1DeliveryNotesListPresentations](docs/sdks/deliverynotes/README.md#publicapiv1deliverynoteslistpresentations) - List retained delivery-note presentations
 * [publicApiV1DeliveryNotesFulfilmentStatuses](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesfulfilmentstatuses) - List delivery note fulfilment statuses
 * [publicApiV1DeliveryNotesMarkDelivered](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesmarkdelivered) - Mark delivery note as delivered
+* [publicApiV1DeliveryNotesPublicLinkRegenerate](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotespubliclinkregenerate) - Regenerate delivery note public link
 * [publicApiV1DeliveryNotesRevisePresentation](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesrevisepresentation) - Create a delivery-note presentation revision
 * [publicApiV1DeliveryNotesSend](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotessend) - Send a delivery note
 * [publicApiV1DeliveryNotesSign](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotessign) - Sign a delivery note
@@ -980,6 +1128,7 @@ if ($response->object !== null) {
 * [publicApiV1InvoicesPublicLinkGet](docs/sdks/invoices/README.md#publicapiv1invoicespubliclinkget) - Retrieve invoice public link
 * [publicApiV1InvoicesPublicLinkUpdate](docs/sdks/invoices/README.md#publicapiv1invoicespubliclinkupdate) - Update invoice public link
 * [publicApiV1InvoicesStats](docs/sdks/invoices/README.md#publicapiv1invoicesstats) - Get invoice statistics
+* [publicApiV1InvoicesTicketbaiGet](docs/sdks/invoices/README.md#publicapiv1invoicesticketbaiget) - Retrieve the TicketBAI record of an invoice
 * [publicApiV1InvoicesIssue](docs/sdks/invoices/README.md#publicapiv1invoicesissue) - Issue an invoice
 * [publicApiV1InvoicesListPresentations](docs/sdks/invoices/README.md#publicapiv1invoiceslistpresentations) - List retained invoice presentations
 * [publicApiV1InvoicesActivities](docs/sdks/invoices/README.md#publicapiv1invoicesactivities) - List invoice activity
@@ -992,6 +1141,7 @@ if ($response->object !== null) {
 * [publicApiV1InvoicesPdfPreview](docs/sdks/invoices/README.md#publicapiv1invoicespdfpreview) - Preview an invoice draft PDF
 * [publicApiV1InvoicesReminderPreview](docs/sdks/invoices/README.md#publicapiv1invoicesreminderpreview) - Preview a payment reminder email
 * [publicApiV1InvoicesPaymentReceipt](docs/sdks/invoices/README.md#publicapiv1invoicespaymentreceipt) - Download the receipt PDF of a payment
+* [publicApiV1InvoicesPublicLinkRegenerate](docs/sdks/invoices/README.md#publicapiv1invoicespubliclinkregenerate) - Regenerate invoice public link
 * [publicApiV1InvoicesReschedule](docs/sdks/invoices/README.md#publicapiv1invoicesreschedule) - Reschedule an invoice
 * [publicApiV1InvoicesPaymentsRevert](docs/sdks/invoices/README.md#publicapiv1invoicespaymentsrevert) - Revert an invoice payment
 * [publicApiV1InvoicesRevisePresentation](docs/sdks/invoices/README.md#publicapiv1invoicesrevisepresentation) - Create an invoice presentation revision
@@ -1018,6 +1168,52 @@ if ($response->object !== null) {
 * [publicApiV1InvoicesQuarterlyAvailable](docs/sdks/quarterly/README.md#publicapiv1invoicesquarterlyavailable) - List quarters to export
 * [publicApiV1InvoicesQuarterlyDownloadZip](docs/sdks/quarterly/README.md#publicapiv1invoicesquarterlydownloadzip) - Generate quarterly ZIP archive
 * [publicApiV1InvoicesQuarterlySendEmail](docs/sdks/quarterly/README.md#publicapiv1invoicesquarterlysendemail) - Email quarterly ZIP to accountant
+
+### [Lroe](docs/sdks/lroe/README.md)
+
+* [publicApiV1LroeSummary](docs/sdks/lroe/README.md#publicapiv1lroesummary) - Retrieve the LROE summary
+
+#### [Lroe.CashReceiptsProposals](docs/sdks/cashreceiptsproposals/README.md)
+
+* [publicApiV1LroeCashReceiptsProposalsAccept](docs/sdks/cashreceiptsproposals/README.md#publicapiv1lroecashreceiptsproposalsaccept) - Accept the cash receipts proposal
+* [publicApiV1LroeCashReceiptsProposalsPreview](docs/sdks/cashreceiptsproposals/README.md#publicapiv1lroecashreceiptsproposalspreview) - Preview the cash receipts proposal
+
+#### [Lroe.Chapters](docs/sdks/chapters/README.md)
+
+* [publicApiV1LroeChaptersList](docs/sdks/chapters/README.md#publicapiv1lroechapterslist) - List the LROE chapters
+
+#### [Lroe.Entries](docs/sdks/entries/README.md)
+
+* [publicApiV1LroeEntriesAnnul](docs/sdks/entries/README.md#publicapiv1lroeentriesannul) - Annul an LROE entry
+* [publicApiV1LroeEntriesCreate](docs/sdks/entries/README.md#publicapiv1lroeentriescreate) - Create a manual LROE entry
+* [publicApiV1LroeEntriesList](docs/sdks/entries/README.md#publicapiv1lroeentrieslist) - List LROE entries
+* [publicApiV1LroeEntriesDelete](docs/sdks/entries/README.md#publicapiv1lroeentriesdelete) - Delete a draft LROE entry
+* [publicApiV1LroeEntriesShow](docs/sdks/entries/README.md#publicapiv1lroeentriesshow) - Retrieve an LROE entry
+* [publicApiV1LroeEntriesUpdate](docs/sdks/entries/README.md#publicapiv1lroeentriesupdate) - Update an LROE entry
+* [publicApiV1LroeEntriesExclude](docs/sdks/entries/README.md#publicapiv1lroeentriesexclude) - Exclude an LROE entry
+* [publicApiV1LroeEntriesFindBySource](docs/sdks/entries/README.md#publicapiv1lroeentriesfindbysource) - Find the LROE entries of a source
+* [publicApiV1LroeEntriesInclude](docs/sdks/entries/README.md#publicapiv1lroeentriesinclude) - Include an LROE entry again
+
+#### [Lroe.Epigraphs](docs/sdks/epigraphs/README.md)
+
+* [publicApiV1LroeEpigraphsList](docs/sdks/epigraphs/README.md#publicapiv1lroeepigraphslist) - Search the IAE epigraphs
+
+#### [Lroe.Profile](docs/sdks/profile/README.md)
+
+* [publicApiV1LroeProfileShow](docs/sdks/profile/README.md#publicapiv1lroeprofileshow) - Retrieve the LROE profile
+* [publicApiV1LroeProfileUpdate](docs/sdks/profile/README.md#publicapiv1lroeprofileupdate) - Update the LROE profile
+
+#### [Lroe.Reconciliations](docs/sdks/reconciliations/README.md)
+
+* [publicApiV1LroeReconciliationsCreate](docs/sdks/reconciliations/README.md#publicapiv1lroereconciliationscreate) - Reconcile an LROE chapter
+
+#### [Lroe.Submissions](docs/sdks/submissions/README.md)
+
+* [publicApiV1LroeSubmissionsFile](docs/sdks/submissions/README.md#publicapiv1lroesubmissionsfile) - Download an LROE submission file
+* [publicApiV1LroeSubmissionsShow](docs/sdks/submissions/README.md#publicapiv1lroesubmissionsshow) - Retrieve an LROE submission
+* [publicApiV1LroeSubmissionsList](docs/sdks/submissions/README.md#publicapiv1lroesubmissionslist) - List LROE submissions
+* [publicApiV1LroeSubmissionsRetry](docs/sdks/submissions/README.md#publicapiv1lroesubmissionsretry) - Retry an LROE submission
+* [publicApiV1LroeSubmissionsSend](docs/sdks/submissions/README.md#publicapiv1lroesubmissionssend) - Send the pending LROE entries
 
 ### [ManagedAccounts](docs/sdks/managedaccounts/README.md)
 
@@ -1262,6 +1458,7 @@ if ($response->object !== null) {
 * [publicApiV1ProformasStats](docs/sdks/proformas/README.md#publicapiv1proformasstats) - Get proforma stats
 * [publicApiV1ProformasListPresentations](docs/sdks/proformas/README.md#publicapiv1proformaslistpresentations) - List retained proforma presentations
 * [publicApiV1ProformasStatuses](docs/sdks/proformas/README.md#publicapiv1proformasstatuses) - List proforma statuses
+* [publicApiV1ProformasPublicLinkRegenerate](docs/sdks/proformas/README.md#publicapiv1proformaspubliclinkregenerate) - Regenerate proforma public link
 * [publicApiV1ProformasReject](docs/sdks/proformas/README.md#publicapiv1proformasreject) - Reject a proforma
 * [publicApiV1ProformasRevisePresentation](docs/sdks/proformas/README.md#publicapiv1proformasrevisepresentation) - Create a proforma presentation revision
 * [publicApiV1ProformasSend](docs/sdks/proformas/README.md#publicapiv1proformassend) - Send proforma by email
@@ -1449,6 +1646,7 @@ if ($response->object !== null) {
 * [publicApiV1QuotesStats](docs/sdks/quotes/README.md#publicapiv1quotesstats) - Get quote stats
 * [publicApiV1QuotesListPresentations](docs/sdks/quotes/README.md#publicapiv1quoteslistpresentations) - List retained quote presentations
 * [publicApiV1QuotesStatuses](docs/sdks/quotes/README.md#publicapiv1quotesstatuses) - List quote statuses
+* [publicApiV1QuotesPublicLinkRegenerate](docs/sdks/quotes/README.md#publicapiv1quotespubliclinkregenerate) - Regenerate quote public link
 * [publicApiV1QuotesReject](docs/sdks/quotes/README.md#publicapiv1quotesreject) - Reject a quote
 * [publicApiV1QuotesRevisePresentation](docs/sdks/quotes/README.md#publicapiv1quotesrevisepresentation) - Create a quote presentation revision
 * [publicApiV1QuotesSend](docs/sdks/quotes/README.md#publicapiv1quotessend) - Send quote by email
@@ -1526,6 +1724,7 @@ if ($response->object !== null) {
 * [publicApiV1SalesOrdersActivities](docs/sdks/salesorders/README.md#publicapiv1salesordersactivities) - List sales order activity
 * [publicApiV1SalesOrdersStatuses](docs/sdks/salesorders/README.md#publicapiv1salesordersstatuses) - List sales order statuses
 * [publicApiV1SalesOrdersPreviewImport](docs/sdks/salesorders/README.md#publicapiv1salesorderspreviewimport) - Preview an import of sales orders
+* [publicApiV1SalesOrdersPublicLinkRegenerate](docs/sdks/salesorders/README.md#publicapiv1salesorderspubliclinkregenerate) - Regenerate sales order public link
 * [publicApiV1SalesOrdersRevisePresentation](docs/sdks/salesorders/README.md#publicapiv1salesordersrevisepresentation) - Create a sales-order presentation revision
 * [publicApiV1SalesOrdersSend](docs/sdks/salesorders/README.md#publicapiv1salesorderssend) - Send a sales order
 
@@ -1875,6 +2074,43 @@ if ($response->object !== null) {
 * [publicApiV1TaxReportsPreview](docs/sdks/taxreports/README.md#publicapiv1taxreportspreview) - Preview a tax report
 * [publicApiV1TaxReportsReopenFiled](docs/sdks/taxreports/README.md#publicapiv1taxreportsreopenfiled) - Reopen a filed Modelo 130 quarter
 
+### [Ticketbai](docs/sdks/ticketbai/README.md)
+
+* [publicApiV1TicketbaiConfig](docs/sdks/ticketbai/README.md#publicapiv1ticketbaiconfig) - Retrieve TicketBAI config
+* [publicApiV1TicketbaiSoftware](docs/sdks/ticketbai/README.md#publicapiv1ticketbaisoftware) - Retrieve the TicketBAI software data
+* [publicApiV1TicketbaiStats](docs/sdks/ticketbai/README.md#publicapiv1ticketbaistats) - Get TicketBAI stats
+
+#### [Ticketbai.Authorization](docs/sdks/authorization/README.md)
+
+* [publicApiV1TicketbaiAuthorizationFile](docs/sdks/authorization/README.md#publicapiv1ticketbaiauthorizationfile) - Download the authorization copy
+* [publicApiV1TicketbaiAuthorizationShow](docs/sdks/authorization/README.md#publicapiv1ticketbaiauthorizationshow) - Retrieve the submission authorization
+* [publicApiV1TicketbaiAuthorizationRegister](docs/sdks/authorization/README.md#publicapiv1ticketbaiauthorizationregister) - Register a submission authorization
+* [publicApiV1TicketbaiAuthorizationRevoke](docs/sdks/authorization/README.md#publicapiv1ticketbaiauthorizationrevoke) - Revoke the submission authorization
+* [publicApiV1TicketbaiAuthorizationDocument](docs/sdks/authorization/README.md#publicapiv1ticketbaiauthorizationdocument) - Prepare the authorization document
+
+#### [Ticketbai.Chain](docs/sdks/ticketbaichain/README.md)
+
+* [publicApiV1TicketbaiChainValidate](docs/sdks/ticketbaichain/README.md#publicapiv1ticketbaichainvalidate) - Validate the TicketBAI chain
+
+#### [Ticketbai.Records](docs/sdks/ticketbairecords/README.md)
+
+* [publicApiV1TicketbaiRecordsXml](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordsxml) - Download the XML of a TicketBAI record
+* [publicApiV1TicketbaiRecordsXmlArchive](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordsxmlarchive) - Download the XML archive of a period
+* [publicApiV1TicketbaiRecordsCorrectableData](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordscorrectabledata) - Retrieve the correctable data of a TicketBAI record
+* [publicApiV1TicketbaiRecordsList](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordslist) - List TicketBAI records
+* [publicApiV1TicketbaiRecordsRetryBlocked](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordsretryblocked) - Retry every blocked TicketBAI record
+* [publicApiV1TicketbaiRecordsRetry](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordsretry) - Retry a TicketBAI record
+* [publicApiV1TicketbaiRecordsShow](docs/sdks/ticketbairecords/README.md#publicapiv1ticketbairecordsshow) - Retrieve a TicketBAI record
+
+##### [Ticketbai.Records.Corrections](docs/sdks/corrections/README.md)
+
+* [publicApiV1TicketbaiRecordsCorrectionsCreate](docs/sdks/corrections/README.md#publicapiv1ticketbairecordscorrectionscreate) - Correct a TicketBAI record
+* [publicApiV1TicketbaiRecordsCorrectionsList](docs/sdks/corrections/README.md#publicapiv1ticketbairecordscorrectionslist) - List the corrections of a TicketBAI record
+
+#### [Ticketbai.Settings](docs/sdks/ticketbaisettings/README.md)
+
+* [publicApiV1TicketbaiSettingsUpdate](docs/sdks/ticketbaisettings/README.md#publicapiv1ticketbaisettingsupdate) - Update TicketBAI settings
+
 ### [TimeBalances](docs/sdks/timebalances/README.md)
 
 * [publicApiV1TimeBalancesEmployee](docs/sdks/timebalances/README.md#publicapiv1timebalancesemployee) - Retrieve an employee’s time balance for a period
@@ -1968,22 +2204,25 @@ if ($response->object !== null) {
 
 #### [Verifactu.Events](docs/sdks/verifactuevents/README.md)
 
+* [publicApiV1VerifactuEventsXml](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventsxml) - Download the XML of a VeriFactu event
 * [publicApiV1VerifactuEventsSummary](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventssummary) - Get VeriFactu event summary
 * [publicApiV1VerifactuEventsList](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventslist) - List VeriFactu events
 * [publicApiV1VerifactuEventsRetry](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventsretry) - Retry a VeriFactu event
 * [publicApiV1VerifactuEventsShow](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventsshow) - Retrieve a VeriFactu event
 
-#### [Verifactu.Records](docs/sdks/records/README.md)
+#### [Verifactu.Records](docs/sdks/verifacturecords/README.md)
 
-* [publicApiV1VerifactuRecordsFindByCsv](docs/sdks/records/README.md#publicapiv1verifacturecordsfindbycsv) - Find a VeriFactu record by AEAT CSV
-* [publicApiV1VerifactuRecordsFindByHuella](docs/sdks/records/README.md#publicapiv1verifacturecordsfindbyhuella) - Find a VeriFactu record by hash
-* [publicApiV1VerifactuRecordsFindByInvoiceNumber](docs/sdks/records/README.md#publicapiv1verifacturecordsfindbyinvoicenumber) - Find a VeriFactu record by invoice number
-* [publicApiV1VerifactuRecordsActivities](docs/sdks/records/README.md#publicapiv1verifacturecordsactivities) - List VeriFactu record activity timeline
-* [publicApiV1VerifactuRecordsList](docs/sdks/records/README.md#publicapiv1verifacturecordslist) - List VeriFactu records
-* [publicApiV1VerifactuRecordsRetryBlocked](docs/sdks/records/README.md#publicapiv1verifacturecordsretryblocked) - Retry every blocked VeriFactu record
-* [publicApiV1VerifactuRecordsRetry](docs/sdks/records/README.md#publicapiv1verifacturecordsretry) - Retry VeriFactu transmission
-* [publicApiV1VerifactuRecordsShow](docs/sdks/records/README.md#publicapiv1verifacturecordsshow) - Retrieve a VeriFactu record
-* [publicApiV1VerifactuRecordsSubsanar](docs/sdks/records/README.md#publicapiv1verifacturecordssubsanar) - Subsanar a VeriFactu record
+* [publicApiV1VerifactuRecordsXml](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsxml) - Download the XML of a VeriFactu record
+* [publicApiV1VerifactuRecordsXmlArchive](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsxmlarchive) - Download the signed XML archive of a period
+* [publicApiV1VerifactuRecordsFindByCsv](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsfindbycsv) - Find a VeriFactu record by AEAT CSV
+* [publicApiV1VerifactuRecordsFindByHuella](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsfindbyhuella) - Find a VeriFactu record by hash
+* [publicApiV1VerifactuRecordsFindByInvoiceNumber](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsfindbyinvoicenumber) - Find a VeriFactu record by invoice number
+* [publicApiV1VerifactuRecordsActivities](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsactivities) - List VeriFactu record activity timeline
+* [publicApiV1VerifactuRecordsList](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordslist) - List VeriFactu records
+* [publicApiV1VerifactuRecordsRetryBlocked](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsretryblocked) - Retry every blocked VeriFactu record
+* [publicApiV1VerifactuRecordsRetry](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsretry) - Retry VeriFactu transmission
+* [publicApiV1VerifactuRecordsShow](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordsshow) - Retrieve a VeriFactu record
+* [publicApiV1VerifactuRecordsSubsanar](docs/sdks/verifacturecords/README.md#publicapiv1verifacturecordssubsanar) - Subsanar a VeriFactu record
 
 #### [Verifactu.Representation](docs/sdks/representation/README.md)
 
@@ -1991,9 +2230,17 @@ if ($response->object !== null) {
 * [publicApiV1VerifactuRepresentationRegister](docs/sdks/representation/README.md#publicapiv1verifacturepresentationregister) - Register a representation
 * [publicApiV1VerifactuRepresentationRevoke](docs/sdks/representation/README.md#publicapiv1verifacturepresentationrevoke) - Revoke the active representation
 
-#### [Verifactu.Settings](docs/sdks/settings/README.md)
+#### [Verifactu.RequirementRemissions](docs/sdks/requirementremissions/README.md)
 
-* [publicApiV1VerifactuSettingsUpdate](docs/sdks/settings/README.md#publicapiv1verifactusettingsupdate) - Update VeriFactu settings
+* [publicApiV1VerifactuRequirementRemissionsCreate](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionscreate) - Create a requirement remission
+* [publicApiV1VerifactuRequirementRemissionsList](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionslist) - List requirement remissions
+* [publicApiV1VerifactuRequirementRemissionsLines](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionslines) - List the records of a requirement remission
+* [publicApiV1VerifactuRequirementRemissionsPreview](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionspreview) - Preview a requirement remission
+* [publicApiV1VerifactuRequirementRemissionsShow](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionsshow) - Retrieve a requirement remission
+
+#### [Verifactu.Settings](docs/sdks/verifactusettings/README.md)
+
+* [publicApiV1VerifactuSettingsUpdate](docs/sdks/verifactusettings/README.md#publicapiv1verifactusettingsupdate) - Update VeriFactu settings
 
 ### [Warehouses](docs/sdks/warehouses/README.md)
 
@@ -2098,8 +2345,8 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->lroe->publicApiV1LroeSummary(
+    company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     options: Utils\Options->builder()->setRetryConfig(
         new Retry\RetryConfigBackoff(
@@ -2147,8 +2394,8 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->lroe->publicApiV1LroeSummary(
+    company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -2173,13 +2420,13 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 | `$rawResponse` | *?\Psr\Http\Message\ResponseInterface*  | The raw HTTP response |
 | `$body`        | *string*                                | The response content  |
 
-When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `publicApiV1AccountBilling` method throws the following exceptions:
+When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `publicApiV1LroeSummary` method throws the following exceptions:
 
-| Error Type          | Status Code             | Content Type     |
-| ------------------- | ----------------------- | ---------------- |
-| Errors\Error        | 400, 401, 403, 404, 429 | application/json |
-| Errors\Error        | 500                     | application/json |
-| Errors\APIException | 4XX, 5XX                | \*/\*            |
+| Error Type          | Status Code                  | Content Type     |
+| ------------------- | ---------------------------- | ---------------- |
+| Errors\Error        | 400, 401, 403, 404, 422, 429 | application/json |
+| Errors\Error        | 500                          | application/json |
+| Errors\APIException | 4XX, 5XX                     | \*/\*            |
 
 ### Example
 
@@ -2202,8 +2449,8 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 try {
-    $response = $sdk->account->publicApiV1AccountBilling(
-        company: 'Gerlach - Schroeder',
+    $response = $sdk->lroe->publicApiV1LroeSummary(
+        company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
         factuareaVersion: LocalDate::parse('2026-06-01')
 
     );
@@ -2250,8 +2497,8 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->lroe->publicApiV1LroeSummary(
+    company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );

@@ -35,7 +35,11 @@ enum WebhookEndpointEnabledEvent: string
     case InvoiceSubstitutedByComplete = 'invoice.substituted_by_complete';
     case InvoiceVerifactuSubmitted = 'invoice.verifactu_submitted';
     case InvoiceVerifactuFailed = 'invoice.verifactu_failed';
+    case InvoiceTicketbaiSubmitted = 'invoice.ticketbai_submitted';
+    case InvoiceTicketbaiFailed = 'invoice.ticketbai_failed';
     case InvoiceMetadataChanged = 'invoice.metadata_changed';
+    case LroeBatchProcessed = 'lroe.batch_processed';
+    case LroeEntryRejected = 'lroe.entry_rejected';
     case QuoteCreated = 'quote.created';
     case QuoteUpdated = 'quote.updated';
     case QuoteDeleted = 'quote.deleted';

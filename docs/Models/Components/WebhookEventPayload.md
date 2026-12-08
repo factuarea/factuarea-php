@@ -221,6 +221,24 @@ Components\WebhookEventPayloadInvoiceVerifactuSubmitted $value = /* values here 
 Components\WebhookEventPayloadInvoiceVerifactuFailed $value = /* values here */
 ```
 
+### `Components\WebhookEventPayloadInvoiceTicketbaiSubmitted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadInvoiceTicketbaiSubmitted
+*/
+Components\WebhookEventPayloadInvoiceTicketbaiSubmitted $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadInvoiceTicketbaiFailed`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadInvoiceTicketbaiFailed
+*/
+Components\WebhookEventPayloadInvoiceTicketbaiFailed $value = /* values here */
+```
+
 ### `Components\WebhookEventPayloadInvoiceMetadataChanged`
 
 ```php
@@ -228,6 +246,24 @@ Components\WebhookEventPayloadInvoiceVerifactuFailed $value = /* values here */
 * @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadInvoiceMetadataChanged
 */
 Components\WebhookEventPayloadInvoiceMetadataChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLroeBatchProcessed`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLroeBatchProcessed
+*/
+Components\WebhookEventPayloadLroeBatchProcessed $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLroeEntryRejected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLroeEntryRejected
+*/
+Components\WebhookEventPayloadLroeEntryRejected $value = /* values here */
 ```
 
 ### `Components\WebhookEventPayloadQuoteCreated`

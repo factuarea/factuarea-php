@@ -579,6 +579,7 @@ if ($response->object !== null) {
 
 Update the profile of a tax ID of the account (`name`, `business_name`, address, `email`, `phone`); partial, `""` clears a field.
 - `tax_id` is immutable (sending it returns 422); only an `active` tax ID can be edited.
+- `tax_authority` confirms the competent tax authority; while TicketBAI is active a change returns 422 `tax_authority_locked_by_ticketbai`.
 - Never billed (no 402); needs an owner or admin of the account, else 403 `forbidden_action`.
 
 ### Example Usage

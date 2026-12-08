@@ -30,25 +30,32 @@ entirely in `src/Custom/` for this reason.
 `spec/openapi.json` is a copy of the Factuarea public OpenAPI document (OpenAPI
 3.1) published at `https://docs.factuarea.com/api/openapi`, with no `x-codeSamples`
 (docs-only snippets) and pretty-printed, the way the Spec sync workflow pins it. The
-`0.13.0` pin is the final contract of the ERP release, copied byte for byte from
-`backend/api.json` of the private repository, which is the document the portal
-publishes with that release. It is committed so the SDK is reproducible from this
-repo alone.
+`0.14.0` pin is the contract of TicketBAI and the LROE of Batuz, copied byte for
+byte from `backend/api.json` of the private repository, which is the document the
+portal publishes with that release. It is committed so the SDK is reproducible from
+this repo alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **969** over **774** paths: 884 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `a98bde4ca6f0655ac5881f9001486aa22561a0770818997e9416f3a7a6430ee4` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `48bc6beea682ea62900693aa13aef0569ab5e9e359d6642854ae39b741ed6c37` |
+| Operations | **1028** over **823** paths: 943 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `4e9fe52723a7222b50ba0e8d2a08154db1ff01bf6d2672feeea7beb5705df236` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `9841959961590cfaa761d827303b97bbe0e2ae958256996ce7c41d5655ca01e8` |
 
-`src/` is generated from this pin (Speakeasy `1.813.0`, generator `2.969.4`):
-**969 typed methods, one per operation**, the 12 seat offer redemption operations
-included. Against the 751-operation contract of `0.12.0` it adds **218 operations**
-and removes none: sales orders, purchase orders, warehouses and stock, goods
-receipts, stock transfers, reservations, returns, carriers and shipments, the
+`src/` is generated from this pin (Speakeasy `1.813.4`, generator `2.969.7`):
+**1028 typed methods, one per operation**, the 12 seat offer redemption operations
+included. Against the 969-operation contract of `0.13.0` it adds **59 operations**
+and removes none: the 42 of TicketBAI and the LROE of Batuz (`ticketbai`, `lroe` and
+`invoices->publicApiV1InvoicesTicketbaiGet`) and 17 the contract already carried
+and the SDK did not have (contact logos, public link regeneration, the XML
+downloads of VeriFactu and the remissions of NO VERI*FACTU records in response to
+a requirement); see the
+[TicketBAI and LROE contract](#ticketbai-and-lroe-contract-regenerated-0140)
+section and [`CHANGELOG.md`](../CHANGELOG.md). The `0.13.0` pin added **218
+operations** and removed none: sales orders, purchase orders, warehouses and stock,
+goods receipts, stock transfers, reservations, returns, carriers and shipments, the
 storefront API with its publishable keys, the 20 bulk import operations of the
 four importable families, the matching of purchase invoices and the conversion of
-quotes and proformas into sales orders (see [`CHANGELOG.md`](../CHANGELOG.md)).
+quotes and proformas into sales orders.
 The history of the earlier pins, in short: the `0.9.0` pin added the 50
 document-template operations and 22 more (packs, promotions, product web channels,
 account seats) and generated the 12 seat offer redemption operations that `0.8.0`
@@ -435,7 +442,7 @@ generated models omit `null`. The generated `pdf_link` method accepts both
 
 | Overlay | Target | Matches |
 | --- | --- | --- |
-| `retry-status-code-casing.yaml` | `$.paths[*][*].x-speakeasy-retries` (and its `statusCodes`) | 967 of 969 operations (the two FACe operations declare none) |
+| `retry-status-code-casing.yaml` | `$.paths[*][*].x-speakeasy-retries` (and its `statusCodes`) | 1026 of 1028 operations (the two FACe operations declare none) |
 | `product-options-namespace.yaml` | `GET /companies/{company}/products/{product}/options` and `GET /companies/{company}/storefront/products/{product}/options` | 2 |
 | `drop-speakeasy-pagination.yaml` | `$.paths[*][*].x-speakeasy-pagination` | 1 (`GET /companies/{company}/stores`) |
 | `face-no-retry.yaml` | `x-speakeasy-retries` of the two FACe operations | 0 (the operations exist; the extension does not, see above) |
@@ -550,6 +557,115 @@ speakeasy run --target all --auto-yes --skip-testing --pinned
   (`dev-latest` conflicts with the PHP versions that carry an open advisory).
   Running it with the platform requirement of `php` ignored resolves it; `vendor/`
   and `composer.lock` are not committed, so this changes nothing in the repository.
+
+---
+
+## TicketBAI and LROE contract: regenerated (0.14.0)
+
+The `0.14.0` pin (1028 operations, see [The pinned spec](#the-pinned-spec)) was
+regenerated locally with Speakeasy `1.813.4` (the version `workflow.lock` records;
+generator `2.969.7`), with the four overlays of `workflow.yaml` in order. The CLI
+ran with the session of the maintainer's machine (workspace `factuarea/factuarea`);
+no key was typed, written or logged:
+
+```bash
+speakeasy run --target all --auto-yes --skip-testing
+```
+
+- **Result:** 1028 typed methods, one per operation: the camelCased `operationId` of
+  every operation of the pin is one public method, and no method exists without its
+  operation (measured with the `grep` of step 1 and 4 above, and by comparing the
+  `operationId` list of the spec with the method names). 59 methods are added and
+  none disappears: the 19 of `ticketbai`, the 22 of `lroe`,
+  `invoices->publicApiV1InvoicesTicketbaiGet` and the 17 the contract already
+  carried. 16 resource classes are new (`Ticketbai`, `TicketbaiRecords`,
+  `TicketbaiSettings`, `TicketbaiChain`, `Authorization`, `Corrections`, `Lroe`,
+  `Profile`, `Chapters`, `Epigraphs`, `Entries`, `Submissions`, `Reconciliations`,
+  `CashReceiptsProposals`, `Logo`, `RequirementRemissions`), 728 component models
+  and 179 operation models are added, and nine classes are replaced by renamed ones
+  (the list is in the `0.14.0` entry of [`CHANGELOG.md`](../CHANGELOG.md)).
+  `src/Custom/` and `examples/` are untouched, and none of them references a class
+  that disappeared; `Tests/` changes only where a test needed the new pin (below).
+- **Nested groups and name resolution.** The generator flattens nested groups into
+  root classes and, when two groups end in the same word, prefixes the parent.
+  `ticketbai.records` and `ticketbai.settings` collide with `verifactu.records` and
+  `verifactu.settings`, so the four are `TicketbaiRecords`, `TicketbaiSettings`,
+  `VerifactuRecords` and `VerifactuSettings`: the generic `Records` and `Settings`
+  of `0.13.0` are gone, `$sdk->verifactu->records` and `$sdk->verifactu->settings`
+  keep their names and their methods. Six component models and one operation model
+  with a generic name (`Activity`, `Counts`, `DocumentType`, `PurchaseKind`,
+  `RecordType`, `Summary`, `Operations\SourceType`) were prefixed with their parent
+  for the same reason: the LROE and the requirement remissions bring inline models
+  of the same short name (`…Activity`, `…Counts`, `…PurchaseKind`, `…RecordType`,
+  `…SourceType`, `…Summary`). A caller that type-hints one of those classes has to
+  adapt: they are in *Changed — breaking* of the changelog.
+- **Overlays:** no new one. No new group ends in `options` (the clash with
+  `Utils\Options` that `product-options-namespace.yaml` avoids): `src/Options.php`
+  does not exist, and all 8,009 classes under `src/` load through the autoloader
+  (`class_exists`/`enum_exists` on every file). Check this again after every
+  regeneration that adds a group.
+- **One class whose numbering is not stable.** The body of
+  `pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate` is a `oneOf` of seven
+  members that the generator folds into the classes `CreatePdfTemplatePreviewRequest1`,
+  `…12`, `…13`, `…2`, `…14` and `…A4`, and which source `…Request2` stands for changes
+  between documents whose structure is identical: three exports of this change gave
+  `PdfPreviewPresentationRevisionSource` with the enums `…6` (the first and the last
+  one), then `PdfPreviewPersistedDraftSource` with the enums `…4` as in `0.13.0` (the
+  one in between, whose only difference with the first was prose). The pin committed
+  is the last export, so the class is **re-pointed with respect to `0.13.0`** and the
+  changelog says so; if a later export flips it back, the entry has to go. Compare
+  that class with the previous tag after every regeneration (`0.10.0` and `0.12.0`
+  re-pointed it too). It cannot be pinned from this repo: the file is generated.
+- **Typed `changes` of a correction.** `CreateTicketBaiCorrectionV1Request::$changes`
+  is `Components\Changes` (the generator's name for the closed object of the
+  contract, with the 13 keys a record can change and typed lists for `recipients`,
+  `lines` and `breakdownDetails`). A `subsanacion_anulacion` sends none.
+- **Files the generator does not track.** `Components\CreateChildApiKeyV1RequestScope`,
+  `Components\Total` and `Operations\Meta` are in `src/` and `docs/Models/` but in no
+  `gen.lock` (they were already untracked by the `0.13.0` generation): nothing
+  references them and this regeneration left them as they were.
+- **PHP 8.2 without a host PHP.** The maintainer's machine has no `php` or
+  `composer`; the dependencies are resolved and the gates run in a PHP 8.2 container
+  (the CI resolves on 8.2, 8.3 and 8.4; 8.2 selects the PHPUnit 11 that the three
+  support):
+
+  ```bash
+  docker build -t factuarea-php-sdk-php82 - <<'EOF'
+  FROM php:8.2-cli
+  RUN apt-get update && apt-get install -y --no-install-recommends git unzip libzip-dev \
+      && docker-php-ext-install zip && rm -rf /var/lib/apt/lists/*
+  COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+  EOF
+  docker run --rm -v "$PWD":/app -w /app factuarea-php-sdk-php82 composer update
+  docker run --rm -v "$PWD":/app -w /app factuarea-php-sdk-php82 composer test
+  docker run --rm -v "$PWD":/app -w /app factuarea-php-sdk-php82 \
+    ./vendor/bin/phpstan analyse src --level=5 --memory-limit=2g --no-progress
+  docker run --rm -v "$PWD":/app -w /app factuarea-php-sdk-php82 \
+    ./vendor/bin/phpstan analyse src/Custom --level=8 --memory-limit=2g --no-progress
+  docker run --rm -v "$PWD":/app -w /app factuarea-php-sdk-php82 \
+    ./vendor/bin/phpstan analyse examples/document-templates.php --level=8 --memory-limit=2g --no-progress
+  docker run --rm -v "$PWD":/app -w /app factuarea-php-sdk-php82 \
+    ./vendor/bin/pint --test src/Custom Tests examples
+  ```
+
+  `composer stan` alone reports *No rules detected* because `phpstan.neon` is
+  generated without a level: pass `--level` as above, which is how the CI runs it.
+- **A test that read the whole spec.** `PurchaseScansUploadTest` decodes
+  `spec/openapi.json` to take one example from it. Decoded as an array the 34 MB
+  document peaks at 122 MB (114 MB with the `0.13.0` pin), which exceeds PHP's default
+  128 MB `memory_limit` once PHPUnit holds its own memory, so the test lifts the limit
+  only while it reads the example and puts it back. If the pin grows again, the
+  fix is the same, not a bigger `memory_limit` in `phpunit.xml` (which Speakeasy
+  regenerates).
+- **New test.** `Tests/Custom/Client/TicketbaiLroeContractTest.php` fixes by hand the
+  42 methods of `ticketbai` and `lroe` and the 17 the contract already carried (class
+  reached by each property chain and method name), and sends the calls whose request
+  has something to get wrong: the typed `changes` object of a correction, the
+  multipart body of the authorization, the `DELETE` with its reason in the query, the
+  `Idempotency-Key` of the irreversible operations (and, by reflection, that it is
+  required, not optional, on `lroe->entries->…Exclude` and
+  `lroe->cashReceiptsProposals->…Accept`) and the `202` that queues a job.
+  Verbs and paths of the rest come from the pin and are measured by the method count.
 
 ---
 

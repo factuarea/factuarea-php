@@ -4,6 +4,227 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.14.0] — 2026-12-08
+
+Pins the **contract of TicketBAI and the LROE of Batuz** on top of `0.13.0`, plus
+what the contract already carried and the SDK did not have. The spec declares
+**1028 operations** over **823 paths** (+59 / −0; 943 operations under
+`/companies/{company}`, 74 under `/accounts/{account}` and 11 at the root) and every
+one of them has a typed method. 16 root resource classes, 728 component
+models and 179 operation models are added, and nine classes are replaced by renamed
+ones and some constructors take new arguments: see *Changed — breaking*.
+No existing method changes its name or its signature (measured by comparing every
+`public function publicApi…(…)` of `0.13.0` with this one). The default
+`Factuarea-Version` is unchanged (`2026-10-01`). In `0.x` a breaking change travels
+in a `minor`.
+
+The 59 new operations are the 42 of TicketBAI and the LROE (19 of `ticketbai`,
+22 of `lroe` and `invoices->publicApiV1InvoicesTicketbaiGet`) and 17 that the
+contract carried before: contact logos, public link regeneration, the XML
+downloads of VeriFactu and the remission of NO VERI*FACTU records in response to a
+requirement.
+
+### Added
+
+- **TicketBAI** (`ticketbai`): the electronic invoice file of the Basque tax
+  authorities (Araba, Bizkaia and Gipuzkoa). Like every company resource, each
+  method takes the company `id` first. Below, a method is written as what follows
+  `publicApiV1` in its name (`…RecordsList` is `publicApiV1TicketbaiRecordsList`).
+  - `invoices->publicApiV1InvoicesTicketbaiGet` reads the TicketBAI record of an
+    invoice (a plain `->invoiceTicketBai`, without the `data` envelope).
+  - `ticketbai->publicApiV1TicketbaiConfig`, `…Software` and `…Stats`: the
+    requirements and state of the company, the TicketBAI software data of
+    Factuarea (developer, name, version and the licence of each territory) and the
+    figures. `ticketbai->settings` activates or deactivates TicketBAI, picks who
+    signs (`UpdateTicketBaiSettingsV1RequestSigningMode::OwnCertificate` or
+    `ThirdParty`) and sets the notification emails; `ticketbai->chain` recomputes
+    the chain of the company and compares it with the stored values without
+    changing any record.
+  - `ticketbai->records`: `…RecordsList` (filtered by `status`, one or several comma
+    separated, `kind`, `territory`, `invoiceId`, `from`, `to` and `search`, with
+    `startingAfter` and `endingBefore`), `…RecordsShow`, `…RecordsRetry`,
+    `…RecordsRetryBlocked` (reactivates every blocked record once its cause is
+    fixed and answers `202` with `reactivated`), `…RecordsCorrectableData`,
+    and the downloads `…RecordsXml` (the signed file as stored) and
+    `…RecordsXmlArchive` (a ZIP of a period; `from` and `to` are required), both
+    with `->bytes`.
+  - `ticketbai->records->corrections`: `…CorrectionsList` and `…CorrectionsCreate`,
+    which corrects a rejected record or one accepted with warnings (`kind`:
+    `subsanacion`, `modificacion` or `subsanacion_anulacion`, plus the `changes`
+    the file admits). It adds a new signed file to the chain, answers `202` and
+    cannot be withdrawn. `…RecordsCorrectableData` says which `kind` a record admits
+    and which keys `changes` takes; `changes` is the typed `Components\Changes`
+    (`invoiceKind`, `issuedBy`, `recipients`, `rectification`, `description`,
+    `regimeKeys`, `lines`, `breakdownDetails`…) and a `subsanacion_anulacion` sends
+    none.
+  - `ticketbai->authorization`: `…AuthorizationShow`, `…AuthorizationRegister`
+    (multipart: `Components\RegisterSubmissionAuthorizationV1Request` with its
+    `AuthorizationKind`, `signerName`, `signerTaxId`, `grantedOn`, the optional
+    `validUntil` and the signed PDF of up to 10 MB as
+    `RegisterSubmissionAuthorizationV1RequestDocument`), `…AuthorizationRevoke` (a
+    `DELETE`: the reason travels in the query, as the `$reason` argument), and the
+    downloads `…AuthorizationDocument` (the PDF to sign, with the data already
+    filled in) and `…AuthorizationFile` (the signed copy as it was custodied), both
+    with `->bytes`.
+- **LROE of Batuz** (`lroe`, 22 operations): the book that a company of Bizkaia
+  submits, models 240 and 140.
+  - `lroe->publicApiV1LroeSummary` (`fiscalYear`), `lroe->profile` (`…ProfileShow`,
+    `…ProfileUpdate`), `lroe->chapters` and `lroe->epigraphs` (search of the IAE
+    epigraphs).
+  - `lroe->entries`: `…EntriesList` (filtered by `model`, `fiscalYear`, `chapter`,
+    `status`, `sourceType`, `sourceId`, `submissionId`, `search` and `sort`),
+    `…EntriesFindBySource` (the entries a source document produced: a TicketBAI
+    record, an invoice, an expense, a capital good), `…EntriesCreate` (the manual
+    chapters; the body is a union by chapter, `LroeEntryCreate…`), `…EntriesShow`,
+    `…EntriesUpdate`, `…EntriesExclude`, `…EntriesInclude`, `…EntriesAnnul` and
+    `…EntriesDelete`.
+  - `lroe->submissions`: `…SubmissionsList`, `…SubmissionsShow`, `…SubmissionsFile`
+    (what Factuarea sent to Batuz, `request`, or what it answered, `response`, with
+    `->bytes`), `…SubmissionsSend` and `…SubmissionsRetry`; and
+    `lroe->reconciliations->…ReconciliationsCreate`. Sending, retrying and
+    reconciling do not return the result: they queue a job and answer `202` with
+    `Components\LroeAcceptedOperation` (`object`, `status` `accepted`, `id`,
+    `chapter` and `fiscalYear`); the outcome arrives in the status of the
+    submissions, in the `lroe.batch_processed` and `lroe.entry_rejected` events and
+    in your webhooks.
+  - `lroe->cashReceiptsProposals`: `…Preview` (`fiscalYear` is required) and
+    `…Accept` the yearly proposal of the cash receipts above the threshold
+    (240·6.1 and 140·7.4).
+- **20 of the new methods take a required `string $idempotencyKey`**
+  (`…TicketbaiSettingsUpdate`, `…RecordsRetry`, `…RecordsRetryBlocked`,
+  `…RecordsCorrectionsCreate`, `…AuthorizationRegister`, `…AuthorizationRevoke`,
+  `…LroeEntriesAnnul`, `…LroeEntriesDelete`, `…LroeEntriesExclude`,
+  `…LroeCashReceiptsProposalsAccept`, `…LroeSubmissionsSend`,
+  `…LroeSubmissionsRetry`, `…LroeReconciliationsCreate`, the five
+  `…PublicLinkRegenerate`, `…ContactsLogoUpload` and
+  `…VerifactuRequirementRemissionsCreate`); on seven more it is optional. Excluding
+  an entry and accepting the cash receipts proposal cannot be undone once submitted,
+  so they require it like the other irreversible ones: the key is the third
+  argument of `Operations\PublicApiV1LroeEntriesExcludeRequest` and of
+  `Operations\PublicApiV1LroeCashReceiptsProposalsAcceptRequest`, and the third of
+  `cashReceiptsProposals->publicApiV1LroeCashReceiptsProposalsAccept`. Reuse the
+  same key to repeat a call without repeating its effect.
+- **New fields.** `Invoice` and `InvoiceWithCheckoutBlocks` carry `fiscalSystem`
+  (`verifactu` or `ticketbai`) and the required `ticketbaiStatus`
+  (`not_applicable`, `pending`, `submitted`, `accepted`, `accepted_with_warnings`,
+  `rejected`, `error`, `blocked` or `corrected`); `invoices->publicApiV1InvoicesList`
+  filters by `ticketbaiStatus`; `CanAnnulInvoice` adds `willCreateTicketbaiAnnulment`.
+  `Company::$taxAuthority` (`aeat`, `araba`, `bizkaia`, `gipuzkoa` or `navarra`;
+  never derived from the postal code; `navarra` is reserved and answers `422`)
+  is accepted by `CreateCompanyV1Request` and `UpdateCompanyV1Request`, and while
+  TicketBAI is active a change answers `422` `tax_authority_locked_by_ticketbai`.
+  `BlockerEnum` adds `ticketbai_not_activated`, `ticketbai_certificate_missing` and
+  `ticketbai_authorization_missing` (the blockers of the issuing readiness);
+  `VeriFactuRecord::$generationMode` (`verifactu` or `no_verifactu`) says the mode
+  the record was generated in, which is fixed for its life.
+- **4 new webhook events** (219 in all): `invoice.ticketbai_submitted`,
+  `invoice.ticketbai_failed`, `lroe.batch_processed` and `lroe.entry_rejected`, in
+  the `enabledEvents` of the webhook endpoints and the account webhooks, as the
+  `type` of a test event and in `Event::$data` / `WebhookDelivery::$payload`
+  (`EventDataInvoiceTicketbaiSubmitted`, `EventDataLroeBatchProcessed`…).
+- **2 new API key scopes** (157 in all): `CreateApiKeyV1RequestScope::TicketbaiRead`
+  and `::TicketbaiWrite`. The LROE uses the same two: 25 operations need
+  `ticketbai:read` (the reads, the downloads, `chain->…Validate` and
+  `authorization->…AuthorizationDocument`) and 17 need `ticketbai:write`.
+- **Errors.** The new operations answer `422` with codes new to the SDK:
+  `ticketbai_not_eligible` (the invoice cannot be issued or annulled as TicketBAI;
+  `subcode` `signing_certificate_unavailable` or `schema_violation`),
+  `ticketbai_not_available`, `fiscal_system_conflict` (VeriFactu is active and both
+  cannot be), `lroe_entry_incomplete` (the missing paths are in
+  `error.details.field_errors`) and `ticketbai_xml_archive_too_large`; and name the
+  cause of a rejection in `subcode`: `ticketbai_requirements_not_met`,
+  `invalid_ticketbai_settings`, `tax_authority_locked_by_ticketbai`,
+  `series_locked_by_ticketbai`, `invalid_submission_authorization`,
+  `record_not_retryable`, `territory_not_supported`, `record_state_not_correctable`,
+  `correction_in_progress`, `requires_corrective_invoice`, `unknown_correction_kind`
+  and `invalid_correction_value` for TicketBAI, and `lroe_profile_incomplete`,
+  `lroe_invalid_profile`, `lroe_authority_not_bizkaia`, `lroe_operation_not_allowed`,
+  `lroe_entry_not_editable`, `lroe_entry_key_change`, `lroe_entry_key_conflict`,
+  `cash_receipts_proposal_outdated` and `cash_receipts_line_not_proposed` for the
+  LROE. They are thrown as `ErrorThrowable` like every declared status.
+- **What the contract already carried and the SDK did not have** (17 operations and
+  some fields):
+  - `contacts->logo`: `…ContactsLogoUpload` (multipart), `…Search` (looks for the
+    logo again on its website or business email domain), `…Accept` (a suggested
+    logo) and `…Remove`. `BusinessContact` gains `logo` (`ContactLogo`, `null`
+    without one), always present.
+  - `invoices`, `quotes`, `proformas`, `deliveryNotes` and `salesOrders` gain
+    `…PublicLinkRegenerate`, which replaces the secret of the public link and
+    returns the new URL: the previous one stops opening the document at once, and
+    only an active, unexpired link can be regenerated (`422`
+    `public_link_not_regenerable`). The public link reports its `state`
+    (`never_activated`, `active` or `revoked`; `PublicLink` and
+    `SalesOrderPublicLink`), `Quote` and `Proforma` carry `linkState`.
+  - `verifactu->records->publicApiV1VerifactuRecordsXml`, `…RecordsXmlArchive` and
+    `verifactu->events->publicApiV1VerifactuEventsXml` download the XML of a record,
+    the ZIP of a period and the XML of an event, with `->bytes`.
+  - `verifactu->requirementRemissions` sends to the AEAT, in response to a
+    requirement, the signed NO VERI*FACTU records of a company: `…Preview` counts
+    what a selection would send without creating anything, `…Create` sends the
+    records selected by `period` or `recordIds` (answers `202`; it cannot be
+    undone), `…List`, `…Show` and `…Lines` (the AEAT result of each record).
+  - `CreateProductRequest` and `UpdateProductRequest` accept `barcode`, and
+    `Product` returns it (up to 64 characters, unique in the catalogue together with
+    those of its variants and presentations).
+  - `account->nifTransfers->…Create` accepts `reduceSeatsOnAccept` and
+    `acceptOfferPackageLoss`, and a `NifTransfer` returns `reduceSeatsOnAccept` and
+    `offerPackageLossAccepted`; without confirming it, an issuance that would end the
+    offer package answers `422` `offer_package_loss_unconfirmed`.
+  - `Operations\Module` (the module filter of the automation rules) accepts
+    `verifactu`.
+
+### Changed — breaking
+
+Regenerating renames some classes and moves some constructor arguments. A caller
+that type-hints, constructs or imports one of them has to adapt:
+
+- **Resource classes.** `Records` is now `VerifactuRecords` (`Verifactu::$records`)
+  and `Settings` is `VerifactuSettings` (`Verifactu::$settings`): `ticketbai` has
+  groups of the same name and the generator prefixes the parent when two groups
+  collide. The properties and the method names do not change; only a type-hint or
+  an `instanceof` on `Factuarea\Sdk\Records` or `Factuarea\Sdk\Settings` does.
+- **Component models.** `Activity` → `ProductSalesAnalyticsActivity`;
+  `Counts` → `TaskCounts`; `DocumentType` → `ReturnDocumentType`;
+  `PurchaseKind` → `CustomerOfferRedemptionPurchaseKind`;
+  `RecordType` → `InvoiceActivityRecordType`; `Summary` → `TaskEntityLinkSummary`.
+  `PublicLinkState` (`queued`, `ready`: the state of the publication of a link) is
+  now `PublicationState`, and the name `PublicLinkState` is the new state of the link
+  itself (`never_activated`, `active`, `revoked`): `Publication::$state` is a
+  `PublicationState`.
+- **Operation models.** `Operations\SourceType` →
+  `Operations\PublicApiV1StockMovementsListSourceType`.
+- **A union member of the PDF template preview is re-pointed again.** The body of
+  `pdfTemplatePreviews->publicApiV1PdfTemplatePreviewsCreate` is a union of the same
+  six classes, but `CreatePdfTemplatePreviewRequest2` now has the
+  `PdfPreviewPresentationRevisionSource` source and the `…DocumentType6`,
+  `…Purpose6`, `…Format6` and `…Locale6` enums (it had `PdfPreviewPersistedDraftSource`
+  and the `…4` ones). The spec body is unchanged: it is the generator's numbering of
+  members with the same shape, as in `0.10.0` and `0.12.0`. Build the body with the
+  class whose `source` you need.
+- **Five properties are nullable now.** `PublicLink::$url` and
+  `SalesOrderPublicLink::$url` are `null` while the link is not open;
+  `Event::$data`, `WebhookDelivery::$payload` and `TaskEntityLink::$entityId` are
+  `null` when the credential does not cover the read scope of the document behind
+  them. Narrow them before reading.
+- **Constructors that take new arguments before existing ones.** Reading a response
+  is unaffected. Code that builds these classes by hand with positional arguments,
+  such as test doubles, has to pass the new ones, by name:
+  - `BusinessContact`: `logo`. `Company`: `taxAuthority`. `Invoice` and
+    `InvoiceWithCheckoutBlocks`: the required `ticketbaiStatus` and `fiscalSystem`.
+  - `CanAnnulInvoice`: the required `willCreateTicketbaiAnnulment`.
+  - `CreateProductRequest`, `UpdateProductRequest` and `Product`: `barcode`.
+  - `NifTransfer` and `NifTransferWithSecret`: the required `reduceSeatsOnAccept`
+    and `offerPackageLossAccepted`.
+  - `Proforma` and `Quote`: the required `linkState`. `PublicLink` and
+    `SalesOrderPublicLink`: the required `state`.
+  - `Event`, `TaskEntityLink` and `WebhookDelivery`: the nullable `data`,
+    `entityId` and `payload` now follow the arguments that are always present.
+  - `PublicApiV1InvoicesListRequest`: `ticketbaiStatus`.
+  - New arguments at the end, which break no call: `CreateCompanyV1Request` and
+    `UpdateCompanyV1Request` (`taxAuthority`), `CreateNifTransferV1Request`
+    (`reduceSeatsOnAccept`, `acceptOfferPackageLoss`) and `VeriFactuRecord`
+    (`generationMode`).
+
 ## [0.13.0] — 2026-12-02
 
 Pins the **final public contract of the ERP release** on top of `0.12.0`: sales
