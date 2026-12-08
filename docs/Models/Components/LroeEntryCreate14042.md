@@ -1,0 +1,13 @@
+# LroeEntryCreate14042
+
+Body to create the manual entry of chapter 140·4.2 «Ventas de bienes en consigna».
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `model`                                                                                          | [Components\LroeEntryCreate14042Model](../../Models/Components/LroeEntryCreate14042Model.md)     | :heavy_check_mark:                                                                               | Model of the chapter. It selects the variant: it only admits this value.                         |
+| `chapter`                                                                                        | [Components\LroeEntryCreate14042Chapter](../../Models/Components/LroeEntryCreate14042Chapter.md) | :heavy_check_mark:                                                                               | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.            |
+| `fiscalYear`                                                                                     | *int*                                                                                            | :heavy_check_mark:                                                                               | Fiscal year of the entry: four digits, up to the current year.                                   |
+| `data`                                                                                           | [Components\LroeEntryCreate14042Data](../../Models/Components/LroeEntryCreate14042Data.md)       | :heavy_check_mark:                                                                               | Data of the entry, as the descriptor of the chapter declares it.                                 |

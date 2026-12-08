@@ -1,0 +1,11 @@
+# TicketBaiRetryBlocked
+
+Result of reactivating the blocked TicketBAI records. Returned by `POST /v1/companies/{company}/ticketbai/records/retry-blocked`.
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      | Example                                                                                          |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `object`                                                                                         | [Components\TicketBaiRetryBlockedObject](../../Models/Components/TicketBaiRetryBlockedObject.md) | :heavy_check_mark:                                                                               | N/A                                                                                              | ticketbai_retry_blocked                                                                          |
+| `reactivated`                                                                                    | *int*                                                                                            | :heavy_check_mark:                                                                               | Records that left the `blocked` status (blocked before minus blocked after, never negative).     | 3                                                                                                |

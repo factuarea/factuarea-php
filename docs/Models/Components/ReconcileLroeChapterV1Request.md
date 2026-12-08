@@ -1,0 +1,12 @@
+# ReconcileLroeChapterV1Request
+
+Queue the check of what Batuz holds for one chapter and fiscal year. `model`, `chapter` and `fiscal_year` are required.
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `model`                                                                                                        | [Components\ReconcileLroeChapterV1RequestModel](../../Models/Components/ReconcileLroeChapterV1RequestModel.md) | :heavy_check_mark:                                                                                             | Batuz model of the chapter: `140` or `240`.                                                                    |
+| `chapter`                                                                                                      | *string*                                                                                                       | :heavy_check_mark:                                                                                             | Chapter to check against what Batuz holds (`2.1`, `6`…). It must belong to the model.                          |
+| `fiscalYear`                                                                                                   | *int*                                                                                                          | :heavy_check_mark:                                                                                             | Fiscal year to check (four digits).                                                                            |

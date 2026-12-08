@@ -1,0 +1,12 @@
+# SendLroeSubmissionsV1Request
+
+Queue the submission of the pending LROE entries. Every field is optional and only narrows what is sent; `chapter` needs its `model`.
+
+
+## Fields
+
+| Field                                                                                                         | Type                                                                                                          | Required                                                                                                      | Description                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `model`                                                                                                       | [?Components\SendLroeSubmissionsV1RequestModel](../../Models/Components/SendLroeSubmissionsV1RequestModel.md) | :heavy_minus_sign:                                                                                            | Batuz model to limit the submission to: `140` or `240`. Required when you send `chapter`.                     |
+| `chapter`                                                                                                     | *?string*                                                                                                     | :heavy_minus_sign:                                                                                            | Only the entries of this chapter (`2.1`, `6`…); send `model` with it. Omit it to send every pending chapter.  |
+| `fiscalYear`                                                                                                  | *?int*                                                                                                        | :heavy_minus_sign:                                                                                            | Only the entries of this fiscal year (four digits). Omit it to send every year.                               |

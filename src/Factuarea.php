@@ -63,6 +63,10 @@ class Factuarea
         'https://api.factuarea.com/v1',
     ];
 
+    public Lroe $lroe;
+
+    public Contacts $contacts;
+
     public Account $account;
 
     public Proformas $proformas;
@@ -104,8 +108,6 @@ class Factuarea
     public AbsencePolicies $absencePolicies;
 
     public AbsenceTypes $absenceTypes;
-
-    public Contacts $contacts;
 
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
@@ -172,6 +174,8 @@ class Factuarea
     public StorefrontKeys $storefrontKeys;
 
     public TaskLabels $taskLabels;
+
+    public Ticketbai $ticketbai;
 
     public WebhookEndpoints $webhookEndpoints;
 
@@ -249,6 +253,8 @@ class Factuarea
     public function __construct(
         public SDKConfiguration $sdkConfiguration,
     ) {
+        $this->lroe = new Lroe($this->sdkConfiguration);
+        $this->contacts = new Contacts($this->sdkConfiguration);
         $this->account = new Account($this->sdkConfiguration);
         $this->proformas = new Proformas($this->sdkConfiguration);
         $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
@@ -270,7 +276,6 @@ class Factuarea
         $this->timeCorrections = new TimeCorrections($this->sdkConfiguration);
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
-        $this->contacts = new Contacts($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
@@ -304,6 +309,7 @@ class Factuarea
         $this->stockReservations = new StockReservations($this->sdkConfiguration);
         $this->storefrontKeys = new StorefrontKeys($this->sdkConfiguration);
         $this->taskLabels = new TaskLabels($this->sdkConfiguration);
+        $this->ticketbai = new Ticketbai($this->sdkConfiguration);
         $this->webhookEndpoints = new WebhookEndpoints($this->sdkConfiguration);
         $this->warehouseStock = new WarehouseStock($this->sdkConfiguration);
         $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);

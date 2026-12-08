@@ -301,6 +301,14 @@ class PublicApiV1InvoicesListRequest
     public ?VerifactuStatus $verifactuStatus = null;
 
     /**
+     * TicketBAI status: `not_applicable` (no TicketBAI file), `pending`, `submitted`, `accepted`, `accepted_with_warnings`, `rejected`, `error`, `blocked` or `corrected`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\TicketbaiStatus $ticketbaiStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=ticketbai_status')]
+    public ?TicketbaiStatus $ticketbaiStatus = null;
+
+    /**
      * Delivery filter, independent of the fiscal status: `true` returns only invoices delivered to the customer and `false` only the rest.
      *
      * @var ?\Factuarea\Sdk\Models\Operations\IsSent $isSent
@@ -354,10 +362,11 @@ class PublicApiV1InvoicesListRequest
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?string  $originalInvoiceId
      * @param  ?\Factuarea\Sdk\Models\Operations\VerifactuStatus  $verifactuStatus
+     * @param  ?\Factuarea\Sdk\Models\Operations\TicketbaiStatus  $ticketbaiStatus
      * @param  ?\Factuarea\Sdk\Models\Operations\IsSent  $isSent
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $clientId = null, ?string $clientIdIn = null, ?string $seriesId = null, ?string $seriesIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $dueOnGte = null, ?LocalDate $dueOnLte = null, ?LocalDate $dueOnGt = null, ?LocalDate $dueOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $number = null, ?string $tags = null, ?string $tagsIn = null, ?LocalDate $paidOnGte = null, ?LocalDate $paidOnLte = null, ?LocalDate $paidOnGt = null, ?LocalDate $paidOnLt = null, ?PublicApiV1InvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?string $originalInvoiceId = null, ?VerifactuStatus $verifactuStatus = null, ?IsSent $isSent = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $clientId = null, ?string $clientIdIn = null, ?string $seriesId = null, ?string $seriesIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $dueOnGte = null, ?LocalDate $dueOnLte = null, ?LocalDate $dueOnGt = null, ?LocalDate $dueOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $number = null, ?string $tags = null, ?string $tagsIn = null, ?LocalDate $paidOnGte = null, ?LocalDate $paidOnLte = null, ?LocalDate $paidOnGt = null, ?LocalDate $paidOnLt = null, ?PublicApiV1InvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?string $originalInvoiceId = null, ?VerifactuStatus $verifactuStatus = null, ?TicketbaiStatus $ticketbaiStatus = null, ?IsSent $isSent = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -395,6 +404,7 @@ class PublicApiV1InvoicesListRequest
         $this->factuareaVersion = $factuareaVersion;
         $this->originalInvoiceId = $originalInvoiceId;
         $this->verifactuStatus = $verifactuStatus;
+        $this->ticketbaiStatus = $ticketbaiStatus;
         $this->isSent = $isSent;
         $this->limit = $limit;
     }

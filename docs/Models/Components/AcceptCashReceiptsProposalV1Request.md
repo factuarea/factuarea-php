@@ -1,0 +1,11 @@
+# AcceptCashReceiptsProposalV1Request
+
+Accept lines of the yearly proposal of cash receipts. Send the `fiscal_year` you previewed and from 1 to 1,000 `lines`, each with its `counterparty_key`, its `action` and the `total` you saw.
+
+
+## Fields
+
+| Field                                                                                                                           | Type                                                                                                                            | Required                                                                                                                        | Description                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `fiscalYear`                                                                                                                    | *int*                                                                                                                           | :heavy_check_mark:                                                                                                              | Fiscal year of the proposal you are accepting (four digits). It must be the one you previewed.                                  |
+| `lines`                                                                                                                         | array<[Components\AcceptCashReceiptsProposalV1RequestLine](../../Models/Components/AcceptCashReceiptsProposalV1RequestLine.md)> | :heavy_check_mark:                                                                                                              | The lines of the proposal you accept, from 1 to 1,000. Each one names the counterparty, the action and the total you saw.       |

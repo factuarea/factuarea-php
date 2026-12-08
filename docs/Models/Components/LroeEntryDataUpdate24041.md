@@ -1,0 +1,12 @@
+# LroeEntryDataUpdate24041
+
+Body to change the data of the manual entry of chapter 240·4.1 «Transferencias intracomunitarias, informes periciales y otros trabajos». Send `data` and not `supplement`.
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `model`                                                                                                  | [Components\LroeEntryDataUpdate24041Model](../../Models/Components/LroeEntryDataUpdate24041Model.md)     | :heavy_check_mark:                                                                                       | Model of the chapter of the entry. It selects the variant: it only admits this value.                    |
+| `chapter`                                                                                                | [Components\LroeEntryDataUpdate24041Chapter](../../Models/Components/LroeEntryDataUpdate24041Chapter.md) | :heavy_check_mark:                                                                                       | Chapter of the entry (`apartado`). It selects the variant: it only admits this value.                    |
+| `data`                                                                                                   | [Components\LroeEntryDataUpdate24041Data](../../Models/Components/LroeEntryDataUpdate24041Data.md)       | :heavy_check_mark:                                                                                       | New data of the entry, complete: the descriptor of the chapter declares it.                              |

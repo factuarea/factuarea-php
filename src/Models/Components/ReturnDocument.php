@@ -14,11 +14,11 @@ class ReturnDocument
     /**
      * Kind of document.
      *
-     * @var \Factuarea\Sdk\Models\Components\DocumentType $type
+     * @var \Factuarea\Sdk\Models\Components\ReturnDocumentType $type
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentType')]
-    public DocumentType $type;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ReturnDocumentType')]
+    public ReturnDocumentType $type;
 
     /**
      * Opaque identifier (UUID v7) of the document.
@@ -69,7 +69,7 @@ class ReturnDocument
     public ?string $total;
 
     /**
-     * @param  \Factuarea\Sdk\Models\Components\DocumentType  $type
+     * @param  \Factuarea\Sdk\Models\Components\ReturnDocumentType  $type
      * @param  string  $id
      * @param  bool  $isOrigin
      * @param  ?string  $number
@@ -78,7 +78,7 @@ class ReturnDocument
      * @param  ?string  $total
      * @phpstan-pure
      */
-    public function __construct(DocumentType $type, string $id, bool $isOrigin, ?string $number = null, ?string $status = null, ?LocalDate $date = null, ?string $total = null)
+    public function __construct(ReturnDocumentType $type, string $id, bool $isOrigin, ?string $number = null, ?string $status = null, ?LocalDate $date = null, ?string $total = null)
     {
         $this->type = $type;
         $this->id = $id;

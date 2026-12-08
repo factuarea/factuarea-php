@@ -116,11 +116,11 @@ class Task
     /**
      * Counters of the task.
      *
-     * @var \Factuarea\Sdk\Models\Components\Counts $counts
+     * @var \Factuarea\Sdk\Models\Components\TaskCounts $counts
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('counts')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Counts')]
-    public Counts $counts;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\TaskCounts')]
+    public TaskCounts $counts;
 
     /**
      * UUID of the board column, or `null` in the backlog (`planned`) or when `archived`.
@@ -183,7 +183,7 @@ class Task
      * @param  array<\Factuarea\Sdk\Models\Components\TaskCustomField>  $customFields
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
-     * @param  \Factuarea\Sdk\Models\Components\Counts  $counts
+     * @param  \Factuarea\Sdk\Models\Components\TaskCounts  $counts
      * @param  ?string  $columnId
      * @param  ?string  $description
      * @param  ?LocalDate  $startOn
@@ -192,7 +192,7 @@ class Task
      * @param  ?\DateTime  $completedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, TaskObject $object, string $key, int $number, string $projectId, TaskStatus $status, TaskPriority $priority, string $title, array $labels, array $customFields, \DateTime $createdAt, \DateTime $updatedAt, Counts $counts, ?string $columnId = null, ?string $description = null, ?LocalDate $startOn = null, ?LocalDate $dueOn = null, ?string $assigneeId = null, ?\DateTime $completedAt = null)
+    public function __construct(string $id, TaskObject $object, string $key, int $number, string $projectId, TaskStatus $status, TaskPriority $priority, string $title, array $labels, array $customFields, \DateTime $createdAt, \DateTime $updatedAt, TaskCounts $counts, ?string $columnId = null, ?string $description = null, ?LocalDate $startOn = null, ?LocalDate $dueOn = null, ?string $assigneeId = null, ?\DateTime $completedAt = null)
     {
         $this->id = $id;
         $this->object = $object;

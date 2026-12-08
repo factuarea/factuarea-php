@@ -221,6 +221,24 @@ Components\EventDataInvoiceVerifactuSubmitted $value = /* values here */
 Components\EventDataInvoiceVerifactuFailed $value = /* values here */
 ```
 
+### `Components\EventDataInvoiceTicketbaiSubmitted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataInvoiceTicketbaiSubmitted
+*/
+Components\EventDataInvoiceTicketbaiSubmitted $value = /* values here */
+```
+
+### `Components\EventDataInvoiceTicketbaiFailed`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataInvoiceTicketbaiFailed
+*/
+Components\EventDataInvoiceTicketbaiFailed $value = /* values here */
+```
+
 ### `Components\EventDataInvoiceMetadataChanged`
 
 ```php
@@ -228,6 +246,24 @@ Components\EventDataInvoiceVerifactuFailed $value = /* values here */
 * @var \Factuarea\Sdk\Models\Components\EventDataInvoiceMetadataChanged
 */
 Components\EventDataInvoiceMetadataChanged $value = /* values here */
+```
+
+### `Components\EventDataLroeBatchProcessed`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLroeBatchProcessed
+*/
+Components\EventDataLroeBatchProcessed $value = /* values here */
+```
+
+### `Components\EventDataLroeEntryRejected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLroeEntryRejected
+*/
+Components\EventDataLroeEntryRejected $value = /* values here */
 ```
 
 ### `Components\EventDataQuoteCreated`

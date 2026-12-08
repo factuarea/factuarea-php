@@ -9,9 +9,77 @@
 
 ## publicApiV1EventsList
 
-List events in your event log with cursor-based pagination. Each event records something that happened in your account (an invoice was paid, a quote accepted, …) and is the same object delivered to your webhook endpoints. Supports filtering by `type[in]` and `created[gte|lte]`.
+List events in your event log with cursor-based pagination. Each event records something that happened in your account (an invoice was paid, a quote accepted, …) and is the same object delivered to your webhook endpoints. Supports filtering by `type[in]` and `created[gte|lte]`. `aggregate_id` and `data` are `null` when the credential does not cover the read scope of the document that produced the event.
 
-### Example Usage
+### Example Usage: lroe_batch_processed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.events.list" method="get" path="/companies/{company}/events" example="lroe_batch_processed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EventsListRequest(
+    company: 'a2267528-5c20-4ddc-923e-39041b616607',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->events->publicApiV1EventsList(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+### Example Usage: lroe_entry_rejected
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.events.list" method="get" path="/companies/{company}/events" example="lroe_entry_rejected" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EventsListRequest(
+    company: 'b60d886b-1e27-4490-a534-6a17e3168cec',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->events->publicApiV1EventsList(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.events.list" method="get" path="/companies/{company}/events" example="success" -->
 ```php
@@ -66,9 +134,75 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1EventsShow
 
-Retrieve a single event by its `id`, a UUID v7. Useful for auditing and replaying webhook payloads. Returns `404 event_not_found` if the event does not exist or belongs to another company.
+Retrieve a single event by its `id`, a UUID v7. Useful for auditing and replaying webhook payloads. Returns `404 event_not_found` if the event does not exist or belongs to another company. `aggregate_id` and `data` are `null` when the credential does not cover the read scope of the document that produced the event.
 
-### Example Usage
+### Example Usage: lroe_batch_processed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.events.show" method="get" path="/companies/{company}/events/{event}" example="lroe_batch_processed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->events->publicApiV1EventsShow(
+    company: '5da1dc65-bf79-488d-8f19-b28f2683cfc1',
+    event: 'e63a19c7-aacc-4457-b85b-7b6603cc73e4',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: lroe_entry_rejected
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.events.show" method="get" path="/companies/{company}/events/{event}" example="lroe_entry_rejected" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->events->publicApiV1EventsShow(
+    company: 'a23b55fb-af8d-404b-a607-1d112a23b4c2',
+    event: '61db88b4-1632-4581-aaa6-374623dfdcb2',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.events.show" method="get" path="/companies/{company}/events/{event}" example="success" -->
 ```php

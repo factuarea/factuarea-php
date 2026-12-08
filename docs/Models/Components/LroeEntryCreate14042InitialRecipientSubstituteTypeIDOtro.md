@@ -1,0 +1,10 @@
+# LroeEntryCreate14042InitialRecipientSubstituteTypeIDOtro
+
+Kind of identification: a foreign document.
+
+
+## Values
+
+| Name     | Value    |
+| -------- | -------- |
+| `IDOtro` | IDOtro   |

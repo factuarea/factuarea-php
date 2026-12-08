@@ -71,6 +71,8 @@ enum CreateApiKeyV1RequestScope: string
     case EventsRead = 'events:read';
     case VerifactuRead = 'verifactu:read';
     case VerifactuWrite = 'verifactu:write';
+    case TicketbaiRead = 'ticketbai:read';
+    case TicketbaiWrite = 'ticketbai:write';
     case FacturaeRead = 'facturae:read';
     case FacturaeWrite = 'facturae:write';
     case TaxReportsRead = 'tax_reports:read';

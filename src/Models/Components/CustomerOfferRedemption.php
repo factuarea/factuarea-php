@@ -35,11 +35,11 @@ class CustomerOfferRedemption
 
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\PurchaseKind $purchaseKind
+     * @var \Factuarea\Sdk\Models\Components\CustomerOfferRedemptionPurchaseKind $purchaseKind
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('purchase_kind')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseKind')]
-    public PurchaseKind $purchaseKind;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CustomerOfferRedemptionPurchaseKind')]
+    public CustomerOfferRedemptionPurchaseKind $purchaseKind;
 
     /**
      *
@@ -170,7 +170,7 @@ class CustomerOfferRedemption
      * @param  string  $id
      * @param  string  $offerId
      * @param  \Factuarea\Sdk\Models\Components\CustomerOfferRedemptionConcept  $concept
-     * @param  \Factuarea\Sdk\Models\Components\PurchaseKind  $purchaseKind
+     * @param  \Factuarea\Sdk\Models\Components\CustomerOfferRedemptionPurchaseKind  $purchaseKind
      * @param  \Factuarea\Sdk\Models\Components\CustomerOfferRedemptionStatus  $status
      * @param  int  $revision
      * @param  int  $quoteVersion
@@ -190,7 +190,7 @@ class CustomerOfferRedemption
      * @param  ?string  $paymentSetupUrl
      * @phpstan-pure
      */
-    public function __construct(string $id, string $offerId, CustomerOfferRedemptionConcept $concept, PurchaseKind $purchaseKind, CustomerOfferRedemptionStatus $status, int $revision, int $quoteVersion, \DateTime $expiresAt, bool $quoteExpired, bool $consumed, bool $reservationHeld, array $result, array $allowedActions, \DateTime $createdAt, \DateTime $updatedAt, ?int $acceptedVersion = null, ?CustomerOfferQuote $quote = null, ?string $failureCode = null, ?string $ownerOperationId = null, ?string $actionUrl = null, ?string $paymentSetupUrl = null)
+    public function __construct(string $id, string $offerId, CustomerOfferRedemptionConcept $concept, CustomerOfferRedemptionPurchaseKind $purchaseKind, CustomerOfferRedemptionStatus $status, int $revision, int $quoteVersion, \DateTime $expiresAt, bool $quoteExpired, bool $consumed, bool $reservationHeld, array $result, array $allowedActions, \DateTime $createdAt, \DateTime $updatedAt, ?int $acceptedVersion = null, ?CustomerOfferQuote $quote = null, ?string $failureCode = null, ?string $ownerOperationId = null, ?string $actionUrl = null, ?string $paymentSetupUrl = null)
     {
         $this->id = $id;
         $this->offerId = $offerId;

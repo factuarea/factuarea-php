@@ -936,6 +936,7 @@ $body = new Components\CreateProductRequest(
     metadata: [
         'categoria' => 'monitores',
     ],
+    barcode: '8437012345706',
 );
 
 $response = $sdk->products->publicApiV1ProductsCreate(

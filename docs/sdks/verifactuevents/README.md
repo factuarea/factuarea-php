@@ -4,10 +4,71 @@
 
 ### Available Operations
 
+* [publicApiV1VerifactuEventsXml](#publicapiv1verifactueventsxml) - Download the XML of a VeriFactu event
 * [publicApiV1VerifactuEventsSummary](#publicapiv1verifactueventssummary) - Get VeriFactu event summary
 * [publicApiV1VerifactuEventsList](#publicapiv1verifactueventslist) - List VeriFactu events
 * [publicApiV1VerifactuEventsRetry](#publicapiv1verifactueventsretry) - Retry a VeriFactu event
 * [publicApiV1VerifactuEventsShow](#publicapiv1verifactueventsshow) - Retrieve a VeriFactu event
+
+## publicApiV1VerifactuEventsXml
+
+Download the XML of one SIF event record exactly as it was stored when it was generated; it is never regenerated.
+- An event generated in NO VERI*FACTU keeps its XAdES signature, so the bytes verify as downloaded, and the file equals its entry in the period archive.
+- Events have no remission service: they are downloaded, never sent to the AEAT. A record without stored XML returns 404 `verifactu_record_xml_not_stored`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.events.xml" method="get" path="/companies/{company}/verifactu/events/{event}/xml" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->verifactu->events->publicApiV1VerifactuEventsXml(
+    company: '76112227-a77b-4e02-98dd-090e7e92a4f6',
+    event: 'f4f66d24-b0d0-4e61-9d05-fa880f70431f',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `event`                                                                                                                                                                                                                                                                                                                                                                      | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the VeriFactu event.                                                                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1VerifactuEventsXmlResponse](../../Models/Operations/PublicApiV1VerifactuEventsXmlResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
 
 ## publicApiV1VerifactuEventsSummary
 

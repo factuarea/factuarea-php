@@ -18,8 +18,8 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->lroe->publicApiV1LroeSummary(
+    company: 'ec0c5f6d-5fa1-4c4e-9e25-b718d48df6c8',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );

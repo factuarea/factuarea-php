@@ -65,6 +65,8 @@
 | `EventsRead`                   | events:read                    |
 | `VerifactuRead`                | verifactu:read                 |
 | `VerifactuWrite`               | verifactu:write                |
+| `TicketbaiRead`                | ticketbai:read                 |
+| `TicketbaiWrite`               | ticketbai:write                |
 | `FacturaeRead`                 | facturae:read                  |
 | `FacturaeWrite`                | facturae:write                 |
 | `TaxReportsRead`               | tax_reports:read               |

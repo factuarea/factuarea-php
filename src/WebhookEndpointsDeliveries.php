@@ -50,7 +50,7 @@ class WebhookEndpointsDeliveries
     /**
      * List webhook deliveries
      *
-     * List delivery attempts for a webhook endpoint with cursor-based pagination. Each delivery captures the HTTP response status, body (truncated), duration, and retry schedule.
+     * List delivery attempts for a webhook endpoint with cursor-based pagination. Each delivery captures the HTTP response status, body (truncated), duration, and retry schedule. The `payload` is `null` when the credential does not cover the read scope of the document that produced the event.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1WebhookEndpointsDeliveriesListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1WebhookEndpointsDeliveriesListResponse
@@ -285,7 +285,7 @@ class WebhookEndpointsDeliveries
     /**
      * Retrieve webhook delivery
      *
-     * Retrieve a single delivery attempt by its `id`, including the full event payload that was delivered.
+     * Retrieve a single delivery attempt by its `id`, including the full event payload that was delivered. The `payload` is `null` when the credential does not cover the read scope of the document that produced the event.
      *
      * @param  string  $company
      * @param  string  $webhookEndpoint

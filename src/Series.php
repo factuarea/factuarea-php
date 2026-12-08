@@ -298,7 +298,7 @@ class Series
     /**
      * Archive a series
      *
-     * Archive a series so it stops appearing as available for new documents. Returns 422 `business_rule_violation` with subcode `cannot_archive_last_default_series` if the series is the default and the only active series of its type, and with `series_already_archived` if it is already archived. Returns 204 on success.
+     * Archive a series so it stops appearing as available for new documents. Returns 422 `business_rule_violation` with subcode `cannot_archive_last_default_series` if the series is the default and the only active series of its type, and with `series_already_archived` if it is already archived. The same fiscal guard as `PATCH` applies: `series_locked_by_ticketbai` once TicketBAI has signed a file in the series. Returns 204 on success.
      *
      * @param  string  $company
      * @param  string  $series
@@ -1770,7 +1770,7 @@ class Series
      * Update a series
      *
      * Partially updates a series; only the fields you send change.
-     * - Fiscal guards return 422 `business_rule_violation` with a `subcode`, e.g. `series_locked_by_verifactu`.
+     * - Fiscal guards return 422 `business_rule_violation` with a `subcode`, e.g. `series_locked_by_verifactu` or `series_locked_by_ticketbai`.
      * - `code` and `number_format` lock once the series has documents; `initial_number` too after AEAT acceptance.
      * - `document_type` cannot change; unknown series returns 404 `series_not_found`.
      *

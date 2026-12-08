@@ -1,0 +1,11 @@
+# LroeProfileActivity
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `id`                                                                                          | *string*                                                                                      | :heavy_check_mark:                                                                            | UUID v7 of the activity.                                                                      |
+| `epigraph`                                                                                    | *string*                                                                                      | :heavy_check_mark:                                                                            | IAE epigraph code.                                                                            |
+| `description`                                                                                 | *string*                                                                                      | :heavy_check_mark:                                                                            | Description of the activity, or `null`.                                                       |
+| `isDefault`                                                                                   | *bool*                                                                                        | :heavy_check_mark:                                                                            | Whether it is the default activity: the epigraph that fills the entries that do not name one. |

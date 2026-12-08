@@ -120,6 +120,15 @@ class Company
     public ?CompanyCountryAeatZone $countryAeatZone;
 
     /**
+     * Competent tax authority of the company once confirmed, or `null` while it has not been confirmed. It is never the one suggested by the postal code. Set it when registering the tax ID or when updating it; `navarra` is reserved and rejected with 422, and while TicketBAI is active a change is rejected with 422 `tax_authority_locked_by_ticketbai`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CompanyTaxAuthority $taxAuthority
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_authority')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CompanyTaxAuthority|null')]
+    public ?CompanyTaxAuthority $taxAuthority;
+
+    /**
      * Country of the fiscal domicile as recorded in the company profile (free text, up to 100 characters), or `null` when it was not set.
      *
      * @var ?string $country
@@ -200,6 +209,7 @@ class Company
      * @param  ?string  $postalCode
      * @param  ?string  $province
      * @param  ?\Factuarea\Sdk\Models\Components\CompanyCountryAeatZone  $countryAeatZone
+     * @param  ?\Factuarea\Sdk\Models\Components\CompanyTaxAuthority  $taxAuthority
      * @param  ?string  $country
      * @param  ?string  $email
      * @param  ?string  $phone
@@ -210,7 +220,7 @@ class Company
      * @param  ?\Factuarea\Sdk\Models\Components\IssuingReadiness  $readiness
      * @phpstan-pure
      */
-    public function __construct(string $id, CompanyObject $object, string $name, string $taxId, CompanyStatus $status, \DateTime $createdAt, ?string $businessName = null, ?\DateTime $statusSince = null, ?string $address = null, ?string $city = null, ?string $postalCode = null, ?string $province = null, ?CompanyCountryAeatZone $countryAeatZone = null, ?string $country = null, ?string $email = null, ?string $phone = null, ?string $logoUrl = null, ?\DateTime $paidUntil = null, ?SuspensionReason $suspensionReason = null, ?\DateTime $updatedAt = null, ?IssuingReadiness $readiness = null)
+    public function __construct(string $id, CompanyObject $object, string $name, string $taxId, CompanyStatus $status, \DateTime $createdAt, ?string $businessName = null, ?\DateTime $statusSince = null, ?string $address = null, ?string $city = null, ?string $postalCode = null, ?string $province = null, ?CompanyCountryAeatZone $countryAeatZone = null, ?CompanyTaxAuthority $taxAuthority = null, ?string $country = null, ?string $email = null, ?string $phone = null, ?string $logoUrl = null, ?\DateTime $paidUntil = null, ?SuspensionReason $suspensionReason = null, ?\DateTime $updatedAt = null, ?IssuingReadiness $readiness = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -225,6 +235,7 @@ class Company
         $this->postalCode = $postalCode;
         $this->province = $province;
         $this->countryAeatZone = $countryAeatZone;
+        $this->taxAuthority = $taxAuthority;
         $this->country = $country;
         $this->email = $email;
         $this->phone = $phone;

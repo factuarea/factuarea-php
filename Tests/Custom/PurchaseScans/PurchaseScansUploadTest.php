@@ -64,14 +64,44 @@ final class PurchaseScansUploadTest extends TestCase
         return $this->history[array_key_last($this->history)]['request'];
     }
 
+    /**
+     * The pinned spec is 34 MB: decoding it as an array peaks above PHP's default
+     * 128 MB `memory_limit` (122 MB for the contract with TicketBAI and the LROE of
+     * Batuz, on top of what PHPUnit already holds). The limit is lifted only while
+     * the one example is read, and the decoded document is dropped before it is
+     * put back.
+     *
+     * @return array<string, mixed>
+     */
+    private function successExampleOfThePinnedSpec(): array
+    {
+        $previousLimit = ini_set('memory_limit', '-1');
+
+        try {
+            $spec = json_decode(
+                (string) file_get_contents(__DIR__.'/../../../spec/openapi.json'),
+                true,
+                flags: JSON_THROW_ON_ERROR,
+            );
+            $envelope = $spec['paths']['/companies/{company}/purchase-scans']['post']['responses']['202']['content']['application/json']['examples']['success']['value'];
+            unset($spec);
+        } finally {
+            // Freed chunks stay cached by the allocator and count as used when the
+            // limit is set again, so release them first.
+            gc_collect_cycles();
+            gc_mem_caches();
+
+            if ($previousLimit !== false) {
+                ini_set('memory_limit', $previousLimit);
+            }
+        }
+
+        return $envelope;
+    }
+
     private function successEnvelope(): string
     {
-        $spec = json_decode(
-            (string) file_get_contents(__DIR__.'/../../../spec/openapi.json'),
-            true,
-            flags: JSON_THROW_ON_ERROR,
-        );
-        $envelope = $spec['paths']['/companies/{company}/purchase-scans']['post']['responses']['202']['content']['application/json']['examples']['success']['value'];
+        $envelope = $this->successExampleOfThePinnedSpec();
         $first = $envelope['data']['accepted'][0];
         $first['original_filename'] = 'factura-1.pdf';
         $first['item_index'] = 0;

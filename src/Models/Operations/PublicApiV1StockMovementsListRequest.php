@@ -79,10 +79,10 @@ class PublicApiV1StockMovementsListRequest
     /**
      * Kind of document or operation that produced the movement, published on each movement as `source_type`. A value outside the catalog returns 400. Exact match on `source_type`.
      *
-     * @var ?\Factuarea\Sdk\Models\Operations\SourceType $sourceType
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListSourceType $sourceType
      */
     #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=source_type')]
-    public ?SourceType $sourceType = null;
+    public ?PublicApiV1StockMovementsListSourceType $sourceType = null;
 
     /**
      * Kind of document or operation that produced the movement, published on each movement as `source_type`. A value outside the catalog returns 400. Comma-separated list. Any of the values matches.
@@ -141,7 +141,7 @@ class PublicApiV1StockMovementsListRequest
      * @param  ?string  $sourceId
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListReason  $reason
      * @param  ?string  $reasonIn
-     * @param  ?\Factuarea\Sdk\Models\Operations\SourceType  $sourceType
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListSourceType  $sourceType
      * @param  ?string  $sourceTypeIn
      * @param  ?\DateTime  $occurredAtGte
      * @param  ?\DateTime  $occurredAtLte
@@ -150,7 +150,7 @@ class PublicApiV1StockMovementsListRequest
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1StockMovementsListDirection  $direction
      * @phpstan-pure
      */
-    public function __construct(string $company, ?int $limit = null, ?string $productId = null, ?string $variantId = null, ?string $warehouseId = null, ?string $sourceId = null, ?PublicApiV1StockMovementsListReason $reason = null, ?string $reasonIn = null, ?SourceType $sourceType = null, ?string $sourceTypeIn = null, ?\DateTime $occurredAtGte = null, ?\DateTime $occurredAtLte = null, ?LocalDate $factuareaVersion = null, ?string $startingAfter = null, ?PublicApiV1StockMovementsListDirection $direction = null)
+    public function __construct(string $company, ?int $limit = null, ?string $productId = null, ?string $variantId = null, ?string $warehouseId = null, ?string $sourceId = null, ?PublicApiV1StockMovementsListReason $reason = null, ?string $reasonIn = null, ?PublicApiV1StockMovementsListSourceType $sourceType = null, ?string $sourceTypeIn = null, ?\DateTime $occurredAtGte = null, ?\DateTime $occurredAtLte = null, ?LocalDate $factuareaVersion = null, ?string $startingAfter = null, ?PublicApiV1StockMovementsListDirection $direction = null)
     {
         $this->company = $company;
         $this->limit = $limit;

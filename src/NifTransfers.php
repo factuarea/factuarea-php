@@ -187,6 +187,7 @@ class NifTransfers
      * Issue a tax ID transfer over ONE tax ID of your account (`company_id`); returns 201 with its plaintext `secret`.
      * - The secret is shown once and never stored (`null` on replay); requires `Idempotency-Key`.
      * - Optional `recipient_account_id` restricts who can accept; `expires_at` defaults to 24 hours (max 7 days).
+     * - `reduce_seats_on_accept` (default `true`) cuts the freed seats at renewal; breaking a package needs `accept_offer_package_loss`.
      * - 403 `forbidden_action`; 404 `profile_not_found`. Requires the `nif_transfers:write` scope, which `*` does not cover: the API key must list it explicitly.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateNifTransferV1Request  $body

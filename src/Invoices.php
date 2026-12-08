@@ -189,7 +189,7 @@ class Invoices
      * - Irreversible: status `annulled`, number never reused.
      * - VeriFactu cancellation to AEAT is asynchronous.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is annulled: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not annulled: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesAnnulRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesAnnulResponse
@@ -1212,7 +1212,7 @@ class Invoices
     /**
      * Check annulment eligibility
      *
-     * Check whether an invoice can be annulled and whether a VeriFactu cancellation record will be created; call before `/annul`.
+     * Check whether an invoice can be annulled and whether a VeriFactu cancellation record (`will_create_verifactu`) or a TicketBAI cancellation file (`will_create_ticketbai_annulment`) will be created; call before `/annul`.
      * - `can_annul` is the verdict without `revert_collections`.
      * - If only live payments block it, `requires_collection_reversal` is `true` with `active_collections_amount`.
      *
@@ -1342,7 +1342,7 @@ class Invoices
      * - 422 `series_invoice_kind_mismatch`.
      * - `payment_terms` defaults to `[]`; negative instalments must add up exactly to a negative `total_to_pay`.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCorrectiveRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCorrectiveResponse
@@ -1591,7 +1591,7 @@ class Invoices
      * - `type: F2`, `payment` or `options.register_verifactu` make it a paid one-call checkout.
      * - Issuing dates it the day of issue, not `issued_on`.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateInvoiceRequest  $body
      * @param  string  $company
@@ -2750,9 +2750,9 @@ class Invoices
      *
      * Issue a draft without sending it, assigning its series number.
      * - Irreversible; send an `Idempotency-Key`. Only a `draft`, else 422 `invalid_status_transition`.
-     * - Dated the day of issue (Europe/Madrid); `issued_on` moves to an empty `operation_on`. A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
+     * - Dated the day of issue; `issued_on` moves to an empty `operation_on`. A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
      * - Freezes `payment_terms`; `due_on` must be the last instalment (422 `invoice_due_date_not_last_instalment`).
-     * - NO VERI*FACTU: without a valid company certificate, 422 `verifactu_not_eligible` (`signing_certificate_unavailable`); nothing is consumed.
+     * - No usable signing certificate: 422 `verifactu_not_eligible` (NO VERI*FACTU) or `ticketbai_not_eligible`; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesIssueRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesIssueResponse
@@ -2872,7 +2872,7 @@ class Invoices
     /**
      * List all invoices
      *
-     * List your invoices with cursor-based pagination. Supports filtering by `status[in]`, `client_id`, `series_id`, `issued_on[gte|lte]`, and `total[gte|lte]`.
+     * List your invoices with cursor-based pagination. Supports filtering by `status[in]`, `client_id`, `series_id`, `issued_on[gte|lte]`, `total[gte|lte]` and `ticketbai_status` (`not_applicable` for invoices with no TicketBAI file).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesListResponse
@@ -3234,7 +3234,7 @@ class Invoices
      * - Before `2026-10-01` it issues a draft, dated the day of issue.
      * - From `2026-10-01` it only sets `is_sent`, on `issued`/`overdue`; else 422 `invoice_cannot_be_marked_as_sent`.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  string  $company
      * @param  string  $invoice
@@ -4270,7 +4270,7 @@ class Invoices
     /**
      * Retrieve invoice public link
      *
-     * Returns the shareable public URL of the invoice along with its status, expiration, and the plan-allowed maximum extension days.
+     * Returns the shareable public URL of the invoice along with its status, expiration, and the plan-allowed maximum extension days. `state` is `never_activated` (the link was never shared and does not open), `active` or `revoked` (switched off by the owner and not reopened by sharing); `enabled` is `true` only when `state` is `active`, and `url` is `null` unless it is. The expiry is always set by the server and bounded by the plan (`max_days`); there is no link without expiry.
      *
      * @param  string  $company
      * @param  string  $invoice
@@ -4391,9 +4391,138 @@ class Invoices
     }
 
     /**
+     * Regenerate invoice public link
+     *
+     * Replace the secret that identifies the invoice in its public link and return the new URL, with the secret in plaintext exactly once.
+     * - The previous URL and the public `id` of the invoice stop opening it immediately; use it when the link leaked.
+     * - Only an `active`, unexpired link can be regenerated; otherwise 422 `public_link_not_regenerable`. State and expiry do not change.
+     * - Irreversible: requires an `Idempotency-Key`; repeating it returns `data.secret` and `data.url` redacted.
+     *
+     * @param  string  $company
+     * @param  string  $invoice
+     * @param  string  $idempotencyKey
+     * @param  ?LocalDate  $factuareaVersion
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1InvoicesPublicLinkRegenerate(string $company, string $invoice, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $request = new Operations\PublicApiV1InvoicesPublicLinkRegenerateRequest(
+            company: $company,
+            invoice: $invoice,
+            idempotencyKey: $idempotencyKey,
+            factuareaVersion: $factuareaVersion,
+        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/invoices/{invoice}/public-link/regenerate', Operations\PublicApiV1InvoicesPublicLinkRegenerateRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.invoices.public_link_regenerate', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkRegenerateResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Update invoice public link
      *
      * Applies an action to the public link: `revoke`, `activate`, `extend` (with `extend_days`), or `reset` to the plan default.
+     * - The resulting `state` is `active` or `revoked`; the expiry is set by the server and bounded by the plan (`max_days`), never unlimited.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkUpdateResponse
@@ -5018,7 +5147,7 @@ class Invoices
      * - `attach_facturae: true` attaches the Facturae XML, `submission_id` the exact XML retained for that FACe submission; nothing is submitted to FACe.
      * - A draft is issued first, dated the day of issue.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesSendRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesSendResponse
@@ -5761,7 +5890,7 @@ class Invoices
      *
      * Groups N simplified invoices (F2) under a single substitutive full invoice (F3) with complete recipient data. Marks the originals as substituted.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not issued: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Components\SubstituteSimplifiedV1Request  $body
      * @param  string  $company
@@ -5868,6 +5997,130 @@ class Invoices
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
         } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500', '503'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
+     * Retrieve the TicketBAI record of an invoice
+     *
+     * Return the TicketBAI files of an invoice: `data` (the alta, or `null`), `annulment` (the cancellation file, or `null`) and `ticketbai_enabled`.
+     * - An invoice of your company with no file answers 200 with `data: null`; an unknown or foreign invoice, 404 `resource_not_found`.
+     *
+     * @param  string  $company
+     * @param  string  $invoice
+     * @param  ?LocalDate  $factuareaVersion
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesTicketbaiGetResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1InvoicesTicketbaiGet(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesTicketbaiGetResponse
+    {
+        $retryConfig = null;
+        if ($options) {
+            $retryConfig = $options->retryConfig;
+        }
+        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
+            $retryConfig = $this->sdkConfiguration->retryConfig;
+        } else {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $request = new Operations\PublicApiV1InvoicesTicketbaiGetRequest(
+            company: $company,
+            invoice: $invoice,
+            factuareaVersion: $factuareaVersion,
+        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/invoices/{invoice}/ticketbai', Operations\PublicApiV1InvoicesTicketbaiGetRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.invoices.ticketbai_get', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Components\InvoiceTicketBai', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1InvoicesTicketbaiGetResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    invoiceTicketBai: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -6522,7 +6775,7 @@ class Invoices
      * - Irreversible; only `sent` or `overdue` invoices qualify, a paid one needs a corrective.
      * - The VeriFactu cancellation is queued asynchronously: a 200 is not AEAT acceptance.
      *
-     * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is annulled: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
+     * **Fiscal system.** Without a usable signing certificate the invoice is not annulled: 422 `verifactu_not_eligible` or `ticketbai_not_eligible`, `error.subcode: signing_certificate_unavailable`, told apart by the parent code; both systems active: `fiscal_system_conflict`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesVoidRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesVoidResponse

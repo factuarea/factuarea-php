@@ -1,0 +1,10 @@
+# PublicApiV1TicketbaiRecordsRetryBlockedResponseBody
+
+The blocked records of the company were reactivated and are scheduled to be sent again; `reactivated` is how many left the `blocked` status. It is 0 when there was none. Repeating the request with the same `Idempotency-Key` returns the same answer.
+
+
+## Fields
+
+| Field                                                                                                                             | Type                                                                                                                              | Required                                                                                                                          | Description                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                                            | [Components\TicketBaiRetryBlocked](../../Models/Components/TicketBaiRetryBlocked.md)                                              | :heavy_check_mark:                                                                                                                | Result of reactivating the blocked TicketBAI records. Returned by `POST /v1/companies/{company}/ticketbai/records/retry-blocked`. |

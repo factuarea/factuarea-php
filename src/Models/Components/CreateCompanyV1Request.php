@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** CreateCompanyV1Request - Register a tax ID (NIF) in your account. `name` and `tax_id` are required; the rest of the profile (business name, fiscal address, contact details) is optional. `tax_id` is validated as a Spanish tax ID (NIF/CIF/NIE) and must be unique within your account; `country_aeat_zone` is derived from the postal code. The new company joins your account and is adopted into the scope of the calling key, so you can operate on it right away. A tax ID already registered in another account is rejected: the account that holds it has to hand it over to yours with a tax ID transfer instead. */
+/** CreateCompanyV1Request - Register a tax ID (NIF) in your account. `name` and `tax_id` are required; the rest of the profile (business name, fiscal address, contact details) is optional. `tax_id` is validated as a Spanish tax ID (NIF/CIF/NIE) and must be unique within your account; `country_aeat_zone` is derived from the postal code, while the competent tax authority is NOT: send `tax_authority` (`aeat`, `araba`, `bizkaia` or `gipuzkoa`) to confirm it, or omit it to leave it unconfirmed. The new company joins your account and is adopted into the scope of the calling key, so you can operate on it right away. A tax ID already registered in another account is rejected: the account that holds it has to hand it over to yours with a tax ID transfer instead. */
 class CreateCompanyV1Request
 {
     /**
@@ -101,6 +101,16 @@ class CreateCompanyV1Request
     public ?string $phone = null;
 
     /**
+     * Competent tax authority of the company: `aeat`, `araba`, `bizkaia` or `gipuzkoa` (`navarra` is reserved and returns 422). It is confirmed with the registration; omitted, it stays unconfirmed. It is never derived from the postal code, which only suggests one.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateCompanyV1RequestTaxAuthority $taxAuthority
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_authority')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateCompanyV1RequestTaxAuthority|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateCompanyV1RequestTaxAuthority $taxAuthority = null;
+
+    /**
      * @param  string  $name
      * @param  string  $taxId
      * @param  ?string  $businessName
@@ -111,9 +121,10 @@ class CreateCompanyV1Request
      * @param  ?string  $country
      * @param  ?string  $email
      * @param  ?string  $phone
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateCompanyV1RequestTaxAuthority  $taxAuthority
      * @phpstan-pure
      */
-    public function __construct(string $name, string $taxId, ?string $businessName = null, ?string $address = null, ?string $city = null, ?string $postalCode = null, ?string $province = null, ?string $country = null, ?string $email = null, ?string $phone = null)
+    public function __construct(string $name, string $taxId, ?string $businessName = null, ?string $address = null, ?string $city = null, ?string $postalCode = null, ?string $province = null, ?string $country = null, ?string $email = null, ?string $phone = null, ?CreateCompanyV1RequestTaxAuthority $taxAuthority = null)
     {
         $this->name = $name;
         $this->taxId = $taxId;
@@ -125,5 +136,6 @@ class CreateCompanyV1Request
         $this->country = $country;
         $this->email = $email;
         $this->phone = $phone;
+        $this->taxAuthority = $taxAuthority;
     }
 }

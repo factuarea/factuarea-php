@@ -31,7 +31,11 @@ Event type to simulate. It must be one the endpoint subscribes to; when omitted 
 | `InvoiceSubstitutedByComplete`       | invoice.substituted_by_complete      |
 | `InvoiceVerifactuSubmitted`          | invoice.verifactu_submitted          |
 | `InvoiceVerifactuFailed`             | invoice.verifactu_failed             |
+| `InvoiceTicketbaiSubmitted`          | invoice.ticketbai_submitted          |
+| `InvoiceTicketbaiFailed`             | invoice.ticketbai_failed             |
 | `InvoiceMetadataChanged`             | invoice.metadata_changed             |
+| `LroeBatchProcessed`                 | lroe.batch_processed                 |
+| `LroeEntryRejected`                  | lroe.entry_rejected                  |
 | `QuoteCreated`                       | quote.created                        |
 | `QuoteUpdated`                       | quote.updated                        |
 | `QuoteDeleted`                       | quote.deleted                        |

@@ -15,12 +15,12 @@ class InvoiceActivityMetadata
     /**
      * `verifactu.*` events: which record was submitted — the initial `alta`, a `subsanacion` (a new alta that corrects a previous one) or the `anulacion`.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\RecordType $recordType
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceActivityRecordType $recordType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('record_type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\RecordType|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceActivityRecordType|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?RecordType $recordType = null;
+    public ?InvoiceActivityRecordType $recordType = null;
 
     /**
      * `verifactu.record_accepted`: whether AEAT requires a subsanation of `aeat_error_code`. Every admissible error does except `2004` (FechaHoraHusoGenRegistro) and `2009` (ClaveRegimen with IPSI), which AEAT exempts (AEAT «Validaciones» v1.2.2, §4.3.1). `false` when there is no error.
@@ -170,7 +170,7 @@ class InvoiceActivityMetadata
     public ?string $provider = null;
 
     /**
-     * @param  ?\Factuarea\Sdk\Models\Components\RecordType  $recordType
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceActivityRecordType  $recordType
      * @param  ?bool  $requiresSubsanation
      * @param  ?int  $attempt
      * @param  ?string  $reason
@@ -189,7 +189,7 @@ class InvoiceActivityMetadata
      * @param  ?string  $provider
      * @phpstan-pure
      */
-    public function __construct(?RecordType $recordType = null, ?bool $requiresSubsanation = null, ?int $attempt = null, ?string $reason = null, ?InvoiceActivityBlockReason $blockReason = null, ?string $recipient = null, ?int $viewsToday = null, ?string $amount = null, ?string $method = null, ?array $changedFields = null, ?bool $downloadedPdf = null, ?array $additionalProperties = null, ?string $csv = null, ?string $aeatErrorCode = null, ?string $aeatErrorMessage = null, ?\DateTime $nextRetryAt = null, ?string $provider = null)
+    public function __construct(?InvoiceActivityRecordType $recordType = null, ?bool $requiresSubsanation = null, ?int $attempt = null, ?string $reason = null, ?InvoiceActivityBlockReason $blockReason = null, ?string $recipient = null, ?int $viewsToday = null, ?string $amount = null, ?string $method = null, ?array $changedFields = null, ?bool $downloadedPdf = null, ?array $additionalProperties = null, ?string $csv = null, ?string $aeatErrorCode = null, ?string $aeatErrorMessage = null, ?\DateTime $nextRetryAt = null, ?string $provider = null)
     {
         $this->recordType = $recordType;
         $this->requiresSubsanation = $requiresSubsanation;

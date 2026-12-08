@@ -208,6 +208,15 @@ class Invoice
     public string $verifactuStatus;
 
     /**
+     * Status of the TicketBAI file of the invoice, the one of its LAST record (the cancellation file when there is one, otherwise the alta). `not_applicable` means the invoice has no TicketBAI file; `resubmitted_without_guarantor` is published as `corrected`. Filter the list with `ticketbai_status`.
+     *
+     * @var \Factuarea\Sdk\Models\Components\InvoiceTicketbaiStatus $ticketbaiStatus
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('ticketbai_status')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceTicketbaiStatus')]
+    public InvoiceTicketbaiStatus $ticketbaiStatus;
+
+    /**
      * Amount collected for this invoice along its rectification chain, derived from the payment ledger. Without corrective invoices it is the sum of the payments registered on the invoice. A corrective invoice that replaces the original also counts the payments registered on that original (`inherited_paid_amount`), and an original replaced by a corrective invoice publishes `0.00`.
      *
      * @var string $paidAmount
@@ -420,6 +429,15 @@ class Invoice
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('exemption_reason')]
     public ?string $exemptionReason;
+
+    /**
+     * Fiscal system that records the invoice: `ticketbai` when it has a TicketBAI file (TicketBAI wins even if `verifactu_status` also applies), otherwise `verifactu` when it has a VeriFactu record, otherwise `null`. Always present; `verifactu_status` does not change.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceFiscalSystem $fiscalSystem
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('fiscal_system')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceFiscalSystem|null')]
+    public ?InvoiceFiscalSystem $fiscalSystem;
 
     /**
      *
@@ -689,6 +707,7 @@ class Invoice
      * @param  array<string>  $legalMentions
      * @param  bool  $exclude347
      * @param  string  $verifactuStatus
+     * @param  \Factuarea\Sdk\Models\Components\InvoiceTicketbaiStatus  $ticketbaiStatus
      * @param  string  $paidAmount
      * @param  string  $pendingAmount
      * @param  string  $creditedAmount
@@ -716,6 +735,7 @@ class Invoice
      * @param  ?string  $externalId
      * @param  ?array<string, string>  $metadata
      * @param  ?string  $exemptionReason
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceFiscalSystem  $fiscalSystem
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceCorrective  $corrective
      * @param  ?\Factuarea\Sdk\Models\Components\InvoicePayment  $payment
      * @param  ?\Factuarea\Sdk\Models\Components\PublicLink  $publicLink
@@ -747,7 +767,7 @@ class Invoice
      * @param  ?\DateTime  $paymentTermsFrozenAt
      * @phpstan-pure
      */
-    public function __construct(string $id, InvoiceObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoicePayments $payments, bool $isCorrective, bool $isSent, InvoiceOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoicePaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceSalesOrder $salesOrder = null, ?InvoiceDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, string $paymentTermsCurrency = 'EUR')
+    public function __construct(string $id, InvoiceObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, InvoiceTicketbaiStatus $ticketbaiStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoicePayments $payments, bool $isCorrective, bool $isSent, InvoiceOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoicePaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceFiscalSystem $fiscalSystem = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceSalesOrder $salesOrder = null, ?InvoiceDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, string $paymentTermsCurrency = 'EUR')
     {
         $this->id = $id;
         $this->object = $object;
@@ -773,6 +793,7 @@ class Invoice
         $this->legalMentions = $legalMentions;
         $this->exclude347 = $exclude347;
         $this->verifactuStatus = $verifactuStatus;
+        $this->ticketbaiStatus = $ticketbaiStatus;
         $this->paidAmount = $paidAmount;
         $this->pendingAmount = $pendingAmount;
         $this->creditedAmount = $creditedAmount;
@@ -799,6 +820,7 @@ class Invoice
         $this->externalId = $externalId;
         $this->metadata = $metadata;
         $this->exemptionReason = $exemptionReason;
+        $this->fiscalSystem = $fiscalSystem;
         $this->corrective = $corrective;
         $this->payment = $payment;
         $this->publicLink = $publicLink;

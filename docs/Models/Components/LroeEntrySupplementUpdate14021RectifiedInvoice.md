@@ -1,0 +1,10 @@
+# LroeEntrySupplementUpdate14021RectifiedInvoice
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `series`                                                                                   | *?string*                                                                                  | :heavy_minus_sign:                                                                         | Field `Serie de la factura rectificada o sustituida`.                                      |
+| `number`                                                                                   | *?string*                                                                                  | :heavy_minus_sign:                                                                         | Field `Número de la factura rectificada o sustituida`.                                     |
+| `issueDate`                                                                                | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                              | :heavy_minus_sign:                                                                         | Field `Fecha de expedición de la factura rectificada o sustituida`. ISO date `YYYY-MM-DD`. |

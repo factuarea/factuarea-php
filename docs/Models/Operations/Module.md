@@ -20,6 +20,7 @@ Module key of the rule’s trigger, as the catalogue publishes it (e.g. `invoice
 | `TaxSettings`           | tax_settings            |
 | `SeriesSettings`        | series_settings         |
 | `Facturae`              | facturae                |
+| `Verifactu`             | verifactu               |
 | `IntegrationStripe`     | integration_stripe      |
 | `IntegrationGocardless` | integration_gocardless  |
 | `Integrations`          | integrations            |
