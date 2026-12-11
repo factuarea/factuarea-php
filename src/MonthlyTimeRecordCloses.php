@@ -65,13 +65,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesCreate(Components\CloseMonthlyTimeRecordRequest $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -195,13 +190,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesExport(string $company, string $monthlyTimeRecordClose, ?Operations\PublicApiV1MonthlyTimeRecordClosesExportFormat $format = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesExportResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -317,13 +307,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesList(Operations\PublicApiV1MonthlyTimeRecordClosesListRequest $request, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -441,13 +426,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesPayrollExport(string $company, string $monthlyTimeRecordClose, ?Operations\PublicApiV1MonthlyTimeRecordClosesPayrollExportFormat $format = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesPayrollExportResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -566,13 +546,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesReopen(string $company, string $monthlyTimeRecordClose, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesReopenResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -692,13 +667,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesReport(string $company, string $monthlyTimeRecordClose, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesReportResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -818,13 +788,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesSeal(string $company, string $monthlyTimeRecordClose, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesSealResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -944,13 +909,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesSealShow(string $company, string $monthlyTimeRecordClose, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesSealShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1067,13 +1027,8 @@ class MonthlyTimeRecordCloses
      */
     public function publicApiV1MonthlyTimeRecordClosesShow(string $company, string $monthlyTimeRecordClose, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1MonthlyTimeRecordClosesShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

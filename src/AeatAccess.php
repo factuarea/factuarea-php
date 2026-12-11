@@ -58,13 +58,8 @@ class AeatAccess
      */
     public function publicApiV1VerifactuAeatAccessList(Operations\PublicApiV1VerifactuAeatAccessListRequest $request, ?Options $options = null): Operations\PublicApiV1VerifactuAeatAccessListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -179,13 +174,8 @@ class AeatAccess
      */
     public function publicApiV1VerifactuAeatAccessShow(string $company, string $record, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1VerifactuAeatAccessShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

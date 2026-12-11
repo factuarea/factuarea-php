@@ -62,13 +62,8 @@ class PdfTemplatePreviews
      */
     public function publicApiV1PdfTemplatePreviewsCreate(Components\CreatePdfTemplatePreviewRequest1|Components\CreatePdfTemplatePreviewRequest12|Components\CreatePdfTemplatePreviewRequest13|Components\CreatePdfTemplatePreviewRequest2|Components\CreatePdfTemplatePreviewRequest14|Components\CreatePdfTemplatePreviewRequestA4 $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatePreviewsCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

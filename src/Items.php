@@ -57,13 +57,8 @@ class Items
      */
     public function publicApiV1PriceListsItemsDelete(Operations\PublicApiV1PriceListsItemsDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsItemsDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -163,13 +158,8 @@ class Items
      */
     public function publicApiV1PriceListsItemsList(Operations\PublicApiV1PriceListsItemsListRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsItemsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -282,13 +272,8 @@ class Items
      */
     public function publicApiV1PriceListsItemsPurgeRetired(Operations\PublicApiV1PriceListsItemsPurgeRetiredRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsItemsPurgeRetiredResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -395,13 +380,8 @@ class Items
      */
     public function publicApiV1PriceListsItemsReassignRetired(Operations\PublicApiV1PriceListsItemsReassignRetiredRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsItemsReassignRetiredResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -516,13 +496,8 @@ class Items
      */
     public function publicApiV1PriceListsItemsUpsert(Operations\PublicApiV1PriceListsItemsUpsertRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsItemsUpsertResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

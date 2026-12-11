@@ -94,6 +94,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.lines.create" method="post" path="/companies/{company}/sales-orders/{sales_order}/lines" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinesCreateRequest(
+    company: 'ade78fab-9aac-4edb-82c8-c5a1c733564b',
+    salesOrder: '1bc0e7d0-5bf5-47d1-8656-7ed0ef0f6099',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddSalesOrderLineRequest(
+        quantity: 3889.9,
+    ),
+);
+
+$response = $sdk->salesOrders->lines->publicApiV1SalesOrdersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.lines.create" method="post" path="/companies/{company}/sales-orders/{sales_order}/lines" example="invalid_api_key" -->
@@ -196,6 +235,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1SalesOrdersLinesCreateRequest(
     company: 'fab9aace-db2c-48c5-ba1c-733564b31bc0',
     salesOrder: '7d05bf57-d165-467e-8d0e-f0f60991a217',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddSalesOrderLineRequest(
+        quantity: 3889.9,
+    ),
+);
+
+$response = $sdk->salesOrders->lines->publicApiV1SalesOrdersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.lines.create" method="post" path="/companies/{company}/sales-orders/{sales_order}/lines" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinesCreateRequest(
+    company: '6d088626-935d-47ae-92a4-056c093a5107',
+    salesOrder: '1401846e-0759-4b75-b3bf-c85245cd6561',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddSalesOrderLineRequest(
+        quantity: 3889.9,
+    ),
+);
+
+$response = $sdk->salesOrders->lines->publicApiV1SalesOrdersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.lines.create" method="post" path="/companies/{company}/sales-orders/{sales_order}/lines" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersLinesCreateRequest(
+    company: 'a217334f-c565-4282-b280-029c762664fb',
+    salesOrder: '4358abee-74b8-49b2-811b-e458fd686866',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AddSalesOrderLineRequest(

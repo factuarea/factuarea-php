@@ -1,20 +1,21 @@
-speakeasyVersion: 1.813.0
+speakeasyVersion: 1.814.3
 sources:
     Factuarea Public API:
         sourceNamespace: factuarea-public-api
-        sourceRevisionDigest: sha256:9a14c5c7aa0cc96da991e33a78600b0b19fea0324af7775c2b66c97f9f91fc90
-        sourceBlobDigest: sha256:a138084830057528019a42a525a5b95bdd09da40d3d5289f700e69a31b375ef9
+        sourceRevisionDigest: sha256:be2a4b093270dd1b994402e3996345fc5c18fd0413b4db0be75215bb4c63bd0c
+        sourceBlobDigest: sha256:7574ecf8024733ceba03e25c16befbdf4d198dc8964ec5f12e0b28f799b53c20
         tags:
             - latest
+            - main
             - 1.0.0
 targets:
     factuarea:
         source: Factuarea Public API
         sourceNamespace: factuarea-public-api
-        sourceRevisionDigest: sha256:9a14c5c7aa0cc96da991e33a78600b0b19fea0324af7775c2b66c97f9f91fc90
-        sourceBlobDigest: sha256:a138084830057528019a42a525a5b95bdd09da40d3d5289f700e69a31b375ef9
+        sourceRevisionDigest: sha256:be2a4b093270dd1b994402e3996345fc5c18fd0413b4db0be75215bb4c63bd0c
+        sourceBlobDigest: sha256:7574ecf8024733ceba03e25c16befbdf4d198dc8964ec5f12e0b28f799b53c20
         codeSamplesNamespace: factuarea-public-api-php-code-samples
-        codeSamplesRevisionDigest: sha256:cc0dac8c1b3bad8fd479dc6bf574986a09a22facf16cc6de848384cdaa6574be
+        codeSamplesRevisionDigest: sha256:b1d8662bd645fce69433995fcc49084790c02689ab8196440bbe78779932f97d
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

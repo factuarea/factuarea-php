@@ -60,13 +60,8 @@ class TimeBalances
      */
     public function publicApiV1TimeBalancesEmployee(Operations\PublicApiV1TimeBalancesEmployeeRequest $request, ?Options $options = null): Operations\PublicApiV1TimeBalancesEmployeeResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -184,13 +179,8 @@ class TimeBalances
      */
     public function publicApiV1TimeBalancesMonthlySheet(string $company, string $employeeId, ?string $month = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1TimeBalancesMonthlySheetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -313,13 +303,8 @@ class TimeBalances
      */
     public function publicApiV1TimeBalancesTeamSummary(string $company, ?string $month = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1TimeBalancesTeamSummaryResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

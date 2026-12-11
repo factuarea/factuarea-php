@@ -30,6 +30,15 @@ class InvoicePaymentDetail
     public InvoicePaymentDetailObject $object;
 
     /**
+     * Kind of ledger entry. `collection` is money collected from the customer (positive `amount`); `refund` is money returned to the customer after the invoice was collected in excess (NEGATIVE `amount`, registered with `POST /v1/companies/{company}/invoices/{invoice}/refunds`). Both count towards the net collected amount.
+     *
+     * @var \Factuarea\Sdk\Models\Components\InvoicePaymentDetailKind $kind
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('kind')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoicePaymentDetailKind')]
+    public InvoicePaymentDetailKind $kind;
+
+    /**
      * UUID v7 of the invoice this payment belongs to.
      *
      * @var string $invoiceId
@@ -38,7 +47,7 @@ class InvoicePaymentDetail
     public string $invoiceId;
 
     /**
-     * Payment amount.
+     * Payment amount as a string with two decimals. Negative (`"-30.00"`) when `kind` is `refund`.
      *
      * @var string $amount
      */
@@ -145,6 +154,7 @@ class InvoicePaymentDetail
     /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\InvoicePaymentDetailObject  $object
+     * @param  \Factuarea\Sdk\Models\Components\InvoicePaymentDetailKind  $kind
      * @param  string  $invoiceId
      * @param  string  $amount
      * @param  LocalDate  $paymentDate
@@ -161,10 +171,11 @@ class InvoicePaymentDetail
      * @param  ?\DateTime  $updatedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, InvoicePaymentDetailObject $object, string $invoiceId, string $amount, LocalDate $paymentDate, string $paymentMethod, string $paymentMethodText, bool $isReversed, ?string $reference = null, ?string $notes = null, ?\DateTime $reversedAt = null, ?ReversalReason $reversalReason = null, ?string $reversalReasonText = null, ?string $reversalNote = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, InvoicePaymentDetailObject $object, InvoicePaymentDetailKind $kind, string $invoiceId, string $amount, LocalDate $paymentDate, string $paymentMethod, string $paymentMethodText, bool $isReversed, ?string $reference = null, ?string $notes = null, ?\DateTime $reversedAt = null, ?ReversalReason $reversalReason = null, ?string $reversalReasonText = null, ?string $reversalNote = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
+        $this->kind = $kind;
         $this->invoiceId = $invoiceId;
         $this->amount = $amount;
         $this->paymentDate = $paymentDate;

@@ -9,18 +9,18 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** InvoiceActivityMetadata - Event metadata. Internal identifiers (PKs) are stripped; `*_uuid` values are preserved. The event types listed in `event_type` publish EXACTLY these keys: `verifactu.record_accepted` → `record_type`, `csv`, `aeat_error_code`, `requires_subsanation`, `attempt`; `verifactu.record_rejected` → `record_type`, `aeat_error_code`, `aeat_error_message`, `attempt`; `verifactu.transmission_failed` → `record_type`, `reason`, `attempt`, `next_retry_at`; `verifactu.transmission_blocked` → `record_type`, `block_reason`; `invoice.email_failed` → `recipient`, `reason`; `invoice.public_link_viewed` → `views_today` and, only when known, `downloaded_pdf`; `payment.payment_created` → `amount`, `method`, `provider`; `payment.payment_reversed` → `amount`, `reason`, `provider`; `payment.payment_updated` → `changed_fields`, `provider`. */
+/** InvoiceActivityMetadata - Event metadata. Internal identifiers (PKs) are stripped; `*_uuid` values are preserved. The event types listed in `event_type` publish EXACTLY these keys: `verifactu.record_accepted` → `record_type`, `csv`, `aeat_error_code`, `requires_subsanation`, `attempt`; `verifactu.record_rejected` → `record_type`, `aeat_error_code`, `aeat_error_message`, `attempt`; `verifactu.transmission_failed` → `record_type`, `reason`, `attempt`, `next_retry_at`; `verifactu.transmission_blocked` → `record_type`, `block_reason`; `invoice.email_failed` → `recipient`, `reason`; `invoice.public_link_viewed` → `views_today` and, only when known, `downloaded_pdf`; `payment.payment_created` → `amount`, `method`, `provider`; `payment.refund_created` → `amount` (negative), `method`, `provider`; `payment.payment_reversed` → `amount`, `reason`, `provider`; `payment.payment_updated` → `changed_fields`, `provider`. */
 class InvoiceActivityMetadata
 {
     /**
      * `verifactu.*` events: which record was submitted — the initial `alta`, a `subsanacion` (a new alta that corrects a previous one) or the `anulacion`.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\RecordType $recordType
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceActivityRecordType $recordType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('record_type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\RecordType|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceActivityRecordType|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?RecordType $recordType = null;
+    public ?InvoiceActivityRecordType $recordType = null;
 
     /**
      * `verifactu.record_accepted`: whether AEAT requires a subsanation of `aeat_error_code`. Every admissible error does except `2004` (FechaHoraHusoGenRegistro) and `2009` (ClaveRegimen with IPSI), which AEAT exempts (AEAT «Validaciones» v1.2.2, §4.3.1). `false` when there is no error.
@@ -78,7 +78,7 @@ class InvoiceActivityMetadata
     public ?int $viewsToday = null;
 
     /**
-     * `payment.payment_created` and `payment.payment_reversed`: amount of the payment in euros as a 2-decimal string.
+     * `payment.payment_created`, `payment.refund_created` and `payment.payment_reversed`: amount of the payment in euros as a 2-decimal string; negative (`"-30.00"`) for `payment.refund_created`, the amount of the refund in the ledger.
      *
      * @var ?string $amount
      */
@@ -87,7 +87,7 @@ class InvoiceActivityMetadata
     public ?string $amount = null;
 
     /**
-     * `payment.payment_created`: payment method key, from the catalog of `GET /v1/payment-methods` (e.g. `bank_transfer`, `cash`, `credit_card`).
+     * `payment.payment_created` and `payment.refund_created`: payment method key, from the catalog of `GET /v1/payment-methods` (e.g. `bank_transfer`, `cash`, `credit_card`).
      *
      * @var ?string $method
      */
@@ -170,7 +170,7 @@ class InvoiceActivityMetadata
     public ?string $provider = null;
 
     /**
-     * @param  ?\Factuarea\Sdk\Models\Components\RecordType  $recordType
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceActivityRecordType  $recordType
      * @param  ?bool  $requiresSubsanation
      * @param  ?int  $attempt
      * @param  ?string  $reason
@@ -189,7 +189,7 @@ class InvoiceActivityMetadata
      * @param  ?string  $provider
      * @phpstan-pure
      */
-    public function __construct(?RecordType $recordType = null, ?bool $requiresSubsanation = null, ?int $attempt = null, ?string $reason = null, ?InvoiceActivityBlockReason $blockReason = null, ?string $recipient = null, ?int $viewsToday = null, ?string $amount = null, ?string $method = null, ?array $changedFields = null, ?bool $downloadedPdf = null, ?array $additionalProperties = null, ?string $csv = null, ?string $aeatErrorCode = null, ?string $aeatErrorMessage = null, ?\DateTime $nextRetryAt = null, ?string $provider = null)
+    public function __construct(?InvoiceActivityRecordType $recordType = null, ?bool $requiresSubsanation = null, ?int $attempt = null, ?string $reason = null, ?InvoiceActivityBlockReason $blockReason = null, ?string $recipient = null, ?int $viewsToday = null, ?string $amount = null, ?string $method = null, ?array $changedFields = null, ?bool $downloadedPdf = null, ?array $additionalProperties = null, ?string $csv = null, ?string $aeatErrorCode = null, ?string $aeatErrorMessage = null, ?\DateTime $nextRetryAt = null, ?string $provider = null)
     {
         $this->recordType = $recordType;
         $this->requiresSubsanation = $requiresSubsanation;

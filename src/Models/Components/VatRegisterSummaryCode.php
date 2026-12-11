@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Stable warning code: an import purchase without customs document, a simplified purchase with deductible VAT, an investment good without origin invoice, a counterparty recorded as not registered that is written as another proof document, or an investment good that does not fit the VAT-only investment book. */
+/** Stable warning code: an import purchase without customs document, a simplified purchase with deductible VAT, an investment good without origin invoice, a counterparty recorded as not registered that is written as another proof document, an investment good that does not fit the VAT-only investment book, or invoices with IGIC or IPSI that the VAT register does not cover (only for a company in the Canary Islands, Ceuta or Melilla, in `issued` and `received`). */
 enum VatRegisterSummaryCode: string
 {
     case ImportPurchaseWithoutCustomsDocument = 'import_purchase_without_customs_document';
@@ -17,4 +17,6 @@ enum VatRegisterSummaryCode: string
     case InvestmentGoodWithoutOriginInvoice = 'investment_good_without_origin_invoice';
     case CounterpartyNotRegisteredReview = 'counterparty_not_registered_review';
     case InvestmentGoodExcludedFromVatBook = 'investment_good_excluded_from_vat_book';
+    case IgicOperationsNotInVatRegister = 'igic_operations_not_in_vat_register';
+    case IpsiOperationsNotInVatRegister = 'ipsi_operations_not_in_vat_register';
 }

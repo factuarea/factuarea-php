@@ -61,13 +61,8 @@ class BaseUnitReplacement
      */
     public function publicApiV1ProductsBaseUnitReplacementCreate(Operations\PublicApiV1ProductsBaseUnitReplacementCreateRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsBaseUnitReplacementCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -187,13 +182,8 @@ class BaseUnitReplacement
      */
     public function publicApiV1ProductsBaseUnitReplacementPreview(Components\PreviewProductBaseUnitReplacementRequest $body, string $company, string $product, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ProductsBaseUnitReplacementPreviewResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

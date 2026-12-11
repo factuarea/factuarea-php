@@ -61,13 +61,8 @@ class ProductLinks
      */
     public function publicApiV1StoresProductLinksList(Operations\PublicApiV1StoresProductLinksListRequest $request, ?Options $options = null): Operations\PublicApiV1StoresProductLinksListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -185,13 +180,8 @@ class ProductLinks
      */
     public function publicApiV1StoresProductLinksShow(string $company, string $store, string $link, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StoresProductLinksShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

@@ -61,13 +61,8 @@ class ChargeRules
      */
     public function publicApiV1StripeAutoinvoicingAccountsChargeRulesCreate(Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesCreateRequest $request, ?Options $options = null): Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -182,13 +177,8 @@ class ChargeRules
      */
     public function publicApiV1StripeAutoinvoicingAccountsChargeRulesDelete(Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -292,13 +282,8 @@ class ChargeRules
      */
     public function publicApiV1StripeAutoinvoicingAccountsChargeRulesList(string $company, string $account, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -413,13 +398,8 @@ class ChargeRules
      */
     public function publicApiV1StripeAutoinvoicingAccountsChargeRulesReorder(Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesReorderRequest $request, ?Options $options = null): Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesReorderResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -534,13 +514,8 @@ class ChargeRules
      */
     public function publicApiV1StripeAutoinvoicingAccountsChargeRulesUpdate(Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1StripeAutoinvoicingAccountsChargeRulesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

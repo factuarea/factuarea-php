@@ -58,13 +58,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesArchive(Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequest $request, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesArchiveResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -182,13 +177,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesCreate(Operations\PublicApiV1PdfCommercialIdentitiesCreateRequestBody $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -311,13 +301,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesFind(string $company, string $identity, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesFindResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -435,13 +420,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesImpact(string $company, string $identity, Operations\PublicApiV1PdfCommercialIdentitiesImpactAction $action, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesImpactResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -560,13 +540,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesList(Operations\PublicApiV1PdfCommercialIdentitiesListRequest $request, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -679,13 +654,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesPublishRevision(Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequest $request, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -800,13 +770,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesRestore(Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest $request, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesRestoreResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -924,13 +889,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesRevision(string $company, string $identity, string $revision, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesRevisionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1046,13 +1006,8 @@ class PdfCommercialIdentities
      */
     public function publicApiV1PdfCommercialIdentitiesUpdate(Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1PdfCommercialIdentitiesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

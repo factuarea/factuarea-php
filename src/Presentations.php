@@ -57,13 +57,8 @@ class Presentations
      */
     public function publicApiV1ProductsPresentationsCreate(Operations\PublicApiV1ProductsPresentationsCreateRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsPresentationsCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -178,13 +173,8 @@ class Presentations
      */
     public function publicApiV1ProductsPresentationsDelete(Operations\PublicApiV1ProductsPresentationsDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsPresentationsDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -284,13 +274,8 @@ class Presentations
      */
     public function publicApiV1ProductsPresentationsList(Operations\PublicApiV1ProductsPresentationsListRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsPresentationsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -403,13 +388,8 @@ class Presentations
      */
     public function publicApiV1ProductsPresentationsUpdate(Operations\PublicApiV1ProductsPresentationsUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsPresentationsUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

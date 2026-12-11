@@ -63,13 +63,8 @@ class ModuleAccess
      */
     public function publicApiV1AccountMembersModuleAccessShow(string $account, string $member, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountMembersModuleAccessShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -186,13 +181,8 @@ class ModuleAccess
      */
     public function publicApiV1AccountMembersModuleAccessUpdate(Operations\PublicApiV1AccountMembersModuleAccessUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1AccountMembersModuleAccessUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

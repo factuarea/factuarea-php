@@ -50,7 +50,7 @@ class SalesOrdersPublicLink
     /**
      * Retrieve a sales order public link
      *
-     * Return the state of the public link of a sales order: `url` (absolute, ready to send to the buyer), `enabled`, `expires_at` (`null` = no expiry), `max_days` (the plan cap when extending it) and its visits, `views_count` and `last_viewed_at` (`null` if never opened). Revoking the link does not erase its visits. An order of another company answers 404 `sales_order_not_found`.
+     * Return the state of the public link of a sales order: `state` (`never_activated`, `active` or `revoked`), `url` (absolute, ready to send to the buyer; `null` unless `state` is `active`), `enabled` (`true` only when `state` is `active`), `expires_at` (set by the server, bounded by the plan), `max_days` (the plan cap when extending it) and its visits, `views_count` and `last_viewed_at` (`null` if never opened). Revoking the link does not erase its visits. An order of another company answers 404 `sales_order_not_found`.
      *
      * @param  string  $company
      * @param  string  $salesOrder
@@ -60,13 +60,8 @@ class SalesOrdersPublicLink
      */
     public function publicApiV1SalesOrdersPublicLinkGet(string $company, string $salesOrder, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1SalesOrdersPublicLinkGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -176,6 +171,7 @@ class SalesOrdersPublicLink
      * Revoke, activate, extend or reset the public link of a sales order with `action` (`revoke`, `activate`, `extend` or `reset`) and, to extend, `extend_days`.
      * - Extending beyond the plan cap is 400 `parameter_invalid_range` with `subcode` `public_link_expires_at_exceeds_max_days` and `param` `extend_days`, naming the maximum.
      * - Returns the resulting state of the link with the same shape as the read, visits included.
+     * - The expiry is set by the server and bounded by the plan; there is no link without expiry.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1SalesOrdersPublicLinkUpdateResponse
@@ -183,13 +179,8 @@ class SalesOrdersPublicLink
      */
     public function publicApiV1SalesOrdersPublicLinkUpdate(Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1SalesOrdersPublicLinkUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

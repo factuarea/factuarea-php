@@ -462,8 +462,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->contacts->publicApiV1ContactsArchive(
+    company: 'Pollich, Schiller and Kovacek',
+    contact: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -506,8 +508,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->contacts->publicApiV1ContactsArchive(
+    company: 'Pollich, Schiller and Kovacek',
+    contact: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -759,6 +763,13 @@ if ($response->object !== null) {
 * [publicApiV1ContactsImportsErrors](docs/sdks/contactsimports/README.md#publicapiv1contactsimportserrors) - Download contact import errors
 * [publicApiV1ContactsImportsShow](docs/sdks/contactsimports/README.md#publicapiv1contactsimportsshow) - Retrieve a contact import
 
+#### [Contacts.Logo](docs/sdks/logo/README.md)
+
+* [publicApiV1ContactsLogoAccept](docs/sdks/logo/README.md#publicapiv1contactslogoaccept) - Accept a suggested contact logo
+* [publicApiV1ContactsLogoRemove](docs/sdks/logo/README.md#publicapiv1contactslogoremove) - Remove a contact logo
+* [publicApiV1ContactsLogoUpload](docs/sdks/logo/README.md#publicapiv1contactslogoupload) - Upload a contact logo
+* [publicApiV1ContactsLogoSearch](docs/sdks/logo/README.md#publicapiv1contactslogosearch) - Look for a contact logo again
+
 ### [DeliveryNotes](docs/sdks/deliverynotes/README.md)
 
 * [publicApiV1DeliveryNotesAssignPresentation](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesassignpresentation) - Assign the delivery-note visual template
@@ -784,6 +795,7 @@ if ($response->object !== null) {
 * [publicApiV1DeliveryNotesListPresentations](docs/sdks/deliverynotes/README.md#publicapiv1deliverynoteslistpresentations) - List retained delivery-note presentations
 * [publicApiV1DeliveryNotesFulfilmentStatuses](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesfulfilmentstatuses) - List delivery note fulfilment statuses
 * [publicApiV1DeliveryNotesMarkDelivered](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesmarkdelivered) - Mark delivery note as delivered
+* [publicApiV1DeliveryNotesPublicLinkRegenerate](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotespubliclinkregenerate) - Regenerate delivery note public link
 * [publicApiV1DeliveryNotesRevisePresentation](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotesrevisepresentation) - Create a delivery-note presentation revision
 * [publicApiV1DeliveryNotesSend](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotessend) - Send a delivery note
 * [publicApiV1DeliveryNotesSign](docs/sdks/deliverynotes/README.md#publicapiv1deliverynotessign) - Sign a delivery note
@@ -992,6 +1004,8 @@ if ($response->object !== null) {
 * [publicApiV1InvoicesPdfPreview](docs/sdks/invoices/README.md#publicapiv1invoicespdfpreview) - Preview an invoice draft PDF
 * [publicApiV1InvoicesReminderPreview](docs/sdks/invoices/README.md#publicapiv1invoicesreminderpreview) - Preview a payment reminder email
 * [publicApiV1InvoicesPaymentReceipt](docs/sdks/invoices/README.md#publicapiv1invoicespaymentreceipt) - Download the receipt PDF of a payment
+* [publicApiV1InvoicesPublicLinkRegenerate](docs/sdks/invoices/README.md#publicapiv1invoicespubliclinkregenerate) - Regenerate invoice public link
+* [publicApiV1InvoicesRefundsCreate](docs/sdks/invoices/README.md#publicapiv1invoicesrefundscreate) - Register a refund on an invoice
 * [publicApiV1InvoicesReschedule](docs/sdks/invoices/README.md#publicapiv1invoicesreschedule) - Reschedule an invoice
 * [publicApiV1InvoicesPaymentsRevert](docs/sdks/invoices/README.md#publicapiv1invoicespaymentsrevert) - Revert an invoice payment
 * [publicApiV1InvoicesRevisePresentation](docs/sdks/invoices/README.md#publicapiv1invoicesrevisepresentation) - Create an invoice presentation revision
@@ -1262,6 +1276,7 @@ if ($response->object !== null) {
 * [publicApiV1ProformasStats](docs/sdks/proformas/README.md#publicapiv1proformasstats) - Get proforma stats
 * [publicApiV1ProformasListPresentations](docs/sdks/proformas/README.md#publicapiv1proformaslistpresentations) - List retained proforma presentations
 * [publicApiV1ProformasStatuses](docs/sdks/proformas/README.md#publicapiv1proformasstatuses) - List proforma statuses
+* [publicApiV1ProformasPublicLinkRegenerate](docs/sdks/proformas/README.md#publicapiv1proformaspubliclinkregenerate) - Regenerate proforma public link
 * [publicApiV1ProformasReject](docs/sdks/proformas/README.md#publicapiv1proformasreject) - Reject a proforma
 * [publicApiV1ProformasRevisePresentation](docs/sdks/proformas/README.md#publicapiv1proformasrevisepresentation) - Create a proforma presentation revision
 * [publicApiV1ProformasSend](docs/sdks/proformas/README.md#publicapiv1proformassend) - Send proforma by email
@@ -1336,6 +1351,7 @@ if ($response->object !== null) {
 * [publicApiV1PurchaseInvoicesListPayments](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoiceslistpayments) - List expense payments
 * [publicApiV1PurchaseInvoicesRegisterPayment](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesregisterpayment) - Register an expense payment
 * [publicApiV1PurchaseInvoicesMarkPaid](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesmarkpaid) - Mark expense as paid
+* [publicApiV1PurchaseInvoicesRegisterRefund](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesregisterrefund) - Register an expense refund
 * [publicApiV1PurchaseInvoicesUpdatePayment](docs/sdks/purchaseinvoices/README.md#publicapiv1purchaseinvoicesupdatepayment) - Edit an expense payment
 
 #### [PurchaseInvoices.ExpenseCategories](docs/sdks/expensecategories/README.md)
@@ -1449,6 +1465,7 @@ if ($response->object !== null) {
 * [publicApiV1QuotesStats](docs/sdks/quotes/README.md#publicapiv1quotesstats) - Get quote stats
 * [publicApiV1QuotesListPresentations](docs/sdks/quotes/README.md#publicapiv1quoteslistpresentations) - List retained quote presentations
 * [publicApiV1QuotesStatuses](docs/sdks/quotes/README.md#publicapiv1quotesstatuses) - List quote statuses
+* [publicApiV1QuotesPublicLinkRegenerate](docs/sdks/quotes/README.md#publicapiv1quotespubliclinkregenerate) - Regenerate quote public link
 * [publicApiV1QuotesReject](docs/sdks/quotes/README.md#publicapiv1quotesreject) - Reject a quote
 * [publicApiV1QuotesRevisePresentation](docs/sdks/quotes/README.md#publicapiv1quotesrevisepresentation) - Create a quote presentation revision
 * [publicApiV1QuotesSend](docs/sdks/quotes/README.md#publicapiv1quotessend) - Send quote by email
@@ -1526,6 +1543,7 @@ if ($response->object !== null) {
 * [publicApiV1SalesOrdersActivities](docs/sdks/salesorders/README.md#publicapiv1salesordersactivities) - List sales order activity
 * [publicApiV1SalesOrdersStatuses](docs/sdks/salesorders/README.md#publicapiv1salesordersstatuses) - List sales order statuses
 * [publicApiV1SalesOrdersPreviewImport](docs/sdks/salesorders/README.md#publicapiv1salesorderspreviewimport) - Preview an import of sales orders
+* [publicApiV1SalesOrdersPublicLinkRegenerate](docs/sdks/salesorders/README.md#publicapiv1salesorderspubliclinkregenerate) - Regenerate sales order public link
 * [publicApiV1SalesOrdersRevisePresentation](docs/sdks/salesorders/README.md#publicapiv1salesordersrevisepresentation) - Create a sales-order presentation revision
 * [publicApiV1SalesOrdersSend](docs/sdks/salesorders/README.md#publicapiv1salesorderssend) - Send a sales order
 
@@ -1968,6 +1986,7 @@ if ($response->object !== null) {
 
 #### [Verifactu.Events](docs/sdks/verifactuevents/README.md)
 
+* [publicApiV1VerifactuEventsXml](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventsxml) - Download the XML of a VeriFactu event
 * [publicApiV1VerifactuEventsSummary](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventssummary) - Get VeriFactu event summary
 * [publicApiV1VerifactuEventsList](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventslist) - List VeriFactu events
 * [publicApiV1VerifactuEventsRetry](docs/sdks/verifactuevents/README.md#publicapiv1verifactueventsretry) - Retry a VeriFactu event
@@ -1975,6 +1994,8 @@ if ($response->object !== null) {
 
 #### [Verifactu.Records](docs/sdks/records/README.md)
 
+* [publicApiV1VerifactuRecordsXml](docs/sdks/records/README.md#publicapiv1verifacturecordsxml) - Download the XML of a VeriFactu record
+* [publicApiV1VerifactuRecordsXmlArchive](docs/sdks/records/README.md#publicapiv1verifacturecordsxmlarchive) - Download the signed XML archive of a period
 * [publicApiV1VerifactuRecordsFindByCsv](docs/sdks/records/README.md#publicapiv1verifacturecordsfindbycsv) - Find a VeriFactu record by AEAT CSV
 * [publicApiV1VerifactuRecordsFindByHuella](docs/sdks/records/README.md#publicapiv1verifacturecordsfindbyhuella) - Find a VeriFactu record by hash
 * [publicApiV1VerifactuRecordsFindByInvoiceNumber](docs/sdks/records/README.md#publicapiv1verifacturecordsfindbyinvoicenumber) - Find a VeriFactu record by invoice number
@@ -1990,6 +2011,14 @@ if ($response->object !== null) {
 * [publicApiV1VerifactuRepresentationShow](docs/sdks/representation/README.md#publicapiv1verifacturepresentationshow) - Retrieve the active representation
 * [publicApiV1VerifactuRepresentationRegister](docs/sdks/representation/README.md#publicapiv1verifacturepresentationregister) - Register a representation
 * [publicApiV1VerifactuRepresentationRevoke](docs/sdks/representation/README.md#publicapiv1verifacturepresentationrevoke) - Revoke the active representation
+
+#### [Verifactu.RequirementRemissions](docs/sdks/requirementremissions/README.md)
+
+* [publicApiV1VerifactuRequirementRemissionsCreate](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionscreate) - Create a requirement remission
+* [publicApiV1VerifactuRequirementRemissionsList](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionslist) - List requirement remissions
+* [publicApiV1VerifactuRequirementRemissionsLines](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionslines) - List the records of a requirement remission
+* [publicApiV1VerifactuRequirementRemissionsPreview](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionspreview) - Preview a requirement remission
+* [publicApiV1VerifactuRequirementRemissionsShow](docs/sdks/requirementremissions/README.md#publicapiv1verifacturequirementremissionsshow) - Retrieve a requirement remission
 
 #### [Verifactu.Settings](docs/sdks/settings/README.md)
 
@@ -2098,8 +2127,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->contacts->publicApiV1ContactsArchive(
+    company: 'Pollich, Schiller and Kovacek',
+    contact: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     options: Utils\Options->builder()->setRetryConfig(
         new Retry\RetryConfigBackoff(
@@ -2147,8 +2178,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->contacts->publicApiV1ContactsArchive(
+    company: 'Pollich, Schiller and Kovacek',
+    contact: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -2173,13 +2206,13 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 | `$rawResponse` | *?\Psr\Http\Message\ResponseInterface*  | The raw HTTP response |
 | `$body`        | *string*                                | The response content  |
 
-When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `publicApiV1AccountBilling` method throws the following exceptions:
+When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `publicApiV1ContactsArchive` method throws the following exceptions:
 
-| Error Type          | Status Code             | Content Type     |
-| ------------------- | ----------------------- | ---------------- |
-| Errors\Error        | 400, 401, 403, 404, 429 | application/json |
-| Errors\Error        | 500                     | application/json |
-| Errors\APIException | 4XX, 5XX                | \*/\*            |
+| Error Type          | Status Code                  | Content Type     |
+| ------------------- | ---------------------------- | ---------------- |
+| Errors\Error        | 400, 401, 403, 404, 422, 429 | application/json |
+| Errors\Error        | 500                          | application/json |
+| Errors\APIException | 4XX, 5XX                     | \*/\*            |
 
 ### Example
 
@@ -2202,8 +2235,10 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 try {
-    $response = $sdk->account->publicApiV1AccountBilling(
-        company: 'Gerlach - Schroeder',
+    $response = $sdk->contacts->publicApiV1ContactsArchive(
+        company: 'Pollich, Schiller and Kovacek',
+        contact: '<value>',
+        idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
         factuareaVersion: LocalDate::parse('2026-06-01')
 
     );
@@ -2250,8 +2285,10 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->account->publicApiV1AccountBilling(
-    company: 'Gerlach - Schroeder',
+$response = $sdk->contacts->publicApiV1ContactsArchive(
+    company: 'Pollich, Schiller and Kovacek',
+    contact: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );

@@ -158,6 +158,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.module_access.update" method="patch" path="/accounts/{account}/members/{member}/module-access" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountMembersModuleAccessUpdateRequest(
+    account: '36c33694-d91b-4b27-b4ac-b312df93e013',
+    member: '32a2da40-9cfc-4103-8c58-4edfec9ef99c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SetAccountMemberModuleAccessV1Request(
+        companyId: '5651a96a-f324-41f9-b9b8-80ed3b5b9b9d',
+        restrictions: [
+
+        ],
+    ),
+);
+
+$response = $sdk->account->members->moduleAccess->publicApiV1AccountMembersModuleAccessUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.members.module_access.update" method="patch" path="/accounts/{account}/members/{member}/module-access" example="invalid_api_key" -->
@@ -284,6 +326,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.module_access.update" method="patch" path="/accounts/{account}/members/{member}/module-access" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountMembersModuleAccessUpdateRequest(
+    account: '5651a96a-f324-41f9-b9b8-80ed3b5b9b9d',
+    member: '0027dd20-4e06-41e1-a901-eaa65038fe45',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SetAccountMemberModuleAccessV1Request(
+        companyId: '5651a96a-f324-41f9-b9b8-80ed3b5b9b9d',
+        restrictions: [
+
+        ],
+    ),
+);
+
+$response = $sdk->account->members->moduleAccess->publicApiV1AccountMembersModuleAccessUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.members.module_access.update" method="patch" path="/accounts/{account}/members/{member}/module-access" example="success" -->
@@ -308,6 +392,48 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1AccountMembersModuleAccessUpdateRequest(
     account: '01488103',
     member: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SetAccountMemberModuleAccessV1Request(
+        companyId: '5651a96a-f324-41f9-b9b8-80ed3b5b9b9d',
+        restrictions: [
+
+        ],
+    ),
+);
+
+$response = $sdk->account->members->moduleAccess->publicApiV1AccountMembersModuleAccessUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.module_access.update" method="patch" path="/accounts/{account}/members/{member}/module-access" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountMembersModuleAccessUpdateRequest(
+    account: 'c3fb2d1c-320e-494c-ad17-bec06739e2d4',
+    member: '16b56866-2f42-482c-bffa-9e96d1df02a8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\SetAccountMemberModuleAccessV1Request(

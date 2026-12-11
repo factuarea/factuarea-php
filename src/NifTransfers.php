@@ -65,13 +65,8 @@ class NifTransfers
      */
     public function publicApiV1AccountNifTransfersAccept(Components\AcceptNifTransferV1Request $body, string $account, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountNifTransfersAcceptResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -187,6 +182,7 @@ class NifTransfers
      * Issue a tax ID transfer over ONE tax ID of your account (`company_id`); returns 201 with its plaintext `secret`.
      * - The secret is shown once and never stored (`null` on replay); requires `Idempotency-Key`.
      * - Optional `recipient_account_id` restricts who can accept; `expires_at` defaults to 24 hours (max 7 days).
+     * - `reduce_seats_on_accept` (default `true`) cuts the freed seats at renewal; breaking a package needs `accept_offer_package_loss`.
      * - 403 `forbidden_action`; 404 `profile_not_found`. Requires the `nif_transfers:write` scope, which `*` does not cover: the API key must list it explicitly.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateNifTransferV1Request  $body
@@ -198,13 +194,8 @@ class NifTransfers
      */
     public function publicApiV1AccountNifTransfersCreate(Components\CreateNifTransferV1Request $body, string $account, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountNifTransfersCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -329,13 +320,8 @@ class NifTransfers
      */
     public function publicApiV1AccountNifTransfersList(string $account, ?Operations\PublicApiV1AccountNifTransfersListStatus $status = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountNifTransfersListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -456,13 +442,8 @@ class NifTransfers
      */
     public function publicApiV1AccountNifTransfersRevoke(Operations\PublicApiV1AccountNifTransfersRevokeRequest $request, ?Options $options = null): Operations\PublicApiV1AccountNifTransfersRevokeResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

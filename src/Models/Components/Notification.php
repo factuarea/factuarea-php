@@ -100,7 +100,7 @@ class Notification
     public ?string $entityType;
 
     /**
-     * UUID of the related resource, or `null`. For task notifications (`entity_type` = `task`) it is the UUID of the task, ready for `GET /v1/companies/{company}/tasks/{task}`.
+     * UUID of the related resource, or `null`. For task notifications (`entity_type` = `task`) it is the UUID of the task, ready for `GET /v1/companies/{company}/tasks/{task}`. Also `null` when the credential does not cover the read scope of the related document.
      *
      * @var ?string $entityId
      */
