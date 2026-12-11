@@ -60,13 +60,8 @@ class Receipts
      */
     public function publicApiV1PurchaseOrdersReceiptsCreate(Operations\PublicApiV1PurchaseOrdersReceiptsCreateRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersReceiptsCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -181,13 +176,8 @@ class Receipts
      */
     public function publicApiV1PurchaseOrdersReceiptsList(Operations\PublicApiV1PurchaseOrdersReceiptsListRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersReceiptsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

@@ -15,7 +15,46 @@ Export the VAT registers in the official AEAT format and stream the file back as
 - The cap counts the rows of all sheets: 422 `export_limit_exceeded`; no rows at all: 422 `insufficient_data_for_report`.
 - An issued invoice without recipient identification: 422 `vat_register_entry_incomplete`.
 
-### Example Usage
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.vat_registers.export" method="post" path="/companies/{company}/vat-registers/{book}/export" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1VatRegistersExportRequest(
+    company: '2ffae903-06da-42ac-ba4f-897263375cff',
+    book: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ExportVatRegisterV1Request(
+        year: 875421,
+    ),
+);
+
+$response = $sdk->vatRegisters->publicApiV1VatRegistersExport(
+    request: $request
+);
+
+if ($response->twoHundredApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheetBytes !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.vat_registers.export" method="post" path="/companies/{company}/vat-registers/{book}/export" example="missing_api_key" -->
 ```php
@@ -38,6 +77,84 @@ $sdk = Sdk\Factuarea::builder()
 
 $request = new Operations\PublicApiV1VatRegistersExportRequest(
     company: '283775ea-c9e0-479b-bc74-b674f6db6965',
+    book: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ExportVatRegisterV1Request(
+        year: 875421,
+    ),
+);
+
+$response = $sdk->vatRegisters->publicApiV1VatRegistersExport(
+    request: $request
+);
+
+if ($response->twoHundredApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheetBytes !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.vat_registers.export" method="post" path="/companies/{company}/vat-registers/{book}/export" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1VatRegistersExportRequest(
+    company: '283775ea-c9e0-479b-bc74-b674f6db6965',
+    book: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ExportVatRegisterV1Request(
+        year: 875421,
+    ),
+);
+
+$response = $sdk->vatRegisters->publicApiV1VatRegistersExport(
+    request: $request
+);
+
+if ($response->twoHundredApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheetBytes !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.vat_registers.export" method="post" path="/companies/{company}/vat-registers/{book}/export" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1VatRegistersExportRequest(
+    company: '38cea14e-3f09-4371-b936-4c3d3d1203fa',
     book: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),

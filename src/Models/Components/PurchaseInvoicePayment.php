@@ -30,7 +30,16 @@ class PurchaseInvoicePayment
     public PurchaseInvoicePaymentObject $object;
 
     /**
-     * Payment amount as a string with two decimal places (Stripe-style).
+     * Kind of ledger entry. `payment` is money paid to the supplier (positive `amount`); `refund` is money the supplier returned to the company (NEGATIVE `amount`, registered with `POST /v1/companies/{company}/purchase-invoices/{purchase_invoice}/refunds`). Both count towards the net paid amount.
+     *
+     * @var \Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentKind $kind
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('kind')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentKind')]
+    public PurchaseInvoicePaymentKind $kind;
+
+    /**
+     * Payment amount as a string with two decimal places (Stripe-style). Negative (`"-40.00"`) when `kind` is `refund`.
      *
      * @var string $amount
      */
@@ -128,6 +137,7 @@ class PurchaseInvoicePayment
     /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentObject  $object
+     * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoicePaymentKind  $kind
      * @param  string  $amount
      * @param  LocalDate  $paidDate
      * @param  string  $paymentMethod
@@ -142,10 +152,11 @@ class PurchaseInvoicePayment
      * @param  ?string  $reversalNote
      * @phpstan-pure
      */
-    public function __construct(string $id, PurchaseInvoicePaymentObject $object, string $amount, LocalDate $paidDate, string $paymentMethod, bool $isReversed, \DateTime $createdAt, ?int $bankAccountId = null, ?string $reference = null, ?string $notes = null, ?\DateTime $reversedAt = null, ?string $reversalReason = null, ?string $reversalReasonText = null, ?string $reversalNote = null)
+    public function __construct(string $id, PurchaseInvoicePaymentObject $object, PurchaseInvoicePaymentKind $kind, string $amount, LocalDate $paidDate, string $paymentMethod, bool $isReversed, \DateTime $createdAt, ?int $bankAccountId = null, ?string $reference = null, ?string $notes = null, ?\DateTime $reversedAt = null, ?string $reversalReason = null, ?string $reversalReasonText = null, ?string $reversalNote = null)
     {
         $this->id = $id;
         $this->object = $object;
+        $this->kind = $kind;
         $this->amount = $amount;
         $this->paidDate = $paidDate;
         $this->paymentMethod = $paymentMethod;

@@ -27,7 +27,7 @@ class UpdateProductVariantRequest
     public bool $manageStock;
 
     /**
-     * Own balance of the variant, in the product base unit (up to 4 decimals). Send the current balance to leave it untouched — it may be negative when delivered documents ran ahead of the incoming stock. Any other value is a manual set and must be `>= 0` (422 otherwise); to move the balance use `PATCH /v1/companies/{company}/products/{product}/stock` with `variant_id`.
+     * Own balance of the variant, in the product base unit (up to 4 decimals). Send the current balance to leave it untouched — it may be negative when delivered documents ran ahead of the incoming stock. Any other value is a manual set and must be `>= 0` (422 otherwise): it never overwrites the balance silently, it enters the stock ledger as a manual adjustment in the default warehouse, exactly like `PATCH /v1/companies/{company}/products/{product}/stock` with `variant_id`, and shows up in the stock movements. When the variant starts managing its own stock it starts at zero and this quantity enters as a goods-in movement. A company that uses warehouses and has none to book it to answers 422 `warehouse_not_resolvable`.
      *
      * @var float $stock
      */

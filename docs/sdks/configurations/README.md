@@ -74,6 +74,42 @@ Compute what would be lost if the commercial combinations of a product were repl
 - `configurations` is the COMPLETE list that stays active; an empty list retires the allow-list.
 - Send the token back when emptying `configurations`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.products.configurations.impact_preview" method="post" path="/companies/{company}/products/{product}/configurations/impact-preview" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewCatalogConfigurationImpactRequest(
+    configurations: [],
+);
+
+$response = $sdk->products->configurations->publicApiV1ProductsConfigurationsImpactPreview(
+    company: '2e2fc5a7-0730-4c73-be62-9a8eb6ffd62b',
+    product: 'fca30174-e758-4ecd-b9c7-8207ae6ed1bf',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: insufficient_scope
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.products.configurations.impact_preview" method="post" path="/companies/{company}/products/{product}/configurations/impact-preview" example="insufficient_scope" -->
@@ -146,6 +182,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.products.configurations.impact_preview" method="post" path="/companies/{company}/products/{product}/configurations/impact-preview" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewCatalogConfigurationImpactRequest(
+    configurations: [],
+);
+
+$response = $sdk->products->configurations->publicApiV1ProductsConfigurationsImpactPreview(
+    company: '22d19ff2-7cbb-4ae2-9e68-c95e49e9221b',
+    product: '88938458-88ab-435a-98ec-1a397968c370',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.products.configurations.impact_preview" method="post" path="/companies/{company}/products/{product}/configurations/impact-preview" example="success" -->
@@ -173,6 +245,42 @@ $body = new Components\PreviewCatalogConfigurationImpactRequest(
 $response = $sdk->products->configurations->publicApiV1ProductsConfigurationsImpactPreview(
     company: 'Champlin - Stamm',
     product: 'Elegant Steel Ball',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.products.configurations.impact_preview" method="post" path="/companies/{company}/products/{product}/configurations/impact-preview" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PreviewCatalogConfigurationImpactRequest(
+    configurations: [],
+);
+
+$response = $sdk->products->configurations->publicApiV1ProductsConfigurationsImpactPreview(
+    company: 'a0d0d05c-0238-4b95-8c52-ef39ac655e6e',
+    product: 'aa0013c7-3fe1-4d98-bd4f-66169e042900',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 

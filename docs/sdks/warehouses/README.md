@@ -292,6 +292,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.create" method="post" path="/companies/{company}/warehouses" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateWarehouseRequest(
+    code: '<value>',
+    name: '<value>',
+    type: Components\CreateWarehouseRequestType::Own,
+    address: new Components\CreateWarehouseRequestAddress(),
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesCreate(
+    company: '5abfbb04-2f09-4404-bb0c-5fab93c7666e',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.create" method="post" path="/companies/{company}/warehouses" example="invalid_api_key" -->
@@ -399,6 +438,84 @@ $body = new Components\CreateWarehouseRequest(
 
 $response = $sdk->warehouses->publicApiV1WarehousesCreate(
     company: 'abfbb042-f094-404b-80c5-fab93c7666ef',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.create" method="post" path="/companies/{company}/warehouses" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateWarehouseRequest(
+    code: '<value>',
+    name: '<value>',
+    type: Components\CreateWarehouseRequestType::Own,
+    address: new Components\CreateWarehouseRequestAddress(),
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesCreate(
+    company: '21db7cc5-06d3-40a3-912c-1d0be6c4c8ce',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.create" method="post" path="/companies/{company}/warehouses" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateWarehouseRequest(
+    code: '<value>',
+    name: '<value>',
+    type: Components\CreateWarehouseRequestType::Own,
+    address: new Components\CreateWarehouseRequestAddress(),
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesCreate(
+    company: '2c19b037-435d-48bd-96ec-503542f71ae4',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -622,6 +739,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.find_by_code" method="post" path="/companies/{company}/warehouses/find-by-code" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindWarehouseByCodeRequest(
+    code: '<value>',
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesFindByCode(
+    company: '7ae05d68-cee5-4368-998d-5789743c7fde',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.find_by_code" method="post" path="/companies/{company}/warehouses/find-by-code" example="invalid_api_key" -->
@@ -718,6 +870,76 @@ $body = new Components\FindWarehouseByCodeRequest(
 
 $response = $sdk->warehouses->publicApiV1WarehousesFindByCode(
     company: '7ae05d68-cee5-4368-998d-5789743c7fde',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.find_by_code" method="post" path="/companies/{company}/warehouses/find-by-code" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindWarehouseByCodeRequest(
+    code: '<value>',
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesFindByCode(
+    company: 'b67ced27-2296-46cd-bbe1-4959143d9154',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.find_by_code" method="post" path="/companies/{company}/warehouses/find-by-code" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindWarehouseByCodeRequest(
+    code: '<value>',
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesFindByCode(
+    company: 'c0a425e8-0d30-4e40-ad39-5f5762e1733c',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -903,6 +1125,52 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: 'cb60afc8-a85d-495e-893a-05aacced2a58',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="invalid_api_key" -->
@@ -1031,6 +1299,98 @@ $body = new Components\ImportWarehousesV1Request(
 
 $response = $sdk->warehouses->publicApiV1WarehousesImport(
     company: '0469b4e8-0c84-4a29-b7e2-c5015fe06498',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: 'bac2b81b-6145-415c-8f23-f7f62a7c898b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.import" method="post" path="/companies/{company}/warehouses/import" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesImport(
+    company: '40f0170e-bb91-44fe-a9a3-12dd1d46dd0e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1277,6 +1637,52 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: '2fcc3832-e2e2-4a36-af34-14098b26b5c9',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="invalid_api_key" -->
@@ -1405,6 +1811,98 @@ $body = new Components\ImportWarehousesV1Request(
 
 $response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
     company: 'e2e2a36f-3414-4098-bb26-b5c99ad78aeb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: 'cc72ee21-a8bf-4893-81a8-34314c9e8fdc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.preview_import" method="post" path="/companies/{company}/warehouses/import/preview" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportWarehousesV1Request(
+    file: new Components\ImportWarehousesV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Código' => 'code',
+        'Nombre' => 'name',
+        'Dirección' => 'address_line1',
+        'Ciudad' => 'city',
+        'Código postal' => 'postal_code',
+    ],
+);
+
+$response = $sdk->warehouses->publicApiV1WarehousesPreviewImport(
+    company: 'ad78aebd-539c-484a-a1e4-166a6761b134',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

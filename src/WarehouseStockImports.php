@@ -60,13 +60,8 @@ class WarehouseStockImports
      */
     public function publicApiV1WarehouseStockImportsErrors(string $company, string $id, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1WarehouseStockImportsErrorsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -180,13 +175,8 @@ class WarehouseStockImports
      */
     public function publicApiV1WarehouseStockImportsShow(string $company, string $id, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1WarehouseStockImportsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

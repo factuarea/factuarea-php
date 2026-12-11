@@ -59,13 +59,8 @@ class Steps
      */
     public function publicApiV1AutomationsRunsStepsList(Operations\PublicApiV1AutomationsRunsStepsListRequest $request, ?Options $options = null): Operations\PublicApiV1AutomationsRunsStepsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -181,13 +176,8 @@ class Steps
      */
     public function publicApiV1AutomationsRunsStepsReplay(Operations\PublicApiV1AutomationsRunsStepsReplayRequest $request, ?Options $options = null): Operations\PublicApiV1AutomationsRunsStepsReplayResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

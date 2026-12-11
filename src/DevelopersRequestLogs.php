@@ -60,13 +60,8 @@ class DevelopersRequestLogs
      */
     public function publicApiV1DevelopersRequestLogsList(Operations\PublicApiV1DevelopersRequestLogsListRequest $request, ?Options $options = null): Operations\PublicApiV1DevelopersRequestLogsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -183,13 +178,8 @@ class DevelopersRequestLogs
      */
     public function publicApiV1DevelopersRequestLogsShow(string $company, string $requestId, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1DevelopersRequestLogsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

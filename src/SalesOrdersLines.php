@@ -61,13 +61,8 @@ class SalesOrdersLines
      */
     public function publicApiV1SalesOrdersLinesCreate(Operations\PublicApiV1SalesOrdersLinesCreateRequest $request, ?Options $options = null): Operations\PublicApiV1SalesOrdersLinesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -185,13 +180,8 @@ class SalesOrdersLines
      */
     public function publicApiV1SalesOrdersLinesDelete(Operations\PublicApiV1SalesOrdersLinesDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1SalesOrdersLinesDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -303,13 +293,8 @@ class SalesOrdersLines
      */
     public function publicApiV1SalesOrdersLinesList(string $company, string $salesOrder, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1SalesOrdersLinesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -427,13 +412,8 @@ class SalesOrdersLines
      */
     public function publicApiV1SalesOrdersLinesUpdate(Operations\PublicApiV1SalesOrdersLinesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1SalesOrdersLinesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

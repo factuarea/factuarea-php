@@ -58,13 +58,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesArchive(Operations\PublicApiV1PdfTemplatesArchiveRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesArchiveResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -181,13 +176,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesAssetGet(string $company, string $asset, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesAssetGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -349,13 +339,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesAssetUpload(Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesAssetUploadResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -476,13 +461,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesContactDefaultGet(Operations\PublicApiV1PdfTemplatesContactDefaultGetRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesContactDefaultGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -592,13 +572,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesContactDefaultSet(Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesContactDefaultSetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -719,13 +694,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesCreate(Operations\PublicApiV1PdfTemplatesCreateRequestBody $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -847,13 +817,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesDefaultsGet(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesDefaultsGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -970,13 +935,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesDefaultsSet(Operations\PublicApiV1PdfTemplatesDefaultsSetRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesDefaultsSetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1094,13 +1054,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesDuplicate(Operations\PublicApiV1PdfTemplatesDuplicateRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesDuplicateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1217,13 +1172,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesFind(string $company, string $template, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesFindResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1344,13 +1294,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesImpact(string $company, string $template, Operations\PublicApiV1PdfTemplatesImpactAction $action, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesImpactResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1472,13 +1417,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesList(Operations\PublicApiV1PdfTemplatesListRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1594,13 +1534,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesPublishRevision(Operations\PublicApiV1PdfTemplatesPublishRevisionRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesPublishRevisionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1715,13 +1650,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesRestore(Operations\PublicApiV1PdfTemplatesRestoreRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesRestoreResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1839,13 +1769,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesRevision(string $company, string $template, string $revision, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesRevisionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1961,13 +1886,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesUpdate(Operations\PublicApiV1PdfTemplatesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

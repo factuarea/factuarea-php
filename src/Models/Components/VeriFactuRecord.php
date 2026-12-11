@@ -182,6 +182,15 @@ class VeriFactuRecord
     public ?bool $aeatWarningRequiresSubsanation;
 
     /**
+     * VeriFactu mode the record was generated in, which is fixed for the life of the record and is NOT the current mode of your company: `verifactu` (sent to AEAT automatically) or `no_verifactu` (signed and stored, and sent only through a requirement remission). A company that switches mode keeps the mode of its earlier records. `null` only for a record the instance cannot classify.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\VeriFactuRecordGenerationMode $generationMode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('generation_mode')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\VeriFactuRecordGenerationMode|null')]
+    public ?VeriFactuRecordGenerationMode $generationMode;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\VeriFactuRecordObject  $object
      * @param  string  $type
@@ -203,9 +212,10 @@ class VeriFactuRecord
      * @param  ?string  $aeatErrorCode
      * @param  ?\Factuarea\Sdk\Models\Components\VeriFactuRecordBlockReason  $blockReason
      * @param  ?bool  $aeatWarningRequiresSubsanation
+     * @param  ?\Factuarea\Sdk\Models\Components\VeriFactuRecordGenerationMode  $generationMode
      * @phpstan-pure
      */
-    public function __construct(string $id, VeriFactuRecordObject $object, string $type, string $invoiceType, string $invoiceNumber, string $date, string $amount, string $status, string $huella, VeriFactuRecordEnvironment $environment, bool $isSimplificada, bool $isSubstituteForSimplified, \DateTime $createdAt, bool $isBlocked, bool $canSubsanar, ?string $aeatSubmissionId = null, ?string $aeatCsv = null, ?\DateTime $transmittedAt = null, ?string $aeatErrorCode = null, ?VeriFactuRecordBlockReason $blockReason = null, ?bool $aeatWarningRequiresSubsanation = null)
+    public function __construct(string $id, VeriFactuRecordObject $object, string $type, string $invoiceType, string $invoiceNumber, string $date, string $amount, string $status, string $huella, VeriFactuRecordEnvironment $environment, bool $isSimplificada, bool $isSubstituteForSimplified, \DateTime $createdAt, bool $isBlocked, bool $canSubsanar, ?string $aeatSubmissionId = null, ?string $aeatCsv = null, ?\DateTime $transmittedAt = null, ?string $aeatErrorCode = null, ?VeriFactuRecordBlockReason $blockReason = null, ?bool $aeatWarningRequiresSubsanation = null, ?VeriFactuRecordGenerationMode $generationMode = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -228,5 +238,6 @@ class VeriFactuRecord
         $this->aeatErrorCode = $aeatErrorCode;
         $this->blockReason = $blockReason;
         $this->aeatWarningRequiresSubsanation = $aeatWarningRequiresSubsanation;
+        $this->generationMode = $generationMode;
     }
 }

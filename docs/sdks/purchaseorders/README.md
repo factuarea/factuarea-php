@@ -36,6 +36,46 @@
 
 Set an explicit tenant template or null inheritance without changing numbering, totals, references or the existing capture. The presentation is retained when the purchase order is first sent. Supply the visual selection version and/or the strong validator from this exact presentation URI. A successful replay preserves the original result; current actor authority is still required.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.assign_presentation" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest(
+    company: 'a7fa77be-8d63-4f2a-8640-49e52d0726ec',
+    purchaseOrder: 'c030708c-99f0-462f-bd8b-579fd17f5655',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
 ### Example Usage: inherit
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.assign_presentation" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="inherit" -->
@@ -100,6 +140,86 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest(
     company: 'a7fa77be-8d63-4f2a-8640-49e52d0726ec',
     purchaseOrder: 'c030708c-99f0-462f-bd8b-579fd17f5655',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.assign_presentation" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest(
+    company: 'b9a93b7c-d50e-45a6-80fc-d946e142f4df',
+    purchaseOrder: 'cff81161-3063-4c43-a90e-8d5da5e92e45',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignDocumentPresentationRequest(
+        templateId: null,
+        expectedVersion: 1,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersAssignPresentation(
+    request: $request
+);
+
+if ($response->documentPresentationStateEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.assign_presentation" method="patch" path="/companies/{company}/purchase-orders/{purchase_order}/presentation" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest(
+    company: 'be999e5d-e220-4219-8894-f94f98d5c3a8',
+    purchaseOrder: '41bc460c-0097-49e9-82ed-d0675cd07445',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AssignDocumentPresentationRequest(
@@ -347,6 +467,44 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_create" method="post" path="/companies/{company}/purchase-orders/bulk-create" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreatePurchaseOrdersRequest(
+    purchaseOrders: [
+        new Components\BulkCreatePurchaseOrdersRequestPurchaseOrder(),
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkCreate(
+    company: '0affb196-79dd-494d-9f1d-0c5f1df464b7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_create" method="post" path="/companies/{company}/purchase-orders/bulk-create" example="invalid_api_key" -->
@@ -461,6 +619,44 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_create" method="post" path="/companies/{company}/purchase-orders/bulk-create" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreatePurchaseOrdersRequest(
+    purchaseOrders: [
+        new Components\BulkCreatePurchaseOrdersRequestPurchaseOrder(),
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkCreate(
+    company: 'aa2e19af-de56-4946-8319-7518ff35563d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: row_without_derivable_vat
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_create" method="post" path="/companies/{company}/purchase-orders/bulk-create" example="row_without_derivable_vat" -->
@@ -527,6 +723,44 @@ $body = new Components\BulkCreatePurchaseOrdersRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkCreate(
     company: 'aa2e19af-de56-4946-8319-7518ff35563d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_create" method="post" path="/companies/{company}/purchase-orders/bulk-create" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkCreatePurchaseOrdersRequest(
+    purchaseOrders: [
+        new Components\BulkCreatePurchaseOrdersRequestPurchaseOrder(),
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkCreate(
+    company: '56675a12-81df-4820-ae09-577031814a4a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -625,6 +859,42 @@ $body = new Components\BulkDeletePurchaseOrdersRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkDelete(
     company: 'caae5d21-077e-444e-a63d-f90e6a6b02e1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_delete" method="post" path="/companies/{company}/purchase-orders/bulk-delete" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeletePurchaseOrdersRequest(
+    ids: [],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkDelete(
+    company: '0641bde3-3368-413a-a14a-cff8460e1814',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -743,6 +1013,78 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_delete" method="post" path="/companies/{company}/purchase-orders/bulk-delete" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeletePurchaseOrdersRequest(
+    ids: [],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkDelete(
+    company: '016889e0-6194-405b-8cac-1b38e2b77078',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_delete" method="post" path="/companies/{company}/purchase-orders/bulk-delete" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeletePurchaseOrdersRequest(
+    ids: [],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkDelete(
+    company: '4d2e5519-d5a2-49ad-8374-ddfdf9cc111b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -842,6 +1184,46 @@ $body = new Components\BulkStatusPurchaseOrdersRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkStatus(
     company: '841cfd86-1e53-4387-a41e-afe3e24b3c14',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_status" method="post" path="/companies/{company}/purchase-orders/bulk-status" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusPurchaseOrdersRequest(
+    ids: [
+        'dfb3fc9d-bb47-4552-96b0-4679f9eb2cc2',
+        '3d0226b5-2e9a-4853-b338-0966e7cfdfdd',
+    ],
+    newStatus: Components\BulkStatusPurchaseOrdersRequestNewStatus::Cancelled,
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkStatus(
+    company: '73d0226b-52e9-4a85-b333-80966e7cfdfd',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -962,6 +1344,86 @@ $body = new Components\BulkStatusPurchaseOrdersRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkStatus(
     company: '7bcf77ee-c6fb-40c3-8f13-398e5efff6ad',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_status" method="post" path="/companies/{company}/purchase-orders/bulk-status" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusPurchaseOrdersRequest(
+    ids: [
+        'dfb3fc9d-bb47-4552-96b0-4679f9eb2cc2',
+        '3d0226b5-2e9a-4853-b338-0966e7cfdfdd',
+    ],
+    newStatus: Components\BulkStatusPurchaseOrdersRequestNewStatus::Cancelled,
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkStatus(
+    company: '9dfb3fc9-dbb4-4755-826b-04679f9eb2cc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.bulk_status" method="post" path="/companies/{company}/purchase-orders/bulk-status" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusPurchaseOrdersRequest(
+    ids: [
+        'dfb3fc9d-bb47-4552-96b0-4679f9eb2cc2',
+        '3d0226b5-2e9a-4853-b338-0966e7cfdfdd',
+    ],
+    newStatus: Components\BulkStatusPurchaseOrdersRequestNewStatus::Cancelled,
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersBulkStatus(
+    company: 'cd082691-99cb-42e0-81f5-ad76c52f7c96',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1292,6 +1754,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.create" method="post" path="/companies/{company}/purchase-orders" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePurchaseOrderRequest(
+    supplierId: '4b22b8d4-7764-4cd5-a6ce-c5b0cb3b76ed',
+    lines: [],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersCreate(
+    company: '3c2b22b3-6e7f-4341-bb59-e060b911d210',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.create" method="post" path="/companies/{company}/purchase-orders" example="invalid_api_key" -->
@@ -1393,6 +1892,80 @@ $body = new Components\CreatePurchaseOrderRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersCreate(
     company: '29f167f4-272b-4315-9ece-8b47b8bbb304',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.create" method="post" path="/companies/{company}/purchase-orders" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePurchaseOrderRequest(
+    supplierId: '4b22b8d4-7764-4cd5-a6ce-c5b0cb3b76ed',
+    lines: [],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersCreate(
+    company: '4b22b8d4-7764-4cd5-a6ce-c5b0cb3b76ed',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.create" method="post" path="/companies/{company}/purchase-orders" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePurchaseOrderRequest(
+    supplierId: '4b22b8d4-7764-4cd5-a6ce-c5b0cb3b76ed',
+    lines: [],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersCreate(
+    company: 'c83529f1-67f4-4272-ab31-5ece8b47b8bb',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1950,6 +2523,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.find_by_supplier_reference" method="post" path="/companies/{company}/purchase-orders/find-by-supplier-reference" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindPurchaseOrderBySupplierReferenceRequest(
+    supplierOrderReference: '<value>',
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersFindBySupplierReference(
+    company: 'b40fd750-67b5-4c6d-9d5d-9d877b031b11',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.find_by_supplier_reference" method="post" path="/companies/{company}/purchase-orders/find-by-supplier-reference" example="invalid_api_key" -->
@@ -2046,6 +2654,76 @@ $body = new Components\FindPurchaseOrderBySupplierReferenceRequest(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersFindBySupplierReference(
     company: 'fd75067b-5c6d-4d5d-a9d8-77b031b1166e',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.find_by_supplier_reference" method="post" path="/companies/{company}/purchase-orders/find-by-supplier-reference" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindPurchaseOrderBySupplierReferenceRequest(
+    supplierOrderReference: '<value>',
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersFindBySupplierReference(
+    company: '5ea1826f-d729-43b9-8f1b-b91e94ecf19c',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.find_by_supplier_reference" method="post" path="/companies/{company}/purchase-orders/find-by-supplier-reference" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindPurchaseOrderBySupplierReferenceRequest(
+    supplierOrderReference: '<value>',
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersFindBySupplierReference(
+    company: '6ea8e4a0-5804-4d21-a6b6-3df737d3bb6d',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -2388,6 +3066,51 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '2d54474b-feee-4cc6-a451-df266407bd87',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="invalid_api_key" -->
@@ -2513,6 +3236,96 @@ $body = new Components\ImportPurchaseOrdersV1Request(
 
 $response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
     company: 'df309840-3116-4cd1-8fc8-a4e095d1dbea',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '4a9bf8cc-06d7-49e7-8918-b9e71ad85145',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->twoHundredAndOneApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.import" method="post" path="/companies/{company}/purchase-orders/import" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersImport(
+    company: '48115c7e-2b74-441d-b32d-f765dfa1e9e3',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -2880,6 +3693,51 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '3280e850-545f-460d-83eb-44a789a8fee7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="invalid_api_key" -->
@@ -3015,6 +3873,96 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '9593ecbd-72bf-47d2-9da3-2159e6dcf878',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.preview_import" method="post" path="/companies/{company}/purchase-orders/import/preview" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ImportPurchaseOrdersV1Request(
+    file: new Components\ImportPurchaseOrdersV1RequestFile(
+        fileName: 'example.file',
+        content: file_get_contents('example.file');,
+    ),
+    mapping: [
+        'Número' => 'document_number',
+        'NIF proveedor' => 'supplier_tax_id',
+        'Referencia' => 'line_sku',
+        'Cantidad' => 'line_quantity',
+    ],
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersPreviewImport(
+    company: '9490da60-6928-42b9-a971-a58c80fc0085',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -3089,6 +4037,54 @@ if ($response->documentPresentationRevisionEnvelope !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.revise_presentation" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest(
+    company: '7e646c24-2bee-4c89-b7da-1972644d8bca',
+    purchaseOrder: 'abf80c86-941d-4719-9d20-8a70758abe0e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.revise_presentation" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions" example="missing_api_key" -->
@@ -3113,6 +4109,102 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest(
     company: '7e646c24-2bee-4c89-b7da-1972644d8bca',
     purchaseOrder: 'abf80c86-941d-4719-9d20-8a70758abe0e',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.revise_presentation" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest(
+    company: 'aae352c6-e821-457a-b0a4-e9591a0f20d2',
+    purchaseOrder: '057c9925-80c2-40ef-9581-7d72c487f320',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\ReviseDocumentPresentationRequest(
+        parentId: '019e0000-0000-7000-8000-000000000201',
+        templateId: null,
+        expectedVersion: 1,
+        reason: 'Actualizar la presentación conservando el contenido.',
+        expectedSourceToken: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        expectedPreviewContextFingerprint: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        expectedTemplateRevisionId: null,
+        expectedCommercialIdentityRevisionId: null,
+        purpose: Components\ReviseDocumentPresentationRequestPurpose::Complete,
+        format: Components\ReviseDocumentPresentationRequestFormat::A4,
+    ),
+);
+
+$response = $sdk->purchaseOrders->publicApiV1PurchaseOrdersRevisePresentation(
+    request: $request
+);
+
+if ($response->documentPresentationRevisionEnvelope !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.revise_presentation" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/presentation-revisions" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest(
+    company: '0d22297f-443d-44d1-b238-2fb29fb159d9',
+    purchaseOrder: '48bb595f-cd33-4338-8748-e56210eec59c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\ReviseDocumentPresentationRequest(

@@ -58,13 +58,8 @@ class StockTransfersLines
      */
     public function publicApiV1StockTransfersLinesCreate(Operations\PublicApiV1StockTransfersLinesCreateRequest $request, ?Options $options = null): Operations\PublicApiV1StockTransfersLinesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -179,13 +174,8 @@ class StockTransfersLines
      */
     public function publicApiV1StockTransfersLinesDelete(Operations\PublicApiV1StockTransfersLinesDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1StockTransfersLinesDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -287,13 +277,8 @@ class StockTransfersLines
      */
     public function publicApiV1StockTransfersLinesList(string $company, string $stockTransfer, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1StockTransfersLinesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -411,13 +396,8 @@ class StockTransfersLines
      */
     public function publicApiV1StockTransfersLinesUpdate(Operations\PublicApiV1StockTransfersLinesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1StockTransfersLinesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

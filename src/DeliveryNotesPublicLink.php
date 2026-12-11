@@ -50,7 +50,7 @@ class DeliveryNotesPublicLink
     /**
      * Retrieve a delivery note public link
      *
-     * Return the public share link state of a delivery note: `url` (absolute, ready to send to the client), `enabled`, `expires_at` (`null` = unlimited), and `max_days` (plan-enforced maximum when extending the link).
+     * Return the public share link state of a delivery note: `state`, `url` (absolute, ready to send to the client), `enabled`, `expires_at` and `max_days` (plan-enforced maximum when extending the link). `state` is `never_activated` (the link was never shared and does not open), `active` or `revoked` (switched off by the owner and not reopened by sharing); `enabled` is `true` only when `state` is `active`, and `url` is `null` unless it is. The expiry is always set by the server and bounded by the plan (`max_days`); there is no link without expiry.
      *
      * @param  string  $company
      * @param  string  $deliveryNote
@@ -60,13 +60,8 @@ class DeliveryNotesPublicLink
      */
     public function publicApiV1DeliveryNotesPublicLinkGet(string $company, string $deliveryNote, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1DeliveryNotesPublicLinkGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -174,6 +169,7 @@ class DeliveryNotesPublicLink
      * Update a delivery note public link
      *
      * Enable/disable the public share link of a delivery note or change its expiry. Returns 422 `expiry_exceeds_max_days` if the requested expiry exceeds the plan-enforced `max_days`. Supports `Idempotency-Key` for safe retries.
+     * - The resulting `state` is `active` or `revoked`; the expiry is set by the server and bounded by the plan, never unlimited.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1DeliveryNotesPublicLinkUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1DeliveryNotesPublicLinkUpdateResponse
@@ -181,13 +177,8 @@ class DeliveryNotesPublicLink
      */
     public function publicApiV1DeliveryNotesPublicLinkUpdate(Operations\PublicApiV1DeliveryNotesPublicLinkUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1DeliveryNotesPublicLinkUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

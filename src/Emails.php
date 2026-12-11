@@ -63,13 +63,8 @@ class Emails
      */
     public function publicApiV1EmailsIndicators(string $company, array $relatedEntityIds, ?Operations\PublicApiV1EmailsIndicatorsRelatedEntityType $relatedEntityType = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1EmailsIndicatorsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -190,13 +185,8 @@ class Emails
      */
     public function publicApiV1EmailsList(Operations\PublicApiV1EmailsListRequest $request, ?Options $options = null): Operations\PublicApiV1EmailsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -313,13 +303,8 @@ class Emails
      */
     public function publicApiV1EmailsShow(string $company, string $email, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1EmailsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

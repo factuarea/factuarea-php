@@ -12,7 +12,7 @@ namespace Factuarea\Sdk\Models\Components;
 class VatRegisterSummaryWarning
 {
     /**
-     * Stable warning code: an import purchase without customs document, a simplified purchase with deductible VAT, an investment good without origin invoice, a counterparty recorded as not registered that is written as another proof document, or an investment good that does not fit the VAT-only investment book.
+     * Stable warning code: an import purchase without customs document, a simplified purchase with deductible VAT, an investment good without origin invoice, a counterparty recorded as not registered that is written as another proof document, an investment good that does not fit the VAT-only investment book, or invoices with IGIC or IPSI that the VAT register does not cover (only for a company in the Canary Islands, Ceuta or Melilla, in `issued` and `received`).
      *
      * @var \Factuarea\Sdk\Models\Components\VatRegisterSummaryCode $code
      */
@@ -29,7 +29,7 @@ class VatRegisterSummaryWarning
     public string $message;
 
     /**
-     * How many entries, invoices or goods the warning affects.
+     * How many entries, invoices or goods the warning affects. For the IGIC and IPSI warnings, how many invoices of the book and period have at least one line of that tax.
      *
      * @var int $count
      */

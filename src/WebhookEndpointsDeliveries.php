@@ -50,7 +50,7 @@ class WebhookEndpointsDeliveries
     /**
      * List webhook deliveries
      *
-     * List delivery attempts for a webhook endpoint with cursor-based pagination. Each delivery captures the HTTP response status, body (truncated), duration, and retry schedule.
+     * List delivery attempts for a webhook endpoint with cursor-based pagination. Each delivery captures the HTTP response status, body (truncated), duration, and retry schedule. The `payload` is `null` when the credential does not cover the read scope of the document that produced the event.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1WebhookEndpointsDeliveriesListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1WebhookEndpointsDeliveriesListResponse
@@ -58,13 +58,8 @@ class WebhookEndpointsDeliveries
      */
     public function publicApiV1WebhookEndpointsDeliveriesList(Operations\PublicApiV1WebhookEndpointsDeliveriesListRequest $request, ?Options $options = null): Operations\PublicApiV1WebhookEndpointsDeliveriesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -177,13 +172,8 @@ class WebhookEndpointsDeliveries
      */
     public function publicApiV1WebhookEndpointsDeliveriesReplay(Operations\PublicApiV1WebhookEndpointsDeliveriesReplayRequest $request, ?Options $options = null): Operations\PublicApiV1WebhookEndpointsDeliveriesReplayResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -285,7 +275,7 @@ class WebhookEndpointsDeliveries
     /**
      * Retrieve webhook delivery
      *
-     * Retrieve a single delivery attempt by its `id`, including the full event payload that was delivered.
+     * Retrieve a single delivery attempt by its `id`, including the full event payload that was delivered. The `payload` is `null` when the credential does not cover the read scope of the document that produced the event.
      *
      * @param  string  $company
      * @param  string  $webhookEndpoint
@@ -296,13 +286,8 @@ class WebhookEndpointsDeliveries
      */
     public function publicApiV1WebhookEndpointsDeliveriesShow(string $company, string $webhookEndpoint, string $delivery, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1WebhookEndpointsDeliveriesShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

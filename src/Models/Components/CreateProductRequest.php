@@ -234,6 +234,15 @@ class CreateProductRequest
     public ?string $externalId = null;
 
     /**
+     * Barcode of the product itself (EAN, UPC or any other symbology), up to 64 characters; surrounding spaces are trimmed and an empty value means none. A numeric code of 8, 12, 13 or 14 digits is a GS1 GTIN (EAN-8, UPC-A, EAN-13, GTIN-14) whose last digit is its check digit. Unique in the catalog of your company together with the barcodes of every variant and presentation: a barcode already in use is rejected with 422 `parameter_invalid_value` and `param` `barcode`.
+     *
+     * @var ?string $barcode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('barcode')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $barcode = null;
+
+    /**
      * $optionGroups
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\CreateProductRequestOptionGroup> $optionGroups
@@ -287,12 +296,13 @@ class CreateProductRequest
      * @param  ?bool  $isActive
      * @param  ?array<string, string>  $metadata
      * @param  ?string  $externalId
+     * @param  ?string  $barcode
      * @param  ?array<\Factuarea\Sdk\Models\Components\CreateProductRequestOptionGroup>  $optionGroups
      * @param  ?array<\Factuarea\Sdk\Models\Components\CreateProductRequestConfiguration>  $configurations
      * @param  ?string  $impactToken
      * @phpstan-pure
      */
-    public function __construct(string $name, string $price, ?CreateProductRequestItemKind $itemKind = null, ?CreateProductRequestBaseUnit $baseUnit = null, ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?CreateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CreateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?bool $manageStock = null, ?CreateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?bool $isActive = null, ?array $metadata = null, ?string $externalId = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
+    public function __construct(string $name, string $price, ?CreateProductRequestItemKind $itemKind = null, ?CreateProductRequestBaseUnit $baseUnit = null, ?CreateProductRequestCatalogAvailabilityMode $catalogAvailabilityMode = null, ?CreateProductRequestChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CreateProductRequestSeo $seo = null, ?string $sku = null, ?string $description = null, ?array $tags = null, ?array $specifications = null, ?float $stock = null, ?float $lowStockThreshold = null, ?float $reorderPoint = null, ?float $reorderQuantity = null, ?float $grossWeightKg = null, ?string $defaultWarehouseId = null, ?bool $manageStock = null, ?CreateProductRequestCurrency $currency = null, ?string $taxRateId = null, ?bool $isActive = null, ?array $metadata = null, ?string $externalId = null, ?string $barcode = null, ?array $optionGroups = null, ?array $configurations = null, ?string $impactToken = null)
     {
         $this->name = $name;
         $this->price = $price;
@@ -319,6 +329,7 @@ class CreateProductRequest
         $this->isActive = $isActive;
         $this->metadata = $metadata;
         $this->externalId = $externalId;
+        $this->barcode = $barcode;
         $this->optionGroups = $optionGroups;
         $this->configurations = $configurations;
         $this->impactToken = $impactToken;

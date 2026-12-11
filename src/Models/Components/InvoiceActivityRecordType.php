@@ -10,7 +10,7 @@ namespace Factuarea\Sdk\Models\Components;
 
 
 /** `verifactu.*` events: which record was submitted — the initial `alta`, a `subsanacion` (a new alta that corrects a previous one) or the `anulacion`. */
-enum RecordType: string
+enum InvoiceActivityRecordType: string
 {
     case Alta = 'alta';
     case Subsanacion = 'subsanacion';

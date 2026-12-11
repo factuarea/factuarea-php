@@ -23,6 +23,7 @@
 * [publicApiV1PurchaseInvoicesListPayments](#publicapiv1purchaseinvoiceslistpayments) - List expense payments
 * [publicApiV1PurchaseInvoicesRegisterPayment](#publicapiv1purchaseinvoicesregisterpayment) - Register an expense payment
 * [publicApiV1PurchaseInvoicesMarkPaid](#publicapiv1purchaseinvoicesmarkpaid) - Mark expense as paid
+* [publicApiV1PurchaseInvoicesRegisterRefund](#publicapiv1purchaseinvoicesregisterrefund) - Register an expense refund
 * [publicApiV1PurchaseInvoicesUpdatePayment](#publicapiv1purchaseinvoicesupdatepayment) - Edit an expense payment
 
 ## publicApiV1PurchaseInvoicesAttachFile
@@ -53,6 +54,48 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesAttachFileRequest(
     company: '6d64bcbc-2e83-4f4c-97de-4763f8b7c6b8',
     purchaseInvoice: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AttachPurchaseInvoiceFileRequest(
+        file: new Components\AttachPurchaseInvoiceFileRequestFile(
+            fileName: 'example.file',
+            content: file_get_contents('example.file');,
+        ),
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesAttachFile(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.attach_file" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/attach-file" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesAttachFileRequest(
+    company: 'd45c4b8d-b8ac-4985-be82-a70645bff097',
+    purchaseInvoice: 'c310f08e-d5b7-41d2-8670-bbda8169523f',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AttachPurchaseInvoiceFileRequest(
@@ -155,6 +198,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.attach_file" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/attach-file" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesAttachFileRequest(
+    company: '6d64bcbc-2e83-4f4c-97de-4763f8b7c6b8',
+    purchaseInvoice: 'e14751c3-be98-465a-8861-e9f1d5defa09',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AttachPurchaseInvoiceFileRequest(
+        file: new Components\AttachPurchaseInvoiceFileRequestFile(
+            fileName: 'example.file',
+            content: file_get_contents('example.file');,
+        ),
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesAttachFile(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.attach_file" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/attach-file" example="success" -->
@@ -179,6 +264,48 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesAttachFileRequest(
     company: 'Schuppe Inc',
     purchaseInvoice: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AttachPurchaseInvoiceFileRequest(
+        file: new Components\AttachPurchaseInvoiceFileRequestFile(
+            fileName: 'example.file',
+            content: file_get_contents('example.file');,
+        ),
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesAttachFile(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.attach_file" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/attach-file" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesAttachFileRequest(
+    company: '499e9afc-846d-4db5-b23d-62fd89454a16',
+    purchaseInvoice: '8f7c7a0e-0d86-4f9b-8cd1-cfbae4f6f2a1',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AttachPurchaseInvoiceFileRequest(
@@ -248,6 +375,44 @@ $body = new Components\BulkDeletePurchaseInvoicesRequest(
 
 $response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkDelete(
     company: '6ed38fdd-ea11-4600-aa0a-596cd3a874f1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_delete" method="post" path="/companies/{company}/purchase-invoices/bulk-delete" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeletePurchaseInvoicesRequest(
+    ids: [
+        'ed38fdde-a116-400a-b0a5-96cd3a874f19',
+    ],
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkDelete(
+    company: 'f4b4126f-953f-4882-a5a5-b34cb5709c13',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -334,6 +499,44 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_delete" method="post" path="/companies/{company}/purchase-invoices/bulk-delete" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeletePurchaseInvoicesRequest(
+    ids: [
+        'ed38fdde-a116-400a-b0a5-96cd3a874f19',
+    ],
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkDelete(
+    company: '6ed38fdd-ea11-4600-aa0a-596cd3a874f1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_delete" method="post" path="/companies/{company}/purchase-invoices/bulk-delete" example="success" -->
@@ -362,6 +565,44 @@ $body = new Components\BulkDeletePurchaseInvoicesRequest(
 
 $response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkDelete(
     company: 'Lehner - Yundt',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_delete" method="post" path="/companies/{company}/purchase-invoices/bulk-delete" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkDeletePurchaseInvoicesRequest(
+    ids: [
+        'ed38fdde-a116-400a-b0a5-96cd3a874f19',
+    ],
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkDelete(
+    company: 'afcac34d-5214-4ca6-a061-cd725ae10d67',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -427,6 +668,45 @@ $body = new Components\BulkStatusPurchaseInvoicesV1Request(
 
 $response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkStatus(
     company: '43746f64-5dae-401c-9621-4ac406b3cc6a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_status" method="post" path="/companies/{company}/purchase-invoices/bulk-status" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusPurchaseInvoicesV1Request(
+    ids: [
+        '3746f645-dae0-41c6-b214-ac406b3cc6a6',
+    ],
+    newStatus: Components\BulkStatusPurchaseInvoicesV1RequestNewStatus::Paid,
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkStatus(
+    company: 'fa13d5ac-fa14-48f8-bee0-bff0d716a81c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -515,6 +795,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_status" method="post" path="/companies/{company}/purchase-invoices/bulk-status" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusPurchaseInvoicesV1Request(
+    ids: [
+        '3746f645-dae0-41c6-b214-ac406b3cc6a6',
+    ],
+    newStatus: Components\BulkStatusPurchaseInvoicesV1RequestNewStatus::Paid,
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkStatus(
+    company: '43746f64-5dae-401c-9621-4ac406b3cc6a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_status" method="post" path="/companies/{company}/purchase-invoices/bulk-status" example="success" -->
@@ -544,6 +863,45 @@ $body = new Components\BulkStatusPurchaseInvoicesV1Request(
 
 $response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkStatus(
     company: 'Emard - Koelpin',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.bulk_status" method="post" path="/companies/{company}/purchase-invoices/bulk-status" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusPurchaseInvoicesV1Request(
+    ids: [
+        '3746f645-dae0-41c6-b214-ac406b3cc6a6',
+    ],
+    newStatus: Components\BulkStatusPurchaseInvoicesV1RequestNewStatus::Paid,
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesBulkStatus(
+    company: '03e714a8-4128-4e63-8bbb-44c2239d4348',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -724,6 +1082,55 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.create" method="post" path="/companies/{company}/purchase-invoices" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePurchaseInvoiceRequest(
+    externalInvoiceNumber: '<value>',
+    issuedOn: LocalDate::parse('2025-04-26'),
+    metadata: [
+        'erp_code' => 'IVA-GEN',
+        'ledger_account' => '477000',
+    ],
+    lines: [
+        new Components\CreatePurchaseInvoiceRequestLine(
+            description: 'gee till bidet annually towards bell opposite',
+            quantity: 543.83,
+            unitPrice: 5791.7,
+            taxRate: 5996.27,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesCreate(
+    company: '7b810d80-d924-4994-87d4-30bfd1216d02',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.create" method="post" path="/companies/{company}/purchase-invoices" example="invalid_api_key" -->
@@ -822,6 +1229,55 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.create" method="post" path="/companies/{company}/purchase-invoices" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePurchaseInvoiceRequest(
+    externalInvoiceNumber: '<value>',
+    issuedOn: LocalDate::parse('2025-04-26'),
+    metadata: [
+        'erp_code' => 'IVA-GEN',
+        'ledger_account' => '477000',
+    ],
+    lines: [
+        new Components\CreatePurchaseInvoiceRequestLine(
+            description: 'gee till bidet annually towards bell opposite',
+            quantity: 543.83,
+            unitPrice: 5791.7,
+            taxRate: 5996.27,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesCreate(
+    company: '90f749d2-a755-4e08-9dab-44d96e884765',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.create" method="post" path="/companies/{company}/purchase-invoices" example="success" -->
@@ -861,6 +1317,55 @@ $body = new Components\CreatePurchaseInvoiceRequest(
 
 $response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesCreate(
     company: 'Stoltenberg Group',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.create" method="post" path="/companies/{company}/purchase-invoices" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePurchaseInvoiceRequest(
+    externalInvoiceNumber: '<value>',
+    issuedOn: LocalDate::parse('2025-04-26'),
+    metadata: [
+        'erp_code' => 'IVA-GEN',
+        'ledger_account' => '477000',
+    ],
+    lines: [
+        new Components\CreatePurchaseInvoiceRequestLine(
+            description: 'gee till bidet annually towards bell opposite',
+            quantity: 543.83,
+            unitPrice: 5791.7,
+            taxRate: 5996.27,
+        ),
+    ],
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesCreate(
+    company: '88292ad8-6530-4412-a41c-01a0933aa16e',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -1187,6 +1692,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.update" method="patch" path="/companies/{company}/purchase-invoices/{purchase_invoice}" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesUpdateRequest(
+    company: '8197d607-5f58-4fc1-8505-d3835bbb06da',
+    purchaseInvoice: 'be64f484-99eb-46a7-9743-e4dba4402f9b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdatePurchaseInvoiceRequest(
+        metadata: [
+            'erp_code' => 'IVA-GEN',
+            'ledger_account' => '477000',
+        ],
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.update" method="patch" path="/companies/{company}/purchase-invoices/{purchase_invoice}" example="invalid_api_key" -->
@@ -1271,6 +1818,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.update" method="patch" path="/companies/{company}/purchase-invoices/{purchase_invoice}" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesUpdateRequest(
+    company: '37d784e4-e7d6-4002-ada5-d1d0c38684b1',
+    purchaseInvoice: '4c5e7c2f-419f-47ca-a0e6-6eefdd53399f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdatePurchaseInvoiceRequest(
+        metadata: [
+            'erp_code' => 'IVA-GEN',
+            'ledger_account' => '477000',
+        ],
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.update" method="patch" path="/companies/{company}/purchase-invoices/{purchase_invoice}" example="success" -->
@@ -1295,6 +1884,48 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesUpdateRequest(
     company: 'Tremblay - Grant',
     purchaseInvoice: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdatePurchaseInvoiceRequest(
+        metadata: [
+            'erp_code' => 'IVA-GEN',
+            'ledger_account' => '477000',
+        ],
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.update" method="patch" path="/companies/{company}/purchase-invoices/{purchase_invoice}" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesUpdateRequest(
+    company: '1f103d13-6d9c-4ecb-8b66-e0be2ba98f7d',
+    purchaseInvoice: '15722f02-2267-4b02-be06-58c3a59d6e60',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdatePurchaseInvoiceRequest(
@@ -1550,6 +2181,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.find_by_external_id" method="post" path="/companies/{company}/purchase-invoices/find-by-external-id" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindPurchaseInvoiceByExternalIdRequest(
+    externalId: '<id>',
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesFindByExternalId(
+    company: 'a17f1537-2afb-4630-bda4-123ef7d1dda3',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.find_by_external_id" method="post" path="/companies/{company}/purchase-invoices/find-by-external-id" example="invalid_api_key" -->
@@ -1620,6 +2286,41 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.find_by_external_id" method="post" path="/companies/{company}/purchase-invoices/find-by-external-id" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindPurchaseInvoiceByExternalIdRequest(
+    externalId: '<id>',
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesFindByExternalId(
+    company: 'f3f86b42-43ea-468a-86b4-b2650ad6c0a3',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.find_by_external_id" method="post" path="/companies/{company}/purchase-invoices/find-by-external-id" example="success" -->
@@ -1646,6 +2347,41 @@ $body = new Components\FindPurchaseInvoiceByExternalIdRequest(
 
 $response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesFindByExternalId(
     company: 'Fadel, Wiza and MacGyver',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.find_by_external_id" method="post" path="/companies/{company}/purchase-invoices/find-by-external-id" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindPurchaseInvoiceByExternalIdRequest(
+    externalId: '<id>',
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesFindByExternalId(
+    company: 'b95d58fe-d416-424a-8a65-44361b271a77',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -1950,6 +2686,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_payment" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/payments" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterPaymentRequest(
+    company: '63370159-3b49-40fe-8422-4a9b0500d606',
+    purchaseInvoice: '85a1e7bb-ab77-4c51-bc9f-bbe10db61259',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoicePaymentRequest(
+        amount: 6207.65,
+        paidOn: LocalDate::parse('2024-10-31'),
+        paymentMethod: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterPayment(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_payment" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/payments" example="invalid_api_key" -->
@@ -2031,6 +2808,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_payment" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/payments" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterPaymentRequest(
+    company: '94553ff2-ec55-4384-948b-ca931b11ace8',
+    purchaseInvoice: '732cb3e1-4074-4113-9505-59487d55bc41',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoicePaymentRequest(
+        amount: 6207.65,
+        paidOn: LocalDate::parse('2024-10-31'),
+        paymentMethod: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterPayment(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_payment" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/payments" example="success" -->
@@ -2055,6 +2873,47 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseInvoicesRegisterPaymentRequest(
     company: 'Gottlieb Inc',
     purchaseInvoice: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoicePaymentRequest(
+        amount: 6207.65,
+        paidOn: LocalDate::parse('2024-10-31'),
+        paymentMethod: '<value>',
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterPayment(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_payment" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/payments" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterPaymentRequest(
+    company: 'a0ec3662-c5b1-482f-86a1-9c636244aad5',
+    purchaseInvoice: 'f5d133c2-835a-480a-921f-e75f80996593',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\RegisterPurchaseInvoicePaymentRequest(
@@ -2143,6 +3002,195 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1PurchaseInvoicesMarkPaidResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesMarkPaidResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
+## publicApiV1PurchaseInvoicesRegisterRefund
+
+Record a refund from the supplier against an expense and append it to its ledger with `kind: refund` and a NEGATIVE `amount`; returns `201` with a `Location` header. The net paid amount goes down and a paid expense goes back to pending.
+- The `amount` (send it positive) cannot exceed what is paid net: 422 `purchase_invoice_refund_exceeds_paid` (`param: amount`).
+- Returns `422` if `refunded_on` is future (`invalid_payment_date`) or the expense is not payable (`purchase_invoice_not_payable`).
+
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_refund" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/refunds" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterRefundRequest(
+    company: '1d73f0fb-647d-4545-93a7-96bbd292cfd8',
+    purchaseInvoice: '5edf9bc0-ab96-4708-bb2f-70f5edc942d4',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoiceRefundRequest(
+        amount: 5814.96,
+        refundedOn: LocalDate::parse('2025-11-19'),
+        paymentMethod: Components\RegisterPurchaseInvoiceRefundRequestPaymentMethod::CreditCard,
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterRefund(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_refund" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/refunds" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterRefundRequest(
+    company: '61081b36-0ceb-456d-84ef-9e92cb1dc92b',
+    purchaseInvoice: '412e7535-997e-45b2-8196-0a2d25ff8297',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoiceRefundRequest(
+        amount: 5814.96,
+        refundedOn: LocalDate::parse('2025-11-19'),
+        paymentMethod: Components\RegisterPurchaseInvoiceRefundRequestPaymentMethod::CreditCard,
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterRefund(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_refund" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/refunds" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterRefundRequest(
+    company: '7dadbec0-f109-4e9a-86a7-248ca05783bc',
+    purchaseInvoice: 'b60da63e-0ad8-401c-9b2f-b3a281d99840',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoiceRefundRequest(
+        amount: 5814.96,
+        refundedOn: LocalDate::parse('2025-11-19'),
+        paymentMethod: Components\RegisterPurchaseInvoiceRefundRequestPaymentMethod::CreditCard,
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterRefund(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.register_refund" method="post" path="/companies/{company}/purchase-invoices/{purchase_invoice}/refunds" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesRegisterRefundRequest(
+    company: '0c561b0a-4d7c-4dba-9988-c7842976de22',
+    purchaseInvoice: 'f05d4f0f-9c27-45db-a6e9-b8b857393f28',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\RegisterPurchaseInvoiceRefundRequest(
+        amount: 5814.96,
+        refundedOn: LocalDate::parse('2025-11-19'),
+        paymentMethod: Components\RegisterPurchaseInvoiceRefundRequestPaymentMethod::CreditCard,
+    ),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesRegisterRefund(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                  | Type                                                                                                                                       | Required                                                                                                                                   | Description                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `$request`                                                                                                                                 | [Operations\PublicApiV1PurchaseInvoicesRegisterRefundRequest](../../Models/Operations/PublicApiV1PurchaseInvoicesRegisterRefundRequest.md) | :heavy_check_mark:                                                                                                                         | The request object to use for the request.                                                                                                 |
+
+### Response
+
+**[?Operations\PublicApiV1PurchaseInvoicesRegisterRefundResponse](../../Models/Operations/PublicApiV1PurchaseInvoicesRegisterRefundResponse.md)**
 
 ### Errors
 

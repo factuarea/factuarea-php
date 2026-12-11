@@ -180,6 +180,15 @@ class Proforma
     public bool $linkIsActive;
 
     /**
+     * State of the public share link: `never_activated` (never shared, it does not open), `active` or `revoked` (switched off by the owner). `link_is_active` is `true` only when it is `active`.
+     *
+     * @var \Factuarea\Sdk\Models\Components\ProformaLinkState $linkState
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('link_state')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ProformaLinkState')]
+    public ProformaLinkState $linkState;
+
+    /**
      * Safe summary of the retained PDF output for a document. This is not artifact metadata: it never exposes snapshots, proofs, or storage paths. `download_url` is present only for a ready artifact.
      *
      * @var \Factuarea\Sdk\Models\Components\DocumentPdfOutputState $pdfOutputState
@@ -379,6 +388,7 @@ class Proforma
      * @param  array<string>  $tags
      * @param  array<\Factuarea\Sdk\Models\Components\CustomField>  $customFields
      * @param  bool  $linkIsActive
+     * @param  \Factuarea\Sdk\Models\Components\ProformaLinkState  $linkState
      * @param  \Factuarea\Sdk\Models\Components\DocumentPdfOutputState  $pdfOutputState
      * @param  \DateTime  $createdAt
      * @param  \DateTime  $updatedAt
@@ -403,7 +413,7 @@ class Proforma
      * @param  ?\Factuarea\Sdk\Models\Components\DocumentPresentationState  $presentation
      * @phpstan-pure
      */
-    public function __construct(string $id, ProformaObject $object, string $number, SeriesRef $series, ConvertibleClientRef $client, string $status, LocalDate $issuedOn, string $operationRegime, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $shippingCost, string $totalWithShipping, string $currency, array $lines, array $tags, array $customFields, bool $linkIsActive, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?int $validityDays = null, ?string $reference = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?ProformaSalesOrder $salesOrder = null, ?DocumentPresentationState $presentation = null)
+    public function __construct(string $id, ProformaObject $object, string $number, SeriesRef $series, ConvertibleClientRef $client, string $status, LocalDate $issuedOn, string $operationRegime, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $shippingCost, string $totalWithShipping, string $currency, array $lines, array $tags, array $customFields, bool $linkIsActive, ProformaLinkState $linkState, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?int $validityDays = null, ?string $reference = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?ProformaSalesOrder $salesOrder = null, ?DocumentPresentationState $presentation = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -426,6 +436,7 @@ class Proforma
         $this->tags = $tags;
         $this->customFields = $customFields;
         $this->linkIsActive = $linkIsActive;
+        $this->linkState = $linkState;
         $this->pdfOutputState = $pdfOutputState;
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;

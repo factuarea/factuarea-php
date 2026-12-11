@@ -323,6 +323,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.locations.create" method="post" path="/companies/{company}/warehouses/{warehouse}/locations" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1WarehousesLocationsCreateRequest(
+    company: '5b4d8500-8330-41e7-9cb8-58677cda1f92',
+    warehouse: 'd43136cb-b989-431a-a8b3-aa3cc5a1ea56',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CreateWarehouseLocationRequest(
+        code: '<value>',
+        name: '<value>',
+    ),
+);
+
+$response = $sdk->warehouses->locations->publicApiV1WarehousesLocationsCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.locations.create" method="post" path="/companies/{company}/warehouses/{warehouse}/locations" example="invalid_api_key" -->
@@ -443,6 +483,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.locations.create" method="post" path="/companies/{company}/warehouses/{warehouse}/locations" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1WarehousesLocationsCreateRequest(
+    company: '6a43b38d-14b7-4a77-8edc-8310ce9d1711',
+    warehouse: 'de2c60df-1d01-4dcf-985a-c7323246c12d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CreateWarehouseLocationRequest(
+        code: '<value>',
+        name: '<value>',
+    ),
+);
+
+$response = $sdk->warehouses->locations->publicApiV1WarehousesLocationsCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: root
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.locations.create" method="post" path="/companies/{company}/warehouses/{warehouse}/locations" example="root" -->
@@ -472,6 +552,46 @@ $request = new Operations\PublicApiV1WarehousesLocationsCreateRequest(
     body: new Components\CreateWarehouseLocationRequest(
         code: 'PAS-A',
         name: 'Pasillo A',
+    ),
+);
+
+$response = $sdk->warehouses->locations->publicApiV1WarehousesLocationsCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.warehouses.locations.create" method="post" path="/companies/{company}/warehouses/{warehouse}/locations" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1WarehousesLocationsCreateRequest(
+    company: 'f612ec36-0352-4904-aad8-074473cde5a7',
+    warehouse: '9dc3df28-4c3a-4371-adf6-5f5744fdc988',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CreateWarehouseLocationRequest(
+        code: '<value>',
+        name: '<value>',
     ),
 );
 
