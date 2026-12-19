@@ -65,13 +65,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsCreate(Components\CreatePriceListRequest $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PriceListsCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -195,13 +190,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsDelete(string $company, string $priceList, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PriceListsDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -307,13 +297,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsList(Operations\PublicApiV1PriceListsListRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -429,13 +414,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsOptions(string $company, ?string $search = null, ?int $limit = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PriceListsOptionsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -559,13 +539,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsResolve(Components\ResolveCatalogPriceRequest $body, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PriceListsResolveResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -690,13 +665,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsResolveMany(Components\ResolveManyCatalogPricesRequest $body, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PriceListsResolveManyResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -818,13 +788,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsShow(string $company, string $priceList, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PriceListsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -939,13 +904,8 @@ class PriceLists
      */
     public function publicApiV1PriceListsUpdate(Operations\PublicApiV1PriceListsUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1PriceListsUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

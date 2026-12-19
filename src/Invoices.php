@@ -72,13 +72,8 @@ class Invoices
      */
     public function publicApiV1InvoicesActivities(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesActivitiesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -197,13 +192,8 @@ class Invoices
      */
     public function publicApiV1InvoicesAnnul(Operations\PublicApiV1InvoicesAnnulRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesAnnulResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -318,13 +308,8 @@ class Invoices
      */
     public function publicApiV1InvoicesAssignPresentation(Operations\PublicApiV1InvoicesAssignPresentationRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesAssignPresentationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -431,7 +416,7 @@ class Invoices
     /**
      * Assign a real invoice number
      *
-     * Promotes a draft to a definitive invoice by assigning its real series number. In VeriFactu-enabled companies the same happens automatically on send.
+     * Promotes a draft to a definitive invoice by assigning its real series number. In VeriFactu-enabled companies the same happens automatically on send. A corrective draft is rejected (422 `invoice_cannot_assign_number`): issue it instead.
      *
      * @param  string  $company
      * @param  string  $invoice
@@ -442,13 +427,8 @@ class Invoices
      */
     public function publicApiV1InvoicesAssignRealNumber(string $company, string $invoice, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesAssignRealNumberResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -571,13 +551,8 @@ class Invoices
      */
     public function publicApiV1InvoicesBulkCreate(Components\BulkCreateInvoicesV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesBulkCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -703,13 +678,8 @@ class Invoices
      */
     public function publicApiV1InvoicesBulkDelete(Components\BulkDeleteInvoicesV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesBulkDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -833,13 +803,8 @@ class Invoices
      */
     public function publicApiV1InvoicesBulkPdf(Components\BulkPdfInvoicesV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesBulkPdfResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -960,13 +925,8 @@ class Invoices
      */
     public function publicApiV1InvoicesBulkSend(Components\BulkSendInvoicesV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesBulkSendResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1093,13 +1053,8 @@ class Invoices
      */
     public function publicApiV1InvoicesBulkStatus(Components\BulkStatusInvoicesV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesBulkStatusResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1224,13 +1179,8 @@ class Invoices
      */
     public function publicApiV1InvoicesCanAnnul(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesCanAnnulResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1337,10 +1287,10 @@ class Invoices
     /**
      * Generate corrective invoice
      *
-     * Issue a corrective invoice amending an issued one; returns 201 with the new invoice.
-     * - Born issued; the original is never modified; AEAT alta is asynchronous.
+     * Issue a corrective invoice amending an issued one; returns 201.
+     * - Born issued, or a draft with `draft: true` (no number, no VERI*FACTU record); AEAT alta is asynchronous.
      * - 422 `series_invoice_kind_mismatch`.
-     * - `payment_terms` defaults to `[]`; negative instalments must add up exactly to a negative `total_to_pay`.
+     * - `payment_terms` defaults to `[]`; negative instalments must add up to a negative `total_to_pay`.
      *
      * **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
      *
@@ -1350,13 +1300,8 @@ class Invoices
      */
     public function publicApiV1InvoicesCorrective(Operations\PublicApiV1InvoicesCorrectiveRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesCorrectiveResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1463,23 +1408,19 @@ class Invoices
     /**
      * List corrective invoices
      *
-     * Returns all corrective invoices associated with the original invoice. Used to reconstruct the original → rectificativa tree.
+     * Returns the issued corrective invoices associated with the original invoice. Used to reconstruct the original → rectificativa tree. Set `include_drafts` to add the ones still in draft.
      *
      * @param  string  $company
      * @param  string  $invoice
+     * @param  ?bool  $includeDrafts
      * @param  ?LocalDate  $factuareaVersion
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCorrectivesResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1InvoicesCorrectives(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesCorrectivesResponse
+    public function publicApiV1InvoicesCorrectives(string $company, string $invoice, ?bool $includeDrafts = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesCorrectivesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1501,12 +1442,15 @@ class Invoices
         $request = new Operations\PublicApiV1InvoicesCorrectivesRequest(
             company: $company,
             invoice: $invoice,
+            includeDrafts: $includeDrafts,
             factuareaVersion: $factuareaVersion,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/invoices/{invoice}/correctives', Operations\PublicApiV1InvoicesCorrectivesRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1InvoicesCorrectivesRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -1516,6 +1460,7 @@ class Invoices
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.invoices.correctives', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -1550,7 +1495,7 @@ class Invoices
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -1602,13 +1547,8 @@ class Invoices
      */
     public function publicApiV1InvoicesCreate(Components\CreateInvoiceRequest $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1673,7 +1613,7 @@ class Invoices
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCreateResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCreateResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1InvoicesCreateResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -1691,7 +1631,7 @@ class Invoices
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCreateResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesCreateResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1InvoicesCreateResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -1747,13 +1687,8 @@ class Invoices
      */
     public function publicApiV1InvoicesCreateRecurring(Operations\PublicApiV1InvoicesCreateRecurringRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesCreateRecurringResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1860,7 +1795,7 @@ class Invoices
     /**
      * Delete an invoice
      *
-     * Delete a draft invoice. Issued invoices cannot be deleted (use `void` instead).
+     * Delete a draft invoice, a corrective draft included: the original is not modified. Issued invoices cannot be deleted (use `void` instead).
      *
      * @param  string  $company
      * @param  string  $invoice
@@ -1871,13 +1806,8 @@ class Invoices
      */
     public function publicApiV1InvoicesDelete(string $company, string $invoice, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1986,13 +1916,8 @@ class Invoices
      */
     public function publicApiV1InvoicesDuplicate(Operations\PublicApiV1InvoicesDuplicateRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesDuplicateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2112,13 +2037,8 @@ class Invoices
      */
     public function publicApiV1InvoicesExportExcel(string $company, string $idempotencyKey, ?Components\ExportInvoicesExcelV1Request $body = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesExportExcelResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2253,13 +2173,8 @@ class Invoices
      */
     public function publicApiV1InvoicesFacturae(string $company, string $invoice, ?string $submissionId = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesFacturaeResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2377,13 +2292,8 @@ class Invoices
      */
     public function publicApiV1InvoicesFindByExternalId(Components\FindInvoiceByExternalIdRequest $body, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesFindByExternalIdResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2507,13 +2417,8 @@ class Invoices
      */
     public function publicApiV1InvoicesFindByNumber(Components\FindInvoiceByNumberRequest $body, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesFindByNumberResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2635,13 +2540,8 @@ class Invoices
      */
     public function publicApiV1InvoicesGetPresentation(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesGetPresentationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2749,10 +2649,10 @@ class Invoices
      * Issue an invoice
      *
      * Issue a draft without sending it, assigning its series number.
-     * - Irreversible; send an `Idempotency-Key`. Only a `draft`, else 422 `invalid_status_transition`.
-     * - Dated the day of issue (Europe/Madrid); `issued_on` moves to an empty `operation_on`. A later issued invoice in the series: 422 `issue_date_before_series_last_issue_date`.
+     * - Irreversible; send an `Idempotency-Key`. Only a `draft`, else 422 `invalid_status_transition`; a corrective draft is rechecked against its original.
+     * - Dated the day of issue (Europe/Madrid); `issued_on` moves to an empty `operation_on`; never before the last issue date of the series (422).
      * - Freezes `payment_terms`; `due_on` must be the last instalment (422 `invoice_due_date_not_last_instalment`).
-     * - NO VERI*FACTU: without a valid company certificate, 422 `verifactu_not_eligible` (`signing_certificate_unavailable`); nothing is consumed.
+     * - NO VERI*FACTU: without a valid certificate, 422 `verifactu_not_eligible` (`signing_certificate_unavailable`); nothing is consumed.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesIssueRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesIssueResponse
@@ -2760,13 +2660,8 @@ class Invoices
      */
     public function publicApiV1InvoicesIssue(Operations\PublicApiV1InvoicesIssueRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesIssueResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2880,13 +2775,8 @@ class Invoices
      */
     public function publicApiV1InvoicesList(Operations\PublicApiV1InvoicesListRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2999,13 +2889,8 @@ class Invoices
      */
     public function publicApiV1InvoicesListPresentations(Operations\PublicApiV1InvoicesListPresentationsRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesListPresentationsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3118,13 +3003,8 @@ class Invoices
      */
     public function publicApiV1InvoicesMarkPaid(Operations\PublicApiV1InvoicesMarkPaidRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesMarkPaidResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3245,13 +3125,8 @@ class Invoices
      */
     public function publicApiV1InvoicesMarkSent(string $company, string $invoice, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesMarkSentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3372,13 +3247,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPaymentReceipt(string $company, string $invoice, ?string $paymentId = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPaymentReceiptResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3497,13 +3367,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPaymentsCreate(Operations\PublicApiV1InvoicesPaymentsCreateRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesPaymentsCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3620,13 +3485,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPaymentsList(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPaymentsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3744,13 +3604,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPaymentsRevert(Operations\PublicApiV1InvoicesPaymentsRevertRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesPaymentsRevertResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3868,13 +3723,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPdf(Operations\PublicApiV1InvoicesPdfRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesPdfResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4015,13 +3865,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPdfLink(string $company, string $invoice, ?Operations\PublicApiV1InvoicesPdfLinkFormat $format = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPdfLinkResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4160,13 +4005,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPdfPreview(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPdfPreviewResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4270,7 +4110,7 @@ class Invoices
     /**
      * Retrieve invoice public link
      *
-     * Returns the shareable public URL of the invoice along with its status, expiration, and the plan-allowed maximum extension days.
+     * Returns the shareable public URL of the invoice along with its status, expiration, and the plan-allowed maximum extension days. `state` is `never_activated` (the link was never shared and does not open), `active` or `revoked` (switched off by the owner and not reopened by sharing); `enabled` is `true` only when `state` is `active`, and `url` is `null` unless it is. The expiry is always set by the server and bounded by the plan (`max_days`); there is no link without expiry.
      *
      * @param  string  $company
      * @param  string  $invoice
@@ -4280,13 +4120,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPublicLinkGet(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPublicLinkGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4391,9 +4226,133 @@ class Invoices
     }
 
     /**
+     * Regenerate invoice public link
+     *
+     * Replace the secret that identifies the invoice in its public link and return the new URL, with the secret in plaintext exactly once.
+     * - The previous URL and the public `id` of the invoice stop opening it immediately; use it when the link leaked.
+     * - Only an `active`, unexpired link can be regenerated; otherwise 422 `public_link_not_regenerable`. State and expiry do not change.
+     * - Irreversible: requires an `Idempotency-Key`; repeating it returns `data.secret` and `data.url` redacted.
+     *
+     * @param  string  $company
+     * @param  string  $invoice
+     * @param  string  $idempotencyKey
+     * @param  ?LocalDate  $factuareaVersion
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1InvoicesPublicLinkRegenerate(string $company, string $invoice, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse
+    {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $request = new Operations\PublicApiV1InvoicesPublicLinkRegenerateRequest(
+            company: $company,
+            invoice: $invoice,
+            idempotencyKey: $idempotencyKey,
+            factuareaVersion: $factuareaVersion,
+        );
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/invoices/{invoice}/public-link/regenerate', Operations\PublicApiV1InvoicesPublicLinkRegenerateRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.invoices.public_link_regenerate', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['200'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkRegenerateResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1InvoicesPublicLinkRegenerateResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Update invoice public link
      *
      * Applies an action to the public link: `revoke`, `activate`, `extend` (with `extend_days`), or `reset` to the plan default.
+     * - The resulting `state` is `active` or `revoked`; the expiry is set by the server and bounded by the plan (`max_days`), never unlimited.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesPublicLinkUpdateResponse
@@ -4401,13 +4360,8 @@ class Invoices
      */
     public function publicApiV1InvoicesPublicLinkUpdate(Operations\PublicApiV1InvoicesPublicLinkUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesPublicLinkUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4512,6 +4466,125 @@ class Invoices
     }
 
     /**
+     * Register a refund on an invoice
+     *
+     * Register the refund of what was collected in excess on an invoice, typically after a corrective invoice by differences. The ledger gets an entry with `kind: refund` and a NEGATIVE `amount`.
+     * - Only an issued invoice collected in excess qualifies; send `amount` positive, up to that excess.
+     * - 422 `business_rule_violation`: `invoice_not_payable`, `invoice_refund_not_overpaid` or `invoice_refund_exceeds_overpayment` (`param: amount`).
+     * - 422 for `refunded_on` later than today.
+     *
+     * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesRefundsCreateRequest  $request
+     * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesRefundsCreateResponse
+     * @throws \Factuarea\Sdk\Models\Errors\APIException
+     */
+    public function publicApiV1InvoicesRefundsCreate(Operations\PublicApiV1InvoicesRefundsCreateRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesRefundsCreateResponse
+    {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
+            $retryConfig = new Retry\RetryConfigBackoff(
+                initialIntervalMs: 500,
+                maxIntervalMs: 60000,
+                exponent: 1.5,
+                maxElapsedTimeMs: 3600000,
+                retryConnectionErrors: true,
+            );
+        }
+        $retryCodes = null;
+        if ($options) {
+            $retryCodes = $options->retryCodes;
+        }
+        if ($retryCodes === null) {
+            $retryCodes = [
+                '429',
+                '5xx',
+            ];
+        }
+        $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
+        $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/invoices/{invoice}/refunds', Operations\PublicApiV1InvoicesRefundsCreateRequest::class, $request);
+        $urlOverride = null;
+        $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body === null) {
+            throw new \Exception('Request body is required');
+        }
+        $httpOptions = array_merge_recursive($httpOptions, $body);
+        $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
+        if (! array_key_exists('headers', $httpOptions)) {
+            $httpOptions['headers'] = [];
+        }
+        $httpOptions['headers']['Accept'] = 'application/json';
+        $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
+        $httpRequest = new \GuzzleHttp\Psr7\Request('POST', $url);
+        $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.invoices.refunds_create', null, $this->sdkConfiguration->securitySource);
+        $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
+        $httpRequest = Utils\Utils::removeHeaders($httpRequest);
+        try {
+            $httpResponse = RetryUtils::retryWrapper(fn () => $this->sdkConfiguration->client->send($httpRequest, $httpOptions), $retryConfig, $retryCodes);
+        } catch (\GuzzleHttp\Exception\GuzzleException $error) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), null, $error);
+            $httpResponse = $res;
+        }
+        $contentType = $httpResponse->getHeader('Content-Type')[0] ?? '';
+
+        if (Utils\Utils::matchStatusCodes($httpResponse->getStatusCode(), ['4XX', '5XX'])) {
+            $res = $this->sdkConfiguration->hooks->afterError(new Hooks\AfterErrorContext($hookContext), $httpResponse, null);
+            $httpResponse = $res;
+        }
+
+        $statusCode = $httpResponse->getStatusCode();
+        if (Utils\Utils::matchStatusCodes($statusCode, ['201'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesRefundsCreateResponseBody', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $response = new Operations\PublicApiV1InvoicesRefundsCreateResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    object: $obj);
+
+                return $response;
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['500'])) {
+            if (Utils\Utils::matchContentType($contentType, 'application/json')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $serializer = Utils\JSON::createSerializer();
+                $responseData = (string) $httpResponse->getBody();
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Errors\Error', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj->rawResponse = $httpResponse;
+                throw $obj->toException();
+            } else {
+                throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+            }
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['4XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['5XX'])) {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('API error occurred', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        } else {
+            throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown status code received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
+        }
+    }
+
+    /**
      * Preview a payment reminder email
      *
      * Renders the HTML, subject, and resolved recipients of the reminder email without sending it. Same override fields as send-reminder.
@@ -4526,13 +4599,8 @@ class Invoices
      */
     public function publicApiV1InvoicesReminderPreview(string $company, string $invoice, ?Components\SendInvoiceReminderV1Request $body = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesReminderPreviewResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4655,13 +4723,8 @@ class Invoices
      */
     public function publicApiV1InvoicesReschedule(Operations\PublicApiV1InvoicesRescheduleRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesRescheduleResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4776,13 +4839,8 @@ class Invoices
      */
     public function publicApiV1InvoicesRevisePresentation(Operations\PublicApiV1InvoicesRevisePresentationRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesRevisePresentationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -4891,7 +4949,7 @@ class Invoices
      *
      * Reserve the issuance of a draft invoice for a future instant (`scheduled_for`).
      * - The invoice moves to `scheduled` and keeps its `BORRADOR` number; no series number is consumed yet.
-     * - Only a `draft` can be scheduled and the date must be in the future (422).
+     * - Only a `draft` can be scheduled (not a corrective draft) and the date must be in the future (422).
      * - With instalments, `due_on` must be the last one, else 422 `invoice_due_date_not_last_instalment`.
      * - It is issued when it runs, dated that day (not the draft date); if the series then has a later issued invoice it stays `scheduled` and is retried. `issue_and_send` also emails the client.
      *
@@ -4901,13 +4959,8 @@ class Invoices
      */
     public function publicApiV1InvoicesSchedule(Operations\PublicApiV1InvoicesScheduleRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesScheduleResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5026,13 +5079,8 @@ class Invoices
      */
     public function publicApiV1InvoicesSend(Operations\PublicApiV1InvoicesSendRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesSendResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5147,13 +5195,8 @@ class Invoices
      */
     public function publicApiV1InvoicesSendReminder(Operations\PublicApiV1InvoicesSendReminderRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesSendReminderResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5269,13 +5312,8 @@ class Invoices
      */
     public function publicApiV1InvoicesShow(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5392,13 +5430,8 @@ class Invoices
      */
     public function publicApiV1InvoicesSimplifiedEligibility(Components\SimplifiedInvoiceEligibilityV1Request $body, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesSimplifiedEligibilityResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5521,13 +5554,8 @@ class Invoices
      */
     public function publicApiV1InvoicesStats(string $company, ?LocalDate $dateFrom = null, ?LocalDate $dateTo = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesStatsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5647,13 +5675,8 @@ class Invoices
      */
     public function publicApiV1InvoicesStatuses(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesStatusesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5772,13 +5795,8 @@ class Invoices
      */
     public function publicApiV1InvoicesSubstituteSimplified(Components\SubstituteSimplifiedV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesSubstituteSimplifiedResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -5905,13 +5923,8 @@ class Invoices
      */
     public function publicApiV1InvoicesUnschedule(string $company, string $invoice, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesUnscheduleResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -6033,13 +6046,8 @@ class Invoices
      */
     public function publicApiV1InvoicesUnsend(string $company, string $invoice, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesUnsendResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -6147,7 +6155,7 @@ class Invoices
     /**
      * Update an invoice
      *
-     * Update a draft invoice; once issued, most fields are immutable per AEAT.
+     * Update a draft invoice, a corrective draft included (what it inherits from its original is rejected with 422); once issued, most fields are immutable per AEAT.
      * - Sending `lines` replaces the whole set; a line without tax takes the default tax or returns 422.
      * - `operation_on` cannot be after `issued_on` (422 `operation_date_after_issue_date`); `type` switches a draft between `F1` and `F2`.
      * - `payment_terms`: omitted keeps it, `null`, `[]` or a list replace it; any calendar write needs `expected_payment_terms_version` (428 missing, 409 stale).
@@ -6158,13 +6166,8 @@ class Invoices
      */
     public function publicApiV1InvoicesUpdate(Operations\PublicApiV1InvoicesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -6281,13 +6284,8 @@ class Invoices
      */
     public function publicApiV1InvoicesVerifactuCreate(string $company, string $invoice, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesVerifactuCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -6405,13 +6403,8 @@ class Invoices
      */
     public function publicApiV1InvoicesVerifactuGet(string $company, string $invoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1InvoicesVerifactuGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -6530,13 +6523,8 @@ class Invoices
      */
     public function publicApiV1InvoicesVoid(Operations\PublicApiV1InvoicesVoidRequest $request, ?Options $options = null): Operations\PublicApiV1InvoicesVoidResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

@@ -71,13 +71,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersActivities(Operations\PublicApiV1PurchaseOrdersActivitiesRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersActivitiesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -190,13 +185,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersAssignPresentation(Operations\PublicApiV1PurchaseOrdersAssignPresentationRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersAssignPresentationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -317,13 +307,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersBulkCreate(Components\BulkCreatePurchaseOrdersRequest $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersBulkCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -447,13 +432,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersBulkDelete(Components\BulkDeletePurchaseOrdersRequest $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersBulkDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -580,13 +560,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersBulkStatus(Components\BulkStatusPurchaseOrdersRequest $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersBulkStatusResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -707,13 +682,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersCancel(Operations\PublicApiV1PurchaseOrdersCancelRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersCancelResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -829,13 +799,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersClose(Operations\PublicApiV1PurchaseOrdersCloseRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersCloseResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -951,13 +916,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersConfirm(Operations\PublicApiV1PurchaseOrdersConfirmRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersConfirmResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1077,13 +1037,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersCreate(Components\CreatePurchaseOrderRequest $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1207,13 +1162,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersDelete(string $company, string $purchaseOrder, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1321,13 +1271,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersFindBySupplierReference(Components\FindPurchaseOrderBySupplierReferenceRequest $body, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersFindBySupplierReferenceResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1449,13 +1394,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersGetPresentation(string $company, string $purchaseOrder, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersGetPresentationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1577,13 +1517,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersImport(Components\ImportPurchaseOrdersV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersImportResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1724,13 +1659,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersImportTemplate(string $company, ?Operations\PublicApiV1PurchaseOrdersImportTemplateFormat $format = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersImportTemplateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1856,13 +1786,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersList(Operations\PublicApiV1PurchaseOrdersListRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1975,13 +1900,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersListPresentations(Operations\PublicApiV1PurchaseOrdersListPresentationsRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersListPresentationsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2096,13 +2016,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersMarkAsSent(Operations\PublicApiV1PurchaseOrdersMarkAsSentRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersMarkAsSentResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2220,13 +2135,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersMatch(string $company, string $purchaseOrder, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersMatchResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2344,13 +2254,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersPdf(string $company, string $purchaseOrder, ?string $download = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersPdfResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2472,13 +2377,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersPreviewImport(Components\ImportPurchaseOrdersV1Request $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersPreviewImportResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2602,13 +2502,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersReceivingPlan(Operations\PublicApiV1PurchaseOrdersReceivingPlanRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersReceivingPlanResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2721,13 +2616,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersRevisePresentation(Operations\PublicApiV1PurchaseOrdersRevisePresentationRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersRevisePresentationResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2845,13 +2735,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersSend(Operations\PublicApiV1PurchaseOrdersSendRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersSendResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -2979,13 +2864,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersShow(string $company, string $purchaseOrder, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3103,13 +2983,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersStats(string $company, ?LocalDate $dateFrom = null, ?LocalDate $dateTo = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersStatsResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3231,13 +3106,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersStatuses(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersStatusesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -3354,13 +3224,8 @@ class PurchaseOrders
      */
     public function publicApiV1PurchaseOrdersUpdate(Operations\PublicApiV1PurchaseOrdersUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseOrdersUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

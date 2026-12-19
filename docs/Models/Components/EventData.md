@@ -1940,3 +1940,57 @@ Components\EventDataPriceListItemUpdated $value = /* values here */
 Components\EventDataPriceListItemDeleted $value = /* values here */
 ```
 
+### `Components\EventDataPurchaseReceiptIssued`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataPurchaseReceiptIssued
+*/
+Components\EventDataPurchaseReceiptIssued $value = /* values here */
+```
+
+### `Components\EventDataPurchaseReceiptVoided`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataPurchaseReceiptVoided
+*/
+Components\EventDataPurchaseReceiptVoided $value = /* values here */
+```
+
+### `Components\EventDataSelfBilledInvoiceIssued`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSelfBilledInvoiceIssued
+*/
+Components\EventDataSelfBilledInvoiceIssued $value = /* values here */
+```
+
+### `Components\EventDataSelfBilledInvoiceAccepted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSelfBilledInvoiceAccepted
+*/
+Components\EventDataSelfBilledInvoiceAccepted $value = /* values here */
+```
+
+### `Components\EventDataSelfBilledInvoiceRejected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSelfBilledInvoiceRejected
+*/
+Components\EventDataSelfBilledInvoiceRejected $value = /* values here */
+```
+
+### `Components\EventDataSelfBilledInvoiceAnnulled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSelfBilledInvoiceAnnulled
+*/
+Components\EventDataSelfBilledInvoiceAnnulled $value = /* values here */
+```
+

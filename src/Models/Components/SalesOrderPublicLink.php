@@ -22,20 +22,21 @@ class SalesOrderPublicLink
     public SalesOrderPublicLinkObject $object;
 
     /**
-     * Absolute URL of the public page of the order.
-     *
-     * @var string $url
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('url')]
-    public string $url;
-
-    /**
      * Opaque identifier (UUID v7) of the sales order the link points to.
      *
      * @var string $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
     public string $id;
+
+    /**
+     * State of the order public link: `never_activated` (never turned on: it is activated when the order is sent or shared), `active` (open right now) or `revoked` (turned off by the owner).
+     *
+     * @var \Factuarea\Sdk\Models\Components\SalesOrderPublicLinkState $state
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('state')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\SalesOrderPublicLinkState')]
+    public SalesOrderPublicLinkState $state;
 
     /**
      * Whether the link opens now: neither revoked nor expired.
@@ -62,6 +63,14 @@ class SalesOrderPublicLink
     public int $viewsCount;
 
     /**
+     * Absolute URL of the public page of the order, or `null` while the link is not open (`state` is `never_activated` or `revoked`, or it has expired).
+     *
+     * @var ?string $url
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('url')]
+    public ?string $url;
+
+    /**
      * End of the validity of the link (ISO 8601), or `null` when it does not expire.
      *
      * @var ?\DateTime $expiresAt
@@ -79,23 +88,25 @@ class SalesOrderPublicLink
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\SalesOrderPublicLinkObject  $object
-     * @param  string  $url
      * @param  string  $id
+     * @param  \Factuarea\Sdk\Models\Components\SalesOrderPublicLinkState  $state
      * @param  bool  $enabled
      * @param  int  $maxDays
      * @param  int  $viewsCount
+     * @param  ?string  $url
      * @param  ?\DateTime  $expiresAt
      * @param  ?\DateTime  $lastViewedAt
      * @phpstan-pure
      */
-    public function __construct(SalesOrderPublicLinkObject $object, string $url, string $id, bool $enabled, int $maxDays, int $viewsCount, ?\DateTime $expiresAt = null, ?\DateTime $lastViewedAt = null)
+    public function __construct(SalesOrderPublicLinkObject $object, string $id, SalesOrderPublicLinkState $state, bool $enabled, int $maxDays, int $viewsCount, ?string $url = null, ?\DateTime $expiresAt = null, ?\DateTime $lastViewedAt = null)
     {
         $this->object = $object;
-        $this->url = $url;
         $this->id = $id;
+        $this->state = $state;
         $this->enabled = $enabled;
         $this->maxDays = $maxDays;
         $this->viewsCount = $viewsCount;
+        $this->url = $url;
         $this->expiresAt = $expiresAt;
         $this->lastViewedAt = $lastViewedAt;
     }

@@ -161,7 +161,7 @@ class ErrorDetails
     public ?string $lineId = null;
 
     /**
-     * Quantity the line still admits on the 422 quantity errors of conversions, as a decimal string.
+     * Quantity the line still admits on the 422 quantity errors of conversions, as a decimal string. On the 422 `advance_deduction_exceeds_pending` it is the base still pending deduction in the tax bucket of the advance invoice, as a two-decimal string (`0.00` when the advance is already fully deducted).
      *
      * @var ?string $pending
      */
@@ -244,6 +244,53 @@ class ErrorDetails
     public ?ErrorRecurringInvoice $recurringInvoice = null;
 
     /**
+     * Number of the advance invoice the 422 refers to, on `advance_invoice_not_deductible` and `advance_deduction_exceeds_pending`. Absent on `advance_deduction_exceeds_pending` when the advance cannot be named.
+     *
+     * @var ?string $advanceInvoiceNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance_invoice_number')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $advanceInvoiceNumber = null;
+
+    /**
+     * Free-text machine reason, a short snake_case string whose values depend on the error; it is not a closed enum. On 422 `advance_invoice_not_deductible` it says why the advance invoice cannot be deducted: `client_mismatch` (another client), `not_issued` (draft, annulled, missing or of another company), `not_an_advance` (not marked `is_advance`), `currency_mismatch`, `regime_mismatch` (another operation regime), `issued_after_final` (the advance was issued after this invoice) or `bucket_not_found` (the advance has no tax bucket with the VAT rate, surcharge, withholding, regime key and exemption cause of the line; see `bucket`).
+     *
+     * @var ?string $reason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reason')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $reason = null;
+
+    /**
+     * Tax bucket of the advance invoice the 422 refers to, on `advance_invoice_not_deductible` (reason `bucket_not_found`), `advance_deduction_exceeds_pending` and `advance_deduction_makes_bucket_negative`: the combination of fiscal attributes that groups lines.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\Bucket $bucket
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('bucket')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Bucket|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?Bucket $bucket = null;
+
+    /**
+     * Base the line tried to deduct from the bucket, as a two-decimal string, on 422 `advance_deduction_exceeds_pending`. It is above `pending`, the base the bucket still admits, except when the advance is already fully deducted: then both are `0.00`.
+     *
+     * @var ?string $requestedAmount
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('requested_amount')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $requestedAmount = null;
+
+    /**
+     * Numbers of the issued, non-annulled final invoices that deduct the advance invoice, on 422 `advance_invoice_has_deductions`: annul or rectify them first, which frees the advance, and then annul or rectify the advance invoice.
+     *
+     * @var ?array<string> $deductedIn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('deducted_in')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $deductedIn = null;
+
+    /**
      * End of the quota period on plan_limit_exceeded; null for resources without a period, including platform users.
      *
      * @var ?\DateTime $periodEnd
@@ -287,11 +334,16 @@ class ErrorDetails
      * @param  ?string  $currentTaxId
      * @param  ?string  $requestedTaxId
      * @param  ?\Factuarea\Sdk\Models\Components\ErrorRecurringInvoice  $recurringInvoice
+     * @param  ?string  $advanceInvoiceNumber
+     * @param  ?string  $reason
+     * @param  ?\Factuarea\Sdk\Models\Components\Bucket  $bucket
+     * @param  ?string  $requestedAmount
+     * @param  ?array<string>  $deductedIn
      * @param  ?\DateTime  $periodEnd
      * @param  ?string  $warehouseId
      * @phpstan-pure
      */
-    public function __construct(?string $operationId = null, ?array $rowErrors = null, ?array $rowIds = null, ?array $fieldErrors = null, ?string $existingResourceId = null, ?string $paymentSetupUrl = null, ?array $allowedValues = null, ?string $offendingField = null, ?float $expected = null, ?float $received = null, ?string $variantId = null, ?int $activeRules = null, ?int $limit = null, ?string $resource = null, ?int $current = null, ?string $lineId = null, ?string $pending = null, ?string $requestedQuantity = null, ?string $physicalQuantity = null, ?int $requested = null, ?int $groupIndex = null, ?array $months = null, ?string $currentTaxId = null, ?string $requestedTaxId = null, ?ErrorRecurringInvoice $recurringInvoice = null, ?\DateTime $periodEnd = null, ?string $warehouseId = null)
+    public function __construct(?string $operationId = null, ?array $rowErrors = null, ?array $rowIds = null, ?array $fieldErrors = null, ?string $existingResourceId = null, ?string $paymentSetupUrl = null, ?array $allowedValues = null, ?string $offendingField = null, ?float $expected = null, ?float $received = null, ?string $variantId = null, ?int $activeRules = null, ?int $limit = null, ?string $resource = null, ?int $current = null, ?string $lineId = null, ?string $pending = null, ?string $requestedQuantity = null, ?string $physicalQuantity = null, ?int $requested = null, ?int $groupIndex = null, ?array $months = null, ?string $currentTaxId = null, ?string $requestedTaxId = null, ?ErrorRecurringInvoice $recurringInvoice = null, ?string $advanceInvoiceNumber = null, ?string $reason = null, ?Bucket $bucket = null, ?string $requestedAmount = null, ?array $deductedIn = null, ?\DateTime $periodEnd = null, ?string $warehouseId = null)
     {
         $this->operationId = $operationId;
         $this->rowErrors = $rowErrors;
@@ -318,6 +370,11 @@ class ErrorDetails
         $this->currentTaxId = $currentTaxId;
         $this->requestedTaxId = $requestedTaxId;
         $this->recurringInvoice = $recurringInvoice;
+        $this->advanceInvoiceNumber = $advanceInvoiceNumber;
+        $this->reason = $reason;
+        $this->bucket = $bucket;
+        $this->requestedAmount = $requestedAmount;
+        $this->deductedIn = $deductedIn;
         $this->periodEnd = $periodEnd;
         $this->warehouseId = $warehouseId;
     }

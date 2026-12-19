@@ -9,7 +9,7 @@
 
 ## publicApiV1EventsList
 
-List events in your event log with cursor-based pagination. Each event records something that happened in your account (an invoice was paid, a quote accepted, …) and is the same object delivered to your webhook endpoints. Supports filtering by `type[in]` and `created[gte|lte]`.
+List events in your event log with cursor-based pagination. Each event records something that happened in your account (an invoice was paid, a quote accepted, …) and is the same object delivered to your webhook endpoints. Supports filtering by `type[in]` and `created[gte|lte]`. `aggregate_id` and `data` are `null` when the credential does not cover the read scope of the document that produced the event.
 
 ### Example Usage
 
@@ -66,7 +66,7 @@ if ($response->paginatedList !== null) {
 
 ## publicApiV1EventsShow
 
-Retrieve a single event by its `id`, a UUID v7. Useful for auditing and replaying webhook payloads. Returns `404 event_not_found` if the event does not exist or belongs to another company.
+Retrieve a single event by its `id`, a UUID v7. Useful for auditing and replaying webhook payloads. Returns `404 event_not_found` if the event does not exist or belongs to another company. `aggregate_id` and `data` are `null` when the credential does not cover the read scope of the document that produced the event.
 
 ### Example Usage
 

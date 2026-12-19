@@ -18,4 +18,5 @@ enum CreateSeriesRequestDocumentType: string
     case TransportDocument = 'transport_document';
     case SalesOrder = 'sales_order';
     case PurchaseOrder = 'purchase_order';
+    case PurchaseReceipt = 'purchase_receipt';
 }

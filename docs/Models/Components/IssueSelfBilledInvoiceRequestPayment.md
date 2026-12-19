@@ -1,0 +1,11 @@
+# IssueSelfBilledInvoiceRequestPayment
+
+Payment of the expense the invoice creates. It goes complete (`paid_on` and `method`) or not at all; without it the payment is registered later on the expense.
+
+
+## Fields
+
+| Field                                                                                                                    | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `paidOn`                                                                                                                 | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                            | :heavy_minus_sign:                                                                                                       | Date of the payment, as `YYYY-MM-DD`, not in the future.                                                                 |
+| `method`                                                                                                                 | [?Components\IssueSelfBilledInvoiceRequestMethod](../../Models/Components/IssueSelfBilledInvoiceRequestMethod.md)        | :heavy_minus_sign:                                                                                                       | Payment method: `cash`, `bank_transfer`, `card`, `check` or `other`. A cash payment of 1,000.00 EUR or more is rejected. |

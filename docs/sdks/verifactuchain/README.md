@@ -9,7 +9,7 @@
 ## publicApiV1VerifactuChainValidate
 
 Recompute the VeriFactu hash chain (`huella`) for your company and compare it with the stored values, without changing data.
-- Returns whether the chain is intact and, if not, the first corrupted record.
+- Returns whether the chain is intact and, if not, the first corrupted record. `is_valid` and the counters are those of the chain of your company; `chains` and `all_chains_valid` add one chain per supplier of your self-billed invoices.
 - Limited to 1 request per minute per credential and company; datasets over 50,000 records return 422 `dataset_too_large`.
 
 ### Example Usage

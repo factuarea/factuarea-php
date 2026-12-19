@@ -22,11 +22,23 @@ class PublicApiV1InvoicesDuplicateResponseBody
     public Components\Invoice $data;
 
     /**
+     * Notices about what the copy does NOT inherit from the original invoice. Present only when there is something to report, otherwise the key is absent. Today it carries one notice: the original was a final invoice that deducted advance payments (`ANTICIPO` lines), and the copy does not include those lines — an advance is only deducted in the final invoice it was applied to — so review the amounts and deduct the advance again if it applies. Advance invoices (`is_advance`) are copied as a draft that keeps the flag and need no notice.
+     *
+     * @var ?array<string> $warnings
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('warnings')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $warnings = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\Invoice  $data
+     * @param  ?array<string>  $warnings
      * @phpstan-pure
      */
-    public function __construct(Components\Invoice $data)
+    public function __construct(Components\Invoice $data, ?array $warnings = null)
     {
         $this->data = $data;
+        $this->warnings = $warnings;
     }
 }

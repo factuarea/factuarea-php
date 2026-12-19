@@ -41,7 +41,7 @@ class TenantPdfTemplate
     public int $version;
 
     /**
-     * Template kind: `commercial` (invoice, quote, pro forma, delivery note, sales order and purchase order), `transport-document` (transport control document, DeCA) or `logistic-sheet` (warehouse sheets: picking list, packing list, shipping label, transfer note, return sheet and receiving sheet). It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision.
+     * Template kind: `commercial` (invoice, quote, pro forma, delivery note, sales order and purchase order), `transport-document` (transport control document, DeCA), `logistic-sheet` (warehouse sheets: picking list, packing list, shipping label, transfer note, return sheet and receiving sheet) or `self-billing` (the three self-billing documents: purchase receipt, self-billed invoice and self-billing agreement; brand, font and colors plus its own footer and own text). Creating one needs the `self_billing` module. It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision.
      *
      * @var \Factuarea\Sdk\Models\Components\TenantPdfTemplateDocumentKind $documentKind
      */
@@ -72,7 +72,7 @@ class TenantPdfTemplate
     public \DateTime $updatedAt;
 
     /**
-     * Commercial document types the template serves. A `transport-document` or `logistic-sheet` template serves none of them: the list is empty and its only compatibility is the A4 format.
+     * Commercial document types the template serves. A `transport-document`, `logistic-sheet` or `self-billing` template serves none of them: the list is empty and its only compatibility is the A4 format.
      *
      * @var array<\Factuarea\Sdk\Models\Components\TenantPdfTemplateSupportedType> $supportedTypes
      */

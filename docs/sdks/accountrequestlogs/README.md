@@ -10,7 +10,8 @@
 ## publicApiV1AccountRequestLogsList
 
 List the requests made with ANY API key of your account, newest first, in the credential’s environment.
-- Filters: `method`, `status_range`, `only_errors`, `api_key_prefix`, `path_search`, `created_at[gte|lte]`; cursor is `starting_after`.
+- Includes calls to tools through the assistant transport (MCP), with `source: mcp` and their `tool`; those made with an OAuth credential have a null `api_key_prefix`.
+- Filters: `method`, `status_range`, `only_errors`, `api_key_prefix`, `path_search`, `source`, `created_at[gte|lte]`; cursor is `starting_after`.
 - Rows are purged after 30 days. Needs a credential reaching every tax ID, issued by an owner or admin.
 
 ### Example Usage
@@ -70,7 +71,7 @@ if ($response->apiRequestLogList !== null) {
 ## publicApiV1AccountRequestLogsShow
 
 Retrieve one request made with any API key of your account by the `req_…` id from the `X-Request-Id` header.
-- It is an opaque string, not a UUID v7; the body matches the listing.
+- It is an opaque string, not a UUID v7; the body matches the listing, including calls made through the assistant transport (MCP) with their `source` and `tool`.
 - A missing, foreign or purged request returns 404 `resource_not_found`.
 
 ### Example Usage

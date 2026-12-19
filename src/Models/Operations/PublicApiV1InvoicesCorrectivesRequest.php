@@ -29,6 +29,14 @@ class PublicApiV1InvoicesCorrectivesRequest
     public string $invoice;
 
     /**
+     * Also return the corrective invoices still in draft (`status: draft`, `number: null`). Defaults to `false`: only the issued ones, which are the ones that count as rectified.
+     *
+     * @var ?bool $includeDrafts
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=include_drafts')]
+    public ?bool $includeDrafts = null;
+
+    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -39,13 +47,15 @@ class PublicApiV1InvoicesCorrectivesRequest
     /**
      * @param  string  $company
      * @param  string  $invoice
+     * @param  ?bool  $includeDrafts
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, string $invoice, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $invoice, ?bool $includeDrafts = null, ?LocalDate $factuareaVersion = null)
     {
         $this->company = $company;
         $this->invoice = $invoice;
+        $this->includeDrafts = $includeDrafts;
         $this->factuareaVersion = $factuareaVersion;
     }
 }

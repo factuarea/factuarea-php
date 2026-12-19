@@ -12,3 +12,4 @@
 | `TransportDocument` | transport_document  |
 | `SalesOrder`        | sales_order         |
 | `PurchaseOrder`     | purchase_order      |
+| `PurchaseReceipt`   | purchase_receipt    |

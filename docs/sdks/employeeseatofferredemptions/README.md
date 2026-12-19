@@ -55,6 +55,43 @@ if ($response->twoHundredApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/cancel" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsCancelRequest(
+    company: '8709991d-c707-4d05-8a4c-34a28ed20052',
+    id: 'a7f7af99-54ca-410f-a8c8-c15a4d396d7a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelDurableOperationBody(),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsCancel(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/cancel" example="missing_api_key" -->
@@ -79,6 +116,80 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsCancelRequest(
     company: 'd82b4cb4-9628-4cdb-81d0-f88ca81be02e',
     id: '569078fa-3aff-457f-84d8-b8a66f127c5d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelDurableOperationBody(),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsCancel(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/cancel" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsCancelRequest(
+    company: 'ba399ab5-e989-4822-bcd5-494be6a1ecfa',
+    id: 'db4bbe17-1c2e-4ebd-be7a-084609a0920d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelDurableOperationBody(),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsCancel(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/cancel" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsCancelRequest(
+    company: 'b3c00a70-8225-4c2f-bb18-6aa19f2513db',
+    id: '8ac48380-f58d-461c-a276-230c26467c2e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CancelDurableOperationBody(),
@@ -337,6 +448,123 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsConfirmRequest(
     company: '452f6efe-3edf-4a6d-844b-1b54bd435998',
     id: 'a2d7b875-fb92-476c-ba64-a3ef40c1c462',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 28428,
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsConfirm(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.confirm" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/confirm" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsConfirmRequest(
+    company: '155664a8-11d3-457b-97a4-480f2548061f',
+    id: '38ae220b-dca4-49b2-914a-10b183ac84a2',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 28428,
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsConfirm(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.confirm" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/confirm" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsConfirmRequest(
+    company: '04faaab9-b2ec-4098-a88f-760315022186',
+    id: '79774bf6-25b1-423a-a59b-21d044169557',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 28428,
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsConfirm(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.confirm" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/confirm" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsConfirmRequest(
+    company: 'c6dc03a1-636d-43e0-bd9b-42bbd076a849',
+    id: '51175449-254a-4cf4-af6f-17bedaf4832d',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\VersionedDurableOperationBody(
@@ -720,6 +948,147 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.prepare" method="post" path="/companies/{company}/employee-seat-offer-redemptions" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PrepareEmployeeSeatOfferBody(
+    code: '<value>',
+    purchase: new Components\PurchaseEmployeeIndividualCreate(
+        profile: new Components\EmployeeBatchProfile(
+            firstName: 'Ana',
+            lastName: 'Acceptance',
+            email: 'Skyla_Gleichner@gmail.com',
+            employmentType: Components\EmployeeBatchProfileEmploymentType::PartTime,
+            contractHours: 792.91,
+            ccaa: Components\EmployeeBatchProfileCcaa::Vc,
+            hireDate: LocalDate::parse('2025-08-05'),
+        ),
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsPrepare(
+    company: 'b217d364-1757-4e5b-91f4-5c92574dd22c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.prepare" method="post" path="/companies/{company}/employee-seat-offer-redemptions" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PrepareEmployeeSeatOfferBody(
+    code: '<value>',
+    purchase: new Components\PurchaseEmployeeIndividualCreate(
+        profile: new Components\EmployeeBatchProfile(
+            firstName: 'Ana',
+            lastName: 'Acceptance',
+            email: 'Skyla_Gleichner@gmail.com',
+            employmentType: Components\EmployeeBatchProfileEmploymentType::PartTime,
+            contractHours: 792.91,
+            ccaa: Components\EmployeeBatchProfileCcaa::Vc,
+            hireDate: LocalDate::parse('2025-08-05'),
+        ),
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsPrepare(
+    company: '21e94bf5-d178-400b-a111-f837f742aa48',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.prepare" method="post" path="/companies/{company}/employee-seat-offer-redemptions" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PrepareEmployeeSeatOfferBody(
+    code: '<value>',
+    purchase: new Components\PurchaseEmployeeIndividualCreate(
+        profile: new Components\EmployeeBatchProfile(
+            firstName: 'Ana',
+            lastName: 'Acceptance',
+            email: 'Skyla_Gleichner@gmail.com',
+            employmentType: Components\EmployeeBatchProfileEmploymentType::PartTime,
+            contractHours: 792.91,
+            ccaa: Components\EmployeeBatchProfileCcaa::Vc,
+            hireDate: LocalDate::parse('2025-08-05'),
+        ),
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsPrepare(
+    company: '327e442d-a003-4057-a82a-10fbf6bb6b65',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -968,6 +1337,123 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsRefreshQuoteRequest(
     company: 'd7b54b04-dc56-49f0-abc4-5a951d273fea',
     id: '4a147c9a-c47c-435a-af88-675393c28efd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 518880,
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsRefreshQuote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.refresh_quote" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/quote" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsRefreshQuoteRequest(
+    company: 'a0345c5f-b5c1-402b-a040-0c8f4440fad2',
+    id: 'd5988110-e0fe-4b93-a51a-42c37fe2e3cc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 518880,
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsRefreshQuote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.refresh_quote" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/quote" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsRefreshQuoteRequest(
+    company: '8de49f54-85e7-4527-a432-0c9e8ed8d127',
+    id: '9f6bac61-ebef-4aa2-bfbe-1f692883b0bd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 518880,
+    ),
+);
+
+$response = $sdk->employeeSeatOfferRedemptions->publicApiV1EmployeeSeatOfferRedemptionsRefreshQuote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seat-offer-redemptions.refresh_quote" method="post" path="/companies/{company}/employee-seat-offer-redemptions/{id}/quote" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1EmployeeSeatOfferRedemptionsRefreshQuoteRequest(
+    company: '1832a238-cde8-4bab-a820-c12333e5d7b5',
+    id: '72b9081d-b43e-4578-8dbb-5c009ba3af4e',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\VersionedDurableOperationBody(

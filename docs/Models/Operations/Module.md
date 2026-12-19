@@ -31,3 +31,4 @@ Module key of the rule’s trigger, as the catalogue publishes it (e.g. `invoice
 | `Warehouses`            | warehouses              |
 | `Fulfilment`            | fulfilment              |
 | `Returns`               | returns                 |
+| `SelfBilling`           | self_billing            |

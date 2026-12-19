@@ -99,6 +99,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront_keys.create" method="post" path="/companies/{company}/storefront-keys" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontKeyRequest(
+    name: '<value>',
+    allowedOrigins: [
+        '<value 1>',
+    ],
+    scopes: [],
+);
+
+$response = $sdk->storefrontKeys->publicApiV1StorefrontKeysCreate(
+    company: '45ae5215-67ca-4a68-9387-c62f2cee69f7',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.storefront_keys.create" method="post" path="/companies/{company}/storefront-keys" example="invalid_api_key" -->
@@ -209,6 +249,86 @@ $body = new Components\CreateStorefrontKeyRequest(
 
 $response = $sdk->storefrontKeys->publicApiV1StorefrontKeysCreate(
     company: 'caa68387-c62f-42ce-8e69-f7478ecf71cd',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront_keys.create" method="post" path="/companies/{company}/storefront-keys" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontKeyRequest(
+    name: '<value>',
+    allowedOrigins: [
+        '<value 1>',
+    ],
+    scopes: [],
+);
+
+$response = $sdk->storefrontKeys->publicApiV1StorefrontKeysCreate(
+    company: '75fc15fc-60cc-4860-b2c2-f58eed15b426',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront_keys.create" method="post" path="/companies/{company}/storefront-keys" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontKeyRequest(
+    name: '<value>',
+    allowedOrigins: [
+        '<value 1>',
+    ],
+    scopes: [],
+);
+
+$response = $sdk->storefrontKeys->publicApiV1StorefrontKeysCreate(
+    company: '78ecf71c-d3cd-4df1-b2f1-340706ce9770',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

@@ -1,6 +1,6 @@
 # SeriesPdfTemplateDocumentType
 
-PDF family of the series type. Series types without a series template (contract, transport_document, purchase_order and return) are reported by their type name and are never selectable.
+PDF family of the series type. Series types without a series template (contract, transport_document, purchase_order, return, purchase_receipt and self_billed_invoice) are reported by their type name and are never selectable.
 
 
 ## Values
@@ -16,3 +16,5 @@ PDF family of the series type. Series types without a series template (contract,
 | `Contract`          | contract            |
 | `PurchaseOrder`     | purchase_order      |
 | `Return`            | return              |
+| `PurchaseReceipt`   | purchase_receipt    |
+| `SelfBilledInvoice` | self_billed_invoice |

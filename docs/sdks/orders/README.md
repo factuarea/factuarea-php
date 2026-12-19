@@ -443,6 +443,170 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: parameter_invalid_enum
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront.orders.create" method="post" path="/companies/{company}/storefront/orders" example="parameter_invalid_enum" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontOrderRequest(
+    marketingConsent: true,
+    buyerName: '<value>',
+    buyerEmail: 'Alverta.Schumm@gmail.com',
+    shippingAddressLine: '<value>',
+    shippingCity: '<value>',
+    shippingCountry: '<value>',
+);
+
+$response = $sdk->storefront->orders->publicApiV1StorefrontOrdersCreate(
+    company: 'a2e50f7b-9dad-4474-b74a-77bfe812e543',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: parameter_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront.orders.create" method="post" path="/companies/{company}/storefront/orders" example="parameter_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontOrderRequest(
+    marketingConsent: true,
+    buyerName: '<value>',
+    buyerEmail: 'Alverta.Schumm@gmail.com',
+    shippingAddressLine: '<value>',
+    shippingCity: '<value>',
+    shippingCountry: '<value>',
+);
+
+$response = $sdk->storefront->orders->publicApiV1StorefrontOrdersCreate(
+    company: '94c7f8ff-92e1-40bb-bfcc-237ef1726c01',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: parameter_invalid_range
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront.orders.create" method="post" path="/companies/{company}/storefront/orders" example="parameter_invalid_range" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontOrderRequest(
+    marketingConsent: true,
+    buyerName: '<value>',
+    buyerEmail: 'Alverta.Schumm@gmail.com',
+    shippingAddressLine: '<value>',
+    shippingCity: '<value>',
+    shippingCountry: '<value>',
+);
+
+$response = $sdk->storefront->orders->publicApiV1StorefrontOrdersCreate(
+    company: '5792d362-5e5f-4bf8-8267-aac25f930787',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: parameter_unknown
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.storefront.orders.create" method="post" path="/companies/{company}/storefront/orders" example="parameter_unknown" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStorefrontOrderRequest(
+    marketingConsent: true,
+    buyerName: '<value>',
+    buyerEmail: 'Alverta.Schumm@gmail.com',
+    shippingAddressLine: '<value>',
+    shippingCity: '<value>',
+    shippingCountry: '<value>',
+);
+
+$response = $sdk->storefront->orders->publicApiV1StorefrontOrdersCreate(
+    company: '5105d607-df52-42f2-9086-6cf340e47487',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 

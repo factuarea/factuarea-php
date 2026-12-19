@@ -61,13 +61,8 @@ class Grants
      */
     public function publicApiV1AccountMembersGrantsDelete(Operations\PublicApiV1AccountMembersGrantsDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1AccountMembersGrantsDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -172,13 +167,8 @@ class Grants
      */
     public function publicApiV1AccountMembersGrantsList(string $account, string $member, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountMembersGrantsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -297,13 +287,8 @@ class Grants
      */
     public function publicApiV1AccountMembersGrantsShow(string $account, string $member, string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountMembersGrantsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -421,13 +406,8 @@ class Grants
      */
     public function publicApiV1AccountMembersGrantsUpdate(Operations\PublicApiV1AccountMembersGrantsUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1AccountMembersGrantsUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

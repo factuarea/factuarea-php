@@ -277,7 +277,7 @@ class InvoiceLine
     public ?PackGroup $packGroup;
 
     /**
-     * Kind of line. `NORMAL` is an ordinary line of the issuer's own operation. `SUPLIDO` is a DISBURSEMENT: an amount the issuer paid in the name and on behalf of the client (an official fee, duty or registry charge) and now re-invoices at cost. Under art. 78.Tres.3 of the Spanish VAT Act (LIVA) a disbursement is not part of the issuer's taxable base, so a `SUPLIDO` line stays out of `subtotal`, `taxes_total` and `total`, is aggregated into `total_disbursements` instead, carries no VAT, withholding, surcharge, discount or product, and is never declared in the AEAT VeriFactu record. Always present and never `null` in a response (a line created before this field existed reads as `NORMAL`); optional on write, where it defaults to `NORMAL`.
+     * Kind of line. `NORMAL` is an ordinary line of the issuer's own operation. `SUPLIDO` is a DISBURSEMENT: an amount the issuer paid in the name and on behalf of the client (an official fee, duty or registry charge) and now re-invoices at cost. Under art. 78.Tres.3 of the Spanish VAT Act (LIVA) a disbursement is not part of the issuer's taxable base, so a `SUPLIDO` line stays out of `subtotal`, `taxes_total` and `total`, is aggregated into `total_disbursements` instead, carries no VAT, withholding, surcharge, discount or product, and is never declared in the AEAT VeriFactu record. `ANTICIPO` is the DEDUCTION of an advance payment already invoiced: it sits in the final invoice next to the lines of the whole operation, carries `quantity` -1 and a positive `unit_price` equal to the base deducted, takes the VAT, surcharge, withholding, regime key and exemption cause of the tax bucket of the advance invoice it deducts, and so reaches `subtotal`, `taxes_total` and `total` as a NEGATIVE amount (it enters the net breakdown of the AEAT VeriFactu record by tax bucket, like any taxable line). It names the advance invoice in `advance_invoice_id` and carries no product, pack or discount. Always present and never `null` in a response (a line created before this field existed reads as `NORMAL`); optional on write, where it defaults to `NORMAL`.
      *
      * @var ?\Factuarea\Sdk\Models\Components\InvoiceLineLineType $lineType
      */
@@ -338,6 +338,24 @@ class InvoiceLine
     #[\Speakeasy\Serializer\Annotation\SerializedName('aeat_tax_code')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?string $aeatTaxCode = null;
+
+    /**
+     * On an `ANTICIPO` line, the ID (UUID v7) of the advance invoice it deducts; `null` on every other line. Required on write when `line_type` is `ANTICIPO` and rejected on any other line type. The advance invoice must belong to the same company and client, be issued, marked `is_advance`, share currency and operation regime, and not be issued after this invoice.
+     *
+     * @var ?string $advanceInvoiceId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance_invoice_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $advanceInvoiceId = null;
+
+    /**
+     * On an `ANTICIPO` line, the number of the advance invoice it deducts, for display; `null` on every other line. Read-only: derived from `advance_invoice_id`.
+     *
+     * @var ?string $advanceInvoiceNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance_invoice_number')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $advanceInvoiceNumber = null;
 
     /**
      * Reference of the supporting document that originated the disbursement — the receipt or fee number issued by the public body (≤100 chars). REQUIRED on a `SUPLIDO` line (a disbursement without its supporting reference is rejected with 422) and `null` on a normal line. Free text on purpose: the receipt of a public body is rarely a supplier invoice.
@@ -418,13 +436,15 @@ class InvoiceLine
      * @param  ?string  $regimeKey
      * @param  ?string  $exemptionReason
      * @param  ?string  $aeatTaxCode
+     * @param  ?string  $advanceInvoiceId
+     * @param  ?string  $advanceInvoiceNumber
      * @param  ?string  $sourceInvoiceReference
      * @param  ?array<string>  $sourceInvoiceIds
      * @param  ?string  $unit
      * @param  ?string  $exemptionReasonText
      * @phpstan-pure
      */
-    public function __construct(InvoiceLineObject $object, float $quantity, string $unitPrice, float $taxRate, float $retentionRate, float $surchargeRate, float $discountPercent, string $subtotal, string $taxes, string $total, array $options, string $id, array $deliveryNotesReferences, ?string $description = null, ?string $additionalDescription = null, ?ProductRef $product = null, ?InvoiceLineVariant $variant = null, ?InvoiceLinePresentation $presentation = null, ?string $itemKind = null, ?InvoiceLineCommercialUnitCode $commercialUnitCode = null, ?InvoiceLineBaseUnitCode $baseUnitCode = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $priceListId = null, ?string $priceListName = null, ?string $priceSource = null, ?InvoiceLinePriceUnitCode $priceUnitCode = null, ?string $countedQuantity = null, ?InvoiceLineCountedUnit $countedUnit = null, ?InvoiceLineConfiguration $configuration = null, ?InvoiceLinePriceSemantics $priceSemantics = null, ?string $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?PackGroup $packGroup = null, ?InvoiceLineLineType $lineType = null, ?InvoiceLineReferences $businessReferences = null, ?int $sequenceNumber = null, ?InvoiceLineIndirectTaxRegime $indirectTaxRegime = null, ?string $regimeKey = null, ?string $exemptionReason = null, ?string $aeatTaxCode = null, ?string $sourceInvoiceReference = null, ?array $sourceInvoiceIds = null, ?string $unit = null, ?string $exemptionReasonText = null)
+    public function __construct(InvoiceLineObject $object, float $quantity, string $unitPrice, float $taxRate, float $retentionRate, float $surchargeRate, float $discountPercent, string $subtotal, string $taxes, string $total, array $options, string $id, array $deliveryNotesReferences, ?string $description = null, ?string $additionalDescription = null, ?ProductRef $product = null, ?InvoiceLineVariant $variant = null, ?InvoiceLinePresentation $presentation = null, ?string $itemKind = null, ?InvoiceLineCommercialUnitCode $commercialUnitCode = null, ?InvoiceLineBaseUnitCode $baseUnitCode = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $priceListId = null, ?string $priceListName = null, ?string $priceSource = null, ?InvoiceLinePriceUnitCode $priceUnitCode = null, ?string $countedQuantity = null, ?InvoiceLineCountedUnit $countedUnit = null, ?InvoiceLineConfiguration $configuration = null, ?InvoiceLinePriceSemantics $priceSemantics = null, ?string $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?PackGroup $packGroup = null, ?InvoiceLineLineType $lineType = null, ?InvoiceLineReferences $businessReferences = null, ?int $sequenceNumber = null, ?InvoiceLineIndirectTaxRegime $indirectTaxRegime = null, ?string $regimeKey = null, ?string $exemptionReason = null, ?string $aeatTaxCode = null, ?string $advanceInvoiceId = null, ?string $advanceInvoiceNumber = null, ?string $sourceInvoiceReference = null, ?array $sourceInvoiceIds = null, ?string $unit = null, ?string $exemptionReasonText = null)
     {
         $this->object = $object;
         $this->quantity = $quantity;
@@ -467,6 +487,8 @@ class InvoiceLine
         $this->regimeKey = $regimeKey;
         $this->exemptionReason = $exemptionReason;
         $this->aeatTaxCode = $aeatTaxCode;
+        $this->advanceInvoiceId = $advanceInvoiceId;
+        $this->advanceInvoiceNumber = $advanceInvoiceNumber;
         $this->sourceInvoiceReference = $sourceInvoiceReference;
         $this->sourceInvoiceIds = $sourceInvoiceIds;
         $this->unit = $unit;

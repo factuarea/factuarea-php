@@ -9,15 +9,15 @@ supports and how deprecations and breaking changes are handled.
 
 | PHP version | Status                              |
 | ----------- | ----------------------------------- |
-| **8.2**     | ✅ Supported — minimum, CI-tested   |
-| **8.3**     | ✅ Supported — CI-tested            |
+| **8.3**     | ✅ Supported — minimum, CI-tested   |
 | **8.4**     | ✅ Supported — CI-tested            |
-| ≤ 8.1       | ❌ Not supported (EOL / below floor) |
+| ≤ 8.2       | ❌ Not supported (EOL / below floor) |
 
-The minimum is declared in [`composer.json`](composer.json) (`"php": ">=8.2"`).
-Every push and pull request runs the full test suite against PHP 8.2, 8.3, and
-8.4 in [CI](.github/workflows/ci.yml); a release tag re-runs the same matrix
-before publishing.
+The minimum is declared in [`composer.json`](composer.json) (`"php": ">=8.3"`).
+Every push and pull request runs the full test suite against PHP 8.3 and 8.4 in
+[CI](.github/workflows/ci.yml); a release tag re-runs the same matrix before
+publishing. PHP 8.2 was dropped in `0.14.0`: its security support ends on
+2026-12-31, and the dev dependencies the generator pins require PHP 8.3.
 
 ### Dependencies
 

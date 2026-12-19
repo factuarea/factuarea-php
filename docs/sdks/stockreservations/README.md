@@ -95,6 +95,44 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.create" method="post" path="/companies/{company}/stock-reservations" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStockReservationRequest(
+    holderType: '<value>',
+    holderId: '27f63a19-769b-4b6e-bbe0-4e30556c1bf9',
+    lines: [],
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsCreate(
+    company: '57de4049-e534-472b-82c6-99854862b4c6',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.create" method="post" path="/companies/{company}/stock-reservations" example="invalid_api_key" -->
@@ -199,6 +237,82 @@ $body = new Components\CreateStockReservationRequest(
 
 $response = $sdk->stockReservations->publicApiV1StockReservationsCreate(
     company: '1650ec83-286b-4b7a-be44-852d1cee89aa',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.create" method="post" path="/companies/{company}/stock-reservations" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStockReservationRequest(
+    holderType: '<value>',
+    holderId: '27f63a19-769b-4b6e-bbe0-4e30556c1bf9',
+    lines: [],
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsCreate(
+    company: '27f63a19-769b-4b6e-bbe0-4e30556c1bf9',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.create" method="post" path="/companies/{company}/stock-reservations" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateStockReservationRequest(
+    holderType: '<value>',
+    holderId: '27f63a19-769b-4b6e-bbe0-4e30556c1bf9',
+    lines: [],
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsCreate(
+    company: '451650ec-8328-46bb-a7ae-44852d1cee89',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -365,6 +479,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.find_by_holder" method="post" path="/companies/{company}/stock-reservations/find-by-holder" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindStockReservationsByHolderRequest(
+    holderType: '<value>',
+    holderId: 'fc79a1c2-b9b9-4e22-aff4-0815263718c0',
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsFindByHolder(
+    company: 'b1b2d3f6-e084-43fa-b275-b734f97226f4',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.find_by_holder" method="post" path="/companies/{company}/stock-reservations/find-by-holder" example="invalid_api_key" -->
@@ -464,6 +614,78 @@ $body = new Components\FindStockReservationsByHolderRequest(
 
 $response = $sdk->stockReservations->publicApiV1StockReservationsFindByHolder(
     company: '3d961fff-82dc-4a69-af2f-5822a7605e58',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.find_by_holder" method="post" path="/companies/{company}/stock-reservations/find-by-holder" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindStockReservationsByHolderRequest(
+    holderType: '<value>',
+    holderId: 'fc79a1c2-b9b9-4e22-aff4-0815263718c0',
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsFindByHolder(
+    company: 'fc79a1c2-b9b9-4e22-aff4-0815263718c0',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.find_by_holder" method="post" path="/companies/{company}/stock-reservations/find-by-holder" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\FindStockReservationsByHolderRequest(
+    holderType: '<value>',
+    holderId: 'fc79a1c2-b9b9-4e22-aff4-0815263718c0',
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsFindByHolder(
+    company: 'a3d961ff-f82d-4ca6-a9f2-f5822a7605e5',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -692,6 +914,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.release_by_holder" method="post" path="/companies/{company}/stock-reservations/release-by-holder" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ReleaseStockReservationsByHolderRequest(
+    holderType: '<value>',
+    holderId: '20daef25-0bb7-4173-9877-e2ee3c4d6ccf',
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsReleaseByHolder(
+    company: '9f194436-ed7d-45c5-ae3d-7ea9fec59cd3',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.release_by_holder" method="post" path="/companies/{company}/stock-reservations/release-by-holder" example="invalid_api_key" -->
@@ -793,6 +1052,80 @@ $body = new Components\ReleaseStockReservationsByHolderRequest(
 
 $response = $sdk->stockReservations->publicApiV1StockReservationsReleaseByHolder(
     company: '2272b429-6273-4666-83ca-187c8b437713',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.release_by_holder" method="post" path="/companies/{company}/stock-reservations/release-by-holder" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ReleaseStockReservationsByHolderRequest(
+    holderType: '<value>',
+    holderId: '20daef25-0bb7-4173-9877-e2ee3c4d6ccf',
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsReleaseByHolder(
+    company: '20daef25-0bb7-4173-9877-e2ee3c4d6ccf',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_reservations.release_by_holder" method="post" path="/companies/{company}/stock-reservations/release-by-holder" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ReleaseStockReservationsByHolderRequest(
+    holderType: '<value>',
+    holderId: '20daef25-0bb7-4173-9877-e2ee3c4d6ccf',
+);
+
+$response = $sdk->stockReservations->publicApiV1StockReservationsReleaseByHolder(
+    company: 'c2272b42-9627-4366-863c-a187c8b43771',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

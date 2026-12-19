@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** UpdateInvoiceRequest - Update a draft invoice. Omitted commercial fields preserve their values; null clears, reference objects merge by key and lists replace while preserving order and duplicates. Retain lines.N.id (UUID v7) to keep a line when reordering; omit it for a new line. Repeated, retired or foreign identities reject the whole update. A non-null reference date requires its paired reference after merging. Header references have only three supported keys (20 characters); line references have five pairs, delivery-note numbers have 30 characters, literals 250 and sequence_number accepts only JSON integers 0-2147483647. Administrative centres null inherits the frozen snapshot; [] selects none. Source line ids, source trees and administrative snapshot/version fields are read-only. payment_terms omitted preserves; null removes only in draft, [] explicitly selects none, list replaces the whole schedule. A nonempty replacement sent without `due_on` moves `due_on` to its last instalment, the date on which the invoice falls due. Every supplied calendar requires raw JSON-integer expected_payment_terms_version >= 0, including no-op/null/[]. If total_to_pay changes with a nonempty current calendar, provide a balanced replacement in the same request. Missing version=428, stale=409 with current_version after authorization; no partial line/fiscal-tree/calendar save. Optional row id is non-null UUID v7; omission always makes a new identity and excluded old identities retire. Versions/source/currency/timestamps/legacy_context are server-owned. Explicit row accounts never use a live fallback; reads do not adapt legacy. */
+/** UpdateInvoiceRequest - Update a draft invoice. Omitted commercial fields preserve their values; null clears, reference objects merge by key and lists replace while preserving order and duplicates. Retain lines.N.id (UUID v7) to keep a line when reordering; omit it for a new line. When you replace the lines, resend `line_type` and `advance_invoice_id` on every `ANTICIPO` line (a deduction of an advance payment) and on every `SUPLIDO` line: a line sent as `NORMAL` stops being a deduction. Repeated, retired or foreign identities reject the whole update. A non-null reference date requires its paired reference after merging. Header references have only three supported keys (20 characters); line references have five pairs, delivery-note numbers have 30 characters, literals 250 and sequence_number accepts only JSON integers 0-2147483647. Administrative centres null inherits the frozen snapshot; [] selects none. Source trees and administrative snapshot/version fields are read-only; `lines[].source_line_id` is accepted only on a corrective draft. payment_terms omitted preserves; null removes only in draft, [] explicitly selects none, list replaces the whole schedule. A nonempty replacement sent without `due_on` moves `due_on` to its last instalment, the date on which the invoice falls due. Every supplied calendar requires raw JSON-integer expected_payment_terms_version >= 0, including no-op/null/[]. If total_to_pay changes with a nonempty current calendar, provide a balanced replacement in the same request. Missing version=428, stale=409 with current_version after authorization; no partial line/fiscal-tree/calendar save. Optional row id is non-null UUID v7; omission always makes a new identity and excluded old identities retire. Versions/source/currency/timestamps/legacy_context are server-owned. Explicit row accounts never use a live fallback; reads do not adapt legacy. Optional `operation_regime`: changing it outside draft returns 422 `invoice_not_editable_in_current_state`; `null` recomputes it from the final lines. A corrective draft accepts `correction_reason`, `correction_type`, `correction_nature`, `correction_code`, `justification`, `client_id`, `series_id`, `due_on`, `lines` (negative quantities allowed, with `source_line_id`), `payment_terms`, `notes`, `tags`, `custom_fields`, `external_id`, `metadata` and `pdf_template_id`; the rest is inherited from the original invoice and any other field returns 422. On an invoice that is not a corrective draft the `correction_*` fields and `justification` are validated but have no effect. */
 class UpdateInvoiceRequest
 {
     /**
@@ -149,6 +149,24 @@ class UpdateInvoiceRequest
 
     /**
      *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionReason $correctionReason
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('correction_reason')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionReason|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateInvoiceRequestCorrectionReason $correctionReason = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionType $correctionType
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('correction_type')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionType|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateInvoiceRequestCorrectionType $correctionType = null;
+
+    /**
+     *
      * @var ?\Factuarea\Sdk\Models\Components\InvoiceHeaderReferences $businessReferences
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('business_references')]
@@ -230,6 +248,16 @@ class UpdateInvoiceRequest
     public ?LocalDate $operationOn = null;
 
     /**
+     * VAT operation regime: `general`, `intracomunitaria`, `importacion_exportacion` or `isp`. Changing it outside draft returns 422 `invoice_not_editable_in_current_state`; `null` recomputes it from the final lines; omitted keeps it, except that replacing the lines of a draft whose regime is `general` or no longer fits recomputes it. A regime that requires zero VAT is rejected with 422 `exemption_cause_contradicts_taxed_lines` when a line is taxed. A reverse-charge invoice (`isp`) that still carries VAT on a line (a draft saved by the web application) cannot be issued or scheduled: the same 422 answers until its lines are at 0 % or its regime is `general`. `intracomunitaria` is rejected with 422 `intracommunity_regime_outside_vat_territory` from the Canary Islands, Ceuta, Melilla or with IGIC/IPSI.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestOperationRegime $operationRegime
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('operation_regime')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestOperationRegime|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateInvoiceRequestOperationRegime $operationRegime = null;
+
+    /**
      *
      * @var ?string $notes
      */
@@ -259,6 +287,32 @@ class UpdateInvoiceRequest
     public ?array $metadata = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionNature $correctionNature
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('correction_nature')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionNature|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateInvoiceRequestCorrectionNature $correctionNature = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionCode $correctionCode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('correction_code')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionCode|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateInvoiceRequestCorrectionCode $correctionCode = null;
+
+    /**
+     *
+     * @var ?string $justification
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('justification')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $justification = null;
+
+    /**
      * $tags
      *
      * @var ?array<string> $tags
@@ -279,6 +333,15 @@ class UpdateInvoiceRequest
     public ?array $customFields = null;
 
     /**
+     * Marks the invoice as an advance invoice (complete `F1` with all lines `NORMAL`, not an intra-EU goods delivery). On a draft it can be switched on or off; once issued it cannot change (422 `advance_flag_immutable`). Omitted keeps the current value.
+     *
+     * @var ?bool $isAdvance
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_advance')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isAdvance = null;
+
+    /**
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestLine>  $lines
      * @param  ?int  $expectedPaymentTermsVersion
      * @param  mixed  $paymentTermsVersion
@@ -294,6 +357,8 @@ class UpdateInvoiceRequest
      * @param  ?int  $expectedSelectionVersion
      * @param  ?LocalDate  $issuedOn
      * @param  ?LocalDate  $dueOn
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionReason  $correctionReason
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionType  $correctionType
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceHeaderReferences  $businessReferences
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceInvoicingPeriod  $invoicingPeriod
      * @param  ?array<string>  $legalLiterals
@@ -303,14 +368,19 @@ class UpdateInvoiceRequest
      * @param  ?string  $priceListId
      * @param  ?string  $pdfTemplateId
      * @param  ?LocalDate  $operationOn
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestOperationRegime  $operationRegime
      * @param  ?string  $notes
      * @param  ?string  $externalId
      * @param  ?array<string, string>  $metadata
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionNature  $correctionNature
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCorrectionCode  $correctionCode
+     * @param  ?string  $justification
      * @param  ?array<string>  $tags
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateInvoiceRequestCustomField>  $customFields
+     * @param  ?bool  $isAdvance
      * @phpstan-pure
      */
-    public function __construct(?array $lines = null, ?int $expectedPaymentTermsVersion = null, mixed $paymentTermsVersion = null, mixed $paymentTermsSource = null, mixed $paymentTermsCurrency = null, mixed $paymentTermsCapturedAt = null, mixed $paymentTermsFrozenAt = null, mixed $legacyContext = null, mixed $paymentTermsLegacyContext = null, ?string $clientId = null, ?UpdateInvoiceRequestType $type = null, ?UpdateInvoiceRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?LocalDate $issuedOn = null, ?LocalDate $dueOn = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $legalLiterals = null, ?array $administrativeCentres = null, ?array $paymentTerms = null, ?string $seriesId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null)
+    public function __construct(?array $lines = null, ?int $expectedPaymentTermsVersion = null, mixed $paymentTermsVersion = null, mixed $paymentTermsSource = null, mixed $paymentTermsCurrency = null, mixed $paymentTermsCapturedAt = null, mixed $paymentTermsFrozenAt = null, mixed $legacyContext = null, mixed $paymentTermsLegacyContext = null, ?string $clientId = null, ?UpdateInvoiceRequestType $type = null, ?UpdateInvoiceRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?LocalDate $issuedOn = null, ?LocalDate $dueOn = null, ?UpdateInvoiceRequestCorrectionReason $correctionReason = null, ?UpdateInvoiceRequestCorrectionType $correctionType = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $legalLiterals = null, ?array $administrativeCentres = null, ?array $paymentTerms = null, ?string $seriesId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?LocalDate $operationOn = null, ?UpdateInvoiceRequestOperationRegime $operationRegime = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?UpdateInvoiceRequestCorrectionNature $correctionNature = null, ?UpdateInvoiceRequestCorrectionCode $correctionCode = null, ?string $justification = null, ?array $tags = null, ?array $customFields = null, ?bool $isAdvance = null)
     {
         $this->lines = $lines;
         $this->expectedPaymentTermsVersion = $expectedPaymentTermsVersion;
@@ -327,6 +397,8 @@ class UpdateInvoiceRequest
         $this->expectedSelectionVersion = $expectedSelectionVersion;
         $this->issuedOn = $issuedOn;
         $this->dueOn = $dueOn;
+        $this->correctionReason = $correctionReason;
+        $this->correctionType = $correctionType;
         $this->businessReferences = $businessReferences;
         $this->invoicingPeriod = $invoicingPeriod;
         $this->legalLiterals = $legalLiterals;
@@ -336,10 +408,15 @@ class UpdateInvoiceRequest
         $this->priceListId = $priceListId;
         $this->pdfTemplateId = $pdfTemplateId;
         $this->operationOn = $operationOn;
+        $this->operationRegime = $operationRegime;
         $this->notes = $notes;
         $this->externalId = $externalId;
         $this->metadata = $metadata;
+        $this->correctionNature = $correctionNature;
+        $this->correctionCode = $correctionCode;
+        $this->justification = $justification;
         $this->tags = $tags;
         $this->customFields = $customFields;
+        $this->isAdvance = $isAdvance;
     }
 }

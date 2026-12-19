@@ -141,6 +141,47 @@ if ($response->pdfCommercialIdentity !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.archive" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/archive" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequest(
+    company: 'fdccbf49-ca20-47be-b911-f0b622151666',
+    identity: '39232e12-d655-43b4-9bde-21520eeb867c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequestBody(
+        expectedVersion: 281963,
+        expectedImpactFingerprint: '<value>',
+        replacements: [],
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesArchive(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.archive" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/archive" example="invalid_api_key" -->
@@ -247,6 +288,88 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequest(
     company: 'f9cd816d-e482-4ac6-bb8e-30ca5bc82c59',
     identity: '6662501a-3cfe-4de6-aa90-4abad8ff1325',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequestBody(
+        expectedVersion: 281963,
+        expectedImpactFingerprint: '<value>',
+        replacements: [],
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesArchive(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.archive" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/archive" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequest(
+    company: '45d6225c-a645-4e17-90e3-6c7258878f1c',
+    identity: '48e31bc2-e9b9-49e4-9fa3-1f3c1dc609aa',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequestBody(
+        expectedVersion: 281963,
+        expectedImpactFingerprint: '<value>',
+        replacements: [],
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesArchive(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.archive" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/archive" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequest(
+    company: '77fa1085-5c55-44cb-9def-bab135e546c0',
+    identity: 'dd6a1040-d857-45f5-b1d9-113649d3d85b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfCommercialIdentitiesArchiveRequestBody(
@@ -398,6 +521,43 @@ if ($response->pdfCommercialIdentity !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.create" method="post" path="/companies/{company}/pdf-commercial-identities" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfCommercialIdentitiesCreateRequestBody(
+    name: '<value>',
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesCreate(
+    company: 'f0f42487-03f4-483c-ae0d-bd5420e702a2',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.create" method="post" path="/companies/{company}/pdf-commercial-identities" example="invalid_api_key" -->
@@ -499,6 +659,80 @@ $body = new Operations\PublicApiV1PdfCommercialIdentitiesCreateRequestBody(
 
 $response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesCreate(
     company: '5a1ab58f-1ae7-4e64-8ad5-4c2c66d54da9',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.create" method="post" path="/companies/{company}/pdf-commercial-identities" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfCommercialIdentitiesCreateRequestBody(
+    name: '<value>',
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesCreate(
+    company: '416f72e8-c876-4aed-a4f9-95b75fb31fa1',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.create" method="post" path="/companies/{company}/pdf-commercial-identities" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1PdfCommercialIdentitiesCreateRequestBody(
+    name: '<value>',
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesCreate(
+    company: 'b9ab61ed-86f1-4cd8-ae2d-939f536049e4',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -724,6 +958,43 @@ if ($response->pdfCommercialIdentity !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.update" method="patch" path="/companies/{company}/pdf-commercial-identities/{identity}" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequest(
+    company: '12ec8287-715f-4d42-b8d2-5eecf6910797',
+    identity: '1be041e8-3e8d-44de-aa14-0875011e7528',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequestBody(),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesUpdate(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.update" method="patch" path="/companies/{company}/pdf-commercial-identities/{identity}" example="invalid_api_key" -->
@@ -822,6 +1093,80 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequest(
     company: '9548245f-a652-4a96-adf1-e2d7e885cd92',
     identity: '4577d11a-885b-4105-838e-40add7ec077b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequestBody(),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesUpdate(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.update" method="patch" path="/companies/{company}/pdf-commercial-identities/{identity}" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequest(
+    company: 'c6fb87dd-4426-498e-bd13-c9a9da8845ff',
+    identity: '4571497f-9cb3-47e3-82dd-cb73643d8cac',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequestBody(),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesUpdate(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.update" method="patch" path="/companies/{company}/pdf-commercial-identities/{identity}" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequest(
+    company: 'd107b116-8f3f-44d6-adbf-8b564941c39b',
+    identity: '8f5f0c8d-c198-45e0-a441-821619b539c2',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfCommercialIdentitiesUpdateRequestBody(),
@@ -1098,6 +1443,47 @@ if ($response->pdfCommercialIdentityRevision !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.publish_revision" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/revisions" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequest(
+    company: '6f059425-bf9e-4b69-99b6-3c0ce3fc4101',
+    identity: '621c3d2a-3bad-494e-9a9c-6d4aba6ead9f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequestBody(
+        expectedVersion: 930280,
+        expectedImpactFingerprint: '<value>',
+        configuration: new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionConfiguration(),
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentityRevision !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.publish_revision" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/revisions" example="invalid_api_key" -->
@@ -1262,6 +1648,88 @@ if ($response->pdfCommercialIdentityRevision !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.publish_revision" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/revisions" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequest(
+    company: 'ebcca7fa-013a-4f24-965e-51fb3ebb3a59',
+    identity: 'e7f52742-d1c3-4f06-a055-4f1137d9bc4a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequestBody(
+        expectedVersion: 930280,
+        expectedImpactFingerprint: '<value>',
+        configuration: new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionConfiguration(),
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentityRevision !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.publish_revision" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/revisions" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequest(
+    company: '03b3ee24-4aa3-486b-9528-7a88ceff7630',
+    identity: 'dd2e418c-a870-4715-a712-c51e65182593',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionRequestBody(
+        expectedVersion: 930280,
+        expectedImpactFingerprint: '<value>',
+        configuration: new Operations\PublicApiV1PdfCommercialIdentitiesPublishRevisionConfiguration(),
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesPublishRevision(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentityRevision !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -1348,6 +1816,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest(
     company: '4e9b9ceb-194e-42a4-929b-f501a90d9194',
     identity: '953af1d8-bef6-41c2-913e-4712cce6a796',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequestBody(
+        expectedVersion: 296804,
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesRestore(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.restore" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/restore" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest(
+    company: '518cf8d5-3b6c-4cc0-b525-1966e3d85acf',
+    identity: '33fd9764-d452-4aba-afe2-c0f94e10d5b5',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequestBody(
@@ -1504,6 +2011,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest(
     company: '8b720e3d-dd6a-4f30-87f9-68cbfd50c1e7',
     identity: '47546b33-6ba8-43f2-9c93-eb6ea2924a13',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequestBody(
+        expectedVersion: 296804,
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesRestore(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.restore" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/restore" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest(
+    company: '4b5ecaed-4c7c-435e-b90e-c404fdb4035c',
+    identity: '267d4aa0-1510-435d-bdc6-1d88256a4a37',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequestBody(
+        expectedVersion: 296804,
+    ),
+);
+
+$response = $sdk->pdfCommercialIdentities->publicApiV1PdfCommercialIdentitiesRestore(
+    request: $request
+);
+
+if ($response->pdfCommercialIdentity !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.pdf_commercial_identities.restore" method="post" path="/companies/{company}/pdf-commercial-identities/{identity}/restore" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequest(
+    company: '873005ad-4918-44a3-8cbf-fa9d03a90047',
+    identity: '26467891-a9ab-4569-9d92-29d22ed1f138',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Operations\PublicApiV1PdfCommercialIdentitiesRestoreRequestBody(

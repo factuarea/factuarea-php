@@ -13,13 +13,6 @@ class CreateInvoiceRequestLine
 {
     /**
      *
-     * @var float $quantity
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity')]
-    public float $quantity;
-
-    /**
-     *
      * @var mixed $id
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('id')]
@@ -99,6 +92,14 @@ class CreateInvoiceRequestLine
     public ?string $additionalDescription = null;
 
     /**
+     *
+     * @var ?float $quantity
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('quantity')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $quantity = null;
+
+    /**
      * Unit price. Send a JSON number or a decimal string with up to 4 decimals (`"0.0125"`, `"100.0000"`): the string is the exact form the response returns, so a line read from the API can be sent back unchanged. Derived amounts are computed from it and keep 2 decimals.
      *
      * @var float|string|null $unitPrice
@@ -107,6 +108,15 @@ class CreateInvoiceRequestLine
     #[\Speakeasy\Serializer\Annotation\Type('float|string|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public float|string|null $unitPrice = null;
+
+    /**
+     * UUID v7 of the advance invoice a line with `line_type` `ANTICIPO` deducts. REQUIRED on an `ANTICIPO` line and not allowed on any other kind. It must be an issued, non-annulled advance invoice (`is_advance`) of the same client, currency and operation regime, issued on or before this invoice. Sent alone it expands into the pending base of the advance, one line per tax bucket; sent with `unit_price` it deducts that base from the bucket matching the line fiscal attributes. A deduction above the pending base is rejected with 422 `advance_deduction_exceeds_pending`; an advance that cannot be deducted with 422 `advance_invoice_not_deductible` (the cause is in `error.details.reason`).
+     *
+     * @var ?string $advanceInvoiceId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance_invoice_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $advanceInvoiceId = null;
 
     /**
      * Public identifier (UUID v7) of the VAT-class tax of the catalog chosen for the line. Optional. Without `tax_rate`, the rate (and the indirect-tax regime, the AEAT qualification and, for an exempt or not-subject tax, the exemption cause) comes from that tax. A tax that is not a VAT-class tax, or a `tax_rate` that differs from the rate of the chosen tax, is rejected with 422 `parameter_invalid_value` (subcode `tax_rate_mismatch`), with `error.param` = `lines.N.tax_rate` and `error.line_index` = N (the zero-based index of the line). Send only the id, or a `tax_rate` equal to the tax's own rate.
@@ -231,7 +241,7 @@ class CreateInvoiceRequestLine
     public ?CreateInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null;
 
     /**
-     * Kind of line: `NORMAL` (default) for an ordinary line of your own operation, or `SUPLIDO` for a DISBURSEMENT — an amount you paid in the name and on behalf of the client (an official fee, duty or registry charge) and now re-invoice at cost. A disbursement is not part of your taxable base (art. 78.Tres.3 LIVA): it stays out of `subtotal`/`taxes_total`/`total`, is aggregated into `total_disbursements`, and is never declared in the AEAT VeriFactu record. A `SUPLIDO` line must carry no VAT, withholding, surcharge, discount, regime key, exemption cause or product, and is rejected on a simplified (`F2`) invoice.
+     * Kind of line: `NORMAL` (default) for an ordinary line of your own operation, or `SUPLIDO` for a DISBURSEMENT — an amount you paid in the name and on behalf of the client (an official fee, duty or registry charge) and now re-invoice at cost. A disbursement is not part of your taxable base (art. 78.Tres.3 LIVA): it stays out of `subtotal`/`taxes_total`/`total`, is aggregated into `total_disbursements`, and is never declared in the AEAT VeriFactu record. A `SUPLIDO` line must carry no VAT, withholding, surcharge, discount, regime key, exemption cause or product, and is rejected on a simplified (`F2`) invoice. An `ANTICIPO` line deducts an advance payment already invoiced to the same client (an advance invoice, `is_advance`) from this invoice: send `advance_invoice_id` (the UUID v7 of the advance invoice) and the server fills in the rest. With ONLY `advance_invoice_id` (no `unit_price`) it expands into one line per tax bucket of the advance with base still pending, `quantity` -1, the pending base as a positive `unit_price` and the VAT rate, surcharge, withholding, regime key and exemption cause of that bucket; you never compute the deduction. With `unit_price` it deducts exactly that base from the bucket whose fiscal attributes the line carries. The line is a negative amount in `subtotal`, `taxes_total` and `total`, and the invoice keeps its VeriFactu net breakdown by tax bucket. It takes no product, pack or discount, needs at least one `NORMAL` line, and is rejected in a corrective invoice by substitution or in a partial adjustment.
      *
      * @var ?\Factuarea\Sdk\Models\Components\CreateInvoiceRequestLineType $lineType
      */
@@ -438,7 +448,6 @@ class CreateInvoiceRequestLine
     public ?CreateInvoiceRequestChannel $channel = null;
 
     /**
-     * @param  float  $quantity
      * @param  mixed  $id
      * @param  mixed  $uuid
      * @param  mixed  $sourceLineUuid
@@ -448,7 +457,9 @@ class CreateInvoiceRequestLine
      * @param  ?int  $sequenceNumber
      * @param  ?string  $description
      * @param  ?string  $additionalDescription
+     * @param  ?float  $quantity
      * @param  float|string|null  $unitPrice
+     * @param  ?string  $advanceInvoiceId
      * @param  ?string  $taxRateId
      * @param  ?float  $taxRate
      * @param  ?float  $retentionRate
@@ -489,9 +500,8 @@ class CreateInvoiceRequestLine
      * @param  ?\Factuarea\Sdk\Models\Components\CreateInvoiceRequestChannel  $channel
      * @phpstan-pure
      */
-    public function __construct(float $quantity, mixed $id = null, mixed $uuid = null, mixed $sourceLineUuid = null, mixed $sourceLineId = null, ?InvoiceLineReferences $businessReferences = null, ?array $deliveryNotesReferences = null, ?int $sequenceNumber = null, ?string $description = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $taxRateId = null, ?float $taxRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $retentionRateId = null, ?string $surchargeRateId = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?float $confirmedBaseQuantity = null, ?float $discountPercent = null, ?CreateInvoiceRequestRegimeKey $regimeKey = null, ?CreateInvoiceRequestExemptionReason $exemptionReason = null, ?CreateInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?CreateInvoiceRequestLineType $lineType = null, ?string $sourceInvoiceReference = null, ?array $sourceInvoiceIds = null, ?string $unit = null, ?string $exemptionReasonText = null, ?float $lineTotal = null, ?string $packId = null, ?string $packGroupId = null, ?CreateInvoiceRequestPrintMode $printMode = null, ?bool $pricesIncludeTax = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?CreateInvoiceRequestPriceSource $priceSource = null, ?CreateInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?CreateInvoiceRequestChannel $channel = null)
+    public function __construct(mixed $id = null, mixed $uuid = null, mixed $sourceLineUuid = null, mixed $sourceLineId = null, ?InvoiceLineReferences $businessReferences = null, ?array $deliveryNotesReferences = null, ?int $sequenceNumber = null, ?string $description = null, ?string $additionalDescription = null, ?float $quantity = null, float|string|null $unitPrice = null, ?string $advanceInvoiceId = null, ?string $taxRateId = null, ?float $taxRate = null, ?float $retentionRate = null, ?float $surchargeRate = null, ?string $retentionRateId = null, ?string $surchargeRateId = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?float $confirmedBaseQuantity = null, ?float $discountPercent = null, ?CreateInvoiceRequestRegimeKey $regimeKey = null, ?CreateInvoiceRequestExemptionReason $exemptionReason = null, ?CreateInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?CreateInvoiceRequestLineType $lineType = null, ?string $sourceInvoiceReference = null, ?array $sourceInvoiceIds = null, ?string $unit = null, ?string $exemptionReasonText = null, ?float $lineTotal = null, ?string $packId = null, ?string $packGroupId = null, ?CreateInvoiceRequestPrintMode $printMode = null, ?bool $pricesIncludeTax = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?CreateInvoiceRequestPriceSource $priceSource = null, ?CreateInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?CreateInvoiceRequestChannel $channel = null)
     {
-        $this->quantity = $quantity;
         $this->id = $id;
         $this->uuid = $uuid;
         $this->sourceLineUuid = $sourceLineUuid;
@@ -501,7 +511,9 @@ class CreateInvoiceRequestLine
         $this->sequenceNumber = $sequenceNumber;
         $this->description = $description;
         $this->additionalDescription = $additionalDescription;
+        $this->quantity = $quantity;
         $this->unitPrice = $unitPrice;
+        $this->advanceInvoiceId = $advanceInvoiceId;
         $this->taxRateId = $taxRateId;
         $this->taxRate = $taxRate;
         $this->retentionRate = $retentionRate;

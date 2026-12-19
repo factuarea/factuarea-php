@@ -21,14 +21,6 @@ class PublicLink
     public PublicLinkObject $object;
 
     /**
-     * Absolute URL of the public link to share with the client.
-     *
-     * @var string $url
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('url')]
-    public string $url;
-
-    /**
      * UUID v7 of the document the link points to.
      *
      * @var string $id
@@ -37,7 +29,16 @@ class PublicLink
     public string $id;
 
     /**
-     * Indicates whether the public link is currently active.
+     * State of the public link: `never_activated` (never turned on: it is activated when the document is sent or shared), `active` (open right now) or `revoked` (turned off by the owner).
+     *
+     * @var \Factuarea\Sdk\Models\Components\PublicLinkState $state
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('state')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PublicLinkState')]
+    public PublicLinkState $state;
+
+    /**
+     * Indicates whether the public link is currently active (`true` only when `state` is `active`).
      *
      * @var bool $enabled
      */
@@ -51,6 +52,14 @@ class PublicLink
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('max_days')]
     public int $maxDays;
+
+    /**
+     * Absolute URL of the public link to share with the client, or `null` while the link is not open (`state` is `never_activated` or `revoked`, or it has expired): it is activated when the document is sent or shared.
+     *
+     * @var ?string $url
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('url')]
+    public ?string $url;
 
     /**
      * Expiration date/time of the link, or `null` if it does not expire.
@@ -72,21 +81,23 @@ class PublicLink
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\PublicLinkObject  $object
-     * @param  string  $url
      * @param  string  $id
+     * @param  \Factuarea\Sdk\Models\Components\PublicLinkState  $state
      * @param  bool  $enabled
      * @param  int  $maxDays
+     * @param  ?string  $url
      * @param  ?\DateTime  $expiresAt
      * @param  ?\Factuarea\Sdk\Models\Components\Publication  $publication
      * @phpstan-pure
      */
-    public function __construct(PublicLinkObject $object, string $url, string $id, bool $enabled, int $maxDays, ?\DateTime $expiresAt = null, ?Publication $publication = null)
+    public function __construct(PublicLinkObject $object, string $id, PublicLinkState $state, bool $enabled, int $maxDays, ?string $url = null, ?\DateTime $expiresAt = null, ?Publication $publication = null)
     {
         $this->object = $object;
-        $this->url = $url;
         $this->id = $id;
+        $this->state = $state;
         $this->enabled = $enabled;
         $this->maxDays = $maxDays;
+        $this->url = $url;
         $this->expiresAt = $expiresAt;
         $this->publication = $publication;
     }

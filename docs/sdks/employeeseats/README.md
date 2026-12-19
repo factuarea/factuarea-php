@@ -199,6 +199,42 @@ Set the contracted employee seats of the account to an absolute `contracted_seat
 - Going below the occupied seats needs `deactivate` with exactly the surplus; breaking an offer package needs `accept_offer_package_loss`.
 - `Idempotency-Key` is mandatory.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seats.update" method="patch" path="/accounts/{account}/employee-seats" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\UpdateContractedSeatsV1Request(
+    contractedSeats: 5,
+);
+
+$response = $sdk->employeeSeats->publicApiV1EmployeeSeatsUpdate(
+    account: '34273b2f-0314-4d16-9e24-cbe8696b3ea2',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.employee-seats.update" method="patch" path="/accounts/{account}/employee-seats" example="missing_api_key" -->
@@ -271,6 +307,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seats.update" method="patch" path="/accounts/{account}/employee-seats" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\UpdateContractedSeatsV1Request(
+    contractedSeats: 5,
+);
+
+$response = $sdk->employeeSeats->publicApiV1EmployeeSeatsUpdate(
+    account: '0f3da0b1-a068-4c4f-bd01-403166409129',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.employee-seats.update" method="patch" path="/accounts/{account}/employee-seats" example="success" -->
@@ -297,6 +369,42 @@ $body = new Components\UpdateContractedSeatsV1Request(
 
 $response = $sdk->employeeSeats->publicApiV1EmployeeSeatsUpdate(
     account: '0f3da0b1-a068-4c4f-bd01-403166409129',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.employee-seats.update" method="patch" path="/accounts/{account}/employee-seats" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\UpdateContractedSeatsV1Request(
+    contractedSeats: 5,
+);
+
+$response = $sdk->employeeSeats->publicApiV1EmployeeSeatsUpdate(
+    account: '497a9abe-252e-4c0a-a34c-3be36ae7553f',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

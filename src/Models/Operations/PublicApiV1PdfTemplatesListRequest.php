@@ -37,7 +37,7 @@ class PublicApiV1PdfTemplatesListRequest
     public ?PublicApiV1PdfTemplatesListState $state = null;
 
     /**
-     * Only templates of this kind: `commercial`, `transport-document` or `logistic-sheet`. Omitted lists every kind.
+     * Only templates of this kind: `commercial`, `transport-document`, `logistic-sheet` or `self-billing`. Omitted lists every kind.
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesListDocumentKind $documentKind
      */

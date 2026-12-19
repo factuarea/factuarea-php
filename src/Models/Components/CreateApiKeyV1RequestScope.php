@@ -165,5 +165,7 @@ enum CreateApiKeyV1RequestScope: string
     case UsersRead = 'users:read';
     case NotificationsRead = 'notifications:read';
     case NotificationsWrite = 'notifications:write';
+    case SelfBillingRead = 'self_billing:read';
+    case SelfBillingWrite = 'self_billing:write';
     case Wildcard = '*';
 }

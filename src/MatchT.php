@@ -61,13 +61,8 @@ class MatchT
      */
     public function publicApiV1PurchaseInvoicesMatchAccept(Operations\PublicApiV1PurchaseInvoicesMatchAcceptRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesMatchAcceptResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -186,13 +181,8 @@ class MatchT
      */
     public function publicApiV1PurchaseInvoicesMatchCandidates(string $company, string $purchaseInvoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesMatchCandidatesResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -309,13 +299,8 @@ class MatchT
      */
     public function publicApiV1PurchaseInvoicesMatchLink(Operations\PublicApiV1PurchaseInvoicesMatchLinkRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesMatchLinkResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -430,13 +415,8 @@ class MatchT
      */
     public function publicApiV1PurchaseInvoicesMatchReject(Operations\PublicApiV1PurchaseInvoicesMatchRejectRequest $request, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesMatchRejectResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -555,13 +535,8 @@ class MatchT
      */
     public function publicApiV1PurchaseInvoicesMatchShow(string $company, string $purchaseInvoice, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesMatchShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -681,13 +656,8 @@ class MatchT
      */
     public function publicApiV1PurchaseInvoicesMatchUnlink(string $company, string $purchaseInvoice, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PurchaseInvoicesMatchUnlinkResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

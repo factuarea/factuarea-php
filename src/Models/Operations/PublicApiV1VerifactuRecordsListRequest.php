@@ -77,7 +77,7 @@ class PublicApiV1VerifactuRecordsListRequest
     public ?string $dateTo = null;
 
     /**
-     * AEAT environment: `production` (the real AEAT) or `sandbox`. Records go to the environment of the instance, so its value returns every record and any other value none.
+     * AEAT environment: `production` (the real AEAT) or `sandbox`. A company sends all its records to one environment (`sandbox` in test mode), so that value returns every record and any other none.
      *
      * @var ?string $environment
      */

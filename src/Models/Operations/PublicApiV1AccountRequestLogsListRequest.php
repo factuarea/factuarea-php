@@ -93,6 +93,14 @@ class PublicApiV1AccountRequestLogsListRequest
     public ?string $company = null;
 
     /**
+     * Where the request came in: `api` for calls to this public API or `mcp` for tool calls made through the assistant transport; any other value returns 422. Without it both sources are returned.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1AccountRequestLogsListSource $source
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=source')]
+    public ?PublicApiV1AccountRequestLogsListSource $source = null;
+
+    /**
      * Cursor for forward pagination: the `next_cursor` of the previous page, an opaque numeric string (not a UUID v7). A malformed cursor returns 400.
      *
      * @var ?string $startingAfter
@@ -127,12 +135,13 @@ class PublicApiV1AccountRequestLogsListRequest
      * @param  ?\DateTime  $createdAtLte
      * @param  ?\Factuarea\Sdk\Models\Operations\Relationship  $relationship
      * @param  ?string  $company
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1AccountRequestLogsListSource  $source
      * @param  ?int  $limit
      * @param  ?string  $startingAfter
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $account, ?array $method = null, ?array $statusRange = null, ?bool $onlyErrors = null, ?string $apiKeyPrefix = null, ?string $pathSearch = null, ?\DateTime $createdAtGte = null, ?\DateTime $createdAtLte = null, ?Relationship $relationship = null, ?string $company = null, ?string $startingAfter = null, ?LocalDate $factuareaVersion = null, ?int $limit = 50)
+    public function __construct(string $account, ?array $method = null, ?array $statusRange = null, ?bool $onlyErrors = null, ?string $apiKeyPrefix = null, ?string $pathSearch = null, ?\DateTime $createdAtGte = null, ?\DateTime $createdAtLte = null, ?Relationship $relationship = null, ?string $company = null, ?PublicApiV1AccountRequestLogsListSource $source = null, ?string $startingAfter = null, ?LocalDate $factuareaVersion = null, ?int $limit = 50)
     {
         $this->account = $account;
         $this->method = $method;
@@ -144,6 +153,7 @@ class PublicApiV1AccountRequestLogsListRequest
         $this->createdAtLte = $createdAtLte;
         $this->relationship = $relationship;
         $this->company = $company;
+        $this->source = $source;
         $this->startingAfter = $startingAfter;
         $this->factuareaVersion = $factuareaVersion;
         $this->limit = $limit;

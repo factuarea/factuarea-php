@@ -219,6 +219,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.grants.update" method="put" path="/accounts/{account}/members/{member}/grants/{company}" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountMembersGrantsUpdateRequest(
+    account: '10365cd1-570c-405d-8036-c1da62879fa1',
+    member: '1ce3ab5b-47b5-4260-a027-62a06b5af0a3',
+    company: 'caa7720e-e3bb-4c4b-8538-2ba4d0b60b03',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SetAccountMemberGrantV1Request(
+        level: Components\SetAccountMemberGrantV1RequestLevel::View,
+    ),
+);
+
+$response = $sdk->account->members->grants->publicApiV1AccountMembersGrantsUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.members.grants.update" method="put" path="/accounts/{account}/members/{member}/grants/{company}" example="invalid_api_key" -->
@@ -339,6 +379,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.grants.update" method="put" path="/accounts/{account}/members/{member}/grants/{company}" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountMembersGrantsUpdateRequest(
+    account: '417d70dc-39bd-42e9-939e-8a0cd43a15f6',
+    member: '600ea702-cfa0-4834-83ec-dafd5ace62d5',
+    company: '6aabb767-c1ce-4173-b33a-49cdfe3c6dac',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SetAccountMemberGrantV1Request(
+        level: Components\SetAccountMemberGrantV1RequestLevel::View,
+    ),
+);
+
+$response = $sdk->account->members->grants->publicApiV1AccountMembersGrantsUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.members.grants.update" method="put" path="/accounts/{account}/members/{member}/grants/{company}" example="success" -->
@@ -364,6 +444,46 @@ $request = new Operations\PublicApiV1AccountMembersGrantsUpdateRequest(
     account: '04840872',
     member: '<value>',
     company: 'Raynor and Sons',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\SetAccountMemberGrantV1Request(
+        level: Components\SetAccountMemberGrantV1RequestLevel::View,
+    ),
+);
+
+$response = $sdk->account->members->grants->publicApiV1AccountMembersGrantsUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.members.grants.update" method="put" path="/accounts/{account}/members/{member}/grants/{company}" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountMembersGrantsUpdateRequest(
+    account: 'f94c645f-64ff-48f0-bf04-01abba5c3de2',
+    member: 'e3072158-ffb5-40c0-98d7-af67b610c8ee',
+    company: '4ab0bda5-fbfe-4ad7-895b-6d48bc47de54',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\SetAccountMemberGrantV1Request(

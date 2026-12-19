@@ -87,6 +87,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.connect_return_domains.create" method="post" path="/accounts/{account}/connected-accounts/return-domains" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\AddConnectReturnDomainV1Request(
+    domain: 'late-integer.biz',
+);
+
+$response = $sdk->account->connectReturnDomains->publicApiV1AccountConnectReturnDomainsCreate(
+    account: '4f51902d-d915-4a1f-9391-e5e06e2b35fb',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.connect_return_domains.create" method="post" path="/accounts/{account}/connected-accounts/return-domains" example="invalid_api_key" -->
@@ -195,6 +231,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.connect_return_domains.create" method="post" path="/accounts/{account}/connected-accounts/return-domains" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\AddConnectReturnDomainV1Request(
+    domain: 'late-integer.biz',
+);
+
+$response = $sdk->account->connectReturnDomains->publicApiV1AccountConnectReturnDomainsCreate(
+    account: '7746f272-e573-4c63-a728-7e14eb107f60',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.connect_return_domains.create" method="post" path="/accounts/{account}/connected-accounts/return-domains" example="success" -->
@@ -221,6 +293,42 @@ $body = new Components\AddConnectReturnDomainV1Request(
 
 $response = $sdk->account->connectReturnDomains->publicApiV1AccountConnectReturnDomainsCreate(
     account: '27424154',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.connect_return_domains.create" method="post" path="/accounts/{account}/connected-accounts/return-domains" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\AddConnectReturnDomainV1Request(
+    domain: 'late-integer.biz',
+);
+
+$response = $sdk->account->connectReturnDomains->publicApiV1AccountConnectReturnDomainsCreate(
+    account: '17108ab1-a0e0-470a-990b-f5cdeed321a9',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

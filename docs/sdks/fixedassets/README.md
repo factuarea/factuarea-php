@@ -99,6 +99,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.create" method="post" path="/companies/{company}/fixed-assets" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateFixedAssetRequest(
+    name: '<value>',
+    assetType: Components\CreateFixedAssetRequestAssetType::OliveGrove,
+    inServiceFrom: LocalDate::parse('2024-07-27'),
+    depreciationRate: 2677.81,
+    businessUsePercent: 6859.05,
+);
+
+$response = $sdk->fixedAssets->publicApiV1FixedAssetsCreate(
+    company: '0484fa16-16ea-4797-9d88-b592541f61b5',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.create" method="post" path="/companies/{company}/fixed-assets" example="invalid_api_key" -->
@@ -219,6 +259,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.create" method="post" path="/companies/{company}/fixed-assets" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateFixedAssetRequest(
+    name: '<value>',
+    assetType: Components\CreateFixedAssetRequestAssetType::OliveGrove,
+    inServiceFrom: LocalDate::parse('2024-07-27'),
+    depreciationRate: 2677.81,
+    businessUsePercent: 6859.05,
+);
+
+$response = $sdk->fixedAssets->publicApiV1FixedAssetsCreate(
+    company: 'e3046a40-06f2-4f05-8657-0dd75662ec67',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.create" method="post" path="/companies/{company}/fixed-assets" example="success" -->
@@ -249,6 +329,46 @@ $body = new Components\CreateFixedAssetRequest(
 
 $response = $sdk->fixedAssets->publicApiV1FixedAssetsCreate(
     company: '97d88b59-2541-4f61-8b54-f54c757a849e',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.create" method="post" path="/companies/{company}/fixed-assets" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateFixedAssetRequest(
+    name: '<value>',
+    assetType: Components\CreateFixedAssetRequestAssetType::OliveGrove,
+    inServiceFrom: LocalDate::parse('2024-07-27'),
+    depreciationRate: 2677.81,
+    businessUsePercent: 6859.05,
+);
+
+$response = $sdk->fixedAssets->publicApiV1FixedAssetsCreate(
+    company: 'f54c757a-849e-4317-9235-67df9e3e9b2f',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -613,6 +733,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.dispose" method="post" path="/companies/{company}/fixed-assets/{fixed_asset}/dispose" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1FixedAssetsDisposeRequest(
+    company: '94d9f21f-eb2b-4139-851d-d0bec0b142bc',
+    fixedAsset: 'c008a2c2-b551-4c98-b55e-9ab818ab7e1f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\DisposeFixedAssetRequest(
+        disposedOn: LocalDate::parse('2025-01-03'),
+        reason: Components\DisposeFixedAssetRequestReason::Sale,
+    ),
+);
+
+$response = $sdk->fixedAssets->publicApiV1FixedAssetsDispose(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.dispose" method="post" path="/companies/{company}/fixed-assets/{fixed_asset}/dispose" example="invalid_api_key" -->
@@ -733,6 +893,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.dispose" method="post" path="/companies/{company}/fixed-assets/{fixed_asset}/dispose" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1FixedAssetsDisposeRequest(
+    company: '5ad923a8-b47e-4663-89b1-16e475ae3af1',
+    fixedAsset: '23a4c924-49e5-4101-9a13-7bf11e0d9826',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\DisposeFixedAssetRequest(
+        disposedOn: LocalDate::parse('2025-01-03'),
+        reason: Components\DisposeFixedAssetRequestReason::Sale,
+    ),
+);
+
+$response = $sdk->fixedAssets->publicApiV1FixedAssetsDispose(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.dispose" method="post" path="/companies/{company}/fixed-assets/{fixed_asset}/dispose" example="success" -->
@@ -757,6 +957,46 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1FixedAssetsDisposeRequest(
     company: 'b2b13951-dd0b-4ec0-ab14-2bc0c008a2c2',
     fixedAsset: '551c9855-e9ab-4818-aab7-e1ff65983b90',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\DisposeFixedAssetRequest(
+        disposedOn: LocalDate::parse('2025-01-03'),
+        reason: Components\DisposeFixedAssetRequestReason::Sale,
+    ),
+);
+
+$response = $sdk->fixedAssets->publicApiV1FixedAssetsDispose(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.fixed_assets.dispose" method="post" path="/companies/{company}/fixed-assets/{fixed_asset}/dispose" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1FixedAssetsDisposeRequest(
+    company: '65983b90-ba3d-4451-b5ca-e16b5200f794',
+    fixedAsset: '3ad944e2-7f2e-48fd-a718-bc1b42b4dbdd',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\DisposeFixedAssetRequest(

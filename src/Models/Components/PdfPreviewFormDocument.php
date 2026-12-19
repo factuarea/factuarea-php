@@ -175,6 +175,15 @@ class PdfPreviewFormDocument
     public ?string $recargoRectificado;
 
     /**
+     * Optional. Send `true` when the previewed invoice is an advance invoice, so the preview shows the title "Advance payment invoice". Omit it, or send `false`, for any other invoice; it is only accepted when the previewed document is an invoice.
+     *
+     * @var ?bool $isAdvance
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_advance')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isAdvance = null;
+
+    /**
      *
      * @var ?string $shippingCost
      */
@@ -215,11 +224,12 @@ class PdfPreviewFormDocument
      * @param  ?string  $baseRectificada
      * @param  ?string  $cuotaRectificada
      * @param  ?string  $recargoRectificado
+     * @param  ?bool  $isAdvance
      * @param  ?string  $shippingCost
      * @param  ?\Factuarea\Sdk\Models\Components\PdfPreviewFormExemptionReason  $exemptionReason
      * @phpstan-pure
      */
-    public function __construct(bool $isCorrective, array $substitutedInvoices, ?LocalDate $date = null, ?LocalDate $dueDate = null, ?LocalDate $expiryDate = null, ?LocalDate $deliveryDate = null, ?string $number = null, ?string $notes = null, ?string $terms = null, ?string $paymentMethod = null, ?string $paymentReference = null, ?LocalDate $operationDate = null, ?string $operationRegime = null, ?string $legalType = null, ?string $correctionNature = null, ?string $correctionType = null, ?string $correctionReason = null, ?string $originalInvoiceId = null, ?string $originalInvoiceNumber = null, ?LocalDate $originalInvoiceDate = null, ?string $baseRectificada = null, ?string $cuotaRectificada = null, ?string $recargoRectificado = null, ?string $shippingCost = null, ?PdfPreviewFormExemptionReason $exemptionReason = null)
+    public function __construct(bool $isCorrective, array $substitutedInvoices, ?LocalDate $date = null, ?LocalDate $dueDate = null, ?LocalDate $expiryDate = null, ?LocalDate $deliveryDate = null, ?string $number = null, ?string $notes = null, ?string $terms = null, ?string $paymentMethod = null, ?string $paymentReference = null, ?LocalDate $operationDate = null, ?string $operationRegime = null, ?string $legalType = null, ?string $correctionNature = null, ?string $correctionType = null, ?string $correctionReason = null, ?string $originalInvoiceId = null, ?string $originalInvoiceNumber = null, ?LocalDate $originalInvoiceDate = null, ?string $baseRectificada = null, ?string $cuotaRectificada = null, ?string $recargoRectificado = null, ?bool $isAdvance = null, ?string $shippingCost = null, ?PdfPreviewFormExemptionReason $exemptionReason = null)
     {
         $this->isCorrective = $isCorrective;
         $this->substitutedInvoices = $substitutedInvoices;
@@ -244,6 +254,7 @@ class PdfPreviewFormDocument
         $this->baseRectificada = $baseRectificada;
         $this->cuotaRectificada = $cuotaRectificada;
         $this->recargoRectificado = $recargoRectificado;
+        $this->isAdvance = $isAdvance;
         $this->shippingCost = $shippingCost;
         $this->exemptionReason = $exemptionReason;
     }

@@ -358,6 +358,15 @@ class Product
     public ?BaseUnitChange $baseUnitChange = null;
 
     /**
+     * Barcode of the product itself (EAN, UPC or any other symbology, up to 64 characters), as opposed to the ones of its variants and presentations. Unique in the catalog of your company together with those. A numeric code of 8, 12, 13 or 14 digits is a GS1 GTIN (EAN-8, UPC-A, EAN-13, GTIN-14) whose last digit is its check digit. `null` when the product has none. `all` view only.
+     *
+     * @var ?string $barcode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('barcode')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $barcode = null;
+
+    /**
      * `storefront` list only: the lowest sellable price among the product and its active variants, presentations and configurations, to show "from".
      *
      * @var ?\Factuarea\Sdk\Models\Components\CatalogSalePrice $salePriceFrom
@@ -538,6 +547,7 @@ class Product
      * @param  ?\DateTime  $updatedAt
      * @param  ?\Factuarea\Sdk\Models\Components\ProductPriceSummary  $priceSummary
      * @param  ?\Factuarea\Sdk\Models\Components\BaseUnitChange  $baseUnitChange
+     * @param  ?string  $barcode
      * @param  ?\Factuarea\Sdk\Models\Components\CatalogSalePrice  $salePriceFrom
      * @param  ?string  $grossWeightKg
      * @param  ?string  $defaultWarehouseId
@@ -554,7 +564,7 @@ class Product
      * @param  ?\Factuarea\Sdk\Models\Components\ProductReplacementLink  $replacedBy
      * @phpstan-pure
      */
-    public function __construct(string $id, ProductObject $object, string $name, string $currency, array $previousSlugs, PackSeo $seo, ProductAvailability $availability, ProductItemKind $itemKind, ProductBaseUnit $baseUnit, array $gallery, array $tags, int $presentationCount, int $variantCount, int $optionGroupCount, int $configurationCount, array $specifications, ?string $sku = null, ?string $price = null, ?ProductChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CatalogSalePrice $salePrice = null, ?CatalogPromotion $promotion = null, ?TaxRateRef $taxRate = null, ?string $stock = null, ?ProductVideo $video = null, ?bool $isActive = null, ?string $description = null, ?int $supplierOfferCount = null, ?ProductCatalogAvailabilityMode $catalogAvailabilityMode = null, ?array $presentations = null, ?array $variants = null, ?array $supplierOffers = null, ?array $optionGroups = null, ?array $configurations = null, ?bool $isLowStock = null, ?bool $isInStock = null, ?\DateTime $updatedAt = null, ?ProductPriceSummary $priceSummary = null, ?BaseUnitChange $baseUnitChange = null, ?CatalogSalePrice $salePriceFrom = null, ?string $grossWeightKg = null, ?string $defaultWarehouseId = null, ?string $defaultWarehouseName = null, ?string $lowStockThreshold = null, ?string $reorderPoint = null, ?string $reorderQuantity = null, ?string $preferredSupplierOfferId = null, ?array $metadata = null, ?string $externalId = null, ?\DateTime $createdAt = null, ?ProductStockSummary $stockSummary = null, ?ProductReplacementLink $replaces = null, ?ProductReplacementLink $replacedBy = null, ?bool $manageStock = false)
+    public function __construct(string $id, ProductObject $object, string $name, string $currency, array $previousSlugs, PackSeo $seo, ProductAvailability $availability, ProductItemKind $itemKind, ProductBaseUnit $baseUnit, array $gallery, array $tags, int $presentationCount, int $variantCount, int $optionGroupCount, int $configurationCount, array $specifications, ?string $sku = null, ?string $price = null, ?ProductChannels $channels = null, ?string $slug = null, ?string $summary = null, ?CatalogSalePrice $salePrice = null, ?CatalogPromotion $promotion = null, ?TaxRateRef $taxRate = null, ?string $stock = null, ?ProductVideo $video = null, ?bool $isActive = null, ?string $description = null, ?int $supplierOfferCount = null, ?ProductCatalogAvailabilityMode $catalogAvailabilityMode = null, ?array $presentations = null, ?array $variants = null, ?array $supplierOffers = null, ?array $optionGroups = null, ?array $configurations = null, ?bool $isLowStock = null, ?bool $isInStock = null, ?\DateTime $updatedAt = null, ?ProductPriceSummary $priceSummary = null, ?BaseUnitChange $baseUnitChange = null, ?string $barcode = null, ?CatalogSalePrice $salePriceFrom = null, ?string $grossWeightKg = null, ?string $defaultWarehouseId = null, ?string $defaultWarehouseName = null, ?string $lowStockThreshold = null, ?string $reorderPoint = null, ?string $reorderQuantity = null, ?string $preferredSupplierOfferId = null, ?array $metadata = null, ?string $externalId = null, ?\DateTime $createdAt = null, ?ProductStockSummary $stockSummary = null, ?ProductReplacementLink $replaces = null, ?ProductReplacementLink $replacedBy = null, ?bool $manageStock = false)
     {
         $this->id = $id;
         $this->object = $object;
@@ -596,6 +606,7 @@ class Product
         $this->updatedAt = $updatedAt;
         $this->priceSummary = $priceSummary;
         $this->baseUnitChange = $baseUnitChange;
+        $this->barcode = $barcode;
         $this->salePriceFrom = $salePriceFrom;
         $this->grossWeightKg = $grossWeightKg;
         $this->defaultWarehouseId = $defaultWarehouseId;

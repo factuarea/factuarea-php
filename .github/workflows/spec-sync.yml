@@ -140,11 +140,11 @@ jobs:
               | sed 's/^/- removed: `/; s/$/`/'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Setup PHP 8.2
+      - name: Setup PHP 8.3
         if: steps.compare.outputs.changed == 'true'
         uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc # v2.37.1
         with:
-          php-version: "8.2"
+          php-version: "8.3"
           coverage: none
           tools: composer:v2
 

@@ -13,3 +13,4 @@
 | `PurchaseOrder`     | purchase-order      |
 | `TransportDocument` | transport-document  |
 | `LogisticSheet`     | logistic-sheet      |
+| `SelfBilling`       | self-billing        |

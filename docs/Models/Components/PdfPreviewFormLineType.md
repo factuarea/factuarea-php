@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name      | Value     |
-| --------- | --------- |
-| `Normal`  | NORMAL    |
-| `Suplido` | SUPLIDO   |
+| Name       | Value      |
+| ---------- | ---------- |
+| `Normal`   | NORMAL     |
+| `Suplido`  | SUPLIDO    |
+| `Anticipo` | ANTICIPO   |

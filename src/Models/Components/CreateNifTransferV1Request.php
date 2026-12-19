@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** CreateNifTransferV1Request - Body of the tax ID transfer issuance. `company_id` is the opaque identifier (UUID v7) of the tax ID of your account that this transfer gives away; it must be within your credential scope and cannot be the owner company of the account. `recipient_account_id` is OPTIONAL and names the only account that will be able to accept the transfer. `expires_at` is OPTIONAL and is a REQUEST, not a command: pass an ISO 8601 instant in the future and within the product ceiling, or omit it and the product default applies. Nothing else is accepted — the issuing account and the acting person come from the authenticated credential, never from the body, because issuing a transfer is giving away control of a tax ID and the giver is always the account that holds it. */
+/** CreateNifTransferV1Request - Body of the tax ID transfer issuance. `company_id` is the opaque identifier (UUID v7) of the tax ID of your account that this transfer gives away; it must be within your credential scope and cannot be the owner company of the account. `recipient_account_id` is OPTIONAL and names the only account that will be able to accept the transfer. `expires_at` is OPTIONAL and is a REQUEST, not a command: pass an ISO 8601 instant in the future and within the product ceiling, or omit it and the product default applies. `reduce_seats_on_accept` and `accept_offer_package_loss` are OPTIONAL and decide what happens to the seats the tax ID frees in your account once the transfer is accepted: by default your account reduces them at its next renewal and stops paying them, and `reduce_seats_on_accept: false` keeps them (and keeps paying them). If the reduction would end an offer package with minimums, the issuance is rejected with 422 `offer_package_loss_unconfirmed` until you confirm the loss with `accept_offer_package_loss: true` or keep the seats; nothing is created in that case. The issuing account and the acting person come from the authenticated credential, never from the body, because issuing a transfer is giving away control of a tax ID and the giver is always the account that holds it. */
 class CreateNifTransferV1Request
 {
     /**
@@ -39,15 +39,37 @@ class CreateNifTransferV1Request
     public ?string $recipientAccountId = null;
 
     /**
+     * Whether your account reduces, at its next renewal, the contracted seats (additional tax IDs and employee seats) that the transfer frees once it is accepted. Optional and nullable: `true` when omitted or `null`. With `false` your account keeps those seats and keeps paying them. The reduction never goes below the seats still in use, composes with the reduction already pending, and is applied when the transfer is accepted, never when it is issued.
+     *
+     * @var ?bool $reduceSeatsOnAccept
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reduce_seats_on_accept')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $reduceSeatsOnAccept = null;
+
+    /**
+     * Confirms losing the applied offer package with minimums that the reduction breaks (default `false`). Optional and nullable. Without it, an issuance whose reduction would end the package is rejected with 422 `offer_package_loss_unconfirmed` (`param` `accept_offer_package_loss`, `details` with the package and its lines) and no transfer is created. It is ignored when `reduce_seats_on_accept` is `false`.
+     *
+     * @var ?bool $acceptOfferPackageLoss
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('accept_offer_package_loss')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $acceptOfferPackageLoss = null;
+
+    /**
      * @param  string  $companyId
      * @param  ?string  $expiresAt
      * @param  ?string  $recipientAccountId
+     * @param  ?bool  $reduceSeatsOnAccept
+     * @param  ?bool  $acceptOfferPackageLoss
      * @phpstan-pure
      */
-    public function __construct(string $companyId, ?string $expiresAt = null, ?string $recipientAccountId = null)
+    public function __construct(string $companyId, ?string $expiresAt = null, ?string $recipientAccountId = null, ?bool $reduceSeatsOnAccept = null, ?bool $acceptOfferPackageLoss = null)
     {
         $this->companyId = $companyId;
         $this->expiresAt = $expiresAt;
         $this->recipientAccountId = $recipientAccountId;
+        $this->reduceSeatsOnAccept = $reduceSeatsOnAccept;
+        $this->acceptOfferPackageLoss = $acceptOfferPackageLoss;
     }
 }

@@ -36,4 +36,5 @@ enum Module: string
     case Warehouses = 'warehouses';
     case Fulfilment = 'fulfilment';
     case Returns = 'returns';
+    case SelfBilling = 'self_billing';
 }

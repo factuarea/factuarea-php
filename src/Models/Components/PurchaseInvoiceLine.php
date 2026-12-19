@@ -75,7 +75,7 @@ class PurchaseInvoiceLine
     public string $taxes;
 
     /**
-     * Withholding amount of the line (`subtotal * retention_rate / 100`). The line total follows `subtotal + taxes − retention_amount + surcharge_amount`.
+     * Withholding amount of the line (`subtotal * retention_rate / 100`). It subtracts from the line `total`.
      *
      * @var string $retentionAmount
      */
@@ -99,6 +99,7 @@ class PurchaseInvoiceLine
     public bool $vatDeductible;
 
     /**
+     * Amount of the line that is paid to the supplier, so the line totals add up to the purchase invoice `total`. It is `subtotal + taxes − retention_amount + surcharge_amount`, except when the purchase invoice self-assesses the VAT (`operation_class` `intracomunitaria` or `isp`): then it is `subtotal − retention_amount + surcharge_amount`, because the self-assessed VAT is declared by the buyer and not paid to the supplier. That VAT is still reported in `taxes`.
      *
      * @var string $total
      */

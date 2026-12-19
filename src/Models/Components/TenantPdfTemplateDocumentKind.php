@@ -9,10 +9,11 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Template kind: `commercial` (invoice, quote, pro forma, delivery note, sales order and purchase order), `transport-document` (transport control document, DeCA) or `logistic-sheet` (warehouse sheets: picking list, packing list, shipping label, transfer note, return sheet and receiving sheet). It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision. */
+/** Template kind: `commercial` (invoice, quote, pro forma, delivery note, sales order and purchase order), `transport-document` (transport control document, DeCA), `logistic-sheet` (warehouse sheets: picking list, packing list, shipping label, transfer note, return sheet and receiving sheet) or `self-billing` (the three self-billing documents: purchase receipt, self-billed invoice and self-billing agreement; brand, font and colors plus its own footer and own text). Creating one needs the `self_billing` module. It is fixed at creation and never changes. Defaults to `commercial` when omitted on create and returned on every template and revision. */
 enum TenantPdfTemplateDocumentKind: string
 {
     case Commercial = 'commercial';
     case TransportDocument = 'transport-document';
     case LogisticSheet = 'logistic-sheet';
+    case SelfBilling = 'self-billing';
 }

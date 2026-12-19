@@ -273,6 +273,15 @@ class BusinessContact
     public ?LatestActivity $latestActivity;
 
     /**
+     * Logo of the contact, found on its own website or business email domain, or uploaded. `null` when it has never been looked for.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ContactLogo $logo
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('logo')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ContactLogo|null')]
+    public ?ContactLogo $logo;
+
+    /**
      *
      * @var ?\DateTime $archivedAt
      */
@@ -313,10 +322,11 @@ class BusinessContact
      * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactCustomerProfile  $customerProfile
      * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactSupplierProfile  $supplierProfile
      * @param  ?\Factuarea\Sdk\Models\Components\LatestActivity  $latestActivity
+     * @param  ?\Factuarea\Sdk\Models\Components\ContactLogo  $logo
      * @param  ?\DateTime  $archivedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, BusinessContactObject $object, BusinessContactKind $kind, string $name, BusinessContactAddress $address, array $billingEmails, array $tags, bool $accumulate347, array $roles, array $bankAccounts, FinancialSummary $financialSummary, bool $isArchived, \DateTime $createdAt, \DateTime $updatedAt, ?string $businessName = null, ?string $commercialName = null, ?string $taxId = null, ?string $vatId = null, ?BusinessContactAlternativeId $alternativeId = null, ?BusinessContactDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?Coordinates $coordinates = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?BusinessContactCustomerProfile $customerProfile = null, ?BusinessContactSupplierProfile $supplierProfile = null, ?LatestActivity $latestActivity = null, ?\DateTime $archivedAt = null)
+    public function __construct(string $id, BusinessContactObject $object, BusinessContactKind $kind, string $name, BusinessContactAddress $address, array $billingEmails, array $tags, bool $accumulate347, array $roles, array $bankAccounts, FinancialSummary $financialSummary, bool $isArchived, \DateTime $createdAt, \DateTime $updatedAt, ?string $businessName = null, ?string $commercialName = null, ?string $taxId = null, ?string $vatId = null, ?BusinessContactAlternativeId $alternativeId = null, ?BusinessContactDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?Coordinates $coordinates = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?BusinessContactCustomerProfile $customerProfile = null, ?BusinessContactSupplierProfile $supplierProfile = null, ?LatestActivity $latestActivity = null, ?ContactLogo $logo = null, ?\DateTime $archivedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -351,6 +361,7 @@ class BusinessContact
         $this->customerProfile = $customerProfile;
         $this->supplierProfile = $supplierProfile;
         $this->latestActivity = $latestActivity;
+        $this->logo = $logo;
         $this->archivedAt = $archivedAt;
     }
 }

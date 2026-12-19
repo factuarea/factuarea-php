@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Factuarea\Sdk\Models\Components;
 
-
+use Brick\DateTime\LocalDate;
 class PdfPreviewFormLine
 {
     /**
@@ -71,7 +71,7 @@ class PdfPreviewFormLine
     public ?string $notes;
 
     /**
-     * Kind of line. Null is treated as NORMAL.
+     * Kind of line. Null is treated as NORMAL. `ANTICIPO` is the deduction of an advance payment already invoiced.
      *
      * @var ?\Factuarea\Sdk\Models\Components\PdfPreviewFormLineType $lineType
      */
@@ -158,6 +158,24 @@ class PdfPreviewFormLine
     public ?int $sequenceNumber;
 
     /**
+     * Optional, only on an `ANTICIPO` line. Number of the advance invoice the line deducts, printed on the preview as its reference. The preview never reads the advance from your account, so it shows exactly what you send.
+     *
+     * @var ?string $advanceInvoiceNumber
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance_invoice_number')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $advanceInvoiceNumber = null;
+
+    /**
+     * Optional, only on an `ANTICIPO` line. Issue date of the advance invoice the line deducts, printed next to its number.
+     *
+     * @var ?LocalDate $advanceInvoiceDate
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance_invoice_date')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?LocalDate $advanceInvoiceDate = null;
+
+    /**
      * Gross weight of the line for a delivery note; accepted only when the previewed document is a delivery note. Omit it or send null when the line carries no transport weight.
      *
      * @var ?\Factuarea\Sdk\Models\Components\TransportWeight $transportWeight
@@ -188,10 +206,12 @@ class PdfPreviewFormLine
      * @param  ?string  $exemptionReasonText
      * @param  ?\Factuarea\Sdk\Models\Components\LineBusinessReferences  $businessReferences
      * @param  ?int  $sequenceNumber
+     * @param  ?string  $advanceInvoiceNumber
+     * @param  ?LocalDate  $advanceInvoiceDate
      * @param  ?\Factuarea\Sdk\Models\Components\TransportWeight  $transportWeight
      * @phpstan-pure
      */
-    public function __construct(string $rowKey, string $description, string $quantity, string $unitPrice, array $deliveryNotesReferences, CommercialDisplay $commercialDisplay, ?string $additionalDescription = null, ?string $notes = null, ?PdfPreviewFormLineType $lineType = null, ?string $unit = null, ?string $discount = null, ?string $vatRate = null, ?string $retentionRate = null, ?string $surchargeRate = null, ?string $indirectTaxRegime = null, ?string $regimeKey = null, ?string $exemptionReason = null, ?string $exemptionReasonText = null, ?LineBusinessReferences $businessReferences = null, ?int $sequenceNumber = null, ?TransportWeight $transportWeight = null)
+    public function __construct(string $rowKey, string $description, string $quantity, string $unitPrice, array $deliveryNotesReferences, CommercialDisplay $commercialDisplay, ?string $additionalDescription = null, ?string $notes = null, ?PdfPreviewFormLineType $lineType = null, ?string $unit = null, ?string $discount = null, ?string $vatRate = null, ?string $retentionRate = null, ?string $surchargeRate = null, ?string $indirectTaxRegime = null, ?string $regimeKey = null, ?string $exemptionReason = null, ?string $exemptionReasonText = null, ?LineBusinessReferences $businessReferences = null, ?int $sequenceNumber = null, ?string $advanceInvoiceNumber = null, ?LocalDate $advanceInvoiceDate = null, ?TransportWeight $transportWeight = null)
     {
         $this->rowKey = $rowKey;
         $this->description = $description;
@@ -213,6 +233,8 @@ class PdfPreviewFormLine
         $this->exemptionReasonText = $exemptionReasonText;
         $this->businessReferences = $businessReferences;
         $this->sequenceNumber = $sequenceNumber;
+        $this->advanceInvoiceNumber = $advanceInvoiceNumber;
+        $this->advanceInvoiceDate = $advanceInvoiceDate;
         $this->transportWeight = $transportWeight;
     }
 }

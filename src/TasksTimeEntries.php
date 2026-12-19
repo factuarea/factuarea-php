@@ -58,13 +58,8 @@ class TasksTimeEntries
      */
     public function publicApiV1TasksTimeEntriesCreate(Operations\PublicApiV1TasksTimeEntriesCreateRequest $request, ?Options $options = null): Operations\PublicApiV1TasksTimeEntriesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -179,13 +174,8 @@ class TasksTimeEntries
      */
     public function publicApiV1TasksTimeEntriesDelete(Operations\PublicApiV1TasksTimeEntriesDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1TasksTimeEntriesDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -297,13 +287,8 @@ class TasksTimeEntries
      */
     public function publicApiV1TasksTimeEntriesList(Operations\PublicApiV1TasksTimeEntriesListRequest $request, ?Options $options = null): Operations\PublicApiV1TasksTimeEntriesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -419,13 +404,8 @@ class TasksTimeEntries
      */
     public function publicApiV1TasksTimeEntriesShow(string $company, string $task, string $timeEntry, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1TasksTimeEntriesShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -541,13 +521,8 @@ class TasksTimeEntries
      */
     public function publicApiV1TasksTimeEntriesUpdate(Operations\PublicApiV1TasksTimeEntriesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1TasksTimeEntriesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

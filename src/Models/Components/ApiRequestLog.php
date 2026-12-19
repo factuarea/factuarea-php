@@ -88,7 +88,16 @@ class ApiRequestLog
     public \DateTime $createdAt;
 
     /**
-     * First 8 characters of the identifier of the API key that authenticated the request — enough to attribute the call to one of your keys without exposing the full identifier. `null` when the request was not authenticated. The plaintext secret is never involved.
+     * Where the request came in: `api` for a call to this public API and `mcp` for a call to a tool through the assistant transport (`/mcp` or `/core`). Both count against the same monthly quota.
+     *
+     * @var \Factuarea\Sdk\Models\Components\ApiRequestLogSource $source
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('source')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ApiRequestLogSource')]
+    public ApiRequestLogSource $source;
+
+    /**
+     * First 8 characters of the identifier of the API key that authenticated the request — enough to attribute the call to one of your keys without exposing the full identifier. `null` when the request was not authenticated with an API key: either it was not authenticated at all, or it was an assistant call made with an OAuth credential (see `source`). The plaintext secret is never involved.
      *
      * @var ?string $apiKeyPrefix
      */
@@ -137,13 +146,21 @@ class ApiRequestLog
     public ?ApiRequestLogCompany $company;
 
     /**
-     * Axis the request was made on, derived from the path prefix: `company` for `/v1/companies/{company}/…` and `account` for `/v1/accounts/{account}/…`. `null` when the path belongs to neither.
+     * Axis the request was made on, derived from the path prefix: `company` for `/v1/companies/{company}/…` and `account` for `/v1/accounts/{account}/…`. `null` when the path belongs to neither. Calls made through the assistant transport (`source` = `mcp`) always carry `company`: the transport always acts on one effective company.
      *
      * @var ?\Factuarea\Sdk\Models\Components\Axis $axis
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('axis')]
     #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Axis|null')]
     public ?Axis $axis;
+
+    /**
+     * Name of the tool that was invoked when `source` is `mcp`; `null` when `source` is `api`.
+     *
+     * @var ?string $tool
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tool')]
+    public ?string $tool;
 
     /**
      * @param  string  $requestId
@@ -155,6 +172,7 @@ class ApiRequestLog
      * @param  string  $ip
      * @param  \Factuarea\Sdk\Models\Components\ApiRequestLogEnvironment  $environment
      * @param  \DateTime  $createdAt
+     * @param  \Factuarea\Sdk\Models\Components\ApiRequestLogSource  $source
      * @param  ?string  $apiKeyPrefix
      * @param  ?string  $userAgent
      * @param  ?string  $errorType
@@ -162,9 +180,10 @@ class ApiRequestLog
      * @param  ?string  $factuareaVersion
      * @param  ?\Factuarea\Sdk\Models\Components\ApiRequestLogCompany  $company
      * @param  ?\Factuarea\Sdk\Models\Components\Axis  $axis
+     * @param  ?string  $tool
      * @phpstan-pure
      */
-    public function __construct(string $requestId, ApiRequestLogObject $object, ApiRequestLogMethod $method, string $path, int $statusCode, int $durationMs, string $ip, ApiRequestLogEnvironment $environment, \DateTime $createdAt, ?string $apiKeyPrefix = null, ?string $userAgent = null, ?string $errorType = null, ?string $errorCode = null, ?string $factuareaVersion = null, ?ApiRequestLogCompany $company = null, ?Axis $axis = null)
+    public function __construct(string $requestId, ApiRequestLogObject $object, ApiRequestLogMethod $method, string $path, int $statusCode, int $durationMs, string $ip, ApiRequestLogEnvironment $environment, \DateTime $createdAt, ApiRequestLogSource $source, ?string $apiKeyPrefix = null, ?string $userAgent = null, ?string $errorType = null, ?string $errorCode = null, ?string $factuareaVersion = null, ?ApiRequestLogCompany $company = null, ?Axis $axis = null, ?string $tool = null)
     {
         $this->requestId = $requestId;
         $this->object = $object;
@@ -175,6 +194,7 @@ class ApiRequestLog
         $this->ip = $ip;
         $this->environment = $environment;
         $this->createdAt = $createdAt;
+        $this->source = $source;
         $this->apiKeyPrefix = $apiKeyPrefix;
         $this->userAgent = $userAgent;
         $this->errorType = $errorType;
@@ -182,5 +202,6 @@ class ApiRequestLog
         $this->factuareaVersion = $factuareaVersion;
         $this->company = $company;
         $this->axis = $axis;
+        $this->tool = $tool;
     }
 }

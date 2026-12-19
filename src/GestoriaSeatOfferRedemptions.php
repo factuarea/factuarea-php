@@ -62,13 +62,8 @@ class GestoriaSeatOfferRedemptions
      */
     public function publicApiV1GestoriaSeatOfferRedemptionsCancel(Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelRequest $request, ?Options $options = null): Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -127,7 +122,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -145,7 +140,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -204,13 +199,8 @@ class GestoriaSeatOfferRedemptions
      */
     public function publicApiV1GestoriaSeatOfferRedemptionsConfirm(Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmRequest $request, ?Options $options = null): Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -269,7 +259,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -287,7 +277,7 @@ class GestoriaSeatOfferRedemptions
 
                 $serializer = Utils\JSON::createSerializer();
                 $responseData = (string) $httpResponse->getBody();
-                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody1', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
+                $obj = $serializer->deserialize($responseData, '\Factuarea\Sdk\Models\Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponseBody2', 'json', DeserializationContext::create()->setRequireAllRequiredProperties(true));
                 $response = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmResponse(
                     statusCode: $statusCode,
                     contentType: $contentType,
@@ -357,13 +347,8 @@ class GestoriaSeatOfferRedemptions
      */
     public function publicApiV1GestoriaSeatOfferRedemptionsList(Operations\PublicApiV1GestoriaSeatOfferRedemptionsListRequest $request, ?Options $options = null): Operations\PublicApiV1GestoriaSeatOfferRedemptionsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -482,13 +467,8 @@ class GestoriaSeatOfferRedemptions
      */
     public function publicApiV1GestoriaSeatOfferRedemptionsPrepare(Components\PrepareGestoriaSeatOfferBody $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1GestoriaSeatOfferRedemptionsPrepareResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -623,13 +603,8 @@ class GestoriaSeatOfferRedemptions
      */
     public function publicApiV1GestoriaSeatOfferRedemptionsRefreshQuote(Operations\PublicApiV1GestoriaSeatOfferRedemptionsRefreshQuoteRequest $request, ?Options $options = null): Operations\PublicApiV1GestoriaSeatOfferRedemptionsRefreshQuoteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -760,13 +735,8 @@ class GestoriaSeatOfferRedemptions
      */
     public function publicApiV1GestoriaSeatOfferRedemptionsShow(string $company, string $id, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1GestoriaSeatOfferRedemptionsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

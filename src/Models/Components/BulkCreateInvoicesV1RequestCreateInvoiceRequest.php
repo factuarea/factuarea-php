@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 use Brick\DateTime\LocalDate;
-/** BulkCreateInvoicesV1RequestCreateInvoiceRequest - Create an invoice. Required: `series_id`, `issued_on`, `due_on`, `lines[]` (at least one) and `client_id` — except on a simplified invoice (`type: F2`), where the client is optional. A terminal can issue an already-paid simplified invoice in ONE idempotent call (unattended checkout): send `type: F2`, `prices_include_tax`, a `payment` block and `options.register_verifactu`, and identify the operation with `external_id`. Optional: `notes`, `metadata`, `tags`, `custom_fields`, and an `options` object to atomically create, issue, send and wait for the PDF in a single call. Without `options` the invoice is created as a draft. A line may also be a DISBURSEMENT (`line_type: "SUPLIDO"`): an amount paid in the name and on behalf of the client (an official fee, duty or registry charge) that is re-invoiced at cost and, under art. 78.Tres.3 of the Spanish VAT Act (LIVA), stays out of the taxable base — it carries no VAT, withholding, surcharge, discount or product, requires `source_invoice_reference`, and is not allowed on a simplified (`F2`) invoice. Worked example: a 1,000.00 service line at 21% plus a 150.00 `SUPLIDO` line returns `subtotal` 1000.00, `taxes_total` 210.00, `total` 1210.00, `total_disbursements` 150.00 and `total_to_pay` 1360.00. Optional commercial data: business_references has only receiver_contract_reference, receiver_transaction_reference and file_reference (20 Unicode characters each); invoicing_period requires start_date <= end_date; legal_literals is an ordered list (250 characters per item). Lines support five reference/date pairs, delivery_notes_references (number up to 30 characters, optional date) and a JSON-integer sequence_number from 0 to 2147483647. Administrative centres accept one DIR3 code per role 01..04; omission or null inherits a frozen contact snapshot, [] selects none. All public line ids are generated; caller-supplied ids and read-only source/snapshot/version fields are rejected. payment_terms accepts null/[]/an ordered instalment list; new row id may be omitted, but present id must be non-null UUID v7. due_date is real YYYY-MM-DD, amount is a nonzero signed two-decimal EUR string, payment_means is 01-19, and optional account contains IBAN and nullable BIC8/11 only for 02/04. Exact sum equals total_to_pay including disbursements. Omission/null means unknown, [] explicitly no schedule. Draft can save missing 02/04 accounts; immediate issue cannot. With a nonempty schedule the invoice falls due on its last instalment: `due_on` must be that date to issue it (422 `invoice_due_date_not_last_instalment` otherwise), while a draft keeps the date you send. New creation needs no CAS; existing external_id upsert requires expected_payment_terms_version when modifying a calendar. */
+/** BulkCreateInvoicesV1RequestCreateInvoiceRequest - Create an invoice. Required: `series_id`, `issued_on`, `due_on`, `lines[]` (at least one) and `client_id` — except on a simplified invoice (`type: F2`), where the client is optional. A terminal can issue an already-paid simplified invoice in ONE idempotent call (unattended checkout): send `type: F2`, `prices_include_tax`, a `payment` block and `options.register_verifactu`, and identify the operation with `external_id`. Optional: `notes`, `metadata`, `tags`, `custom_fields`, and an `options` object to atomically create, issue, send and wait for the PDF in a single call. Without `options` the invoice is created as a draft. A line may also be a DISBURSEMENT (`line_type: "SUPLIDO"`): an amount paid in the name and on behalf of the client (an official fee, duty or registry charge) that is re-invoiced at cost and, under art. 78.Tres.3 of the Spanish VAT Act (LIVA), stays out of the taxable base — it carries no VAT, withholding, surcharge, discount or product, requires `source_invoice_reference`, and is not allowed on a simplified (`F2`) invoice. Worked example: a 1,000.00 service line at 21% plus a 150.00 `SUPLIDO` line returns `subtotal` 1000.00, `taxes_total` 210.00, `total` 1210.00, `total_disbursements` 150.00 and `total_to_pay` 1360.00. A line may also DEDUCT AN ADVANCE already invoiced (`line_type: "ANTICIPO"`): send the line with ONLY `advance_invoice_id` (the UUID v7 of an issued advance invoice of the same client, see `is_advance`) and the server expands it into one line per tax bucket with base still pending (`quantity` -1, positive `unit_price`, the VAT rate and fiscal attributes of the advance); with `unit_price` it deducts that base. Worked example: a 2,000.00 service line at 21% plus an `ANTICIPO` line that deducts 700.00 of an advance returns `subtotal` 1300.00, `taxes_total` 273.00 and `total` 1573.00. The deduction is checked again on issue, so an advance deducted meanwhile by another invoice is rejected there (422 `advance_deduction_exceeds_pending`). To bill the advance itself, create a standard invoice with `is_advance: true`. Optional commercial data: business_references has only receiver_contract_reference, receiver_transaction_reference and file_reference (20 Unicode characters each); invoicing_period requires start_date <= end_date; legal_literals is an ordered list (250 characters per item). Lines support five reference/date pairs, delivery_notes_references (number up to 30 characters, optional date) and a JSON-integer sequence_number from 0 to 2147483647. Administrative centres accept one DIR3 code per role 01..04; omission or null inherits a frozen contact snapshot, [] selects none. All public line ids are generated; caller-supplied ids and read-only source/snapshot/version fields are rejected. payment_terms accepts null/[]/an ordered instalment list; new row id may be omitted, but present id must be non-null UUID v7. due_date is real YYYY-MM-DD, amount is a nonzero signed two-decimal EUR string, payment_means is 01-19, and optional account contains IBAN and nullable BIC8/11 only for 02/04. Exact sum equals total_to_pay including disbursements. Omission/null means unknown, [] explicitly no schedule. Draft can save missing 02/04 accounts; immediate issue cannot. With a nonempty schedule the invoice falls due on its last instalment: `due_on` must be that date to issue it (422 `invoice_due_date_not_last_instalment` otherwise), while a draft keeps the date you send. New creation needs no CAS; existing external_id upsert requires expected_payment_terms_version when modifying a calendar. Optional `operation_regime` (`general`, `intracomunitaria`, `importacion_exportacion`, `isp`); omitted or `null` it is derived from the lines. */
 class BulkCreateInvoicesV1RequestCreateInvoiceRequest
 {
     /**
@@ -204,6 +204,16 @@ class BulkCreateInvoicesV1RequestCreateInvoiceRequest
     public ?LocalDate $operationOn = null;
 
     /**
+     * VAT operation regime of the invoice: `general`, `intracomunitaria`, `importacion_exportacion` or `isp` (reverse charge, art. 84.Uno.2 LIVA). Optional: when omitted or `null` it is derived from the lines (all lines exempt `E5` give `intracomunitaria`, all `E2` give `importacion_exportacion`, all lines with the reverse-charge tax `S2` give `isp`; otherwise `general`). A regime that requires zero VAT (`intracomunitaria`, `importacion_exportacion`, `isp`) is rejected with 422 `exemption_cause_contradicts_taxed_lines` when a line is taxed. A reverse-charge invoice (`isp`) never goes out with VAT: issuing it, creating it already issued or scheduling it while a line is taxed answers that same 422 (a draft saved by the web application can carry that combination until then), and the way out is to set those lines to 0 % or to change the regime to `general`. `intracomunitaria` is rejected with 422 `intracommunity_regime_outside_vat_territory` when the issuer is in the Canary Islands, Ceuta or Melilla or the lines carry IGIC or IPSI.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestOperationRegime $operationRegime
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('operation_regime')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestOperationRegime|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?BulkCreateInvoicesV1RequestOperationRegime $operationRegime = null;
+
+    /**
      * Payment recorded in the same call: after issuing, a payment is registered for the whole amount due and the invoice ends up paid. It implies issuing. Its presence makes the request an unattended checkout.
      *
      * @var ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestPayment $payment
@@ -297,6 +307,15 @@ class BulkCreateInvoicesV1RequestCreateInvoiceRequest
     public ?array $customFields = null;
 
     /**
+     * Marks the invoice as an advance invoice: an invoice that bills a payment on account before the final operation, to be deducted later from the final invoice with `ANTICIPO` lines. `false` by default. Only a complete invoice (`F1`) with all its lines `NORMAL` can be an advance, and it cannot be an intra-EU goods delivery (422 `advance_flag_not_allowed` or `advance_not_allowed_intra_eu_goods`). The mark cannot change once the invoice is issued (422 `advance_flag_immutable`). An issued advance invoice reports the base still pending per tax bucket in `advance`.
+     *
+     * @var ?bool $isAdvance
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_advance')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isAdvance = null;
+
+    /**
      * Atomic creation options. Without them the invoice is created as a draft. When an option issues the invoice, it takes the date of the day of issue (Europe/Madrid), not `issued_on`; an earlier `issued_on` is kept as `operation_on` when that is empty. If the series already has an issued invoice with a later date, the call is rejected with 422 `issue_date_before_series_last_issue_date` and no number is consumed.
      *
      * @var ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestOptions $options
@@ -328,6 +347,7 @@ class BulkCreateInvoicesV1RequestCreateInvoiceRequest
      * @param  ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestType  $type
      * @param  ?bool  $pricesIncludeTax
      * @param  ?LocalDate  $operationOn
+     * @param  ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestOperationRegime  $operationRegime
      * @param  ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestPayment  $payment
      * @param  ?string  $seriesId
      * @param  ?string  $priceListId
@@ -338,10 +358,11 @@ class BulkCreateInvoicesV1RequestCreateInvoiceRequest
      * @param  ?array<string, string>  $metadata
      * @param  ?array<string>  $tags
      * @param  ?array<\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestCustomField>  $customFields
+     * @param  ?bool  $isAdvance
      * @param  ?\Factuarea\Sdk\Models\Components\BulkCreateInvoicesV1RequestOptions  $options
      * @phpstan-pure
      */
-    public function __construct(array $lines, LocalDate $issuedOn, LocalDate $dueOn, mixed $expectedPaymentTermsVersion = null, mixed $paymentTermsVersion = null, mixed $paymentTermsSource = null, mixed $paymentTermsCurrency = null, mixed $paymentTermsCapturedAt = null, mixed $paymentTermsFrozenAt = null, mixed $legacyContext = null, mixed $paymentTermsLegacyContext = null, ?string $clientId = null, ?int $expectedSelectionVersion = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $legalLiterals = null, ?array $administrativeCentres = null, ?array $paymentTerms = null, ?BulkCreateInvoicesV1RequestType $type = null, ?bool $pricesIncludeTax = null, ?LocalDate $operationOn = null, ?BulkCreateInvoicesV1RequestPayment $payment = null, ?string $seriesId = null, ?string $priceListId = null, ?BulkCreateInvoicesV1RequestRepriceStrategy $repriceStrategy = null, ?string $pdfTemplateId = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?BulkCreateInvoicesV1RequestOptions $options = null)
+    public function __construct(array $lines, LocalDate $issuedOn, LocalDate $dueOn, mixed $expectedPaymentTermsVersion = null, mixed $paymentTermsVersion = null, mixed $paymentTermsSource = null, mixed $paymentTermsCurrency = null, mixed $paymentTermsCapturedAt = null, mixed $paymentTermsFrozenAt = null, mixed $legacyContext = null, mixed $paymentTermsLegacyContext = null, ?string $clientId = null, ?int $expectedSelectionVersion = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $legalLiterals = null, ?array $administrativeCentres = null, ?array $paymentTerms = null, ?BulkCreateInvoicesV1RequestType $type = null, ?bool $pricesIncludeTax = null, ?LocalDate $operationOn = null, ?BulkCreateInvoicesV1RequestOperationRegime $operationRegime = null, ?BulkCreateInvoicesV1RequestPayment $payment = null, ?string $seriesId = null, ?string $priceListId = null, ?BulkCreateInvoicesV1RequestRepriceStrategy $repriceStrategy = null, ?string $pdfTemplateId = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?bool $isAdvance = null, ?BulkCreateInvoicesV1RequestOptions $options = null)
     {
         $this->lines = $lines;
         $this->issuedOn = $issuedOn;
@@ -364,6 +385,7 @@ class BulkCreateInvoicesV1RequestCreateInvoiceRequest
         $this->type = $type;
         $this->pricesIncludeTax = $pricesIncludeTax;
         $this->operationOn = $operationOn;
+        $this->operationRegime = $operationRegime;
         $this->payment = $payment;
         $this->seriesId = $seriesId;
         $this->priceListId = $priceListId;
@@ -374,6 +396,7 @@ class BulkCreateInvoicesV1RequestCreateInvoiceRequest
         $this->metadata = $metadata;
         $this->tags = $tags;
         $this->customFields = $customFields;
+        $this->isAdvance = $isAdvance;
         $this->options = $options;
     }
 }

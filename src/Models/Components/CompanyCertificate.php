@@ -85,6 +85,15 @@ class CompanyCertificate
     public \DateTime $createdAt;
 
     /**
+     * Where the certificate comes from for your company. `own`: uploaded to this company. `inherited`: only in the certificate in use (`GET /v1/companies/{company}/verifactu/certificates/active`) of a test-mode company (`fact_test_` keys) that has no active certificate of its own — it is the active certificate of its live company, read on every use, so test mode signs and remits to the AEAT test environment with it without uploading anything. Upload and activate a certificate in test mode to use your own instead; revoke it to inherit again.
+     *
+     * @var \Factuarea\Sdk\Models\Components\CompanyCertificateSource $source
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('source')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CompanyCertificateSource')]
+    public CompanyCertificateSource $source;
+
+    /**
      * Revocation date, or `null` if not revoked.
      *
      * @var ?\DateTime $revokedAt
@@ -102,10 +111,11 @@ class CompanyCertificate
      * @param  \DateTime  $validTo
      * @param  bool  $isActive
      * @param  \DateTime  $createdAt
+     * @param  \Factuarea\Sdk\Models\Components\CompanyCertificateSource  $source
      * @param  ?\DateTime  $revokedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, CompanyCertificateObject $object, string $subjectNif, string $subjectName, string $subjectKind, \DateTime $validFrom, \DateTime $validTo, bool $isActive, \DateTime $createdAt, ?\DateTime $revokedAt = null)
+    public function __construct(string $id, CompanyCertificateObject $object, string $subjectNif, string $subjectName, string $subjectKind, \DateTime $validFrom, \DateTime $validTo, bool $isActive, \DateTime $createdAt, CompanyCertificateSource $source, ?\DateTime $revokedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -116,6 +126,7 @@ class CompanyCertificate
         $this->validTo = $validTo;
         $this->isActive = $isActive;
         $this->createdAt = $createdAt;
+        $this->source = $source;
         $this->revokedAt = $revokedAt;
     }
 }

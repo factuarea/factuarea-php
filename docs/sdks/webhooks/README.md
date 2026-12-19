@@ -93,6 +93,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.webhooks.create" method="post" path="/accounts/{account}/webhooks" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateAccountWebhookV1Request(
+    url: 'https://urban-summer.info/',
+    enabledEvents: [],
+);
+
+$response = $sdk->account->webhooks->publicApiV1AccountWebhooksCreate(
+    account: '2c60365e-ec55-4c31-bd27-598f2951d41b',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.webhooks.create" method="post" path="/accounts/{account}/webhooks" example="invalid_api_key" -->
@@ -204,6 +241,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.webhooks.create" method="post" path="/accounts/{account}/webhooks" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateAccountWebhookV1Request(
+    url: 'https://urban-summer.info/',
+    enabledEvents: [],
+);
+
+$response = $sdk->account->webhooks->publicApiV1AccountWebhooksCreate(
+    account: '7ed60d29-ff0c-4502-9488-cb33423d5d3a',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.webhooks.create" method="post" path="/accounts/{account}/webhooks" example="success" -->
@@ -231,6 +305,43 @@ $body = new Components\CreateAccountWebhookV1Request(
 
 $response = $sdk->account->webhooks->publicApiV1AccountWebhooksCreate(
     account: '81599073',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.webhooks.create" method="post" path="/accounts/{account}/webhooks" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateAccountWebhookV1Request(
+    url: 'https://urban-summer.info/',
+    enabledEvents: [],
+);
+
+$response = $sdk->account->webhooks->publicApiV1AccountWebhooksCreate(
+    account: '59e04872-255c-4b87-ba64-c5ff3e3ef31f',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

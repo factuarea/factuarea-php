@@ -9,7 +9,7 @@
 
 ## publicApiV1SalesOrdersPublicLinkGet
 
-Return the state of the public link of a sales order: `url` (absolute, ready to send to the buyer), `enabled`, `expires_at` (`null` = no expiry), `max_days` (the plan cap when extending it) and its visits, `views_count` and `last_viewed_at` (`null` if never opened). Revoking the link does not erase its visits. An order of another company answers 404 `sales_order_not_found`.
+Return the state of the public link of a sales order: `state` (`never_activated`, `active` or `revoked`), `url` (absolute, ready to send to the buyer; `null` unless `state` is `active`), `enabled` (`true` only when `state` is `active`), `expires_at` (set by the server, bounded by the plan), `max_days` (the plan cap when extending it) and its visits, `views_count` and `last_viewed_at` (`null` if never opened). Revoking the link does not erase its visits. An order of another company answers 404 `sales_order_not_found`.
 
 ### Example Usage
 
@@ -70,6 +70,7 @@ if ($response->object !== null) {
 Revoke, activate, extend or reset the public link of a sales order with `action` (`revoke`, `activate`, `extend` or `reset`) and, to extend, `extend_days`.
 - Extending beyond the plan cap is 400 `parameter_invalid_range` with `subcode` `public_link_expires_at_exceeds_max_days` and `param` `extend_days`, naming the maximum.
 - Returns the resulting state of the link with the same shape as the read, visits included.
+- The expiry is set by the server and bounded by the plan; there is no link without expiry.
 
 ### Example Usage: api_key_expired
 
@@ -134,6 +135,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest(
     company: 'c8ccfd18-3e95-4cc0-95e3-4b781e58a6c0',
     salesOrder: 'dae071e4-b4f8-4016-a4d2-45183cfeadbb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateSalesOrderPublicLinkRequest(
+        action: Components\UpdateSalesOrderPublicLinkRequestAction::Activate,
+    ),
+);
+
+$response = $sdk->salesOrders->publicLink->publicApiV1SalesOrdersPublicLinkUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.public_link.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/public-link" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest(
+    company: 'e23e3c66-9ffa-4d5c-9766-b4376222fa12',
+    salesOrder: '7e343cef-cca2-4bfe-bbba-1d1b1b2e0e8c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateSalesOrderPublicLinkRequest(
@@ -266,6 +306,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.public_link.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/public-link" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest(
+    company: '428f8e47-58fc-4984-b008-adfb5dc18eee',
+    salesOrder: 'd793ae42-13cf-4828-9e12-4a8bdb1701f7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateSalesOrderPublicLinkRequest(
+        action: Components\UpdateSalesOrderPublicLinkRequestAction::Activate,
+    ),
+);
+
+$response = $sdk->salesOrders->publicLink->publicApiV1SalesOrdersPublicLinkUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.public_link.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/public-link" example="success" -->
@@ -290,6 +369,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest(
     company: '23e3c669-ffad-45c7-966b-4376222fa124',
     salesOrder: 'e343cefc-ca2b-4feb-aba1-d1b1b2e0e8cc',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateSalesOrderPublicLinkRequest(
+        action: Components\UpdateSalesOrderPublicLinkRequestAction::Activate,
+    ),
+);
+
+$response = $sdk->salesOrders->publicLink->publicApiV1SalesOrdersPublicLinkUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.public_link.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/public-link" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersPublicLinkUpdateRequest(
+    company: 'ad7e2726-891a-4252-9c82-08a3d007928f',
+    salesOrder: 'f322dc37-e49f-4adc-88be-7e944946f70c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateSalesOrderPublicLinkRequest(

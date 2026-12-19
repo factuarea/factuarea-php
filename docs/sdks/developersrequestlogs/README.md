@@ -10,8 +10,8 @@
 ## publicApiV1DevelopersRequestLogsList
 
 List the requests your own integration made against this API, newest first, to debug without a support ticket.
-- Only requests made with API keys of your account; rows are purged after 30 days.
-- Not an audit trail.
+- Requests made with API keys of your account, plus calls to tools through the assistant transport (MCP), which carry `source: mcp` and their `tool`; filter with `source`.
+- Rows are purged after 30 days. Not an audit trail.
 
 ### Example Usage
 
@@ -71,7 +71,7 @@ if ($response->apiRequestLogList !== null) {
 
 Retrieve one request of your integration by the `request_id` (an opaque `req_...` string) returned in the `X-Request-Id` header.
 - A request made with a key of another account returns 404.
-- Same fields as the listing.
+- Same fields as the listing, including calls made through the assistant transport (MCP) with their `source` and `tool`.
 
 ### Example Usage
 

@@ -96,6 +96,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.lines.create" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/lines" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersLinesCreateRequest(
+    company: '8e2a61da-8fac-4aee-a885-7347680a1ff4',
+    purchaseOrder: '41d3969c-a6f7-499e-8ddc-4efcffc44190',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddPurchaseOrderLineRequest(
+        productId: 'ec011309-0926-44fc-8057-e2bec5bc8170',
+        quantity: 2820.09,
+    ),
+);
+
+$response = $sdk->purchaseOrders->lines->publicApiV1PurchaseOrdersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.lines.create" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/lines" example="invalid_api_key" -->
@@ -200,6 +240,86 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PurchaseOrdersLinesCreateRequest(
     company: '969ca6f7-99ed-4dc4-9efc-ffc44190076c',
     purchaseOrder: 'a4c524ce-cea7-4b5d-a739-205fa53d3564',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddPurchaseOrderLineRequest(
+        productId: 'ec011309-0926-44fc-8057-e2bec5bc8170',
+        quantity: 2820.09,
+    ),
+);
+
+$response = $sdk->purchaseOrders->lines->publicApiV1PurchaseOrdersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.lines.create" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/lines" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersLinesCreateRequest(
+    company: 'ec011309-0926-44fc-8057-e2bec5bc8170',
+    purchaseOrder: '45f3a57c-8984-455f-88fe-563bb37f6db1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AddPurchaseOrderLineRequest(
+        productId: 'ec011309-0926-44fc-8057-e2bec5bc8170',
+        quantity: 2820.09,
+    ),
+);
+
+$response = $sdk->purchaseOrders->lines->publicApiV1PurchaseOrdersLinesCreate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_orders.lines.create" method="post" path="/companies/{company}/purchase-orders/{purchase_order}/lines" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseOrdersLinesCreateRequest(
+    company: '76c6a4c5-24ce-4cea-87b5-d739205fa53d',
+    purchaseOrder: '564b4d2c-19f4-435b-9524-7bfceb016efa',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\AddPurchaseOrderLineRequest(
