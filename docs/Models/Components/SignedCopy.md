@@ -1,0 +1,9 @@
+# SignedCopy
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `filename`                                                                                         | *string*                                                                                           | :heavy_check_mark:                                                                                 | Original name of the uploaded file.                                                                |
+| `mimeType`                                                                                         | [Components\SelfBillingAgreementMimeType](../../Models/Components/SelfBillingAgreementMimeType.md) | :heavy_check_mark:                                                                                 | Type of the uploaded file.                                                                         |

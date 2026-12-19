@@ -7,17 +7,16 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
-## Wave note — 2026-12-02
+## Wave note — 2026-12-19
 
-The pinned `spec/openapi.json` of this wave (`0.13.0`) is the **final contract of
-the ERP release**: a byte-for-byte copy of `backend/api.json` of the private
-repository (SHA-256
-`a98bde4ca6f0655ac5881f9001486aa22561a0770818997e9416f3a7a6430ee4`, 969
-operations over 774 paths), which is the document the portal publishes with that
-release. Its canonical fingerprint is
-`48bc6beea682ea62900693aa13aef0569ab5e9e359d6642854ae39b741ed6c37`. It comes from
-the JavaScript procedure of `factuarea-node`; the `jq` digests of the compare step
-are comparable only with each other, never with this value.
+The pinned `spec/openapi.json` of this wave (`0.14.0`) is the document the portal
+published on 2026-12-19 (SHA-256
+`60a0cbcc542d0d897db233915b004e2c2619ef71ad262136d55722dfcfdc8c77`, 1022
+operations over 815 paths). Its canonical fingerprint is
+`af90e4a07d3402cf677df11c50fd54c46d779a8ce5cc7422fd0e57e4a9fc33e0`, the same as
+the published document's. It comes from the JavaScript procedure of
+`factuarea-node`; the `jq` digests of the compare step are comparable only with
+each other, never with this value.
 
 State of the three pieces:
 
@@ -25,12 +24,11 @@ State of the three pieces:
   that repo dispatches here.
 - **`schedule`** of this receiver: active (restored 2026-11-05, evidence in the
   workflow header).
-- **Until the ERP is deployed and the portal publishes it**, the document served at
-  `$SPEC_URL` is still the earlier contract, so a run that fires before that moment
-  opens a `spec-sync/update` pull request that would replace this pin with an
-  older one. Do not merge it: close it, or leave it unmerged. Once the published
-  document and the pinned copy have the same canonical digest (the two `jq`
-  commands of the workflow header), the compare step reports nothing to sync.
+- **Receiver runs on PHP 8.3.** From 2026-12-12 to this wave every run failed:
+  the workflow installs the latest Speakeasy, whose 1.814.4 pinned `laravel/pint`
+  1.32.3 (PHP 8.3) in the generated `composer.json`, and `composer install` ran on
+  PHP 8.2. The `spec-sync/update` pull request of 2026-11-30 stayed 34 operations
+  behind; this wave replaces it.
 
 ---
 
@@ -58,7 +56,7 @@ What it does:
    serialisations. Only a real structural change triggers regeneration.
 3. If they differ: re-pins the spec (pretty-printed), regenerates with the
    Speakeasy CLI (the retry-casing overlay in `.speakeasy/workflow.yaml` is
-   applied automatically), installs dependencies, and runs PHPUnit on PHP 8.2.
+   applied automatically), installs dependencies, and runs PHPUnit on PHP 8.3.
 4. Opens a **pull request** with the diff. It **never pushes to `main`** — every
    spec change is reviewed, the version bumped, and the changelog updated by hand.
 

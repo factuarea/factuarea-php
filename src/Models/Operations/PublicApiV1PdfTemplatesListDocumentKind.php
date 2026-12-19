@@ -9,10 +9,11 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 
-/** Only templates of this kind: `commercial`, `transport-document` or `logistic-sheet`. Omitted lists every kind. */
+/** Only templates of this kind: `commercial`, `transport-document`, `logistic-sheet` or `self-billing`. Omitted lists every kind. */
 enum PublicApiV1PdfTemplatesListDocumentKind: string
 {
     case Commercial = 'commercial';
     case TransportDocument = 'transport-document';
     case LogisticSheet = 'logistic-sheet';
+    case SelfBilling = 'self-billing';
 }

@@ -30,26 +30,24 @@ entirely in `src/Custom/` for this reason.
 `spec/openapi.json` is a copy of the Factuarea public OpenAPI document (OpenAPI
 3.1) published at `https://docs.factuarea.com/api/openapi`, with no `x-codeSamples`
 (docs-only snippets) and pretty-printed, the way the Spec sync workflow pins it. The
-`0.13.0` pin is the final contract of the ERP release, copied byte for byte from
-`backend/api.json` of the private repository, which is the document the portal
-publishes with that release. It is committed so the SDK is reproducible from this
-repo alone.
+`0.14.0` pin is the document the portal published on 2026-12-19 (production
+`v1.18.48`), the same one `https://api.factuarea.com/v1/openapi.json` serves. It is
+committed so the SDK is reproducible from this repo alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **969** over **774** paths: 884 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `a98bde4ca6f0655ac5881f9001486aa22561a0770818997e9416f3a7a6430ee4` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `48bc6beea682ea62900693aa13aef0569ab5e9e359d6642854ae39b741ed6c37` |
+| Operations | **1022** over **815** paths: 937 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `60a0cbcc542d0d897db233915b004e2c2619ef71ad262136d55722dfcfdc8c77` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `af90e4a07d3402cf677df11c50fd54c46d779a8ce5cc7422fd0e57e4a9fc33e0` |
 
-`src/` is generated from this pin (Speakeasy `1.813.0`, generator `2.969.4`):
-**969 typed methods, one per operation**, the 12 seat offer redemption operations
-included. Against the 751-operation contract of `0.12.0` it adds **218 operations**
-and removes none: sales orders, purchase orders, warehouses and stock, goods
-receipts, stock transfers, reservations, returns, carriers and shipments, the
-storefront API with its publishable keys, the 20 bulk import operations of the
-four importable families, the matching of purchase invoices and the conversion of
-quotes and proformas into sales orders (see [`CHANGELOG.md`](../CHANGELOG.md)).
-The history of the earlier pins, in short: the `0.9.0` pin added the 50
+`src/` is generated from this pin (Speakeasy `1.814.7`, generator `2.973.8`):
+**1022 typed methods, one per operation**. Against the 969-operation contract of
+`0.13.0` it adds **53 operations** and removes none: self-billed invoices, their
+agreements and settings, purchase receipts, the VeriFactu XML downloads and
+requirement remissions, contact logos, public-link regeneration and refunds (see
+[`CHANGELOG.md`](../CHANGELOG.md)). The `0.13.0` pin was the final contract of
+the ERP release (+218 operations: orders, stock, purchasing, returns, carriers and
+the storefront API). The history of the earlier pins, in short: the `0.9.0` pin added the 50
 document-template operations and 22 more (packs, promotions, product web channels,
 account seats) and generated the 12 seat offer redemption operations that `0.8.0`
 could not; the `0.10.0` pin dropped the legacy client events with their models; the
@@ -89,7 +87,7 @@ This reads `.speakeasy/workflow.yaml`, applies the overlays (see below), and
 regenerates `src/`, `docs/`, `composer.json`, `phpunit.xml`, etc. Then:
 
 ```bash
-# Resolve dependencies on PHP 8.2 so dev deps stay 8.2-compatible (see note).
+# Resolve dependencies on PHP 8.3, the minimum the SDK supports (see note).
 composer update
 composer test
 composer stan -- src --level=5
@@ -171,10 +169,14 @@ real assertion.
 
 ### Notes on regenerated files
 
-- **`composer.json`** is regenerated. Dev dependencies (`phpunit/phpunit`) allow
-  PHPUnit 11/12/13; resolving on a **PHP 8.2** runtime naturally selects PHPUnit
-  11 (8.2-compatible). The CI and local Docker commands run on PHP 8.2 for this
-  reason — no hand-edit of `composer.json` is needed.
+- **`composer.json`** is regenerated, and a hand edit does not survive it. Since
+  Speakeasy 1.814.4 the generated dev dependencies pin `laravel/pint` 1.32.3, which
+  requires PHP 8.3, so the SDK requires PHP 8.3. Speakeasy writes `"php": ">=8.2"`
+  from its template and appends the `php: '>=8.3'` of
+  `php.additionalDependencies.require` in `gen.yaml`, so `require` carries the key
+  twice. Composer keeps the last value (`>=8.3`) and `composer validate` only warns
+  about the duplicate. Check both lines after every run. The CI and local Docker
+  commands run on PHP 8.3.
 - **`phpunit.xml`** is regenerated to point its test suite at `./Tests`. The
   hand-written tests live in `Tests/` (capitalised) precisely so the regenerated
   config keeps finding them. Test generation is disabled
@@ -216,7 +218,7 @@ grep -o 'public function publicApi[A-Za-z0-9]*' src/*.php \
   | sed -E 's#^src/([A-Za-z0-9]+)\.php:public function #\1::#' | LC_ALL=C sort > /tmp/methods-after.txt
 diff /tmp/methods-before.txt /tmp/methods-after.txt
 
-# 5. Dependencies and gates (PHP 8.2, see the note on composer.json).
+# 5. Dependencies and gates (PHP 8.3, see the note on composer.json).
 composer update && composer dump-autoload -o
 composer test
 composer stan

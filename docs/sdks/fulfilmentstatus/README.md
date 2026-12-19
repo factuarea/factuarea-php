@@ -209,6 +209,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequest(
+    company: '68bd1e3d-2ad6-4410-9862-30e46296564f',
+    deliveryNote: '29aa0bd5-c464-4aca-aa9d-e177f74fdd61',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\TransitionFulfilmentStatusRequest(
+        targetStatus: Components\TargetStatus::HandedOver,
+    ),
+);
+
+$response = $sdk->deliveryNotes->fulfilmentStatus->publicApiV1DeliveryNotesFulfilmentStatusTransition(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="invalid_api_key" -->
@@ -326,6 +365,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequest(
+    company: 'f7310db0-0bf2-4747-97b5-192530feca43',
+    deliveryNote: '67ab9459-c6b6-4348-818c-26d7527ae860',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\TransitionFulfilmentStatusRequest(
+        targetStatus: Components\TargetStatus::HandedOver,
+    ),
+);
+
+$response = $sdk->deliveryNotes->fulfilmentStatus->publicApiV1DeliveryNotesFulfilmentStatusTransition(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="success" -->
@@ -350,6 +428,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequest(
     company: '1b09f34f-ceb2-4bb7-b18d-7d18ccdd6eae',
     deliveryNote: '64d73791-134c-47fe-8340-2fb932215436',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\TransitionFulfilmentStatusRequest(
+        targetStatus: Components\TargetStatus::HandedOver,
+    ),
+);
+
+$response = $sdk->deliveryNotes->fulfilmentStatus->publicApiV1DeliveryNotesFulfilmentStatusTransition(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.delivery_notes.fulfilment_status.transition" method="post" path="/companies/{company}/delivery-notes/{delivery_note}/fulfilment-status" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1DeliveryNotesFulfilmentStatusTransitionRequest(
+    company: '5729b98d-5946-48e4-8587-573e945dbf77',
+    deliveryNote: 'fc71aa93-ec48-447c-83b5-4cec866fdbb6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\TransitionFulfilmentStatusRequest(

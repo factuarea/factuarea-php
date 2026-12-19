@@ -175,7 +175,7 @@ class InvoiceWithCheckoutBlocks
     public array $customFields;
 
     /**
-     * AEAT VAT operation regime (`general`, `recargo_equivalencia`, `exenta`, etc.).
+     * VAT operation regime of the invoice: `general`, `intracomunitaria`, `importacion_exportacion` or `isp`. It is the value sent on create or update, or the one derived from the lines when omitted.
      *
      * @var string $operationRegime
      */
@@ -198,6 +198,14 @@ class InvoiceWithCheckoutBlocks
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('exclude_347')]
     public bool $exclude347;
+
+    /**
+     * Whether this is an ADVANCE invoice: a complete invoice (`F1`, not corrective) with only `NORMAL` lines that bills a payment received before the operation is completed (art. 75.Dos LIVA). `false` on every other invoice. It can be set while the invoice is a draft (`is_advance` on create and update) and is frozen once it is issued (422 `advance_flag_immutable`). A later final invoice deducts it with an `ANTICIPO` line; use `operation_on` for the collection date when it differs from the issue date. An advance invoice cannot carry intra-EU goods deliveries exempt under art. 25 LIVA (422 `advance_not_allowed_intra_eu_goods`).
+     *
+     * @var bool $isAdvance
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_advance')]
+    public bool $isAdvance;
 
     /**
      * Status of the AEAT VeriFactu submission.
@@ -420,6 +428,15 @@ class InvoiceWithCheckoutBlocks
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('exemption_reason')]
     public ?string $exemptionReason;
+
+    /**
+     * Deduction summary of an issued advance invoice: pending base per tax bucket and the final invoices that deduct it. `null` when `is_advance` is `false` and on a draft advance invoice.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\InvoiceAdvance $advance
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('advance')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\InvoiceAdvance|null')]
+    public ?InvoiceAdvance $advance;
 
     /**
      *
@@ -678,7 +695,7 @@ class InvoiceWithCheckoutBlocks
     public ?Pdf $pdf = null;
 
     /**
-     * Public link of the invoice (`/d/{id}`) from which the end customer downloads it — the same as `public_link.url`. `null` while the invoice is a draft or when its public link is disabled.
+     * Public link of the invoice (`/d/{secret}`) from which the end customer downloads it — the same as `public_link.url`. `{secret}` is an opaque 64-hexadecimal-character identifier, not the `id` of the invoice: whoever has the URL opens the document, so treat it as a credential. `null` while the link is not active (the invoice is a draft, the link was never activated, was revoked or has expired); sharing or sending the invoice activates it.
      *
      * @var ?string $publicUrl
      */
@@ -717,6 +734,7 @@ class InvoiceWithCheckoutBlocks
      * @param  string  $operationRegime
      * @param  array<string>  $legalMentions
      * @param  bool  $exclude347
+     * @param  bool  $isAdvance
      * @param  string  $verifactuStatus
      * @param  string  $paidAmount
      * @param  string  $pendingAmount
@@ -745,6 +763,7 @@ class InvoiceWithCheckoutBlocks
      * @param  ?string  $externalId
      * @param  ?array<string, string>  $metadata
      * @param  ?string  $exemptionReason
+     * @param  ?\Factuarea\Sdk\Models\Components\InvoiceAdvance  $advance
      * @param  ?\Factuarea\Sdk\Models\Components\InvoiceCorrective  $corrective
      * @param  ?\Factuarea\Sdk\Models\Components\InvoicePayment  $payment
      * @param  ?\Factuarea\Sdk\Models\Components\PublicLink  $publicLink
@@ -779,7 +798,7 @@ class InvoiceWithCheckoutBlocks
      * @param  ?string  $publicUrl
      * @phpstan-pure
      */
-    public function __construct(string $id, InvoiceWithCheckoutBlocksObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceWithCheckoutBlocksStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, string $verifactuStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoiceWithCheckoutBlocksPayments $payments, bool $isCorrective, bool $isSent, InvoiceWithCheckoutBlocksOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoiceWithCheckoutBlocksPaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceWithCheckoutBlocksRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceWithCheckoutBlocksSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceWithCheckoutBlocksScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceWithCheckoutBlocksSalesOrder $salesOrder = null, ?InvoiceWithCheckoutBlocksDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, ?Verifactu $verifactu = null, ?Pdf $pdf = null, ?string $publicUrl = null, string $paymentTermsCurrency = 'EUR')
+    public function __construct(string $id, InvoiceWithCheckoutBlocksObject $object, bool $isNumberAssigned, string $type, SeriesRef $series, ClientRef $client, InvoiceWithCheckoutBlocksStatus $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $totalDisbursements, string $totalToPay, string $currency, array $lines, array $tags, array $customFields, string $operationRegime, array $legalMentions, bool $exclude347, bool $isAdvance, string $verifactuStatus, string $paidAmount, string $pendingAmount, string $creditedAmount, string $inheritedPaidAmount, InvoiceWithCheckoutBlocksPayments $payments, bool $isCorrective, bool $isSent, InvoiceWithCheckoutBlocksOrigin $origin, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, array $legalLiterals, int $administrativeVersion, array $structuredSourceSnapshots, int $paymentTermsVersion, InvoiceWithCheckoutBlocksPaymentTermsSource $paymentTermsSource, ?string $number = null, ?InvoiceWithCheckoutBlocksRecipient $recipient = null, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $dueOn = null, ?LocalDate $operationOn = null, ?string $notes = null, ?string $externalId = null, ?array $metadata = null, ?string $exemptionReason = null, ?InvoiceAdvance $advance = null, ?InvoiceCorrective $corrective = null, ?InvoicePayment $payment = null, ?PublicLink $publicLink = null, ?InvoiceSubstitutedBy $substitutedBy = null, ?InvoiceSupersededBy $supersededBy = null, ?InvoiceRecurring $recurring = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?\DateTime $issuedAt = null, ?\DateTime $sentAt = null, ?InvoiceWithCheckoutBlocksSentVia $sentVia = null, ?\DateTime $voidedAt = null, ?string $voidReason = null, ?\DateTime $scheduledFor = null, ?InvoiceWithCheckoutBlocksScheduledAction $scheduledAction = null, ?string $channel = null, ?string $sourceStoreId = null, ?InvoiceWithCheckoutBlocksSalesOrder $salesOrder = null, ?InvoiceWithCheckoutBlocksDocumentLanguage $documentLanguage = null, ?DocumentPresentationState $presentation = null, ?InvoiceHeaderReferences $businessReferences = null, ?InvoiceInvoicingPeriod $invoicingPeriod = null, ?array $administrativeSnapshot = null, ?array $administrativeOverride = null, ?array $administrativeCentres = null, ?string $administrativeRevisionId = null, ?array $paymentTerms = null, ?\DateTime $paymentTermsCapturedAt = null, ?\DateTime $paymentTermsFrozenAt = null, ?Verifactu $verifactu = null, ?Pdf $pdf = null, ?string $publicUrl = null, string $paymentTermsCurrency = 'EUR')
     {
         $this->id = $id;
         $this->object = $object;
@@ -804,6 +823,7 @@ class InvoiceWithCheckoutBlocks
         $this->operationRegime = $operationRegime;
         $this->legalMentions = $legalMentions;
         $this->exclude347 = $exclude347;
+        $this->isAdvance = $isAdvance;
         $this->verifactuStatus = $verifactuStatus;
         $this->paidAmount = $paidAmount;
         $this->pendingAmount = $pendingAmount;
@@ -831,6 +851,7 @@ class InvoiceWithCheckoutBlocks
         $this->externalId = $externalId;
         $this->metadata = $metadata;
         $this->exemptionReason = $exemptionReason;
+        $this->advance = $advance;
         $this->corrective = $corrective;
         $this->payment = $payment;
         $this->publicLink = $publicLink;

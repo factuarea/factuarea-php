@@ -13,4 +13,5 @@ enum PdfPreviewFormLineType: string
 {
     case Normal = 'NORMAL';
     case Suplido = 'SUPLIDO';
+    case Anticipo = 'ANTICIPO';
 }

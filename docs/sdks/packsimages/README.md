@@ -209,6 +209,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.images.upload" method="post" path="/companies/{company}/packs/{pack}/images" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PacksImagesUploadRequest(
+    company: '1ed0ecd5-1a09-484c-bb56-c7526a51b720',
+    pack: 'f4fb73b6-14fc-44a1-a791-cdab65f7e887',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UploadPackImageV1Request(),
+);
+
+$response = $sdk->packs->images->publicApiV1PacksImagesUpload(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.packs.images.upload" method="post" path="/companies/{company}/packs/{pack}/images" example="invalid_api_key" -->
@@ -320,6 +357,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.images.upload" method="post" path="/companies/{company}/packs/{pack}/images" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PacksImagesUploadRequest(
+    company: '586ac434-7872-4292-b993-dbc13a6a51bc',
+    pack: '6e9ce37b-563d-4af6-b656-4b33594e6bb1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UploadPackImageV1Request(),
+);
+
+$response = $sdk->packs->images->publicApiV1PacksImagesUpload(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.packs.images.upload" method="post" path="/companies/{company}/packs/{pack}/images" example="success" -->
@@ -344,6 +418,43 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1PacksImagesUploadRequest(
     company: '586ac434-7872-4292-b993-dbc13a6a51bc',
     pack: '6e9ce37b-563d-4af6-b656-4b33594e6bb1',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UploadPackImageV1Request(),
+);
+
+$response = $sdk->packs->images->publicApiV1PacksImagesUpload(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.images.upload" method="post" path="/companies/{company}/packs/{pack}/images" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PacksImagesUploadRequest(
+    company: '1a9a3ca7-6929-45f2-ab24-0867a7aed73a',
+    pack: '1cd7b2d2-1b88-4c71-b853-2adcdc970fc6',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UploadPackImageV1Request(),

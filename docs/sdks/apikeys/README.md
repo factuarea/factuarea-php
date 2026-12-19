@@ -58,6 +58,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.create" method="post" path="/accounts/{account}/api-keys" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateApiKeyV1Request(
+    name: '<value>',
+    scopes: [
+        Components\CreateApiKeyV1RequestScope::EmployeesWrite,
+    ],
+);
+
+$response = $sdk->account->apiKeys->publicApiV1AccountApiKeysCreate(
+    account: '3331d813-0287-463f-85e5-ae01573e1d61',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.create" method="post" path="/accounts/{account}/api-keys" example="invalid_api_key" -->
@@ -136,6 +175,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.create" method="post" path="/accounts/{account}/api-keys" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateApiKeyV1Request(
+    name: '<value>',
+    scopes: [
+        Components\CreateApiKeyV1RequestScope::EmployeesWrite,
+    ],
+);
+
+$response = $sdk->account->apiKeys->publicApiV1AccountApiKeysCreate(
+    account: 'dc1e5010-8f9f-48fc-96d9-7ab1a8f5695c',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.create" method="post" path="/accounts/{account}/api-keys" example="success" -->
@@ -165,6 +243,45 @@ $body = new Components\CreateApiKeyV1Request(
 
 $response = $sdk->account->apiKeys->publicApiV1AccountApiKeysCreate(
     account: '87093000',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.create" method="post" path="/accounts/{account}/api-keys" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreateApiKeyV1Request(
+    name: '<value>',
+    scopes: [
+        Components\CreateApiKeyV1RequestScope::EmployeesWrite,
+    ],
+);
+
+$response = $sdk->account->apiKeys->publicApiV1AccountApiKeysCreate(
+    account: 'ea56f9cc-4a97-400f-b910-98ff7574591d',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -585,6 +702,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.update_nif_scope" method="patch" path="/accounts/{account}/api-keys/{api_key}/nif-scope" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountApiKeysUpdateNifScopeRequest(
+    account: '8a6f5414-050e-427c-9655-a9426aaebcb2',
+    apiKey: '28063120-1f0c-4f4d-acd6-4671b667cc8f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateApiKeyNifScopeV1Request(
+        scopedCompanyIds: [],
+    ),
+);
+
+$response = $sdk->account->apiKeys->publicApiV1AccountApiKeysUpdateNifScope(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.update_nif_scope" method="patch" path="/accounts/{account}/api-keys/{api_key}/nif-scope" example="invalid_api_key" -->
@@ -702,6 +858,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.update_nif_scope" method="patch" path="/accounts/{account}/api-keys/{api_key}/nif-scope" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountApiKeysUpdateNifScopeRequest(
+    account: '053bd02b-f105-429a-96f1-a4ec94434959',
+    apiKey: '751efefe-f91b-4cd2-8865-b405a78f1c6b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateApiKeyNifScopeV1Request(
+        scopedCompanyIds: [],
+    ),
+);
+
+$response = $sdk->account->apiKeys->publicApiV1AccountApiKeysUpdateNifScope(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.update_nif_scope" method="patch" path="/accounts/{account}/api-keys/{api_key}/nif-scope" example="success" -->
@@ -726,6 +921,45 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1AccountApiKeysUpdateNifScopeRequest(
     account: '32780179',
     apiKey: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateApiKeyNifScopeV1Request(
+        scopedCompanyIds: [],
+    ),
+);
+
+$response = $sdk->account->apiKeys->publicApiV1AccountApiKeysUpdateNifScope(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.api_keys.update_nif_scope" method="patch" path="/accounts/{account}/api-keys/{api_key}/nif-scope" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1AccountApiKeysUpdateNifScopeRequest(
+    account: 'b2123a98-736a-42bd-87ad-3aa3be5a12de',
+    apiKey: 'be6afdb1-ab51-45fd-aaff-286922d04b9b',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateApiKeyNifScopeV1Request(

@@ -229,4 +229,10 @@ enum SendTestEventRequestType: string
     case PriceListDeleted = 'price_list.deleted';
     case PriceListItemUpdated = 'price_list.item_updated';
     case PriceListItemDeleted = 'price_list.item_deleted';
+    case PurchaseReceiptIssued = 'purchase_receipt.issued';
+    case PurchaseReceiptVoided = 'purchase_receipt.voided';
+    case SelfBilledInvoiceIssued = 'self_billed_invoice.issued';
+    case SelfBilledInvoiceAccepted = 'self_billed_invoice.accepted';
+    case SelfBilledInvoiceRejected = 'self_billed_invoice.rejected';
+    case SelfBilledInvoiceAnnulled = 'self_billed_invoice.annulled';
 }

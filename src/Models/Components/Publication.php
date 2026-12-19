@@ -21,11 +21,11 @@ class Publication
 
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\PublicLinkState $state
+     * @var \Factuarea\Sdk\Models\Components\PublicationState $state
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('state')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PublicLinkState')]
-    public PublicLinkState $state;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PublicationState')]
+    public PublicationState $state;
 
     /**
      *
@@ -36,11 +36,11 @@ class Publication
 
     /**
      * @param  string  $publicationId
-     * @param  \Factuarea\Sdk\Models\Components\PublicLinkState  $state
+     * @param  \Factuarea\Sdk\Models\Components\PublicationState  $state
      * @param  ?string  $publicUrl
      * @phpstan-pure
      */
-    public function __construct(string $publicationId, PublicLinkState $state, ?string $publicUrl = null)
+    public function __construct(string $publicationId, PublicationState $state, ?string $publicUrl = null)
     {
         $this->publicationId = $publicationId;
         $this->state = $state;

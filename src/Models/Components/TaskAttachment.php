@@ -55,11 +55,11 @@ class TaskAttachment
     /**
      * Real type of the file, detected by content on upload.
      *
-     * @var \Factuarea\Sdk\Models\Components\MimeType $mimeType
+     * @var \Factuarea\Sdk\Models\Components\TaskAttachmentMimeType $mimeType
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('mime_type')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\MimeType')]
-    public MimeType $mimeType;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\TaskAttachmentMimeType')]
+    public TaskAttachmentMimeType $mimeType;
 
     /**
      *
@@ -106,7 +106,7 @@ class TaskAttachment
      * @param  string  $taskId
      * @param  \Factuarea\Sdk\Models\Components\Surface  $surface
      * @param  string  $fileName
-     * @param  \Factuarea\Sdk\Models\Components\MimeType  $mimeType
+     * @param  \Factuarea\Sdk\Models\Components\TaskAttachmentMimeType  $mimeType
      * @param  int  $sizeBytes
      * @param  \Factuarea\Sdk\Models\Components\TaskAttachmentKind  $kind
      * @param  \DateTime  $createdAt
@@ -114,7 +114,7 @@ class TaskAttachment
      * @param  ?string  $uploadedById
      * @phpstan-pure
      */
-    public function __construct(string $id, TaskAttachmentObject $object, string $taskId, Surface $surface, string $fileName, MimeType $mimeType, int $sizeBytes, TaskAttachmentKind $kind, \DateTime $createdAt, ?string $commentId = null, ?string $uploadedById = null)
+    public function __construct(string $id, TaskAttachmentObject $object, string $taskId, Surface $surface, string $fileName, TaskAttachmentMimeType $mimeType, int $sizeBytes, TaskAttachmentKind $kind, \DateTime $createdAt, ?string $commentId = null, ?string $uploadedById = null)
     {
         $this->id = $id;
         $this->object = $object;

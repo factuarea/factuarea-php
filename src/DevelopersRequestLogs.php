@@ -51,8 +51,8 @@ class DevelopersRequestLogs
      * List your API request logs
      *
      * List the requests your own integration made against this API, newest first, to debug without a support ticket.
-     * - Only requests made with API keys of your account; rows are purged after 30 days.
-     * - Not an audit trail.
+     * - Requests made with API keys of your account, plus calls to tools through the assistant transport (MCP), which carry `source: mcp` and their `tool`; filter with `source`.
+     * - Rows are purged after 30 days. Not an audit trail.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1DevelopersRequestLogsListRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1DevelopersRequestLogsListResponse
@@ -60,13 +60,8 @@ class DevelopersRequestLogs
      */
     public function publicApiV1DevelopersRequestLogsList(Operations\PublicApiV1DevelopersRequestLogsListRequest $request, ?Options $options = null): Operations\PublicApiV1DevelopersRequestLogsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -173,7 +168,7 @@ class DevelopersRequestLogs
      *
      * Retrieve one request of your integration by the `request_id` (an opaque `req_...` string) returned in the `X-Request-Id` header.
      * - A request made with a key of another account returns 404.
-     * - Same fields as the listing.
+     * - Same fields as the listing, including calls made through the assistant transport (MCP) with their `source` and `tool`.
      *
      * @param  string  $company
      * @param  string  $requestId
@@ -183,13 +178,8 @@ class DevelopersRequestLogs
      */
     public function publicApiV1DevelopersRequestLogsShow(string $company, string $requestId, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1DevelopersRequestLogsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

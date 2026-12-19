@@ -19,7 +19,7 @@ annotated `v*` tag, and the rest is automated (design D6, task 5.2).
    git push origin v0.1.0
    ```
 3. The [release workflow](../.github/workflows/release.yml) then:
-   - builds and runs the tests on PHP 8.2 / 8.3 / 8.4,
+   - builds and runs the tests on PHP 8.3 / 8.4,
    - **guards** that the tag matches `php.version` in `.speakeasy/gen.yaml`
      (a mismatch fails the release),
    - publishes a **GitHub Release** with the changelog section for that tag
@@ -65,7 +65,7 @@ After the GitHub Release exists and Packagist has updated, verify a clean instal
 mkdir /tmp/factuarea-php-verify && cd /tmp/factuarea-php-verify
 docker run --rm -v "$PWD":/app -w /app composer:2 \
   require factuarea/factuarea-php:^0.1
-docker run --rm -v "$PWD":/app -w /app php:8.2-cli \
+docker run --rm -v "$PWD":/app -w /app php:8.3-cli \
   php -r 'require "vendor/autoload.php"; var_dump(class_exists(\Factuarea\Sdk\Factuarea::class));'
 # expect: bool(true)
 ```

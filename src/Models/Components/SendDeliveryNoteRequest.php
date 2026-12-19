@@ -9,16 +9,9 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** SendDeliveryNoteRequest - Email a delivery note. Required: `email`. Optional: `subject`, `message` (up to 2,000 characters) and `template_id`, the integer identifier of an email template of the global catalog (a shared system catalog, so it is not a UUID v7). */
+/** SendDeliveryNoteRequest - Email a delivery note. Optional: `email` (defaults to the client's email on file; if the client has no email and `email` is absent, it returns 422 `missing_required_param`), `subject`, `message` (up to 2,000 characters) and `template_id`, the integer identifier of an email template of the global catalog (a shared system catalog, so it is not a UUID v7). */
 class SendDeliveryNoteRequest
 {
-    /**
-     *
-     * @var string $email
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('email')]
-    public string $email;
-
     /**
      * Delivery-note action precondition. All seven values travel together; this family accepts complete-purpose A4 output only.
      *
@@ -28,6 +21,14 @@ class SendDeliveryNoteRequest
     #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DeliveryNotePresentationPrecondition|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?DeliveryNotePresentationPrecondition $presentationPrecondition = null;
+
+    /**
+     *
+     * @var ?string $email
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('email')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $email = null;
 
     /**
      *
@@ -73,8 +74,8 @@ class SendDeliveryNoteRequest
     public ?string $expectedPublicationId = null;
 
     /**
-     * @param  string  $email
      * @param  ?\Factuarea\Sdk\Models\Components\DeliveryNotePresentationPrecondition  $presentationPrecondition
+     * @param  ?string  $email
      * @param  ?string  $subject
      * @param  ?string  $message
      * @param  ?int  $templateId
@@ -82,10 +83,10 @@ class SendDeliveryNoteRequest
      * @param  ?string  $expectedPublicationId
      * @phpstan-pure
      */
-    public function __construct(string $email, ?DeliveryNotePresentationPrecondition $presentationPrecondition = null, ?string $subject = null, ?string $message = null, ?int $templateId = null, ?string $expectedPresentationUuid = null, ?string $expectedPublicationId = null)
+    public function __construct(?DeliveryNotePresentationPrecondition $presentationPrecondition = null, ?string $email = null, ?string $subject = null, ?string $message = null, ?int $templateId = null, ?string $expectedPresentationUuid = null, ?string $expectedPublicationId = null)
     {
-        $this->email = $email;
         $this->presentationPrecondition = $presentationPrecondition;
+        $this->email = $email;
         $this->subject = $subject;
         $this->message = $message;
         $this->templateId = $templateId;

@@ -159,4 +159,6 @@
 | `UsersRead`                    | users:read                     |
 | `NotificationsRead`            | notifications:read             |
 | `NotificationsWrite`           | notifications:write            |
+| `SelfBillingRead`              | self_billing:read              |
+| `SelfBillingWrite`             | self_billing:write             |
 | `Wildcard`                     | *                              |

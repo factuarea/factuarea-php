@@ -9,16 +9,16 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** CreateCorrectiveInvoiceRequest - Generate a corrective (rectificativa) invoice for a previously issued invoice. `correction_reason` (required) maps to a VeriFactu R-code; `correction_type` is `full` or `partial`; the optional `correction_nature` is `I` (by differences: void the whole invoice with `full` and no `lines`, or correct amounts with `partial` and the adjustment `lines`) or `S` (substitution: `full` with the final `lines`, no negative quantity) — omitted, `full` with `lines` is `S` and the rest `I`; `unit_price` is never negative (a negative `quantity` subtracts); the optional `correction_code` (`R1`..`R5`) forces the explicit R-code and is validated against the AEAT legal matrix for the original invoice type. Optional `justification`, `notes`, and `lines[]` (none to void the whole invoice; required for a partial correction and for a substitution). Each line may also declare the fiscal nature of the line it corrects — `unit`, `regime_key`, `exemption_reason` and `exemption_reason_text` — with the same rules as `POST /v1/companies/{company}/invoices`: a key you OMIT inherits the value of the original line at the same index, a key you SEND (even `null`) replaces it, and `null` means explicitly none. Commercial line inheritance is identity-based: lines.N.source_line_id may identify an active UUID v7 line of the original invoice once. Omitted commercial values inherit only from that identified source; there is no positional fallback for commercial data. New destination line ids are generated and caller-supplied destination ids are rejected. Header commercial data is copied from the source; do not send header commercial fields or read-only snapshot/source/version fields. payment_terms defaults to [] for the new corrective. A negative payable accepts only explicit negative signed two-decimal rows whose exact sum balances. New row ids may be omitted and are returned UUID v7; supplied null/empty ids are invalid. Account 02/04 must be present before this corrective is issued; no automatic schedule or collection is created. The corrective falls due on its last instalment, or 30 days after issue without a schedule. */
+/** CreateCorrectiveInvoiceRequest - Generate a corrective (rectificativa) invoice for a previously issued invoice. `correction_reason` (required) maps to a VeriFactu R-code; `correction_type` is `full` or `partial`; the optional `correction_nature` is `I` (by differences: void the whole invoice with `full` and no `lines`, or correct amounts with `partial` and the adjustment `lines`) or `S` (substitution: `full` with the final `lines`, no negative quantity) — omitted, `full` with `lines` is `S` and the rest `I`; `unit_price` is never negative (a negative `quantity` subtracts); the optional `correction_code` (`R1`..`R5`) forces the explicit R-code and is validated against the AEAT legal matrix for the original invoice type. An invoice that deducts an advance cannot be corrected by substitution (422 `advance_line_not_allowed`), and an advance invoice already deducted cannot be corrected or annulled until the final invoices that deduct it are (422 `advance_invoice_has_deductions`). Optional `justification`, `notes`, and `lines[]` (none to void the whole invoice; required for a partial correction and for a substitution). Each line may also declare the fiscal nature of the line it corrects — `unit`, `regime_key`, `exemption_reason` and `exemption_reason_text` — with the same rules as `POST /v1/companies/{company}/invoices`: a key you OMIT inherits the value of the original line at the same index, a key you SEND (even `null`) replaces it, and `null` means explicitly none. Commercial line inheritance is identity-based: lines.N.source_line_id may identify an active UUID v7 line of the original invoice once. Omitted commercial values inherit only from that identified source; there is no positional fallback for commercial data. New destination line ids are generated and caller-supplied destination ids are rejected. Header commercial data is copied from the source; do not send header commercial fields or read-only snapshot/source/version fields. payment_terms defaults to [] for the new corrective. A negative payable accepts only explicit negative signed two-decimal rows whose exact sum balances. New row ids may be omitted and are returned UUID v7; supplied null/empty ids are invalid. Account 02/04 must be present before this corrective is issued; no automatic schedule or collection is created. The corrective falls due on its last instalment, or 30 days after issue without a schedule. Optional `draft` (boolean, default `false`): `true` saves it as a draft with no number, no VERI*FACTU record and no effect on the original, to be edited with `PATCH`, deleted or issued later; omitted or `false` issues it at once. */
 class CreateCorrectiveInvoiceRequest
 {
     /**
      *
-     * @var \Factuarea\Sdk\Models\Components\CorrectionReason $correctionReason
+     * @var \Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionReason $correctionReason
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('correction_reason')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CorrectionReason')]
-    public CorrectionReason $correctionReason;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionReason')]
+    public CreateCorrectiveInvoiceRequestCorrectionReason $correctionReason;
 
     /**
      *
@@ -111,6 +111,14 @@ class CreateCorrectiveInvoiceRequest
     public mixed $paymentTermsLegacyContext = null;
 
     /**
+     *
+     * @var ?bool $draft
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('draft')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $draft = null;
+
+    /**
      * Not accepted by this operation: rejected with 422 when revisioned presentation is enabled for the company, ignored otherwise.
      *
      * @var ?string $expectedSelectionVersion
@@ -140,22 +148,22 @@ class CreateCorrectiveInvoiceRequest
 
     /**
      *
-     * @var ?\Factuarea\Sdk\Models\Components\CorrectionCode $correctionCode
+     * @var ?\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionCode $correctionCode
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('correction_code')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CorrectionCode|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionCode|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?CorrectionCode $correctionCode = null;
+    public ?CreateCorrectiveInvoiceRequestCorrectionCode $correctionCode = null;
 
     /**
      * Nature of the correction (art. 15.5 Royal Decree 1619/2012; VeriFactu `TipoRectificativa`). Optional: OMIT it and `full` with `lines` is a substitution (`S`), while `full` without `lines` and `partial` are by differences (`I`). `I`, by differences: the corrective carries the amount of the rectification, whatever its sign — void the whole invoice with `correction_type: full` and no `lines`, or correct some amounts with `partial` and the adjustment `lines` (`full` with `lines` and an explicit `I` is rejected). `S`, substitution: `correction_type: full` with the FINAL `lines` of the correct invoice (no negative quantity); registered with `ImporteRectificacion` (base and tax of the original). An incoherent combination is rejected with 422 before anything is created.
      *
-     * @var ?\Factuarea\Sdk\Models\Components\CorrectionNature $correctionNature
+     * @var ?\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionNature $correctionNature
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('correction_nature')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CorrectionNature|null')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionNature|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
-    public ?CorrectionNature $correctionNature = null;
+    public ?CreateCorrectiveInvoiceRequestCorrectionNature $correctionNature = null;
 
     /**
      *
@@ -202,7 +210,7 @@ class CreateCorrectiveInvoiceRequest
     public ?array $customFields = null;
 
     /**
-     * @param  \Factuarea\Sdk\Models\Components\CorrectionReason  $correctionReason
+     * @param  \Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionReason  $correctionReason
      * @param  \Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionType  $correctionType
      * @param  ?array<\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestLine>  $lines
      * @param  mixed  $expectedPaymentTermsVersion
@@ -213,11 +221,12 @@ class CreateCorrectiveInvoiceRequest
      * @param  mixed  $paymentTermsFrozenAt
      * @param  mixed  $legacyContext
      * @param  mixed  $paymentTermsLegacyContext
+     * @param  ?bool  $draft
      * @param  ?string  $expectedSelectionVersion
      * @param  ?array<\Factuarea\Sdk\Models\Components\InvoiceInstalmentInput>  $paymentTerms
      * @param  ?string  $pdfTemplateId
-     * @param  ?\Factuarea\Sdk\Models\Components\CorrectionCode  $correctionCode
-     * @param  ?\Factuarea\Sdk\Models\Components\CorrectionNature  $correctionNature
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionCode  $correctionCode
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCorrectionNature  $correctionNature
      * @param  ?string  $seriesId
      * @param  ?string  $justification
      * @param  ?string  $notes
@@ -225,7 +234,7 @@ class CreateCorrectiveInvoiceRequest
      * @param  ?array<\Factuarea\Sdk\Models\Components\CreateCorrectiveInvoiceRequestCustomField>  $customFields
      * @phpstan-pure
      */
-    public function __construct(CorrectionReason $correctionReason, CreateCorrectiveInvoiceRequestCorrectionType $correctionType, ?array $lines = null, mixed $expectedPaymentTermsVersion = null, mixed $paymentTermsVersion = null, mixed $paymentTermsSource = null, mixed $paymentTermsCurrency = null, mixed $paymentTermsCapturedAt = null, mixed $paymentTermsFrozenAt = null, mixed $legacyContext = null, mixed $paymentTermsLegacyContext = null, ?string $expectedSelectionVersion = null, ?array $paymentTerms = null, ?string $pdfTemplateId = null, ?CorrectionCode $correctionCode = null, ?CorrectionNature $correctionNature = null, ?string $seriesId = null, ?string $justification = null, ?string $notes = null, ?array $tags = null, ?array $customFields = null)
+    public function __construct(CreateCorrectiveInvoiceRequestCorrectionReason $correctionReason, CreateCorrectiveInvoiceRequestCorrectionType $correctionType, ?array $lines = null, mixed $expectedPaymentTermsVersion = null, mixed $paymentTermsVersion = null, mixed $paymentTermsSource = null, mixed $paymentTermsCurrency = null, mixed $paymentTermsCapturedAt = null, mixed $paymentTermsFrozenAt = null, mixed $legacyContext = null, mixed $paymentTermsLegacyContext = null, ?bool $draft = null, ?string $expectedSelectionVersion = null, ?array $paymentTerms = null, ?string $pdfTemplateId = null, ?CreateCorrectiveInvoiceRequestCorrectionCode $correctionCode = null, ?CreateCorrectiveInvoiceRequestCorrectionNature $correctionNature = null, ?string $seriesId = null, ?string $justification = null, ?string $notes = null, ?array $tags = null, ?array $customFields = null)
     {
         $this->correctionReason = $correctionReason;
         $this->correctionType = $correctionType;
@@ -238,6 +247,7 @@ class CreateCorrectiveInvoiceRequest
         $this->paymentTermsFrozenAt = $paymentTermsFrozenAt;
         $this->legacyContext = $legacyContext;
         $this->paymentTermsLegacyContext = $paymentTermsLegacyContext;
+        $this->draft = $draft;
         $this->expectedSelectionVersion = $expectedSelectionVersion;
         $this->paymentTerms = $paymentTerms;
         $this->pdfTemplateId = $pdfTemplateId;

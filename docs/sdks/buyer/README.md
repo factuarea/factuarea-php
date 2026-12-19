@@ -91,6 +91,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.buyer.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/buyer" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersBuyerUpdateRequest(
+    company: '804cf955-eb46-4dd0-bafe-9b58e622b761',
+    salesOrder: 'c8d0efc7-b2a3-4b45-8850-91d41a0c236d',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateSalesOrderBuyerRequest(
+        buyerName: '<value>',
+    ),
+);
+
+$response = $sdk->salesOrders->buyer->publicApiV1SalesOrdersBuyerUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.buyer.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/buyer" example="invalid_api_key" -->
@@ -193,6 +232,84 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1SalesOrdersBuyerUpdateRequest(
     company: 'f955eb46-dd0a-4fe9-8b58-e622b761fc8d',
     salesOrder: 'efc7b2a3-b458-4509-a1d4-1a0c236d0a2a',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateSalesOrderBuyerRequest(
+        buyerName: '<value>',
+    ),
+);
+
+$response = $sdk->salesOrders->buyer->publicApiV1SalesOrdersBuyerUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.buyer.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/buyer" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersBuyerUpdateRequest(
+    company: '3167b59a-5d8f-43ec-8bfa-44f0b4ac2878',
+    salesOrder: 'e88fc32c-ea06-42a4-90ce-68bf9a2f79e7',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\UpdateSalesOrderBuyerRequest(
+        buyerName: '<value>',
+    ),
+);
+
+$response = $sdk->salesOrders->buyer->publicApiV1SalesOrdersBuyerUpdate(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.sales_orders.buyer.update" method="patch" path="/companies/{company}/sales-orders/{sales_order}/buyer" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1SalesOrdersBuyerUpdateRequest(
+    company: 'a2a93c8e-eedd-4c2b-990f-8a1de2b98c39',
+    salesOrder: '00b02cb5-01fc-494b-b5c4-4d5e476ee3c5',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\UpdateSalesOrderBuyerRequest(

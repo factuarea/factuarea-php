@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** AEAT environment the record is submitted to: `production` (the real AEAT) or `sandbox` (the AEAT pre-production test environment). It is the environment of the Factuarea instance, the same as `environment` in `GET /v1/companies/{company}/verifactu/config`: always `production` on the production API. */
+/** AEAT environment the record is submitted to: `production` (the real AEAT) or `sandbox` (the AEAT pre-production test environment). It is the environment of your company, the same as `environment` in `GET /v1/companies/{company}/verifactu/config`: on the production API, `production` with live keys and `sandbox` in test mode (`fact_test_` keys). */
 enum VeriFactuRecordEnvironment: string
 {
     case Production = 'production';

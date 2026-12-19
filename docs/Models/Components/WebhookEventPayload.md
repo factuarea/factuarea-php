@@ -1940,3 +1940,57 @@ Components\WebhookEventPayloadPriceListItemUpdated $value = /* values here */
 Components\WebhookEventPayloadPriceListItemDeleted $value = /* values here */
 ```
 
+### `Components\WebhookEventPayloadPurchaseReceiptIssued`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadPurchaseReceiptIssued
+*/
+Components\WebhookEventPayloadPurchaseReceiptIssued $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadPurchaseReceiptVoided`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadPurchaseReceiptVoided
+*/
+Components\WebhookEventPayloadPurchaseReceiptVoided $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSelfBilledInvoiceIssued`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSelfBilledInvoiceIssued
+*/
+Components\WebhookEventPayloadSelfBilledInvoiceIssued $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSelfBilledInvoiceAccepted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSelfBilledInvoiceAccepted
+*/
+Components\WebhookEventPayloadSelfBilledInvoiceAccepted $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSelfBilledInvoiceRejected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSelfBilledInvoiceRejected
+*/
+Components\WebhookEventPayloadSelfBilledInvoiceRejected $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSelfBilledInvoiceAnnulled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSelfBilledInvoiceAnnulled
+*/
+Components\WebhookEventPayloadSelfBilledInvoiceAnnulled $value = /* values here */
+```
+

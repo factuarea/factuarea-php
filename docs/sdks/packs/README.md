@@ -164,6 +164,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePackV1Request(
+    name: '<value>',
+    pricing: new Components\CreatePackV1RequestPricing(
+        mode: Components\CreatePackV1RequestMode::PercentOff,
+        basis: Components\CreatePackV1RequestBasis::Net,
+    ),
+    components: [],
+);
+
+$response = $sdk->packs->publicApiV1PacksCreate(
+    company: '156798f3-1d3c-4861-90c0-4c55ebc43d97',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="invalid_api_key" -->
@@ -287,6 +328,47 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePackV1Request(
+    name: '<value>',
+    pricing: new Components\CreatePackV1RequestPricing(
+        mode: Components\CreatePackV1RequestMode::PercentOff,
+        basis: Components\CreatePackV1RequestBasis::Net,
+    ),
+    components: [],
+);
+
+$response = $sdk->packs->publicApiV1PacksCreate(
+    company: '644b1905-f0da-41fc-a1c1-62a9ce206a4f',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="success" -->
@@ -318,6 +400,47 @@ $body = new Components\CreatePackV1Request(
 
 $response = $sdk->packs->publicApiV1PacksCreate(
     company: '61e5be25-f297-4159-bf57-ec48212bc17d',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.packs.create" method="post" path="/companies/{company}/packs" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\CreatePackV1Request(
+    name: '<value>',
+    pricing: new Components\CreatePackV1RequestPricing(
+        mode: Components\CreatePackV1RequestMode::PercentOff,
+        basis: Components\CreatePackV1RequestBasis::Net,
+    ),
+    components: [],
+);
+
+$response = $sdk->packs->publicApiV1PacksCreate(
+    company: '2b109478-be0b-416b-bff5-30fd63b4dc49',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

@@ -10,7 +10,7 @@ namespace Factuarea\Sdk\Models\Components;
 
 
 /**
- * Deprecated and ignored: the AEAT environment is set by the Factuarea instance, not per company (`production`, the real AEAT, on the production API), and the response returns it in `environment`. Still accepted so existing clients keep working; it will be removed on 2026-12-07.
+ * Deprecated and ignored: the AEAT environment cannot be chosen — it is `production` (the real AEAT) with live keys and `sandbox` (the AEAT test environment) in test mode on the production API — and the response returns it in `environment`. Still accepted so existing clients keep working; it will be removed on 2026-12-07.
  *
  * @deprecated  enum: This will be removed in a future release, please migrate away from it as soon as possible.
  */

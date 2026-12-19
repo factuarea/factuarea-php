@@ -55,6 +55,43 @@ if ($response->twoHundredApplicationJsonObject !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/cancel" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelRequest(
+    company: 'ae830639-7120-4d06-bd37-a46063ef21df',
+    id: '96d9da29-6d5c-49e4-b5e8-4e4081385a68',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelDurableOperationBody(),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsCancel(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/cancel" example="missing_api_key" -->
@@ -79,6 +116,80 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelRequest(
     company: '10fd7548-96dc-4b2c-b379-e3e25be7e9dd',
     id: 'ef7b4833-f481-4525-b621-cfdfdba753f3',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelDurableOperationBody(),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsCancel(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/cancel" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelRequest(
+    company: '6bd57324-a7a5-415d-9e66-b1c39e2e087d',
+    id: '69f7fc67-5ce3-4ae2-80c7-08412932aa8c',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\CancelDurableOperationBody(),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsCancel(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.cancel" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/cancel" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsCancelRequest(
+    company: 'd85299c3-90b1-432a-937c-8ed68afabcd5',
+    id: '40594a27-e2a7-42dd-88d0-5eea6cabe2a1',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\CancelDurableOperationBody(),
@@ -337,6 +448,123 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmRequest(
     company: '3353d7d7-6eb5-4d66-a4c5-71289a65971c',
     id: '48e4e5a2-be06-4399-ab2b-beb5a7fc08b8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 619519,
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsConfirm(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.confirm" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/confirm" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmRequest(
+    company: 'cc28533f-5925-4e4c-8397-145b3cfc264b',
+    id: '7b0106b7-3724-4998-a1a0-c9baceba1efb',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 619519,
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsConfirm(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.confirm" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/confirm" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmRequest(
+    company: '9160916a-23b8-49f4-aeea-94b4fc7bdcb4',
+    id: '342e0eed-236d-4175-a454-0dd9e6ee0c49',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 619519,
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsConfirm(
+    request: $request
+);
+
+if ($response->twoHundredApplicationJsonObject !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.confirm" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/confirm" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsConfirmRequest(
+    company: '6dff2ca9-c399-4524-8d0f-5f144a0ba561',
+    id: 'c8f882e0-0ef6-405e-9fc5-b6d8d1b9c3da',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\VersionedDurableOperationBody(
@@ -672,6 +900,123 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.prepare" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PrepareGestoriaSeatOfferBody(
+    code: '<value>',
+    purchase: new Components\PurchaseActivate(
+        companyId: '22a2a23f-3757-493a-9514-904bee583229',
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsPrepare(
+    company: '558cc261-23bf-409d-b5d3-ebf416f80359',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.prepare" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PrepareGestoriaSeatOfferBody(
+    code: '<value>',
+    purchase: new Components\PurchaseActivate(
+        companyId: '22a2a23f-3757-493a-9514-904bee583229',
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsPrepare(
+    company: '622a2a23-f375-4793-aa51-4904bee58322',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.prepare" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\PrepareGestoriaSeatOfferBody(
+    code: '<value>',
+    purchase: new Components\PurchaseActivate(
+        companyId: '22a2a23f-3757-493a-9514-904bee583229',
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsPrepare(
+    company: '28c07af9-f198-441a-82ba-5772b28371df',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -920,6 +1265,123 @@ $sdk = Sdk\Factuarea::builder()
 $request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsRefreshQuoteRequest(
     company: '4870b074-9c7b-46fd-b276-322c2f3470ae',
     id: '0800891b-d236-41b1-972d-6d13ed3a7c8b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 246897,
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsRefreshQuote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.refresh_quote" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/quote" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsRefreshQuoteRequest(
+    company: 'b3ef3715-eaf4-40e6-a0a9-88d952a6e0a4',
+    id: '946bda62-0c8f-42cc-8712-07570cf8e17f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 246897,
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsRefreshQuote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.refresh_quote" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/quote" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsRefreshQuoteRequest(
+    company: '37f24982-93b7-428e-8082-f0a68ea7e4b3',
+    id: '1f6759bf-9085-46d2-8ec1-ef21c991ab72',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\VersionedDurableOperationBody(
+        quoteVersion: 246897,
+    ),
+);
+
+$response = $sdk->gestoriaSeatOfferRedemptions->publicApiV1GestoriaSeatOfferRedemptionsRefreshQuote(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.gestoria-seat-offer-redemptions.refresh_quote" method="post" path="/companies/{company}/gestoria-seat-offer-redemptions/{id}/quote" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1GestoriaSeatOfferRedemptionsRefreshQuoteRequest(
+    company: '8fe4e935-303e-47de-a348-597e95899802',
+    id: '95ae4fe8-991f-47cb-b90a-c52c9f0abc8c',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     body: new Components\VersionedDurableOperationBody(

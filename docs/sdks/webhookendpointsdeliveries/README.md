@@ -10,7 +10,7 @@
 
 ## publicApiV1WebhookEndpointsDeliveriesList
 
-List delivery attempts for a webhook endpoint with cursor-based pagination. Each delivery captures the HTTP response status, body (truncated), duration, and retry schedule.
+List delivery attempts for a webhook endpoint with cursor-based pagination. Each delivery captures the HTTP response status, body (truncated), duration, and retry schedule. The `payload` is `null` when the credential does not cover the read scope of the document that produced the event.
 
 ### Example Usage
 
@@ -128,7 +128,7 @@ if ($response->object !== null) {
 
 ## publicApiV1WebhookEndpointsDeliveriesShow
 
-Retrieve a single delivery attempt by its `id`, including the full event payload that was delivered.
+Retrieve a single delivery attempt by its `id`, including the full event payload that was delivered. The `payload` is `null` when the credential does not cover the read scope of the document that produced the event.
 
 ### Example Usage
 

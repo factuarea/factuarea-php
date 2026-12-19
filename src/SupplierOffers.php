@@ -57,13 +57,8 @@ class SupplierOffers
      */
     public function publicApiV1ProductsSupplierOffersCreate(Operations\PublicApiV1ProductsSupplierOffersCreateRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsSupplierOffersCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -178,13 +173,8 @@ class SupplierOffers
      */
     public function publicApiV1ProductsSupplierOffersDelete(Operations\PublicApiV1ProductsSupplierOffersDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsSupplierOffersDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -284,13 +274,8 @@ class SupplierOffers
      */
     public function publicApiV1ProductsSupplierOffersList(Operations\PublicApiV1ProductsSupplierOffersListRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsSupplierOffersListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -403,13 +388,8 @@ class SupplierOffers
      */
     public function publicApiV1ProductsSupplierOffersPreferred(Operations\PublicApiV1ProductsSupplierOffersPreferredRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsSupplierOffersPreferredResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -519,13 +499,8 @@ class SupplierOffers
      */
     public function publicApiV1ProductsSupplierOffersUpdate(Operations\PublicApiV1ProductsSupplierOffersUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsSupplierOffersUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

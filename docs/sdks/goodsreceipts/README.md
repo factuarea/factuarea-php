@@ -102,6 +102,46 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.bulk_status" method="post" path="/companies/{company}/goods-receipts/bulk-status" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusGoodsReceiptsRequest(
+    ids: [
+        '01b366c0-a9e0-4aa6-bfa5-1f5fa7feef83',
+        'eeb1b578-d718-4e24-ae7c-9ad0431f80be',
+    ],
+    newStatus: Components\BulkStatusGoodsReceiptsRequestNewStatus::Cancelled,
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsBulkStatus(
+    company: 'deeb1b57-8d71-48e2-b4e7-c9ad0431f80b',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.bulk_status" method="post" path="/companies/{company}/goods-receipts/bulk-status" example="invalid_api_key" -->
@@ -212,6 +252,86 @@ $body = new Components\BulkStatusGoodsReceiptsRequest(
 
 $response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsBulkStatus(
     company: '24eda97a-2b0c-446a-8e48-81b3a0c2d639',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.bulk_status" method="post" path="/companies/{company}/goods-receipts/bulk-status" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusGoodsReceiptsRequest(
+    ids: [
+        '01b366c0-a9e0-4aa6-bfa5-1f5fa7feef83',
+        'eeb1b578-d718-4e24-ae7c-9ad0431f80be',
+    ],
+    newStatus: Components\BulkStatusGoodsReceiptsRequestNewStatus::Cancelled,
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsBulkStatus(
+    company: 'a01b366c-0a9e-40aa-86fa-51f5fa7feef8',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.bulk_status" method="post" path="/companies/{company}/goods-receipts/bulk-status" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BulkStatusGoodsReceiptsRequest(
+    ids: [
+        '01b366c0-a9e0-4aa6-bfa5-1f5fa7feef83',
+        'eeb1b578-d718-4e24-ae7c-9ad0431f80be',
+    ],
+    newStatus: Components\BulkStatusGoodsReceiptsRequestNewStatus::Cancelled,
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsBulkStatus(
+    company: '8cc6ed37-5745-403c-93b7-f928cda8388a',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
@@ -671,6 +791,48 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.create" method="post" path="/companies/{company}/goods-receipts" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\RegisterGoodsReceiptRequest(
+    receivedOn: LocalDate::parse('2026-01-11'),
+    lines: [
+        new Components\RegisterGoodsReceiptRequestLine(
+            purchaseOrderLineId: 'ec41169f-530e-454b-b4c6-14c9da947082',
+            quantity: 2277.56,
+        ),
+    ],
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsCreate(
+    company: '2f3c6867-5f18-46af-92f0-0934075ec7e1',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.create" method="post" path="/companies/{company}/goods-receipts" example="invalid_api_key" -->
@@ -787,6 +949,90 @@ $body = new Components\RegisterGoodsReceiptRequest(
 
 $response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsCreate(
     company: 'a28336c1-94f6-46b5-b9db-f2fe61829cef',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.create" method="post" path="/companies/{company}/goods-receipts" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\RegisterGoodsReceiptRequest(
+    receivedOn: LocalDate::parse('2026-01-11'),
+    lines: [
+        new Components\RegisterGoodsReceiptRequestLine(
+            purchaseOrderLineId: 'ec41169f-530e-454b-b4c6-14c9da947082',
+            quantity: 2277.56,
+        ),
+    ],
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsCreate(
+    company: 'aaec4116-9f53-40e5-a4b4-c614c9da9470',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.goods_receipts.create" method="post" path="/companies/{company}/goods-receipts" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\RegisterGoodsReceiptRequest(
+    receivedOn: LocalDate::parse('2026-01-11'),
+    lines: [
+        new Components\RegisterGoodsReceiptRequestLine(
+            purchaseOrderLineId: 'ec41169f-530e-454b-b4c6-14c9da947082',
+            quantity: 2277.56,
+        ),
+    ],
+);
+
+$response = $sdk->goodsReceipts->publicApiV1GoodsReceiptsCreate(
+    company: 'c79af470-1ccb-4e00-b06e-4f795096a895',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

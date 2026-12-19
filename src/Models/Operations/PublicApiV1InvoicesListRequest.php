@@ -253,6 +253,22 @@ class PublicApiV1InvoicesListRequest
     public ?LocalDate $paidOnLt = null;
 
     /**
+     * Advance filter: `true` returns only the advance invoices (`is_advance`), `false` only the rest. Accepts `true`, `false`, `1` or `0`; any other value is rejected with 422 `parameter_invalid_enum`.
+     *
+     * @var ?bool $isAdvance
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=is_advance')]
+    public ?bool $isAdvance = null;
+
+    /**
+     * Balance filter: `true` returns only issued advance invoices that still have base pending deduction; `false` returns every other invoice. Accepts `true`, `false`, `1` or `0`; otherwise 422.
+     *
+     * @var ?bool $hasPendingAdvance
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=has_pending_advance')]
+    public ?bool $hasPendingAdvance = null;
+
+    /**
      * Sort order: `created`, `total`, `number` ascending, or with a `-` prefix for descending (default `-created`).
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesListSort $sort
@@ -348,6 +364,8 @@ class PublicApiV1InvoicesListRequest
      * @param  ?LocalDate  $paidOnLte
      * @param  ?LocalDate  $paidOnGt
      * @param  ?LocalDate  $paidOnLt
+     * @param  ?bool  $isAdvance
+     * @param  ?bool  $hasPendingAdvance
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesListSort  $sort
      * @param  ?string  $search
      * @param  ?array<string, string>  $metadata
@@ -357,7 +375,7 @@ class PublicApiV1InvoicesListRequest
      * @param  ?\Factuarea\Sdk\Models\Operations\IsSent  $isSent
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $clientId = null, ?string $clientIdIn = null, ?string $seriesId = null, ?string $seriesIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $dueOnGte = null, ?LocalDate $dueOnLte = null, ?LocalDate $dueOnGt = null, ?LocalDate $dueOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $number = null, ?string $tags = null, ?string $tagsIn = null, ?LocalDate $paidOnGte = null, ?LocalDate $paidOnLte = null, ?LocalDate $paidOnGt = null, ?LocalDate $paidOnLt = null, ?PublicApiV1InvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?string $originalInvoiceId = null, ?VerifactuStatus $verifactuStatus = null, ?IsSent $isSent = null, ?int $limit = 25)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $clientId = null, ?string $clientIdIn = null, ?string $seriesId = null, ?string $seriesIdIn = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $dueOnGte = null, ?LocalDate $dueOnLte = null, ?LocalDate $dueOnGt = null, ?LocalDate $dueOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $number = null, ?string $tags = null, ?string $tagsIn = null, ?LocalDate $paidOnGte = null, ?LocalDate $paidOnLte = null, ?LocalDate $paidOnGt = null, ?LocalDate $paidOnLt = null, ?bool $isAdvance = null, ?bool $hasPendingAdvance = null, ?PublicApiV1InvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?string $originalInvoiceId = null, ?VerifactuStatus $verifactuStatus = null, ?IsSent $isSent = null, ?int $limit = 25)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -389,6 +407,8 @@ class PublicApiV1InvoicesListRequest
         $this->paidOnLte = $paidOnLte;
         $this->paidOnGt = $paidOnGt;
         $this->paidOnLt = $paidOnLt;
+        $this->isAdvance = $isAdvance;
+        $this->hasPendingAdvance = $hasPendingAdvance;
         $this->sort = $sort;
         $this->search = $search;
         $this->metadata = $metadata;

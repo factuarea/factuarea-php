@@ -9,8 +9,10 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
+/** State of the public link: `never_activated` (never turned on: it is activated when the document is sent or shared), `active` (open right now) or `revoked` (turned off by the owner). */
 enum PublicLinkState: string
 {
-    case Queued = 'queued';
-    case Ready = 'ready';
+    case NeverActivated = 'never_activated';
+    case Active = 'active';
+    case Revoked = 'revoked';
 }

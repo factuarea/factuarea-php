@@ -58,13 +58,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesArchive(Operations\PublicApiV1PdfTemplatesArchiveRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesArchiveResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -181,13 +176,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesAssetGet(string $company, string $asset, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesAssetGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -349,13 +339,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesAssetUpload(Operations\PublicApiV1PdfTemplatesAssetUploadRequestBody $body, string $company, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesAssetUploadResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -476,13 +461,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesContactDefaultGet(Operations\PublicApiV1PdfTemplatesContactDefaultGetRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesContactDefaultGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -592,13 +572,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesContactDefaultSet(Operations\PublicApiV1PdfTemplatesContactDefaultSetRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesContactDefaultSetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -706,7 +681,7 @@ class PdfTemplates
      * Create a PDF template
      *
      * Create a template with its first revision; only `name` is required (optional `id` and `revision_id`, UUID v7). Returns 201.
-     * - `document_kind` is `commercial` by default, `transport-document` for a DeCA template or `logistic-sheet` for a warehouse sheets template; it never changes, and those two kinds accept only `branding`, `typography` and `colors`.
+     * - `document_kind`: `commercial` (default), `transport-document` (DeCA), `logistic-sheet` or `self-billing`; it never changes. Those accept only `branding`, `typography` and `colors` (`self-billing` also two `sections` texts) and `self-billing` needs the `self_billing` module.
      * - A logo or brand image needs an effective brand; HTML, CSS, scripts, URLs and legal or bank data are rejected.
      * - Company administrators only, with `pdf_templates:write`; supports `Idempotency-Key`.
      *
@@ -719,13 +694,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesCreate(Operations\PublicApiV1PdfTemplatesCreateRequestBody $body, string $company, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesCreateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -847,13 +817,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesDefaultsGet(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesDefaultsGetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -960,7 +925,7 @@ class PdfTemplates
      * Update the PDF template defaults
      *
      * Set the company default template and brand and the per-type defaults. Omitted fields are kept, `null` clears a value and `type_defaults`, when sent, replaces the whole list.
-     * - `type_defaults` admits `sales-order` and `purchase-order` with `complete` and an active A4 commercial template, and `transport-document` or `logistic-sheet` with `complete` and an active A4 template of that same kind.
+     * - `type_defaults` admits `sales-order` and `purchase-order` with `complete` and an active A4 commercial template, and `transport-document`, `logistic-sheet` or `self-billing` with `complete` and an active A4 template of that same kind.
      * - Send the current `expected_version` in the body or the strong `ETag` of the defaults in `If-Match`.
      * - Company administrators only, with `pdf_templates:write`; supports `Idempotency-Key`.
      *
@@ -970,13 +935,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesDefaultsSet(Operations\PublicApiV1PdfTemplatesDefaultsSetRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesDefaultsSetResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1083,9 +1043,9 @@ class PdfTemplates
     /**
      * Duplicate a PDF template
      *
-     * Create a new active template from the current configuration of a source template, which may be archived. Returns 201.
+     * Create a new active template from the current configuration of a source, which may be archived. Returns 201.
      * - Send `name` and the source `expected_version` in the body; `If-Match` is not accepted.
-     * - `document_kind` keeps the kind of the source; `transport-document` or `logistic-sheet` on a commercial source creates a DeCA or warehouse sheets template with only its branding, typography, colors and brand (a DeCA also preset, layout, 8-11 pt).
+     * - `document_kind` keeps the kind of the source; `transport-document`, `logistic-sheet` or `self-billing` on a commercial source creates a control template copying only branding, typography, colors and brand; `self-billing` needs the `self_billing` module.
      * - The copy starts at version 1 with no defaults, series or contact preferences. Requires `pdf_templates:write`; supports `Idempotency-Key`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PdfTemplatesDuplicateRequest  $request
@@ -1094,13 +1054,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesDuplicate(Operations\PublicApiV1PdfTemplatesDuplicateRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesDuplicateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1217,13 +1172,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesFind(string $company, string $template, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesFindResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1332,7 +1282,7 @@ class PdfTemplates
      *
      * Read-only preview of what publishing a new revision (`action=publish`) or archiving (`action=archive`) would affect: company and per-type defaults, series, recurring invoices and contact preferences.
      * - `action` is required; any other value returns 422.
-     * - Each `contact_default` association names its contact (`contact_id`) and role (`contact_role`), so the affected contacts can be counted per role.
+     * - Each `contact_default` association names its contact (`contact_id`) and role (`contact_role`). A `self-billing` template can only appear as a `type_default`: it has no series or contact association.
      * - Publish and archive must echo the returned `impact_fingerprint` as `expected_impact_fingerprint`. Requires `pdf_templates:read`, not write.
      *
      * @param  string  $company
@@ -1344,13 +1294,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesImpact(string $company, string $template, Operations\PublicApiV1PdfTemplatesImpactAction $action, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesImpactResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1462,7 +1407,7 @@ class PdfTemplates
      * List PDF templates
      *
      * List the PDF templates of your company, paginated by `page` and `per_page` (up to 100) and ordered by name, then id.
-     * - Filters: `q` (name), `state` (`active` by default, `archived` or `all`), `document_kind` (`commercial`, `transport-document` or `logistic-sheet`), `document_type`, `purpose` and `format`.
+     * - Filters: `q` (name), `state` (`active` by default, `archived` or `all`), `document_kind` (`commercial`, `transport-document`, `logistic-sheet` or `self-billing`), `document_type`, `purpose` and `format`.
      * - A filter or page value out of range returns 422 instead of being trimmed silently.
      * - Requires `pdf_templates:read`; employees are not allowed.
      *
@@ -1472,13 +1417,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesList(Operations\PublicApiV1PdfTemplatesListRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1594,13 +1534,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesPublishRevision(Operations\PublicApiV1PdfTemplatesPublishRevisionRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesPublishRevisionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1715,13 +1650,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesRestore(Operations\PublicApiV1PdfTemplatesRestoreRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesRestoreResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1839,13 +1769,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesRevision(string $company, string $template, string $revision, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1PdfTemplatesRevisionResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -1961,13 +1886,8 @@ class PdfTemplates
      */
     public function publicApiV1PdfTemplatesUpdate(Operations\PublicApiV1PdfTemplatesUpdateRequest $request, ?Options $options = null): Operations\PublicApiV1PdfTemplatesUpdateResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

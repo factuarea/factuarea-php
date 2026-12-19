@@ -58,13 +58,8 @@ class Gallery
      */
     public function publicApiV1ProductsGalleryDelete(Operations\PublicApiV1ProductsGalleryDeleteRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsGalleryDeleteResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -167,13 +162,8 @@ class Gallery
      */
     public function publicApiV1ProductsGalleryDownload(string $company, string $product, int $index, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ProductsGalleryDownloadResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -286,13 +276,8 @@ class Gallery
      */
     public function publicApiV1ProductsGalleryUpload(Operations\PublicApiV1ProductsGalleryUploadRequest $request, ?Options $options = null): Operations\PublicApiV1ProductsGalleryUploadResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

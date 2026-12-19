@@ -85,7 +85,7 @@ class VeriFactuRecord
     public string $huella;
 
     /**
-     * AEAT environment the record is submitted to: `production` (the real AEAT) or `sandbox` (the AEAT pre-production test environment). It is the environment of the Factuarea instance, the same as `environment` in `GET /v1/companies/{company}/verifactu/config`: always `production` on the production API.
+     * AEAT environment the record is submitted to: `production` (the real AEAT) or `sandbox` (the AEAT pre-production test environment). It is the environment of your company, the same as `environment` in `GET /v1/companies/{company}/verifactu/config`: on the production API, `production` with live keys and `sandbox` in test mode (`fact_test_` keys).
      *
      * @var \Factuarea\Sdk\Models\Components\VeriFactuRecordEnvironment $environment
      */
@@ -131,6 +131,15 @@ class VeriFactuRecord
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('can_subsanar')]
     public bool $canSubsanar;
+
+    /**
+     * Chain the record belongs to: `company` (every record of a sales invoice) or `issuer` (a record of a SUPPLIER, generated when your company issues an invoice on the supplier's behalf; it chains on its own chain, never on the one of your company). The tax ID of the supplier is never published here.
+     *
+     * @var \Factuarea\Sdk\Models\Components\VeriFactuRecordChainScope $chainScope
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('chain_scope')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\VeriFactuRecordChainScope')]
+    public VeriFactuRecordChainScope $chainScope;
 
     /**
      * Submission identifier assigned by AEAT (column `aeat_submission_id`). `null` until AEAT returns it. Never the internal PK of the record.
@@ -182,6 +191,23 @@ class VeriFactuRecord
     public ?bool $aeatWarningRequiresSubsanation;
 
     /**
+     * VeriFactu mode the record was generated in, which is fixed for the life of the record and is NOT the current mode of your company: `verifactu` (sent to AEAT automatically) or `no_verifactu` (signed and stored, and sent only through a requirement remission). A company that switches mode keeps the mode of its earlier records. `null` only for a record the instance cannot classify.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\VeriFactuRecordGenerationMode $generationMode
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('generation_mode')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\VeriFactuRecordGenerationMode|null')]
+    public ?VeriFactuRecordGenerationMode $generationMode;
+
+    /**
+     * UUID v7 of the self-billed invoice the record belongs to. `null` in a record of a sales invoice. A record belongs to exactly one invoice, a sales one or a self-billed one. `can_subsanar` is always `false` in a supplier record: it has no sales invoice to correct; annul the self-billed invoice and issue another one.
+     *
+     * @var ?string $selfBilledInvoiceId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('self_billed_invoice_id')]
+    public ?string $selfBilledInvoiceId;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\VeriFactuRecordObject  $object
      * @param  string  $type
@@ -197,15 +223,18 @@ class VeriFactuRecord
      * @param  \DateTime  $createdAt
      * @param  bool  $isBlocked
      * @param  bool  $canSubsanar
+     * @param  \Factuarea\Sdk\Models\Components\VeriFactuRecordChainScope  $chainScope
      * @param  ?string  $aeatSubmissionId
      * @param  ?string  $aeatCsv
      * @param  ?\DateTime  $transmittedAt
      * @param  ?string  $aeatErrorCode
      * @param  ?\Factuarea\Sdk\Models\Components\VeriFactuRecordBlockReason  $blockReason
      * @param  ?bool  $aeatWarningRequiresSubsanation
+     * @param  ?\Factuarea\Sdk\Models\Components\VeriFactuRecordGenerationMode  $generationMode
+     * @param  ?string  $selfBilledInvoiceId
      * @phpstan-pure
      */
-    public function __construct(string $id, VeriFactuRecordObject $object, string $type, string $invoiceType, string $invoiceNumber, string $date, string $amount, string $status, string $huella, VeriFactuRecordEnvironment $environment, bool $isSimplificada, bool $isSubstituteForSimplified, \DateTime $createdAt, bool $isBlocked, bool $canSubsanar, ?string $aeatSubmissionId = null, ?string $aeatCsv = null, ?\DateTime $transmittedAt = null, ?string $aeatErrorCode = null, ?VeriFactuRecordBlockReason $blockReason = null, ?bool $aeatWarningRequiresSubsanation = null)
+    public function __construct(string $id, VeriFactuRecordObject $object, string $type, string $invoiceType, string $invoiceNumber, string $date, string $amount, string $status, string $huella, VeriFactuRecordEnvironment $environment, bool $isSimplificada, bool $isSubstituteForSimplified, \DateTime $createdAt, bool $isBlocked, bool $canSubsanar, VeriFactuRecordChainScope $chainScope, ?string $aeatSubmissionId = null, ?string $aeatCsv = null, ?\DateTime $transmittedAt = null, ?string $aeatErrorCode = null, ?VeriFactuRecordBlockReason $blockReason = null, ?bool $aeatWarningRequiresSubsanation = null, ?VeriFactuRecordGenerationMode $generationMode = null, ?string $selfBilledInvoiceId = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -222,11 +251,14 @@ class VeriFactuRecord
         $this->createdAt = $createdAt;
         $this->isBlocked = $isBlocked;
         $this->canSubsanar = $canSubsanar;
+        $this->chainScope = $chainScope;
         $this->aeatSubmissionId = $aeatSubmissionId;
         $this->aeatCsv = $aeatCsv;
         $this->transmittedAt = $transmittedAt;
         $this->aeatErrorCode = $aeatErrorCode;
         $this->blockReason = $blockReason;
         $this->aeatWarningRequiresSubsanation = $aeatWarningRequiresSubsanation;
+        $this->generationMode = $generationMode;
+        $this->selfBilledInvoiceId = $selfBilledInvoiceId;
     }
 }

@@ -4,6 +4,8 @@
 
 ### Available Operations
 
+* [publicApiV1VerifactuRecordsXml](#publicapiv1verifacturecordsxml) - Download the XML of a VeriFactu record
+* [publicApiV1VerifactuRecordsXmlArchive](#publicapiv1verifacturecordsxmlarchive) - Download the signed XML archive of a period
 * [publicApiV1VerifactuRecordsFindByCsv](#publicapiv1verifacturecordsfindbycsv) - Find a VeriFactu record by AEAT CSV
 * [publicApiV1VerifactuRecordsFindByHuella](#publicapiv1verifacturecordsfindbyhuella) - Find a VeriFactu record by hash
 * [publicApiV1VerifactuRecordsFindByInvoiceNumber](#publicapiv1verifacturecordsfindbyinvoicenumber) - Find a VeriFactu record by invoice number
@@ -14,10 +16,169 @@
 * [publicApiV1VerifactuRecordsShow](#publicapiv1verifacturecordsshow) - Retrieve a VeriFactu record
 * [publicApiV1VerifactuRecordsSubsanar](#publicapiv1verifacturecordssubsanar) - Subsanar a VeriFactu record
 
+## publicApiV1VerifactuRecordsXml
+
+Download the XML of one billing record (alta or anulación) exactly as it was stored when it was generated; it is never regenerated.
+- NO VERI*FACTU records come back with the XAdES-EPES enveloped signature made with the company certificate, so the bytes verify as downloaded. VERI*FACTU records are not signed and come back unsigned.
+- Responds `application/xml` as an attachment. A record without stored XML returns 404 `verifactu_record_xml_not_stored`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.xml" method="get" path="/companies/{company}/verifactu/records/{record}/xml" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsXml(
+    company: '879e8cdb-3583-46b8-b725-7dacaa783e1d',
+    record: '988fc7d6-425f-4405-aa99-f3f40b226fcf',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `record`                                                                                                                                                                                                                                                                                                                                                                     | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the VeriFactu billing record.                                                                                                                                                                                                                                                                                                                 |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1VerifactuRecordsXmlResponse](../../Models/Operations/PublicApiV1VerifactuRecordsXmlResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
+## publicApiV1VerifactuRecordsXmlArchive
+
+Download a ZIP (`application/zip`) with one XML file per record of a period, exactly as stored: billing records by issue date under `facturacion/` and events by generation date under `eventos/`.
+- One file per record because the XAdES signature covers the whole document: an aggregate XML would no longer verify.
+- `from` and `to` are required. Above the cap of documents or bytes: 422 `verifactu_xml_archive_too_large` and nothing is generated. An empty period returns an empty ZIP.
+- Packaging is metered per company: 429 `export_budget_exceeded` with `Retry-After`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.xml_archive" method="get" path="/companies/{company}/verifactu/records/xml-archive" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsXmlArchive(
+    company: '497ae3c6-f9c0-497d-96d9-0341edd637a6',
+    from: LocalDate::parse('2025-02-28'),
+    to: LocalDate::parse('2024-10-18'),
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->bytes !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
+| `from`                                                                                                                                                                                                                                                                                                                                                                       | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | First day of the period (`YYYY-MM-DD`, inclusive): by issue date for billing records and by generation date for events.                                                                                                                                                                                                                                                      |                                                                                                                                                                                                                                                                                                                                                                              |
+| `to`                                                                                                                                                                                                                                                                                                                                                                         | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Last day of the period (`YYYY-MM-DD`, inclusive). It cannot be before `from`.                                                                                                                                                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1VerifactuRecordsXmlArchiveResponse](../../Models/Operations/PublicApiV1VerifactuRecordsXmlArchiveResponse.md)**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+
 ## publicApiV1VerifactuRecordsFindByCsv
 
 Look up a VeriFactu record by the `aeat_csv` (Código Seguro de Verificación) returned by AEAT on acceptance, sent in the JSON body. Returns the matching record or 404 `verifactu_record_not_found`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
+    aeatCsv: 'A1B2C3D4E5F6G7H8',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
+    company: 'f58b21f6-ea1d-4a19-94c3-f61764a11972',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="missing_api_key" -->
@@ -45,6 +206,42 @@ $body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
 
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
     company: 'Leuschke Group',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
+    aeatCsv: 'A1B2C3D4E5F6G7H8',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
+    company: '10c74c78-0623-499f-8585-b544c0ec01d0',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -90,6 +287,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_csv" method="post" path="/companies/{company}/verifactu/records/find-by-csv" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByCsvRequestBody(
+    aeatCsv: 'A1B2C3D4E5F6G7H8',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByCsv(
+    company: 'a4858ab1-f645-41df-bf70-908334b0a8b0',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -115,6 +348,42 @@ if ($response->object !== null) {
 
 Look up a VeriFactu record by its `huella` (the chained SHA-256 fingerprint sent in the JSON body). Returns the matching record or 404 `verifactu_record_not_found` if none exists within your company.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
+    huella: 'a7f392e180c6d45b3e9a21f067d48c5e913ab7260fe854d39ca871b2e6d04f35',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
+    company: 'e04ffc7c-0aa9-4627-8deb-f712d1de7abd',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="missing_api_key" -->
@@ -142,6 +411,42 @@ $body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
 
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
     company: 'Powlowski, Rice and Anderson',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
+    huella: 'a7f392e180c6d45b3e9a21f067d48c5e913ab7260fe854d39ca871b2e6d04f35',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
+    company: '6b9c97bc-bb0a-4bbf-8905-1ace6a748bce',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -187,6 +492,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_huella" method="post" path="/companies/{company}/verifactu/records/find-by-huella" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByHuellaRequestBody(
+    huella: 'a7f392e180c6d45b3e9a21f067d48c5e913ab7260fe854d39ca871b2e6d04f35',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByHuella(
+    company: 'db5b7b92-b731-4284-9bcf-3d3835f225e7',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 
 ### Parameters
 
@@ -212,6 +553,43 @@ if ($response->object !== null) {
 
 Look up the VeriFactu record associated with a given invoice number (sent in the JSON body). Returns the matching record or 404 `verifactu_record_not_found` if the invoice has no record within your company.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody(
+    series: 'FAC-2026',
+    number: '00042',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
+    company: '185b3857-c8c1-4981-924f-8b6df89631fa',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="missing_api_key" -->
@@ -249,6 +627,43 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody(
+    series: 'FAC-2026',
+    number: '00042',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
+    company: 'b9542564-d9c5-454f-946c-b854b373d9ca',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="success" -->
@@ -277,6 +692,43 @@ $body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody
 
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
     company: 'Hahn - Kertzmann',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.find_by_invoice_number" method="post" path="/companies/{company}/verifactu/records/find-by-invoice-number" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Operations\PublicApiV1VerifactuRecordsFindByInvoiceNumberRequestBody(
+    series: 'FAC-2026',
+    number: '00042',
+);
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsFindByInvoiceNumber(
+    company: '16e0ca76-a338-498f-97bf-394910475b3a',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -529,6 +981,7 @@ if ($response->object !== null) {
 
 Schedule your company's AEAT remission batch so a failed VeriFactu record goes out in it, never ahead of an earlier record of the chain.
 - There is no retry limit for records.
+- A record generated in NO VERI*FACTU is only sent to the AEAT in response to a requirement: 422 `verifactu_record_local_only`.
 - Returns 404 if the record does not exist and 422 `business_rule_violation` / `record_already_accepted` if AEAT accepted it.
 
 ### Example Usage
@@ -590,6 +1043,7 @@ if ($response->object !== null) {
 ## publicApiV1VerifactuRecordsShow
 
 Retrieve a VeriFactu record by its `id` (UUID v7). Returns 404 `verifactu_record_not_found` if the record does not exist or belongs to another company.
+- `generation_mode` is the mode the record was generated in and never changes: `verifactu` (sent to the AEAT automatically) or `no_verifactu` (signed and kept, sent only in response to a requirement).
 
 ### Example Usage: blocked_record
 
@@ -616,6 +1070,39 @@ $sdk = Sdk\Factuarea::builder()
 $response = $sdk->verifactu->records->publicApiV1VerifactuRecordsShow(
     company: 'Beer, Pfannerstill and Skiles',
     record: '<value>',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: no_verifactu_record
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.verifactu.records.show" method="get" path="/companies/{company}/verifactu/records/{record}" example="no_verifactu_record" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->verifactu->records->publicApiV1VerifactuRecordsShow(
+    company: 'e0c7b0ad-1bd2-47ab-832b-f87c6508e5bb',
+    record: 'c025eabe-1f45-484e-9064-162ed1db903f',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );

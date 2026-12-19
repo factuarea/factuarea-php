@@ -45,7 +45,7 @@ class VeriFactuConfig
     public bool $autoTransmit;
 
     /**
-     * AEAT environment your records are submitted to: `production` (the real AEAT) or `sandbox` (the AEAT pre-production test environment). It is set by the Factuarea instance, not per company: always `production` on the production API. Test mode (`fact_test_` keys) never reaches AEAT: VeriFactu operations return 403 `module_not_available_in_sandbox` there.
+     * AEAT environment your records are submitted to: `production` (the real AEAT) or `sandbox` (the AEAT pre-production test environment). On the production API it is always `production` with live keys and always `sandbox` in test mode (`fact_test_` keys): test-mode records go to the AEAT test environment and never to the real AEAT, and live records never to the test environment.
      *
      * @var \Factuarea\Sdk\Models\Components\VeriFactuConfigEnvironment $environment
      */
@@ -63,7 +63,7 @@ class VeriFactuConfig
     public array $notificationEmails;
 
     /**
-     * Whether there is an active certificate configured.
+     * Whether there is a certificate in use: your own active certificate or, in test mode without one of your own, the one inherited from your live company (see `certificate_source`).
      *
      * @var bool $hasActiveCertificate
      */
@@ -121,12 +121,21 @@ class VeriFactuConfig
     public ?\DateTime $isLockedUntil;
 
     /**
-     * UUID v7 of the active certificate, or `null` if there is none.
+     * UUID v7 of the certificate in use, or `null` if there is none. When `certificate_source` is `inherited` it is the certificate of your live company, so the certificate endpoints of test mode do not list it.
      *
      * @var ?string $activeCertificateId
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('active_certificate_id')]
     public ?string $activeCertificateId;
+
+    /**
+     * Where the certificate in use comes from: `own` (uploaded to this company) or `inherited` (test mode without an active certificate of its own: the active certificate of the live company). `null` when there is no certificate in use.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CertificateSource $certificateSource
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('certificate_source')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CertificateSource|null')]
+    public ?CertificateSource $certificateSource;
 
     /**
      *
@@ -175,13 +184,14 @@ class VeriFactuConfig
      * @param  \Factuarea\Sdk\Models\Components\PresenterCertificateStatus  $presenterCertificateStatus
      * @param  ?\DateTime  $isLockedUntil
      * @param  ?string  $activeCertificateId
+     * @param  ?\Factuarea\Sdk\Models\Components\CertificateSource  $certificateSource
      * @param  ?\DateTime  $updatedAt
      * @param  ?string  $activeRepresentationId
      * @param  ?\Factuarea\Sdk\Models\Components\ActiveRepresentationKind  $activeRepresentationKind
      * @param  ?LocalDate  $activeRepresentationValidUntil
      * @phpstan-pure
      */
-    public function __construct(VeriFactuConfigObject $object, bool $enabled, string $mode, bool $autoTransmit, VeriFactuConfigEnvironment $environment, array $notificationEmails, bool $hasActiveCertificate, VeriFactuConfigRemissionMode $remissionMode, bool $hasActiveRepresentation, bool $activeRepresentationIsExpired, bool $socialCollaboratorAvailable, PresenterCertificateStatus $presenterCertificateStatus, ?\DateTime $isLockedUntil = null, ?string $activeCertificateId = null, ?\DateTime $updatedAt = null, ?string $activeRepresentationId = null, ?ActiveRepresentationKind $activeRepresentationKind = null, ?LocalDate $activeRepresentationValidUntil = null)
+    public function __construct(VeriFactuConfigObject $object, bool $enabled, string $mode, bool $autoTransmit, VeriFactuConfigEnvironment $environment, array $notificationEmails, bool $hasActiveCertificate, VeriFactuConfigRemissionMode $remissionMode, bool $hasActiveRepresentation, bool $activeRepresentationIsExpired, bool $socialCollaboratorAvailable, PresenterCertificateStatus $presenterCertificateStatus, ?\DateTime $isLockedUntil = null, ?string $activeCertificateId = null, ?CertificateSource $certificateSource = null, ?\DateTime $updatedAt = null, ?string $activeRepresentationId = null, ?ActiveRepresentationKind $activeRepresentationKind = null, ?LocalDate $activeRepresentationValidUntil = null)
     {
         $this->object = $object;
         $this->enabled = $enabled;
@@ -197,6 +207,7 @@ class VeriFactuConfig
         $this->presenterCertificateStatus = $presenterCertificateStatus;
         $this->isLockedUntil = $isLockedUntil;
         $this->activeCertificateId = $activeCertificateId;
+        $this->certificateSource = $certificateSource;
         $this->updatedAt = $updatedAt;
         $this->activeRepresentationId = $activeRepresentationId;
         $this->activeRepresentationKind = $activeRepresentationKind;

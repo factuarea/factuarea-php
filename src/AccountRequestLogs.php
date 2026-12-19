@@ -51,7 +51,8 @@ class AccountRequestLogs
      * List your account API request logs
      *
      * List the requests made with ANY API key of your account, newest first, in the credential’s environment.
-     * - Filters: `method`, `status_range`, `only_errors`, `api_key_prefix`, `path_search`, `created_at[gte|lte]`; cursor is `starting_after`.
+     * - Includes calls to tools through the assistant transport (MCP), with `source: mcp` and their `tool`; those made with an OAuth credential have a null `api_key_prefix`.
+     * - Filters: `method`, `status_range`, `only_errors`, `api_key_prefix`, `path_search`, `source`, `created_at[gte|lte]`; cursor is `starting_after`.
      * - Rows are purged after 30 days. Needs a credential reaching every tax ID, issued by an owner or admin.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1AccountRequestLogsListRequest  $request
@@ -60,13 +61,8 @@ class AccountRequestLogs
      */
     public function publicApiV1AccountRequestLogsList(Operations\PublicApiV1AccountRequestLogsListRequest $request, ?Options $options = null): Operations\PublicApiV1AccountRequestLogsListResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,
@@ -172,7 +168,7 @@ class AccountRequestLogs
      * Retrieve an account API request log
      *
      * Retrieve one request made with any API key of your account by the `req_…` id from the `X-Request-Id` header.
-     * - It is an opaque string, not a UUID v7; the body matches the listing.
+     * - It is an opaque string, not a UUID v7; the body matches the listing, including calls made through the assistant transport (MCP) with their `source` and `tool`.
      * - A missing, foreign or purged request returns 404 `resource_not_found`.
      *
      * @param  string  $account
@@ -183,13 +179,8 @@ class AccountRequestLogs
      */
     public function publicApiV1AccountRequestLogsShow(string $account, string $requestId, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1AccountRequestLogsShowResponse
     {
-        $retryConfig = null;
-        if ($options) {
-            $retryConfig = $options->retryConfig;
-        }
-        if ($retryConfig === null && $this->sdkConfiguration->retryConfig) {
-            $retryConfig = $this->sdkConfiguration->retryConfig;
-        } else {
+        $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
+        if ($retryConfig === null) {
             $retryConfig = new Retry\RetryConfigBackoff(
                 initialIntervalMs: 500,
                 maxIntervalMs: 60000,

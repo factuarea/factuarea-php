@@ -222,6 +222,12 @@ Event type to simulate. It must be one the endpoint subscribes to; when omitted 
 | `PriceListDeleted`                   | price_list.deleted                   |
 | `PriceListItemUpdated`               | price_list.item_updated              |
 | `PriceListItemDeleted`               | price_list.item_deleted              |
+| `PurchaseReceiptIssued`              | purchase_receipt.issued              |
+| `PurchaseReceiptVoided`              | purchase_receipt.voided              |
+| `SelfBilledInvoiceIssued`            | self_billed_invoice.issued           |
+| `SelfBilledInvoiceAccepted`          | self_billed_invoice.accepted         |
+| `SelfBilledInvoiceRejected`          | self_billed_invoice.rejected         |
+| `SelfBilledInvoiceAnnulled`          | self_billed_invoice.annulled         |
 | `AccountMemberAdded`                 | account.member_added                 |
 | `AccountMemberRemoved`               | account.member_removed               |
 | `AccountMemberRoleChanged`           | account.member_role_changed          |

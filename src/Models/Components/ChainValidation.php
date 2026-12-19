@@ -61,6 +61,23 @@ class ChainValidation
     public \DateTime $validatedAt;
 
     /**
+     * Whether EVERY chain of your company is intact: the one of the company and one per supplier. `is_valid` and the counters above are always those of the chain of the company only.
+     *
+     * @var bool $allChainsValid
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('all_chains_valid')]
+    public bool $allChainsValid;
+
+    /**
+     * One entry per chain, the chain of the company first and then one per supplier with records. It always has the chain of the company, empty and intact when it has no records.
+     *
+     * @var array<\Factuarea\Sdk\Models\Components\ChainValidationScope> $chains
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('chains')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\ChainValidationScope>')]
+    public array $chains;
+
+    /**
      * UUID v7 of the first invalid record, or `null` if the chain is intact.
      *
      * @var ?string $firstInvalidRecordId
@@ -75,10 +92,12 @@ class ChainValidation
      * @param  int  $validatedRecords
      * @param  int  $validationYear
      * @param  \DateTime  $validatedAt
+     * @param  bool  $allChainsValid
+     * @param  array<\Factuarea\Sdk\Models\Components\ChainValidationScope>  $chains
      * @param  ?string  $firstInvalidRecordId
      * @phpstan-pure
      */
-    public function __construct(ChainValidationObject $object, bool $isValid, int $totalRecords, int $validatedRecords, int $validationYear, \DateTime $validatedAt, ?string $firstInvalidRecordId = null)
+    public function __construct(ChainValidationObject $object, bool $isValid, int $totalRecords, int $validatedRecords, int $validationYear, \DateTime $validatedAt, bool $allChainsValid, array $chains, ?string $firstInvalidRecordId = null)
     {
         $this->object = $object;
         $this->isValid = $isValid;
@@ -86,6 +105,8 @@ class ChainValidation
         $this->validatedRecords = $validatedRecords;
         $this->validationYear = $validationYear;
         $this->validatedAt = $validatedAt;
+        $this->allChainsValid = $allChainsValid;
+        $this->chains = $chains;
         $this->firstInvalidRecordId = $firstInvalidRecordId;
     }
 }

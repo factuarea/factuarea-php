@@ -63,6 +63,8 @@ class Factuarea
         'https://api.factuarea.com/v1',
     ];
 
+    public Contacts $contacts;
+
     public Account $account;
 
     public Proformas $proformas;
@@ -93,6 +95,8 @@ class Factuarea
 
     public Invoices $invoices;
 
+    public SelfBilledInvoices $selfBilledInvoices;
+
     public ManagedAccounts $managedAccounts;
 
     public AbsenceRequests $absenceRequests;
@@ -104,8 +108,6 @@ class Factuarea
     public AbsencePolicies $absencePolicies;
 
     public AbsenceTypes $absenceTypes;
-
-    public Contacts $contacts;
 
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
@@ -167,6 +169,10 @@ class Factuarea
 
     public PriceLists $priceLists;
 
+    public PurchaseReceipts $purchaseReceipts;
+
+    public SelfBillingAgreements $selfBillingAgreements;
+
     public StockReservations $stockReservations;
 
     public StorefrontKeys $storefrontKeys;
@@ -180,6 +186,8 @@ class Factuarea
     public PdfArtifacts $pdfArtifacts;
 
     public TaxReports $taxReports;
+
+    public SelfBilling $selfBilling;
 
     public VatRegisters $vatRegisters;
 
@@ -200,6 +208,8 @@ class Factuarea
     public Payouts $payouts;
 
     public TaskTimers $taskTimers;
+
+    public SelfBillingSettings $selfBillingSettings;
 
     public TaxCatalog $taxCatalog;
 
@@ -249,6 +259,7 @@ class Factuarea
     public function __construct(
         public SDKConfiguration $sdkConfiguration,
     ) {
+        $this->contacts = new Contacts($this->sdkConfiguration);
         $this->account = new Account($this->sdkConfiguration);
         $this->proformas = new Proformas($this->sdkConfiguration);
         $this->purchaseInvoices = new PurchaseInvoices($this->sdkConfiguration);
@@ -264,13 +275,13 @@ class Factuarea
         $this->stockTransfers = new StockTransfers($this->sdkConfiguration);
         $this->tasks = new Tasks($this->sdkConfiguration);
         $this->invoices = new Invoices($this->sdkConfiguration);
+        $this->selfBilledInvoices = new SelfBilledInvoices($this->sdkConfiguration);
         $this->managedAccounts = new ManagedAccounts($this->sdkConfiguration);
         $this->absenceRequests = new AbsenceRequests($this->sdkConfiguration);
         $this->returns = new Returns($this->sdkConfiguration);
         $this->timeCorrections = new TimeCorrections($this->sdkConfiguration);
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
-        $this->contacts = new Contacts($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
@@ -301,6 +312,8 @@ class Factuarea
         $this->fixedAssets = new FixedAssets($this->sdkConfiguration);
         $this->pdfTemplatePreviews = new PdfTemplatePreviews($this->sdkConfiguration);
         $this->priceLists = new PriceLists($this->sdkConfiguration);
+        $this->purchaseReceipts = new PurchaseReceipts($this->sdkConfiguration);
+        $this->selfBillingAgreements = new SelfBillingAgreements($this->sdkConfiguration);
         $this->stockReservations = new StockReservations($this->sdkConfiguration);
         $this->storefrontKeys = new StorefrontKeys($this->sdkConfiguration);
         $this->taskLabels = new TaskLabels($this->sdkConfiguration);
@@ -308,6 +321,7 @@ class Factuarea
         $this->warehouseStock = new WarehouseStock($this->sdkConfiguration);
         $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);
         $this->taxReports = new TaxReports($this->sdkConfiguration);
+        $this->selfBilling = new SelfBilling($this->sdkConfiguration);
         $this->vatRegisters = new VatRegisters($this->sdkConfiguration);
         $this->additionalNifSeats = new AdditionalNifSeats($this->sdkConfiguration);
         $this->agenda = new Agenda($this->sdkConfiguration);
@@ -318,6 +332,7 @@ class Factuarea
         $this->timeBalances = new TimeBalances($this->sdkConfiguration);
         $this->payouts = new Payouts($this->sdkConfiguration);
         $this->taskTimers = new TaskTimers($this->sdkConfiguration);
+        $this->selfBillingSettings = new SelfBillingSettings($this->sdkConfiguration);
         $this->taxCatalog = new TaxCatalog($this->sdkConfiguration);
         $this->absenceCalendar = new AbsenceCalendar($this->sdkConfiguration);
         $this->timeTrackingSettings = new TimeTrackingSettings($this->sdkConfiguration);

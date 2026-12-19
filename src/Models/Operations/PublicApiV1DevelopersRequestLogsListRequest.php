@@ -85,6 +85,14 @@ class PublicApiV1DevelopersRequestLogsListRequest
     public ?Environment $environment = null;
 
     /**
+     * Where the request came in: `api` for calls to this public API or `mcp` for tool calls made through the assistant transport; any other value returns 422. Without it both sources are returned.
+     *
+     * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1DevelopersRequestLogsListSource $source
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=source')]
+    public ?PublicApiV1DevelopersRequestLogsListSource $source = null;
+
+    /**
      * Cursor for forward pagination: the `next_cursor` of the previous page, an opaque numeric string (not a UUID v7). A malformed cursor returns 400.
      *
      * @var ?string $startingAfter
@@ -118,12 +126,13 @@ class PublicApiV1DevelopersRequestLogsListRequest
      * @param  ?\DateTime  $createdAtGte
      * @param  ?\DateTime  $createdAtLte
      * @param  ?\Factuarea\Sdk\Models\Operations\Environment  $environment
+     * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1DevelopersRequestLogsListSource  $source
      * @param  ?int  $limit
      * @param  ?string  $startingAfter
      * @param  ?LocalDate  $factuareaVersion
      * @phpstan-pure
      */
-    public function __construct(string $company, ?array $method = null, ?array $statusRange = null, ?bool $onlyErrors = null, ?string $apiKeyPrefix = null, ?string $pathSearch = null, ?\DateTime $createdAtGte = null, ?\DateTime $createdAtLte = null, ?Environment $environment = null, ?string $startingAfter = null, ?LocalDate $factuareaVersion = null, ?int $limit = 50)
+    public function __construct(string $company, ?array $method = null, ?array $statusRange = null, ?bool $onlyErrors = null, ?string $apiKeyPrefix = null, ?string $pathSearch = null, ?\DateTime $createdAtGte = null, ?\DateTime $createdAtLte = null, ?Environment $environment = null, ?PublicApiV1DevelopersRequestLogsListSource $source = null, ?string $startingAfter = null, ?LocalDate $factuareaVersion = null, ?int $limit = 50)
     {
         $this->company = $company;
         $this->method = $method;
@@ -134,6 +143,7 @@ class PublicApiV1DevelopersRequestLogsListRequest
         $this->createdAtGte = $createdAtGte;
         $this->createdAtLte = $createdAtLte;
         $this->environment = $environment;
+        $this->source = $source;
         $this->startingAfter = $startingAfter;
         $this->factuareaVersion = $factuareaVersion;
         $this->limit = $limit;

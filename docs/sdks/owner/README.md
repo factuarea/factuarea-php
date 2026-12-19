@@ -85,6 +85,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.owner.transfer" method="patch" path="/accounts/{account}/owner" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\TransferAccountOwnershipV1Request(
+    ownerUserId: 'b7b5138a-e8fa-4e11-9e2c-d25eb8010aaf',
+);
+
+$response = $sdk->account->owner->publicApiV1AccountOwnerTransfer(
+    account: '73b18ee3-abcf-4f76-adcd-3876015a614f',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.account.owner.transfer" method="patch" path="/accounts/{account}/owner" example="invalid_api_key" -->
@@ -183,6 +219,78 @@ $body = new Components\TransferAccountOwnershipV1Request(
 
 $response = $sdk->account->owner->publicApiV1AccountOwnerTransfer(
     account: '41818263',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.owner.transfer" method="patch" path="/accounts/{account}/owner" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\TransferAccountOwnershipV1Request(
+    ownerUserId: 'b7b5138a-e8fa-4e11-9e2c-d25eb8010aaf',
+);
+
+$response = $sdk->account->owner->publicApiV1AccountOwnerTransfer(
+    account: 'b7b5138a-e8fa-4e11-9e2c-d25eb8010aaf',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.owner.transfer" method="patch" path="/accounts/{account}/owner" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\TransferAccountOwnershipV1Request(
+    ownerUserId: 'b7b5138a-e8fa-4e11-9e2c-d25eb8010aaf',
+);
+
+$response = $sdk->account->owner->publicApiV1AccountOwnerTransfer(
+    account: '7e919e98-9eac-4006-9259-baec639c43e8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

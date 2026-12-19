@@ -73,6 +73,42 @@ Set the contracted additional tax ID seats of the account to an absolute `contra
 - Going below the occupied seats needs `deactivate` with exactly the surplus (422 `contracted_seats_selection_required`); breaking an offer package needs `accept_offer_package_loss`.
 - `Idempotency-Key` is mandatory. Above the cap: 422 `additional_nif_limit_reached`.
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.update" method="patch" path="/accounts/{account}/additional-nif-seats" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\UpdateContractedSeatsV1Request(
+    contractedSeats: 5,
+);
+
+$response = $sdk->additionalNifSeats->publicApiV1AdditionalNifSeatsUpdate(
+    account: '29043053-371f-449f-a1f9-d6c42d087fdd',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.update" method="patch" path="/accounts/{account}/additional-nif-seats" example="missing_api_key" -->
@@ -145,6 +181,42 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.update" method="patch" path="/accounts/{account}/additional-nif-seats" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\UpdateContractedSeatsV1Request(
+    contractedSeats: 5,
+);
+
+$response = $sdk->additionalNifSeats->publicApiV1AdditionalNifSeatsUpdate(
+    account: 'd2d8424b-b5a3-4ab2-aaf1-88d3aa477683',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.update" method="patch" path="/accounts/{account}/additional-nif-seats" example="success" -->
@@ -171,6 +243,42 @@ $body = new Components\UpdateContractedSeatsV1Request(
 
 $response = $sdk->additionalNifSeats->publicApiV1AdditionalNifSeatsUpdate(
     account: 'd2d8424b-b5a3-4ab2-aaf1-88d3aa477683',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.update" method="patch" path="/accounts/{account}/additional-nif-seats" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\UpdateContractedSeatsV1Request(
+    contractedSeats: 5,
+);
+
+$response = $sdk->additionalNifSeats->publicApiV1AdditionalNifSeatsUpdate(
+    account: 'bda02fa4-c3dc-4051-b879-ca4d55412c84',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')

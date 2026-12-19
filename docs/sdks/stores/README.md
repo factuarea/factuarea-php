@@ -16,6 +16,45 @@ Connects an e-commerce store to the company; auto-invoicing stays OFF until you 
 - `external_store_id` is unique per provider (`store_already_connected`).
 - `remote_base_url` must pass the outbound policy (`store_url_not_allowed`).
 
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stores.create" method="post" path="/companies/{company}/stores" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ConnectStoreV1Request(
+    integrationId: 'f3135120-a8b4-4a87-bf9b-c29bd4ab8e04',
+    provider: Components\ConnectStoreV1RequestProvider::Prestashop,
+    externalStoreId: '<id>',
+    name: '<value>',
+);
+
+$response = $sdk->stores->publicApiV1StoresCreate(
+    company: 'daca36c6-2351-4ed5-944c-44a7c1c3c6b5',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: missing_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stores.create" method="post" path="/companies/{company}/stores" example="missing_api_key" -->
@@ -55,6 +94,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stores.create" method="post" path="/companies/{company}/stores" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ConnectStoreV1Request(
+    integrationId: 'f3135120-a8b4-4a87-bf9b-c29bd4ab8e04',
+    provider: Components\ConnectStoreV1RequestProvider::Prestashop,
+    externalStoreId: '<id>',
+    name: '<value>',
+);
+
+$response = $sdk->stores->publicApiV1StoresCreate(
+    company: 'f3135120-a8b4-4a87-bf9b-c29bd4ab8e04',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stores.create" method="post" path="/companies/{company}/stores" example="success" -->
@@ -84,6 +162,45 @@ $body = new Components\ConnectStoreV1Request(
 
 $response = $sdk->stores->publicApiV1StoresCreate(
     company: 'DuBuque, Bradtke and Farrell',
+    body: $body,
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stores.create" method="post" path="/companies/{company}/stores" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\ConnectStoreV1Request(
+    integrationId: 'f3135120-a8b4-4a87-bf9b-c29bd4ab8e04',
+    provider: Components\ConnectStoreV1RequestProvider::Prestashop,
+    externalStoreId: '<id>',
+    name: '<value>',
+);
+
+$response = $sdk->stores->publicApiV1StoresCreate(
+    company: '8608cd37-a0e9-4149-980a-101657b41a46',
     body: $body,
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')

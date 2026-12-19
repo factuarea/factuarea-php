@@ -93,6 +93,45 @@ if ($response->object !== null) {
     // handle response
 }
 ```
+### Example Usage: factuarea_version_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_availability.batch" method="post" path="/companies/{company}/stock-availability/batch" example="factuarea_version_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BatchStockAvailabilityRequest(
+    references: [
+        '<value 1>',
+        '<value 2>',
+        '<value 3>',
+    ],
+);
+
+$response = $sdk->stockAvailability->publicApiV1StockAvailabilityBatch(
+    company: '3da1509a-707b-4507-8ddc-716d919da5db',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
 ### Example Usage: invalid_api_key
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.stock_availability.batch" method="post" path="/companies/{company}/stock-availability/batch" example="invalid_api_key" -->
@@ -201,6 +240,84 @@ $body = new Components\BatchStockAvailabilityRequest(
 
 $response = $sdk->stockAvailability->publicApiV1StockAvailabilityBatch(
     company: '09a707b5-07dd-4c71-86d9-19da5db28beb',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: retired_active_profile_header
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_availability.batch" method="post" path="/companies/{company}/stock-availability/batch" example="retired_active_profile_header" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BatchStockAvailabilityRequest(
+    references: [
+        '<value 1>',
+        '<value 2>',
+        '<value 3>',
+    ],
+);
+
+$response = $sdk->stockAvailability->publicApiV1StockAvailabilityBatch(
+    company: 'f34623d7-4610-4821-9572-37a3b18369be',
+    body: $body,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: unsupported_api_version
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.stock_availability.batch" method="post" path="/companies/{company}/stock-availability/batch" example="unsupported_api_version" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$body = new Components\BatchStockAvailabilityRequest(
+    references: [
+        '<value 1>',
+        '<value 2>',
+        '<value 3>',
+    ],
+);
+
+$response = $sdk->stockAvailability->publicApiV1StockAvailabilityBatch(
+    company: '8beb0d0c-3994-4704-86c1-1336cd7275c0',
     body: $body,
     factuareaVersion: LocalDate::parse('2026-06-01')
 

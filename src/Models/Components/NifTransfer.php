@@ -55,6 +55,22 @@ class NifTransfer
     public NifTransferStatus $status;
 
     /**
+     * Whether, once the transfer is accepted, the issuing account reduces at its next renewal the contracted seats (additional tax IDs and employee seats) that the tax ID frees. `true` when the issuance did not send it; `false` means the issuing account keeps those seats and keeps paying them. It is the value the transfer was issued with and it never changes afterwards.
+     *
+     * @var bool $reduceSeatsOnAccept
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('reduce_seats_on_accept')]
+    public bool $reduceSeatsOnAccept;
+
+    /**
+     * Whether the issuer confirmed the loss of the offer package with minimums that the reduction breaks (`accept_offer_package_loss: true` together with `reduce_seats_on_accept` on). `false` when the issuance did not confirm it, and always `false` when `reduce_seats_on_accept` is `false`. It is the value the transfer was issued with and it never changes afterwards.
+     *
+     * @var bool $offerPackageLossAccepted
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('offer_package_loss_accepted')]
+    public bool $offerPackageLossAccepted;
+
+    /**
      * Opaque identifier (UUID v7) of the ONLY account that can accept this transfer, or `null` when it is not addressed to an account: whoever holds the secret can accept it, unless `recipient_member` is set.
      *
      * @var ?string $recipientAccountId
@@ -101,6 +117,8 @@ class NifTransfer
      * @param  string  $companyId
      * @param  \DateTime  $expiresAt
      * @param  \Factuarea\Sdk\Models\Components\NifTransferStatus  $status
+     * @param  bool  $reduceSeatsOnAccept
+     * @param  bool  $offerPackageLossAccepted
      * @param  ?string  $recipientAccountId
      * @param  ?\Factuarea\Sdk\Models\Components\NifTransferRecipientMember  $recipientMember
      * @param  ?\DateTime  $issuedAt
@@ -108,13 +126,15 @@ class NifTransfer
      * @param  ?\DateTime  $revokedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, NifTransferObject $object, string $companyId, \DateTime $expiresAt, NifTransferStatus $status, ?string $recipientAccountId = null, ?NifTransferRecipientMember $recipientMember = null, ?\DateTime $issuedAt = null, ?\DateTime $consumedAt = null, ?\DateTime $revokedAt = null)
+    public function __construct(string $id, NifTransferObject $object, string $companyId, \DateTime $expiresAt, NifTransferStatus $status, bool $reduceSeatsOnAccept, bool $offerPackageLossAccepted, ?string $recipientAccountId = null, ?NifTransferRecipientMember $recipientMember = null, ?\DateTime $issuedAt = null, ?\DateTime $consumedAt = null, ?\DateTime $revokedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->companyId = $companyId;
         $this->expiresAt = $expiresAt;
         $this->status = $status;
+        $this->reduceSeatsOnAccept = $reduceSeatsOnAccept;
+        $this->offerPackageLossAccepted = $offerPackageLossAccepted;
         $this->recipientAccountId = $recipientAccountId;
         $this->recipientMember = $recipientMember;
         $this->issuedAt = $issuedAt;

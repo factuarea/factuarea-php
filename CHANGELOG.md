@@ -4,6 +4,119 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.14.0] — 2026-12-19
+
+Pins the public contract published on 2026-12-19 on top of `0.13.0`: self-billing,
+purchase receipts, and the VeriFactu XML downloads and requirement remissions. The
+spec declares **1022 operations** over **815 paths** (+53 / −0; 937 operations
+under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root) and
+every one of them has a typed method. 8 root resource classes, 168 component models
+and 158 operation models are added, and 5 enums are renamed. **PHP 8.3 is now the
+minimum**: see *Changed — breaking*. The default `Factuarea-Version` is unchanged
+(`2026-10-01`). In `0.x` a breaking change travels in a `minor`.
+
+### Added
+
+- **Self-billed invoices** (`selfBilledInvoices`, 12 operations): invoices your
+  company issues in the name of a supplier. Create, update, issue, send, annul,
+  delete, record the supplier's decision (`publicApiV1SelfBilledInvoicesAcceptance`),
+  find by external ID, list, retrieve, PDF and VeriFactu record.
+- **Self-billing agreements** (`selfBillingAgreements`, 8 operations): create, list,
+  retrieve, update, revoke, PDF, and `selfBillingAgreements->document` to upload and
+  download the signed copy. `selfBillingSettings` (retrieve and update) and
+  `selfBilling->publicApiV1SelfBillingPoliceRegister` (the police register of a
+  period) complete the flow.
+- **Purchase receipts** (`purchaseReceipts`, 11 operations): purchases from private
+  individuals documented without an invoice. Create, list, retrieve, update, sign,
+  issue, void, delete, find by external ID, PDF and the monthly ITP summary
+  (`publicApiV1PurchaseReceiptsItpSummary`).
+- **VeriFactu**: `verifactu->records->publicApiV1VerifactuRecordsXml` and
+  `publicApiV1VerifactuRecordsXmlArchive` (the signed archive of a period),
+  `verifactu->events->publicApiV1VerifactuEventsXml`, and
+  `verifactu->requirementRemissions` (create, preview, list, retrieve and lines),
+  which sends the signed NO VERI*FACTU records to the AEAT in response to a
+  requirement.
+- **Contact logos** (`contacts->logo`): upload, search again, accept a suggestion
+  and remove.
+- **Public links and refunds**: `publicApiV1…PublicLinkRegenerate` on invoices,
+  quotes, proformas, delivery notes and sales orders replaces the secret of an
+  active link; `invoices->publicApiV1InvoicesRefundsCreate` registers the refund of
+  what was collected in excess, and
+  `purchaseInvoices->publicApiV1PurchaseInvoicesRegisterRefund` a refund from the
+  supplier against an expense.
+- **6 new webhook events** (`purchase_receipt.issued`, `purchase_receipt.voided`,
+  `self_billed_invoice.issued`, `.accepted`, `.rejected` and `.annulled`) and the
+  `self_billing:read` and `self_billing:write` API key scopes.
+- **Fields on existing models**: advance invoices (`Invoice::$isAdvance` and
+  `$advance`, `advanceInvoiceId` on the invoice lines, and `operationRegime` on
+  create and update); the correction fields on `UpdateInvoiceRequest`; `kind`
+  (`collection` or `refund`) on invoice and expense payments; `PublicLink::$state`,
+  `SalesOrderPublicLink::$state`, and `linkState` on quotes and proformas;
+  `PurchaseInvoice::$documentedWithoutInvoice` and `$sourceDocument`;
+  `VeriFactuRecord::$chainScope`, `$generationMode` and `$selfBilledInvoiceId`;
+  `ChainValidation::$allChainsValid` and `$chains`;
+  `VeriFactuConfig::$certificateSource` and `CompanyCertificate::$source`;
+  `BusinessContact::$logo`; `barcode` on products; `ApiRequestLog::$source` and
+  `$tool`; and the seat options of a NIF transfer.
+
+### Changed — breaking
+
+- **PHP 8.3 is the minimum.** `composer.json` requires `php >=8.3` and CI tests PHP
+  8.3 and 8.4. Security support for PHP 8.2 ends on 2026-12-31, and the dev
+  dependencies of the generator (`laravel/pint` 1.32.3) need PHP 8.3. A project on
+  PHP 8.2 stays on `0.13.x`.
+- **Renamed enums.** `CorrectionCode` → `CreateCorrectiveInvoiceRequestCorrectionCode`,
+  `CorrectionNature` → `CreateCorrectiveInvoiceRequestCorrectionNature` and
+  `CorrectionReason` → `CreateCorrectiveInvoiceRequestCorrectionReason` (the update of
+  an invoice brings its own `UpdateInvoiceRequestCorrection*`); `MimeType` →
+  `TaskAttachmentMimeType`; `RecordType` → `InvoiceActivityRecordType`.
+- **`quantity` of an invoice line is optional and moves.** In
+  `CreateInvoiceRequestLine`, `UpdateInvoiceRequestLine` and
+  `BulkCreateInvoicesV1RequestLine` it is no longer the first, required argument of
+  the constructor: an `ANTICIPO` line does not carry it, and it follows
+  `additionalDescription`. Code that builds a line with positional arguments has to
+  name them.
+- **Sending a delivery note.** `SendDeliveryNoteRequest::$email` is optional and the
+  constructor takes `presentationPrecondition` first;
+  `PublicApiV1DeliveryNotesSendRequest` takes `factuareaVersion` before an optional
+  `body`.
+- **`invoices->publicApiV1InvoicesCorrectives()` takes `$includeDrafts` as its
+  third argument**, before `$factuareaVersion`. A call that passed the version by
+  position has to name it.
+- **Eight responses with two success bodies swap their numbered classes back** to
+  the layout of `0.12.0`: `contacts->create`, `invoices->create`, `employeeBatches`
+  `cancel`/`confirm` and the employee and gestoria seat offer redemptions
+  `cancel`/`confirm`. The 200 property (`twoHundredApplicationJsonObject`) holds
+  `…Body1` again, and the 201 or 202 property `…Body2`. The property names do not
+  change; type-hints and `instanceof` checks on the numbered classes do. The
+  constructor of `PublicApiV1InvoicesPdfLinkResponse` takes `$object` before
+  `$oneOf`.
+- **`CreatePdfTemplatePreviewRequest2`** types its fields with the `…6` enums
+  (`CreatePdfTemplatePreviewRequestDocumentType6`, `Purpose6`, `Format6` and
+  `Locale6`) instead of the `…4` ones.
+- **Constructors with new required arguments or a new order.** Reading a response is
+  unaffected. Code that builds these classes by hand, such as test doubles, has to
+  pass the new arguments by name: `ApiRequestLog` (`source`), `ChainValidation`
+  (`allChainsValid`, `chains`), `CompanyCertificate` (`source`), `Invoice` and
+  `InvoiceWithCheckoutBlocks` (`isAdvance`), `InvoicePaymentDetail` and
+  `PurchaseInvoicePayment` (`kind`), `NifTransfer` and `NifTransferWithSecret`
+  (`reduceSeatsOnAccept`, `offerPackageLossAccepted`), `Quote` and `Proforma`
+  (`linkState`), `PublicLink` and `SalesOrderPublicLink` (`state`, and `url` is
+  optional), `PurchaseInvoice` (`documentedWithoutInvoice`) and `VeriFactuRecord`
+  (`chainScope`). `Event::$data`, `TaskEntityLink::$entityId` and
+  `WebhookDelivery::$payload` are optional and move to the end.
+
+### Internal
+
+- Generated with Speakeasy `1.814.7` (generator `2.973.8`). Its new PHP fixes ship
+  as flags that `gen.yaml` keeps off (`fixFlags.encodePathParams`,
+  `fixFlags.preserveEmptyObjects`, `enableOpenEnums`,
+  `forwardCompatibleEnumsByDefault`), so the runtime behaviour does not change.
+  `roave/security-advisories` leaves the dev dependencies and `laravel/pint` moves
+  to 1.32.3.
+- The Spec sync, CI and release workflows run on PHP 8.3. Spec sync had failed on
+  every run since 2026-12-12: it installed dependencies on PHP 8.2.
+
 ## [0.13.0] — 2026-12-02
 
 Pins the **final public contract of the ERP release** on top of `0.12.0`: sales

@@ -38,14 +38,6 @@ class PublicApiV1DeliveryNotesSendRequest
     public string $idempotencyKey;
 
     /**
-     * Delivery-note send accepts the `presentation_precondition` object with exactly seven fields and the optional `expected_presentation_uuid` and `expected_publication_id`. The object is required when revisioned presentation is enabled for the company and the delivery note has no retained capture yet (a missing object returns 428 `pdf_presentation_precondition_required`); an already captured delivery note is re-sent as captured without it and without creating a new version; otherwise it is ignored, as are the optional identities.
-     *
-     * @var \Factuarea\Sdk\Models\Components\SendDeliveryNoteRequest $body
-     */
-    #[SpeakeasyMetadata('request:mediaType=application/json')]
-    public Components\SendDeliveryNoteRequest $body;
-
-    /**
      * Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning).
      *
      * @var ?LocalDate $factuareaVersion
@@ -54,19 +46,27 @@ class PublicApiV1DeliveryNotesSendRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Delivery-note send accepts the `presentation_precondition` object with exactly seven fields and the optional `expected_presentation_uuid` and `expected_publication_id`. The object is required when revisioned presentation is enabled for the company and the delivery note has no retained capture yet (a missing object returns 428 `pdf_presentation_precondition_required`); an already captured delivery note is re-sent as captured without it and without creating a new version; otherwise it is ignored, as are the optional identities.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\SendDeliveryNoteRequest $body
+     */
+    #[SpeakeasyMetadata('request:mediaType=application/json')]
+    public ?Components\SendDeliveryNoteRequest $body = null;
+
+    /**
      * @param  string  $company
      * @param  string  $deliveryNote
      * @param  string  $idempotencyKey
-     * @param  \Factuarea\Sdk\Models\Components\SendDeliveryNoteRequest  $body
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?\Factuarea\Sdk\Models\Components\SendDeliveryNoteRequest  $body
      * @phpstan-pure
      */
-    public function __construct(string $company, string $deliveryNote, string $idempotencyKey, Components\SendDeliveryNoteRequest $body, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $deliveryNote, string $idempotencyKey, ?LocalDate $factuareaVersion = null, ?Components\SendDeliveryNoteRequest $body = null)
     {
         $this->company = $company;
         $this->deliveryNote = $deliveryNote;
         $this->idempotencyKey = $idempotencyKey;
-        $this->body = $body;
         $this->factuareaVersion = $factuareaVersion;
+        $this->body = $body;
     }
 }

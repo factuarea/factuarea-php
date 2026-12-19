@@ -19,4 +19,5 @@ enum PublicApiV1PdfTemplatesDefaultsSetDocumentType: string
     case PurchaseOrder = 'purchase-order';
     case TransportDocument = 'transport-document';
     case LogisticSheet = 'logistic-sheet';
+    case SelfBilling = 'self-billing';
 }

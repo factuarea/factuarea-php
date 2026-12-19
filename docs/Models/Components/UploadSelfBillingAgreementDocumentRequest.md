@@ -1,0 +1,10 @@
+# UploadSelfBillingAgreementDocumentRequest
+
+Upload the signed copy of a self-billing agreement as `multipart/form-data`: `file` is a PDF, JPEG or PNG of up to 10 MB, judged by its content and not by its name. It replaces the previous copy, which can no longer be downloaded. A file of another type or over 10 MB is rejected with 422 `invalid_param_value` on `file`, and a company without storage left with 402 `storage_quota_exceeded`.
+
+
+## Fields
+
+| Field                                                                                                                                | Type                                                                                                                                 | Required                                                                                                                             | Description                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `file`                                                                                                                               | [Components\UploadSelfBillingAgreementDocumentRequestFile](../../Models/Components/UploadSelfBillingAgreementDocumentRequestFile.md) | :heavy_check_mark:                                                                                                                   | Signed copy of the agreement: a PDF, JPEG or PNG of up to 10 MB. The type is judged by the content of the file.                      |
