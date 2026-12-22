@@ -127,6 +127,15 @@ This is an upstream Speakeasy runtime bug; if a future Speakeasy release makes t
 regex case-insensitive, remove the overlay and its `overlays:` entry in
 `.speakeasy/workflow.yaml`.
 
+### Overlay: published enum names
+
+`.speakeasy/overlays/keep-published-model-names.yaml` titles the items of
+`target_roles[]` in the two contact import bodies, so the enums keep the names
+they were published with (`ImportBusinessContactsV1RequestTargetRole` and
+`PreviewBusinessContactImportV1RequestTargetRole`). Without it a regeneration
+renames both to `…TargetRoles`. It has no effect on a contract that still names
+the property `target_roles`.
+
 ### Overlay: product options namespace
 
 `.speakeasy/overlays/product-options-namespace.yaml` maps the new product-options

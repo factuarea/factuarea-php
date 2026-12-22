@@ -1,0 +1,13 @@
+overlay: 1.0.0
+info:
+  title: Keep the published names of the contact import role enums
+  version: 1.0.0
+actions:
+  # The contract now names the role list of a contact import `target_roles[]`, so
+  # that every role reaches the server. The generator derives the enum name from
+  # the property name and would rename the two published enums to `…TargetRoles`,
+  # breaking code that imports them. The titles keep the published names.
+  - target: $.components.schemas.ImportBusinessContactsV1Request.properties["target_roles[]"].items
+    update: { title: ImportBusinessContactsV1RequestTargetRole }
+  - target: $.components.schemas.PreviewBusinessContactImportV1Request.properties["target_roles[]"].items
+    update: { title: PreviewBusinessContactImportV1RequestTargetRole }
