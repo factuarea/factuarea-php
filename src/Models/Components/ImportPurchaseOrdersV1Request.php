@@ -20,7 +20,7 @@ class ImportPurchaseOrdersV1Request
     public ImportPurchaseOrdersV1RequestFile $file;
 
     /**
-     * Map of file column header to target field. It must include at least `document_number`, `supplier_tax_id`, `line_sku` and `line_quantity`.
+     * Map of file column header to target field. It must include at least `document_number`, `supplier_tax_id`, `line_sku` and `line_quantity`. Send one part per entry, named `mapping[Column header]`, or a single `mapping` part with the whole object as JSON; use JSON when a header contains `]`.
      *
      * @var array<string, string> $mapping
      */

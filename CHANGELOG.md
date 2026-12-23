@@ -4,6 +4,57 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.15.0] — 2026-12-23
+
+Pins the public contract published on 2026-12-23. It has the same **1022
+operations** over **815 paths** as `0.14.0`: none is added or removed, and no
+class or enum case is either. Nothing that was published moves: every public
+constructor and method keeps its arguments where they were, so upgrading needs no
+code change. The default `Factuarea-Version` is unchanged (`2026-10-01`).
+
+### Fixed
+
+- **Importing contacts with several roles sends all of them.** Up to `0.14.0`,
+  `contacts->publicApiV1ContactsImport()` and
+  `publicApiV1ContactsPreviewImport()` sent `targetRoles` in a form of which the
+  server reads only the last value: `[Customer, Supplier]` arrived as `supplier`.
+
+### Added
+
+- **Confirming a shared tax ID.** `CreateBusinessContactV1Request` and
+  `UpdateBusinessContactV1Request` take `allowDuplicateTaxId`, as their last
+  argument. Creating or editing a contact with the tax ID of another contact of the
+  company is rejected with `409` `resource_already_exists`, subcode
+  `tax_id_already_exists`. Send `true` to keep both (another site or centre of the
+  same entity, for example), only once the person has confirmed it. It is a
+  permission of that request and is not stored.
+
+### Changed in the API
+
+These are behaviours of the API that the documentation of the SDK now states.
+
+- **Upload limits.** A contact import takes up to 10 MB and 25,000 data rows;
+  beyond that it answers `422` `import_row_limit_exceeded`, and the file has to be
+  split. A product video and the document of an expense take up to 10 MB. The
+  generated documentation gave 50 MB for both.
+- **Sales orders.** A contact can be linked, with
+  `publicApiV1SalesOrdersLinkContact()` or the buyer update, while something is
+  still pending to serve **or to invoice**, so an order already served can still be
+  linked before invoicing it.
+- **Imports.** `dryRun` of a contact import and `autoCreateSeries` of a sales order
+  import are accepted as `true` or `false`, which is how the SDK sends them.
+
+### Internal
+
+- Generated with Speakeasy `1.814.8` (generator `2.973.9`). Pin SHA-256
+  `181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b`, canonical
+  SHA-256 `10e489175514db4805fd8b89bd1248d0a7660534ba41f23bec57de6815cd4a38`.
+- Two overlays are new in this release. `keep-published-model-names.yaml` keeps
+  the names of the two contact import role enums, and `append-new-arguments.yaml`
+  keeps a new argument at the end.
+- A new test, `PublishedSignaturesTest`, fails when a released argument moves or
+  disappears.
+
 ## [0.14.0] — 2026-12-19
 
 Pins the public contract published on 2026-12-19 on top of `0.13.0`: self-billing,

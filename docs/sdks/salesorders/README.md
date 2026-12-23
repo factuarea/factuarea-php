@@ -4729,10 +4729,10 @@ if ($response->twoHundredAndOneApplicationJsonObject !== null) {
 
 ## publicApiV1SalesOrdersLinkContact
 
-Link a sales order to a contact record in one transaction, without changing the buyer identity on the order.
-- `mode` `existing` links a customer contact of the company named in `business_contact_id`; `create` creates it from the order buyer (no tax id: an unregistered person) and forbids `business_contact_id`.
-- `create` on an order with a contact is 422 `contact_already_linked`; a tax id already in the company is 409: link that contact with `existing`.
-- A cancelled or fully served order is 422 `sales_order_not_editable`; a sales channel generic buyer is 422 `contact_is_channel_holder`.
+Link a sales order to a contact record, keeping the buyer identity on the order.
+- `mode` `existing` links the customer contact in `business_contact_id`; `create` makes it from the order buyer and forbids `business_contact_id`.
+- `create` on a linked order is 422 `contact_already_linked`; a tax id already in the company is 409: use `existing`.
+- Allowed while something is pending to serve or to invoice; a cancelled or closed order, or one with nothing left to serve or invoice, is 422 `sales_order_not_editable`; a channel generic buyer is 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
 

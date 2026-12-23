@@ -275,6 +275,15 @@ class CreateBusinessContactV1Request
     public ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null;
 
     /**
+     * Confirmation that another contact of the company may keep the same tax ID or alternative identification (for example another site or centre of the same entity). Send `true` only after confirming it with the person; without it, or with `false`, a fiscal identity already used by another contact is rejected with 409. It is a permission of this request: it is not stored and never returned.
+     *
+     * @var ?bool $allowDuplicateTaxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('allow_duplicate_tax_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $allowDuplicateTaxId = null;
+
+    /**
      * @param  string  $name
      * @param  \Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestKind  $kind
      * @param  array<\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestRole>  $roles
@@ -305,9 +314,10 @@ class CreateBusinessContactV1Request
      * @param  ?float  $longitude
      * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestCustomerProfile  $customerProfile
      * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestSupplierProfile  $supplierProfile
+     * @param  ?bool  $allowDuplicateTaxId
      * @phpstan-pure
      */
-    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null)
+    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null, ?bool $allowDuplicateTaxId = null)
     {
         $this->name = $name;
         $this->kind = $kind;
@@ -339,5 +349,6 @@ class CreateBusinessContactV1Request
         $this->longitude = $longitude;
         $this->customerProfile = $customerProfile;
         $this->supplierProfile = $supplierProfile;
+        $this->allowDuplicateTaxId = $allowDuplicateTaxId;
     }
 }

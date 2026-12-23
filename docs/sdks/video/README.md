@@ -70,7 +70,7 @@ if ($response->statusCode === 200) {
 
 ## publicApiV1ProductsVideoUpload
 
-Attach a video file (mp4, mov, avi or webm; up to 50 MB) to the product. Replaces any existing video.
+Attach a video file (mp4, mov, avi or webm; up to 10 MB) to the product. Replaces any existing video.
 
 ### Example Usage: api_key_revoked
 
