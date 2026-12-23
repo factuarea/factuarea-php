@@ -20,7 +20,7 @@ class ImportWarehouseStockV1Request
     public ImportWarehouseStockV1RequestFile $file;
 
     /**
-     * Map of file column header to target field. It must include `warehouse_code` and `quantity`, plus `product_sku` or `product_external_id`.
+     * Map of file column header to target field. It must include `warehouse_code` and `quantity`, plus `product_sku` or `product_external_id`. Send one part per entry, named `mapping[Column header]`, or a single `mapping` part with the whole object as JSON; use JSON when a header contains `]`.
      *
      * @var array<string, string> $mapping
      */

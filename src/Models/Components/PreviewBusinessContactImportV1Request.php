@@ -20,7 +20,7 @@ class PreviewBusinessContactImportV1Request
     public PreviewBusinessContactImportV1RequestFile $file;
 
     /**
-     * $mapping
+     * Map of contact field (a column of the import template) to file header. Omit it when the headers of the file are those of the template. Send one part per entry, named `mapping[name]`, or a single `mapping` part with the whole object as JSON.
      *
      * @var ?array<string, string> $mapping
      */
@@ -28,11 +28,11 @@ class PreviewBusinessContactImportV1Request
     public ?array $mapping = null;
 
     /**
-     * $targetRoles
+     * Roles of the rows that state none. Send one part per role, each named `target_roles[]`. A single `target_roles` field with one role, or with several separated by commas, is also accepted; repeating `target_roles` without the brackets keeps only the last one.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\PreviewBusinessContactImportV1RequestTargetRole> $targetRoles
      */
-    #[SpeakeasyMetadata('multipartForm:name=target_roles')]
+    #[SpeakeasyMetadata('multipartForm:name=target_roles[]')]
     public ?array $targetRoles = null;
 
     /**
