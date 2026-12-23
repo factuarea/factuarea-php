@@ -1,0 +1,13 @@
+# BankLoanInstallmentList
+
+The installments of a loan. `counts` counts the installments of the WHOLE loan, independently of the filters and the page.
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `data`                                                                                          | array<[Components\BankLoanInstallment](../../Models/Components/BankLoanInstallment.md)>         | :heavy_check_mark:                                                                              | Installments of the page, in order.                                                             |
+| `hasMore`                                                                                       | *bool*                                                                                          | :heavy_check_mark:                                                                              | `true` when there is another page after this one.                                               |
+| `nextCursor`                                                                                    | *string*                                                                                        | :heavy_check_mark:                                                                              | `id` of the last installment of the page, to pass as `starting_after`; `null` on the last page. |
+| `counts`                                                                                        | [Operations\Counts](../../Models/Operations/Counts.md)                                          | :heavy_check_mark:                                                                              | Installments of the whole loan by status.                                                       |

@@ -4,6 +4,129 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.16.0] — 2026-12-23
+
+Pins the final contract of banking and treasury on top of `0.15.0`. The spec
+declares **1168 operations** over **924 paths** (+146 / −0; 1083 operations under
+`/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root) and every
+one of them has a typed method. 32 resource classes (31 root properties and
+`bankLoans->installments`), 572 component models and 486 operation models are
+added. No existing method is renamed or changes its signature, and no class is
+removed or renamed. One released constructor, `AutomationRun`, changes (see
+below). The default `Factuarea-Version` is unchanged (`2026-10-01`). In `0.x` a
+breaking change travels in a `minor`.
+
+Banking, treasury and SEPA remittances are not part of the sandbox: a `fact_test_`
+key gets `403` `module_not_available_in_sandbox`.
+
+Connecting a bank and ordering payments from it are not available yet: their
+methods exist, but the API answers `422` (`provider_not_released` and
+`bank_payment_not_released`). Everything else works in production.
+
+### Added
+
+The 146 new methods are named `publicApiV1` + resource + action
+(`bankAccounts->publicApiV1BankAccountsList`). By resource and action:
+
+- **Accounts and collection accounts**: `bankAccounts` (`Archive`, `Create`,
+  `List`, `SetDefault`, `Show`, `Update`); `collectionAccountAssignments`
+  (`InvoiceAssign`, `InvoiceRemove`, `List`, `SeriesAssign`, `SeriesRemove`).
+- **Statements and import**: `bankStatements` (`Delete`, `ImportConfirm`,
+  `ImportPreview`, `List`, `Show`).
+- **Transactions, attachments, export and position**: `bankTransactions`
+  (`Allocations`, `Categorize`, `CreateExpense`, `CreateManual`, `DeleteManual`,
+  `Export`, `Ignore`, `List`, `Reconcile`, `ReconciliationSuggestions`,
+  `ReconciliationSuggestionsDismiss`, `Restore`, `Show`, `Split`,
+  `SuggestCategories`, `Suggestions`, `Unreconcile`, `Update`);
+  `bankTransactionAttachments` (`Delete`, `Download`, `List`, `Upload`);
+  `bankPosition` (`Show`).
+- **Connections**: `bankInstitutions` (`List`); `bankConnections` (`List`,
+  `Reauthorize`, `Revoke`, `Show`, `Sync`); `bankConnectionAuthorizations`
+  (`Create`, `Show`); `bankConnectionAccounts` (`Link`, `List`, `Unlink`).
+- **Reconciliation**: `bankReconciliations` (`Preview`);
+  `bankReconciliationBatches` (`Create`, `Show`).
+- **Rules and expense capture**: `bankRules` (`Create`, `Delete`, `List`,
+  `Reorder`, `Show`, `Update`); `bankRuleProposals` (`Accept`, `Dismiss`, `List`).
+- **Detection and loans**: `bankDetectionFindings` (`Confirm`, `Dismiss`, `List`,
+  `Show`); `bankSettlementGroups` (`List`, `Show`); `bankInternalTransfers`
+  (`List`, `Show`); `taxReportPayments` (`List`, `Show`); `bankLoans` (`Archive`,
+  `Create`, `EarlyRepayment`, `List`, `SchedulePreview`, `Show`, `Update`);
+  `bankLoans->installments` (`List`, `Update`).
+- **Treasury**: `treasuryOverview` (`Show`); `treasuryForecast` (`Show`);
+  `treasuryScheduledItems`, `treasuryScenarios`, `treasuryBudgets` and
+  `treasuryAlertRules` (`Create`, `Delete`, `List`, `Show`, `Update` each);
+  `treasuryDetectedRecurrences` (`Dismiss`, `List`, `Restore`); `treasuryReports`
+  (`BudgetVsActual`, `Position`, `RealVsForecast`, `UnreconciledAging`).
+- **SEPA remittances and mandates**: `sepaCreditorIdentifiers` (`Archive`,
+  `Create`, `List`); `sepaMandates` (`ConfirmB2b`, `Create`, `Delete`, `Evidence`,
+  `List`, `Pdf`, `RecordEvidence`, `Revoke`, `Show`, `SignatureLink`,
+  `SignatureLinkGenerate`, `SignatureLinkRegenerate`, `SignatureLinkRevoke`,
+  `SignatureLinkSend`); `sepaBatches` (`AddItems`, `Cancel`, `Close`, `Create`,
+  `Delete`, `DownloadFile`, `Issue`, `List`, `MarkSent`, `RemoveItem`, `Show`,
+  `StatusReport`, `UpdateItem`).
+- **Payments**: `bankPayments` (`Approve`, `Cancel`, `Create`, `List`, `Show`,
+  `VerifyPayees`).
+
+The 27 irreversible operations among them take `$idempotencyKey` as a required
+argument. Starting or renewing a bank connection answers a
+`BankConnectionAuthorizationStarted`: its `url` comes once, and is `null` when the
+request is repeated with the same `Idempotency-Key`.
+
+- **43 new webhook events**: `bank_account.created`, `.updated`, `.archived` and
+  `.default_changed`; `bank_statement.imported` and `.deleted`;
+  `bank_transaction.created`, `.booked`, `.ignored`, `.restored`, `.divided`,
+  `.reconciled`, `.unreconciled` and `.categorized`; `bank_connection.created`,
+  `.expiring`, `.reauthorization_required`, `.revoked` and `.sync_failed`;
+  `bank_rule.created`, `.updated`, `.deleted` and `.reordered`;
+  `bank_settlement.detected`; `tax_report.payment_recorded`;
+  `treasury.alert_triggered` and `.alert_resolved`; `sepa_mandate.created`,
+  `.signed` and `.revoked`; `sepa_batch.created`, `.issued`, `.settled`,
+  `.returned` and `.cancelled`; `bank_payment.created`, `.approved`, `.cancelled`,
+  `.executed`, `.rejected`, `.expired` and `.reconciled`; and
+  `purchase_invoice.payment_reverted`. The generated enums are strict: an earlier
+  SDK cannot deserialize an event type it does not know.
+- **17 new API key scopes**: `bank_accounts:read` and `:write`,
+  `bank_transactions:read`, `:write` and `:export`, `bank_balances:read`,
+  `bank_connections:read`, `:write` and `:connect`, `treasury:read` and `:write`,
+  `sepa_mandates:read` and `:write`, `sepa_batches:read` and `:write`, and
+  `bank_payments:read` and `:write`. A `*` key does not grant
+  `bank_connections:connect` or the two `bank_payments` scopes.
+- **On existing operations**: `supportingDocumentPending` on expenses and the
+  `pendingSupportingDocument` filter; `pendingExpenseMatching` on purchase scans
+  and `attachToPurchaseInvoiceId` to convert one; `difference`, `errors` and
+  `used` in the error details; `bank_movement` as a task link type; `banking` and
+  `tax_reports` in the module filter of automation rules; the
+  `create_expense_from_bank_transaction` automation action; and `enable_banking`
+  as an integration event provider. Every new argument of these is the last one.
+
+### Changed — breaking
+
+Only code that builds or matches these model classes is affected; calls to the
+API methods are not.
+
+- **`AutomationRun::$eventAggregateId` and `$eventPayload` are nullable.** A run
+  of a payment trigger comes with both as `null` for a key without
+  `bank_payments:read`. In the constructor they become optional arguments, after
+  the required ones: build the class with named arguments.
+- **`Event::$data` and `WebhookDelivery::$payload` accept 43 more classes.** An
+  exhaustive `match` over their class needs a default branch.
+
+### Notes
+
+- Two published behaviours change with this contract, without a schema change.
+  Registering a payment on an expense still emits
+  `purchase_invoice.payment_registered`, and now emits `purchase_invoice.paid`
+  after it when that payment settles the expense. Undoing the reconciliation of a
+  Stripe payout returns it to `ingested`.
+- The pin is the contract in the form the documentation portal serves it. SHA-256
+  `6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6`; canonical
+  SHA-256 `b2e1882ee6f8a8e4e7ddc9b6c52d8d0872dba167a3f382438e5ec13c0c2b2f16`.
+- Generated with Speakeasy `1.814.8` (generator `2.973.9`). The overlay
+  `keep-published-model-names.yaml` also keeps the published model classes under
+  their names against the banking and treasury schemas, and
+  `append-new-arguments.yaml` keeps the new list filter and error details at the
+  end.
+
 ## [0.15.0] — 2026-12-23
 
 Pins the public contract published on 2026-12-23. It has the same **1022

@@ -120,8 +120,7 @@ final class ResponseMetaTest extends TestCase
 
     public function test_503_with_retry_after_surfaces_when_retries_are_disabled_for_the_call(): void
     {
-        // A per-call Options::setRetryConfig() is ignored by the generated code (its
-        // `else` branch rebuilds the default backoff), so retries are disabled at SDK level.
+        // Retries are disabled at SDK level here; a per-call Options::setRetryConfig() works too.
         $error = '{"error":{"type":"service_unavailable_error","code":"pdf_artifact_not_ready","message":"x"}}';
         $sdk = $this->sdkWith(new RetryConfigNone(), new Response(503, ['Content-Type' => 'application/json', 'Retry-After' => '30'], $error));
 

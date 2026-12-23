@@ -73,7 +73,7 @@ class AutomationStepRun
     public array $parameters;
 
     /**
-     * Trace the action adapter returned. `{}` while the step has not finished, or when the adapter produced no trace. The three actions that create documents (`create_delivery_note_from_order`, `create_purchase_order` and `create_task`) list what the step created in `summary.created`: one entry `{type, id, number, key}` per document, where `type` is `delivery_note`, `purchase_order` or `task`, `id` its UUID v7, `number` its number (`null` for a task) and `key` the readable key of a task (`null` for the other two). The list is empty when the step created nothing, and in a dry run, where nothing is created.
+     * Trace the action adapter returned. `{}` while the step has not finished, or when the adapter produced no trace. The three actions that create documents (`create_delivery_note_from_order`, `create_purchase_order` and `create_task`) list what the step created in `summary.created`: one entry `{type, id, number, key}` per document, where `type` is `delivery_note`, `purchase_order` or `task`, `id` its UUID v7, `number` its number (`null` for a task) and `key` the readable key of a task (`null` for the other two). The list is empty when the step created nothing, and in a dry run, where nothing is created. Also `{}` on a run whose event content is withheld (`bank_payment.*` without `bank_payments:read`).
      *
      * @var array<string, mixed> $result
      */
@@ -106,7 +106,7 @@ class AutomationStepRun
     public ?string $discardReasonLabel;
 
     /**
-     * Technical message of the last failure of the step, or `null`. Orthogonal axis to `discard_reason`: this one is the raw message, that one is the classification.
+     * Technical message of the last failure of the step, or `null`. Orthogonal axis to `discard_reason`: this one is the raw message, that one is the classification. Also `null` on a run whose event content is withheld.
      *
      * @var ?string $lastError
      */

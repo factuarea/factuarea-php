@@ -46,7 +46,7 @@ class InvoiceInstalmentInput
     public ?string $id = null;
 
     /**
-     * Omitted or null means no contractual account. Only codes 02 (debited) and 04 (credited) may carry one. Saving an incomplete draft is allowed; a new issue or legacy capture with 02/04 requires the account before commit. No live-bank fallback for an explicit row.
+     * Omitted or null means no contractual account. Only codes 02 (debited) and 04 (credited) may carry one. Saving an incomplete draft is allowed. A new issue or legacy capture always requires it on a 02 row, because it is the customer account. A 04 row without its own account uses the collection account of the invoice (its own, that of its series, the default treasury account or the company profile) and is rejected only when none resolves. No account is ever copied into the stored row.
      *
      * @var ?\Factuarea\Sdk\Models\Components\InvoicePaymentAccountInput $account
      */

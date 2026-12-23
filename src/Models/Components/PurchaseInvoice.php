@@ -290,7 +290,7 @@ class PurchaseInvoice
     public ?int $paymentTermsDays;
 
     /**
-     * Supplier bank account. Always `null` in this version (accounts live embedded as JSON in `suppliers` without a stable identity). Follow-up `bridge-bank-account-cross-bc-supplier` will expose it as an object once Supplier promotes a read port.
+     * Supplier bank account. Always `null` in this version.
      *
      * @var mixed $bankAccount
      */
@@ -408,6 +408,15 @@ class PurchaseInvoice
     public ?SourceDocument $sourceDocument;
 
     /**
+     * `true` when the expense has an open supporting-document request: it was created from a bank movement and its file is still missing. Published by the detail operation and by the list when `pending_supporting_document` is sent; absent elsewhere.
+     *
+     * @var ?bool $supportingDocumentPending
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('supporting_document_pending')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $supportingDocumentPending = null;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceObject  $object
      * @param  bool  $isSimplified
@@ -457,9 +466,10 @@ class PurchaseInvoice
      * @param  ?string  $purchaseOrderNumber
      * @param  ?string  $purchaseScanId
      * @param  ?\Factuarea\Sdk\Models\Components\SourceDocument  $sourceDocument
+     * @param  ?bool  $supportingDocumentPending
      * @phpstan-pure
      */
-    public function __construct(string $id, PurchaseInvoiceObject $object, bool $isSimplified, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $paidAmount, string $pendingAmount, PurchaseInvoicePaymentStatus $paymentStatus, PurchaseInvoiceOperationClass $operationClass, bool $exclude347, bool $isReverseCharge, array $tags, array $customFields, array $lines, \DateTime $createdAt, \DateTime $updatedAt, PurchaseInvoiceMatchStatus $matchStatus, bool $documentedWithoutInvoice, ?string $externalInvoiceNumber = null, ?string $externalId = null, ?string $internalCode = null, ?SupplierRef $supplier = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, mixed $bankAccount = null, ?string $expenseAccount = null, ?string $expenseCategoryId = null, ?float $deductiblePercentage = null, ?OperationClassSource $operationClassSource = null, ?string $taxPeriod = null, ?string $internalNotes = null, ?PurchaseInvoiceAttachment $attachment = null, ?array $metadata = null, ?string $notes = null, ?string $purchaseOrderId = null, ?string $purchaseOrderNumber = null, ?string $purchaseScanId = null, ?SourceDocument $sourceDocument = null)
+    public function __construct(string $id, PurchaseInvoiceObject $object, bool $isSimplified, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $paidAmount, string $pendingAmount, PurchaseInvoicePaymentStatus $paymentStatus, PurchaseInvoiceOperationClass $operationClass, bool $exclude347, bool $isReverseCharge, array $tags, array $customFields, array $lines, \DateTime $createdAt, \DateTime $updatedAt, PurchaseInvoiceMatchStatus $matchStatus, bool $documentedWithoutInvoice, ?string $externalInvoiceNumber = null, ?string $externalId = null, ?string $internalCode = null, ?SupplierRef $supplier = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?\DateTime $paidRecordedAt = null, ?LocalDate $paidDate = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, mixed $bankAccount = null, ?string $expenseAccount = null, ?string $expenseCategoryId = null, ?float $deductiblePercentage = null, ?OperationClassSource $operationClassSource = null, ?string $taxPeriod = null, ?string $internalNotes = null, ?PurchaseInvoiceAttachment $attachment = null, ?array $metadata = null, ?string $notes = null, ?string $purchaseOrderId = null, ?string $purchaseOrderNumber = null, ?string $purchaseScanId = null, ?SourceDocument $sourceDocument = null, ?bool $supportingDocumentPending = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -510,5 +520,6 @@ class PurchaseInvoice
         $this->purchaseOrderNumber = $purchaseOrderNumber;
         $this->purchaseScanId = $purchaseScanId;
         $this->sourceDocument = $sourceDocument;
+        $this->supportingDocumentPending = $supportingDocumentPending;
     }
 }

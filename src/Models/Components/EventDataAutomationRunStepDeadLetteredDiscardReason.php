@@ -37,4 +37,7 @@ enum EventDataAutomationRunStepDeadLetteredDiscardReason: string
     case ModuleNotAccessible = 'module_not_accessible';
     case StepAttemptsExhausted = 'step_attempts_exhausted';
     case RunExecutionTimeout = 'run_execution_timeout';
+    case BankTransactionTargetNotFound = 'bank_transaction_target_not_found';
+    case BankExpenseNeedsConfirmation = 'bank_expense_needs_confirmation';
+    case BankExpenseNotApplicable = 'bank_expense_not_applicable';
 }

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Reconciliation state. `ingested` once persisted; `reconciled` (terminal) once matched against a bank statement transaction. */
+/** Reconciliation state. `ingested` once persisted; `reconciled` once matched against a bank statement transaction. Undoing the reconciliation returns it to `ingested`. */
 enum StripePayoutStatus: string
 {
     case Ingested = 'ingested';

@@ -12,7 +12,7 @@ namespace Factuarea\Sdk\Models\Components;
 class LinkTaskToEntityV1Request
 {
     /**
-     * Entity type: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product`, `employee`, `sales_order`, `purchase_order`, `return_order`, `goods_receipt` or `stock_transfer`.
+     * Entity type: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product`, `employee`, `sales_order`, `purchase_order`, `return_order`, `goods_receipt`, `stock_transfer` or `bank_movement`.
      *
      * @var \Factuarea\Sdk\Models\Components\LinkTaskToEntityV1RequestEntityType $entityType
      */

@@ -21,3 +21,4 @@ Type of the entity the tasks are linked to. The schema lists the accepted values
 | `ReturnOrder`      | return_order       |
 | `GoodsReceipt`     | goods_receipt      |
 | `StockTransfer`    | stock_transfer     |
+| `BankMovement`     | bank_movement      |

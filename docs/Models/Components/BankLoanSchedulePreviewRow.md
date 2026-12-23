@@ -1,0 +1,16 @@
+# BankLoanSchedulePreviewRow
+
+One row of the previewed schedule.
+
+
+## Fields
+
+| Field                                                                               | Type                                                                                | Required                                                                            | Description                                                                         |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `line`                                                                              | *int*                                                                               | :heavy_check_mark:                                                                  | Physical line of the file the row comes from; `null` when the schedule is computed. |
+| `number`                                                                            | *int*                                                                               | :heavy_check_mark:                                                                  | Number of the installment, from 1.                                                  |
+| `dueDate`                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                       | :heavy_check_mark:                                                                  | Due date (`YYYY-MM-DD`).                                                            |
+| `amount`                                                                            | *string*                                                                            | :heavy_check_mark:                                                                  | Amount of the installment as a decimal string.                                      |
+| `principalPart`                                                                     | *string*                                                                            | :heavy_check_mark:                                                                  | Principal part as a decimal string.                                                 |
+| `interestPart`                                                                      | *string*                                                                            | :heavy_check_mark:                                                                  | Interest part as a decimal string.                                                  |
+| `outstandingAfter`                                                                  | *string*                                                                            | :heavy_check_mark:                                                                  | Outstanding principal after the installment, as a decimal string.                   |

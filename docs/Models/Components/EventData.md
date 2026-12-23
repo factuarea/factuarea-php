@@ -662,6 +662,15 @@ Components\EventDataPurchaseInvoiceMetadataChanged $value = /* values here */
 Components\EventDataPurchaseInvoicePaymentRegistered $value = /* values here */
 ```
 
+### `Components\EventDataPurchaseInvoicePaymentReverted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataPurchaseInvoicePaymentReverted
+*/
+Components\EventDataPurchaseInvoicePaymentReverted $value = /* values here */
+```
+
 ### `Components\EventDataRecurringInvoiceCreated`
 
 ```php
@@ -1992,5 +2001,383 @@ Components\EventDataSelfBilledInvoiceRejected $value = /* values here */
 * @var \Factuarea\Sdk\Models\Components\EventDataSelfBilledInvoiceAnnulled
 */
 Components\EventDataSelfBilledInvoiceAnnulled $value = /* values here */
+```
+
+### `Components\EventDataBankAccountCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankAccountCreated
+*/
+Components\EventDataBankAccountCreated $value = /* values here */
+```
+
+### `Components\EventDataBankAccountUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankAccountUpdated
+*/
+Components\EventDataBankAccountUpdated $value = /* values here */
+```
+
+### `Components\EventDataBankAccountArchived`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankAccountArchived
+*/
+Components\EventDataBankAccountArchived $value = /* values here */
+```
+
+### `Components\EventDataBankAccountDefaultChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankAccountDefaultChanged
+*/
+Components\EventDataBankAccountDefaultChanged $value = /* values here */
+```
+
+### `Components\EventDataBankStatementImported`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankStatementImported
+*/
+Components\EventDataBankStatementImported $value = /* values here */
+```
+
+### `Components\EventDataBankStatementDeleted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankStatementDeleted
+*/
+Components\EventDataBankStatementDeleted $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionCreated
+*/
+Components\EventDataBankTransactionCreated $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionBooked`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionBooked
+*/
+Components\EventDataBankTransactionBooked $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionIgnored`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionIgnored
+*/
+Components\EventDataBankTransactionIgnored $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionRestored`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionRestored
+*/
+Components\EventDataBankTransactionRestored $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionDivided`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionDivided
+*/
+Components\EventDataBankTransactionDivided $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionReconciled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionReconciled
+*/
+Components\EventDataBankTransactionReconciled $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionUnreconciled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionUnreconciled
+*/
+Components\EventDataBankTransactionUnreconciled $value = /* values here */
+```
+
+### `Components\EventDataBankConnectionCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankConnectionCreated
+*/
+Components\EventDataBankConnectionCreated $value = /* values here */
+```
+
+### `Components\EventDataBankConnectionExpiring`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankConnectionExpiring
+*/
+Components\EventDataBankConnectionExpiring $value = /* values here */
+```
+
+### `Components\EventDataBankConnectionReauthorizationRequired`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankConnectionReauthorizationRequired
+*/
+Components\EventDataBankConnectionReauthorizationRequired $value = /* values here */
+```
+
+### `Components\EventDataBankConnectionRevoked`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankConnectionRevoked
+*/
+Components\EventDataBankConnectionRevoked $value = /* values here */
+```
+
+### `Components\EventDataBankConnectionSyncFailed`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankConnectionSyncFailed
+*/
+Components\EventDataBankConnectionSyncFailed $value = /* values here */
+```
+
+### `Components\EventDataBankRuleCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankRuleCreated
+*/
+Components\EventDataBankRuleCreated $value = /* values here */
+```
+
+### `Components\EventDataBankRuleUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankRuleUpdated
+*/
+Components\EventDataBankRuleUpdated $value = /* values here */
+```
+
+### `Components\EventDataBankRuleDeleted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankRuleDeleted
+*/
+Components\EventDataBankRuleDeleted $value = /* values here */
+```
+
+### `Components\EventDataBankRuleReordered`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankRuleReordered
+*/
+Components\EventDataBankRuleReordered $value = /* values here */
+```
+
+### `Components\EventDataBankTransactionCategorized`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankTransactionCategorized
+*/
+Components\EventDataBankTransactionCategorized $value = /* values here */
+```
+
+### `Components\EventDataTreasuryAlertTriggered`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataTreasuryAlertTriggered
+*/
+Components\EventDataTreasuryAlertTriggered $value = /* values here */
+```
+
+### `Components\EventDataTreasuryAlertResolved`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataTreasuryAlertResolved
+*/
+Components\EventDataTreasuryAlertResolved $value = /* values here */
+```
+
+### `Components\EventDataSepaMandateCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaMandateCreated
+*/
+Components\EventDataSepaMandateCreated $value = /* values here */
+```
+
+### `Components\EventDataSepaMandateSigned`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaMandateSigned
+*/
+Components\EventDataSepaMandateSigned $value = /* values here */
+```
+
+### `Components\EventDataSepaMandateRevoked`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaMandateRevoked
+*/
+Components\EventDataSepaMandateRevoked $value = /* values here */
+```
+
+### `Components\EventDataSepaBatchCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaBatchCreated
+*/
+Components\EventDataSepaBatchCreated $value = /* values here */
+```
+
+### `Components\EventDataSepaBatchIssued`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaBatchIssued
+*/
+Components\EventDataSepaBatchIssued $value = /* values here */
+```
+
+### `Components\EventDataSepaBatchSettled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaBatchSettled
+*/
+Components\EventDataSepaBatchSettled $value = /* values here */
+```
+
+### `Components\EventDataSepaBatchReturned`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaBatchReturned
+*/
+Components\EventDataSepaBatchReturned $value = /* values here */
+```
+
+### `Components\EventDataSepaBatchCancelled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataSepaBatchCancelled
+*/
+Components\EventDataSepaBatchCancelled $value = /* values here */
+```
+
+### `Components\EventDataBankSettlementDetected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankSettlementDetected
+*/
+Components\EventDataBankSettlementDetected $value = /* values here */
+```
+
+### `Components\EventDataTaxReportPaymentRecorded`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataTaxReportPaymentRecorded
+*/
+Components\EventDataTaxReportPaymentRecorded $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentCreated
+*/
+Components\EventDataBankPaymentCreated $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentApproved`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentApproved
+*/
+Components\EventDataBankPaymentApproved $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentCancelled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentCancelled
+*/
+Components\EventDataBankPaymentCancelled $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentExecuted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentExecuted
+*/
+Components\EventDataBankPaymentExecuted $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentRejected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentRejected
+*/
+Components\EventDataBankPaymentRejected $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentExpired`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentExpired
+*/
+Components\EventDataBankPaymentExpired $value = /* values here */
+```
+
+### `Components\EventDataBankPaymentReconciled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataBankPaymentReconciled
+*/
+Components\EventDataBankPaymentReconciled $value = /* values here */
 ```
 

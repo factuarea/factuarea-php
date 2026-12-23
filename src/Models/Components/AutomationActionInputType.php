@@ -32,4 +32,5 @@ enum AutomationActionInputType: string
     case PushPriceToStore = 'push_price_to_store';
     case PushStockToStore = 'push_stock_to_store';
     case ApplyPriceList = 'apply_price_list';
+    case CreateExpenseFromBankTransaction = 'create_expense_from_bank_transaction';
 }

@@ -10,8 +10,11 @@ self-billing, purchase receipts and webhooks for Spanish businesses, plus the
 ERP resources: sales orders, purchase orders, warehouses, stock availability,
 goods receipts, stock transfers, stock reservations, returns, carriers and
 shipments, stock movements and the storefront API, with bulk imports of
-warehouses, opening stock, sales orders and purchase orders. All 1022
-operations of the public API have a typed method.
+warehouses, opening stock, sales orders and purchase orders; and banking and
+treasury: bank accounts, connections, statements and transactions,
+reconciliation and bank rules, SEPA mandates and remittances, treasury
+forecasting and bank payments. All 1168 operations of the public API have a
+typed method.
 
 Type-safe, PSR-4, built on Guzzle, with automatic retries, automatic idempotency,
 cursor auto-pagination, typed errors and a webhook signature verifier.
@@ -111,8 +114,10 @@ there is no environment flag in the SDK:
 | `fact_live_`  | production  | Real fiscal numbering, VeriFactu→AEAT, emails, webhooks       |
 
 A `fact_test_` key operates on an isolated sandbox company with the same
-functional surface as production. Always integrate against a `fact_test_` key
-first, then switch the prefix to `fact_live_` to go live.
+functional surface as production, except that banking, treasury and SEPA
+remittances answer `403` `module_not_available_in_sandbox`. Always integrate
+against a `fact_test_` key first, then switch the prefix to `fact_live_` to go
+live.
 
 ```php
 $sandbox = FactuareaClient::create('fact_test_…');
@@ -268,6 +273,106 @@ the contract; and a FACe replay is a typed `200`. All of it is covered in
 [`examples/document-templates.php`](examples/document-templates.php) (analysed by
 PHPStan) and tested in `Tests/Custom/Client/DocumentTemplateContractTest.php`.
 
+### Banking and treasury
+
+Bank accounts, statements, transactions, reconciliation, SEPA remittances,
+treasury and bank payments have typed methods like every other company resource:
+pass the company `id` as `company`. Amounts and balances are decimal strings,
+statement files travel as multipart, and every operation the API marks as
+irreversible takes the `Idempotency-Key` as a required argument. These resources
+are not part of the sandbox: with a `fact_test_` key they answer `403`
+`module_not_available_in_sandbox`.
+
+Connecting a bank and ordering payments from it are not available yet: listing
+banks and starting a connection answer `422` with the subcode
+`provider_not_released`, and verifying payees and creating an order answer `422`
+`bank_payment_not_released`. Import the statement file instead, and pay suppliers
+with a SEPA remittance.
+
+| Area | Classes and methods |
+| --- | --- |
+| Accounts, cash position and collection accounts | `bankAccounts`, `bankPosition`, `collectionAccountAssignments` |
+| Bank connections | `bankInstitutions`, `bankConnections`, `bankConnectionAuthorizations`, `bankConnectionAccounts` |
+| Statements | `bankStatements` (`…ImportPreview`, `…ImportConfirm`) |
+| Transactions | `bankTransactions`, `bankTransactionAttachments` |
+| Reconciliation | `bankTransactions` (`…ReconciliationSuggestions`, `…Reconcile`, `…Unreconcile`, `…Allocations`), `bankReconciliations`, `bankReconciliationBatches` |
+| Rules | `bankRules`, `bankRuleProposals` |
+| Detected settlements, own transfers and tax payments | `bankDetectionFindings`, `bankSettlementGroups`, `bankInternalTransfers`, `taxReportPayments` |
+| Bank loans | `bankLoans`, `bankLoans->installments` |
+| SEPA remittances | `sepaCreditorIdentifiers`, `sepaMandates`, `sepaBatches` |
+| Treasury | `treasuryOverview`, `treasuryForecast`, `treasuryScheduledItems`, `treasuryScenarios`, `treasuryBudgets`, `treasuryAlertRules`, `treasuryDetectedRecurrences`, `treasuryReports` |
+| Bank payments | `bankPayments` |
+
+Connecting a bank and ordering payments need privileged scopes that neither a `*`
+key nor a third-party OAuth client grants, so name them when you create the API
+key: `bank_connections:connect` (authorize, reauthorize and revoke a
+connection), `bank_payments:write` (create, approve and cancel a payment) and
+`bank_payments:read` (read payments and verify payees). Balances (`bankPosition`
+and the position report of `treasuryReports`) need `bank_balances:read`.
+
+```php
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Custom\FactuareaClient;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$factuarea = FactuareaClient::create((string) getenv('FACTUAREA_API_KEY'));
+$companyId = '0193f1a0-ba01-7b41-8d06-9a1e2f3c5000';
+
+// Import a statement: preview the file, then confirm the same file.
+$content = (string) file_get_contents('statement.n43');
+
+$preview = $factuarea->bankStatements->publicApiV1BankStatementsImportPreview(
+    new Components\PreviewBankStatementImportRequest(
+        file: new Components\PreviewBankStatementImportRequestFile('statement.n43', $content),
+    ),
+    $companyId,
+    idempotencyKey: bin2hex(random_bytes(16)), // a new key for every preview
+);
+
+if ($preview->object?->data->canConfirm === true) {
+    $factuarea->bankStatements->publicApiV1BankStatementsImportConfirm(
+        new Components\ConfirmBankStatementImportRequest(
+            file: new Components\ConfirmBankStatementImportRequestFile('statement.n43', $content),
+        ),
+        $companyId,
+        idempotencyKey: 'statement-'.hash('sha256', $content),
+    );
+}
+
+// Amounts are decimal strings: keep them as such, never as floats.
+$list = $factuarea->bankTransactions->publicApiV1BankTransactionsList(
+    new Operations\PublicApiV1BankTransactionsListRequest(company: $companyId, limit: 20),
+);
+
+foreach ($list->paginatedList->data ?? [] as $transaction) {
+    echo $transaction->id, ' ', $transaction->amount, ' ', $transaction->currency, PHP_EOL;
+}
+
+// Reconciling is irreversible: the Idempotency-Key is a required argument.
+$transactionId = '0193f1a0-ba01-7b41-8d06-9a1e2f3c5100';
+
+$factuarea->bankTransactions->publicApiV1BankTransactionsReconcile(
+    new Operations\PublicApiV1BankTransactionsReconcileRequest(
+        company: $companyId,
+        bankTransaction: $transactionId,
+        idempotencyKey: 'reconcile-'.$transactionId,
+        body: new Components\ReconcileBankTransactionRequest(
+            allocations: [
+                new Components\ReconcileBankTransactionRequestAllocation(
+                    destination: new Components\ReconcileBankTransactionRequestDestination(
+                        type: Components\ReconcileBankTransactionRequestType::SalesInvoice,
+                        id: '0193f1a0-ba01-7b41-8d06-9a1e2f3c5201',
+                    ),
+                    amount: '1208.50',
+                ),
+            ],
+            paymentDate: LocalDate::parse('2026-11-03'),
+        ),
+    ),
+);
+```
+
 ---
 
 ## API reference
@@ -367,7 +472,7 @@ The prefix is the **source of truth** for the environment: a `fact_test_` key al
 - Resources created with a `fact_test_` key are **not visible** from a `fact_live_` key, and vice versa.
 - Test fiscal numbering uses the sandbox's own series and **never** consumes or alters the sequential numbering of your production series.
 
-The functional surface is **identical** in both environments: the same endpoints and operations are available in test as in live.
+Both environments publish the same endpoints, but some that act on third parties, such as banking, SEPA remittances, payment gateway auto-invoicing and most webhook operations, answer `403` `module_not_available_in_sandbox` to a `fact_test_` key.
 
 ### External effects neutralized in test
 
@@ -463,9 +568,9 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->contacts->publicApiV1ContactsArchive(
-    company: 'Pollich, Schiller and Kovacek',
-    contact: '<value>',
+$response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
+    company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
+    bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -509,9 +614,9 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->contacts->publicApiV1ContactsArchive(
-    company: 'Pollich, Schiller and Kovacek',
-    contact: '<value>',
+$response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
+    company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
+    bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -704,6 +809,143 @@ if ($response->object !== null) {
 
 * [publicApiV1AutomationsUsageShow](docs/sdks/usage/README.md#publicapiv1automationsusageshow) - Retrieve automation usage
 
+### [BankAccounts](docs/sdks/bankaccounts/README.md)
+
+* [publicApiV1BankAccountsArchive](docs/sdks/bankaccounts/README.md#publicapiv1bankaccountsarchive) - Archive a bank account
+* [publicApiV1BankAccountsCreate](docs/sdks/bankaccounts/README.md#publicapiv1bankaccountscreate) - Create a bank account
+* [publicApiV1BankAccountsList](docs/sdks/bankaccounts/README.md#publicapiv1bankaccountslist) - List bank accounts
+* [publicApiV1BankAccountsSetDefault](docs/sdks/bankaccounts/README.md#publicapiv1bankaccountssetdefault) - Set the default bank account
+* [publicApiV1BankAccountsShow](docs/sdks/bankaccounts/README.md#publicapiv1bankaccountsshow) - Retrieve a bank account
+* [publicApiV1BankAccountsUpdate](docs/sdks/bankaccounts/README.md#publicapiv1bankaccountsupdate) - Update a bank account
+
+### [BankConnectionAccounts](docs/sdks/bankconnectionaccounts/README.md)
+
+* [publicApiV1BankConnectionAccountsLink](docs/sdks/bankconnectionaccounts/README.md#publicapiv1bankconnectionaccountslink) - Link a bank account
+* [publicApiV1BankConnectionAccountsUnlink](docs/sdks/bankconnectionaccounts/README.md#publicapiv1bankconnectionaccountsunlink) - Unlink a bank account
+* [publicApiV1BankConnectionAccountsList](docs/sdks/bankconnectionaccounts/README.md#publicapiv1bankconnectionaccountslist) - List the accounts of a bank connection
+
+### [BankConnectionAuthorizations](docs/sdks/bankconnectionauthorizations/README.md)
+
+* [publicApiV1BankConnectionAuthorizationsShow](docs/sdks/bankconnectionauthorizations/README.md#publicapiv1bankconnectionauthorizationsshow) - Retrieve a bank connection authorization
+* [publicApiV1BankConnectionAuthorizationsCreate](docs/sdks/bankconnectionauthorizations/README.md#publicapiv1bankconnectionauthorizationscreate) - Start a bank connection
+
+### [BankConnections](docs/sdks/bankconnections/README.md)
+
+* [publicApiV1BankConnectionsList](docs/sdks/bankconnections/README.md#publicapiv1bankconnectionslist) - List bank connections
+* [publicApiV1BankConnectionsReauthorize](docs/sdks/bankconnections/README.md#publicapiv1bankconnectionsreauthorize) - Reauthorize a bank connection
+* [publicApiV1BankConnectionsRevoke](docs/sdks/bankconnections/README.md#publicapiv1bankconnectionsrevoke) - Revoke a bank connection
+* [publicApiV1BankConnectionsShow](docs/sdks/bankconnections/README.md#publicapiv1bankconnectionsshow) - Retrieve a bank connection
+* [publicApiV1BankConnectionsSync](docs/sdks/bankconnections/README.md#publicapiv1bankconnectionssync) - Synchronize a bank connection now
+
+### [BankDetectionFindings](docs/sdks/bankdetectionfindings/README.md)
+
+* [publicApiV1BankDetectionFindingsConfirm](docs/sdks/bankdetectionfindings/README.md#publicapiv1bankdetectionfindingsconfirm) - Confirm a bank detection finding
+* [publicApiV1BankDetectionFindingsDismiss](docs/sdks/bankdetectionfindings/README.md#publicapiv1bankdetectionfindingsdismiss) - Dismiss a bank detection finding
+* [publicApiV1BankDetectionFindingsList](docs/sdks/bankdetectionfindings/README.md#publicapiv1bankdetectionfindingslist) - List bank detection findings
+* [publicApiV1BankDetectionFindingsShow](docs/sdks/bankdetectionfindings/README.md#publicapiv1bankdetectionfindingsshow) - Retrieve a bank detection finding
+
+### [BankInstitutions](docs/sdks/bankinstitutions/README.md)
+
+* [publicApiV1BankInstitutionsList](docs/sdks/bankinstitutions/README.md#publicapiv1bankinstitutionslist) - List the banks you can connect
+
+### [BankInternalTransfers](docs/sdks/bankinternaltransfers/README.md)
+
+* [publicApiV1BankInternalTransfersList](docs/sdks/bankinternaltransfers/README.md#publicapiv1bankinternaltransferslist) - List own-account bank transfers
+* [publicApiV1BankInternalTransfersShow](docs/sdks/bankinternaltransfers/README.md#publicapiv1bankinternaltransfersshow) - Retrieve an own-account bank transfer
+
+### [BankLoans](docs/sdks/bankloans/README.md)
+
+* [publicApiV1BankLoansEarlyRepayment](docs/sdks/bankloans/README.md#publicapiv1bankloansearlyrepayment) - Apply an early repayment to a bank loan
+* [publicApiV1BankLoansArchive](docs/sdks/bankloans/README.md#publicapiv1bankloansarchive) - Archive a bank loan
+* [publicApiV1BankLoansCreate](docs/sdks/bankloans/README.md#publicapiv1bankloanscreate) - Create a bank loan
+* [publicApiV1BankLoansList](docs/sdks/bankloans/README.md#publicapiv1bankloanslist) - List bank loans
+* [publicApiV1BankLoansSchedulePreview](docs/sdks/bankloans/README.md#publicapiv1bankloansschedulepreview) - Preview the schedule of a bank loan
+* [publicApiV1BankLoansShow](docs/sdks/bankloans/README.md#publicapiv1bankloansshow) - Retrieve a bank loan
+* [publicApiV1BankLoansUpdate](docs/sdks/bankloans/README.md#publicapiv1bankloansupdate) - Update a bank loan
+
+#### [BankLoans.Installments](docs/sdks/installments/README.md)
+
+* [publicApiV1BankLoansInstallmentsList](docs/sdks/installments/README.md#publicapiv1bankloansinstallmentslist) - List the installments of a bank loan
+* [publicApiV1BankLoansInstallmentsUpdate](docs/sdks/installments/README.md#publicapiv1bankloansinstallmentsupdate) - Update an installment of a bank loan
+
+### [BankPayments](docs/sdks/bankpayments/README.md)
+
+* [publicApiV1BankPaymentsApprove](docs/sdks/bankpayments/README.md#publicapiv1bankpaymentsapprove) - Approve a bank payment batch
+* [publicApiV1BankPaymentsCancel](docs/sdks/bankpayments/README.md#publicapiv1bankpaymentscancel) - Cancel a bank payment
+* [publicApiV1BankPaymentsCreate](docs/sdks/bankpayments/README.md#publicapiv1bankpaymentscreate) - Create a bank payment
+* [publicApiV1BankPaymentsList](docs/sdks/bankpayments/README.md#publicapiv1bankpaymentslist) - List bank payments
+* [publicApiV1BankPaymentsShow](docs/sdks/bankpayments/README.md#publicapiv1bankpaymentsshow) - Retrieve a bank payment
+* [publicApiV1BankPaymentsVerifyPayees](docs/sdks/bankpayments/README.md#publicapiv1bankpaymentsverifypayees) - Verify the payees of a bank payment
+
+### [BankPosition](docs/sdks/bankposition/README.md)
+
+* [publicApiV1BankPositionShow](docs/sdks/bankposition/README.md#publicapiv1bankpositionshow) - Retrieve the bank position
+
+### [BankReconciliationBatches](docs/sdks/bankreconciliationbatches/README.md)
+
+* [publicApiV1BankReconciliationBatchesCreate](docs/sdks/bankreconciliationbatches/README.md#publicapiv1bankreconciliationbatchescreate) - Create a bank reconciliation batch
+* [publicApiV1BankReconciliationBatchesShow](docs/sdks/bankreconciliationbatches/README.md#publicapiv1bankreconciliationbatchesshow) - Retrieve a bank reconciliation batch
+
+### [BankReconciliations](docs/sdks/bankreconciliations/README.md)
+
+* [publicApiV1BankReconciliationsPreview](docs/sdks/bankreconciliations/README.md#publicapiv1bankreconciliationspreview) - Preview a bank reconciliation
+
+### [BankRuleProposals](docs/sdks/bankruleproposals/README.md)
+
+* [publicApiV1BankRuleProposalsAccept](docs/sdks/bankruleproposals/README.md#publicapiv1bankruleproposalsaccept) - Accept a bank rule proposal
+* [publicApiV1BankRuleProposalsDismiss](docs/sdks/bankruleproposals/README.md#publicapiv1bankruleproposalsdismiss) - Dismiss a bank rule proposal
+* [publicApiV1BankRuleProposalsList](docs/sdks/bankruleproposals/README.md#publicapiv1bankruleproposalslist) - List bank rule proposals
+
+### [BankRules](docs/sdks/bankrules/README.md)
+
+* [publicApiV1BankRulesCreate](docs/sdks/bankrules/README.md#publicapiv1bankrulescreate) - Create a bank rule
+* [publicApiV1BankRulesList](docs/sdks/bankrules/README.md#publicapiv1bankruleslist) - List bank rules
+* [publicApiV1BankRulesDelete](docs/sdks/bankrules/README.md#publicapiv1bankrulesdelete) - Delete a bank rule
+* [publicApiV1BankRulesShow](docs/sdks/bankrules/README.md#publicapiv1bankrulesshow) - Retrieve a bank rule
+* [publicApiV1BankRulesUpdate](docs/sdks/bankrules/README.md#publicapiv1bankrulesupdate) - Update a bank rule
+* [publicApiV1BankRulesReorder](docs/sdks/bankrules/README.md#publicapiv1bankrulesreorder) - Reorder the bank rules
+
+### [BankSettlementGroups](docs/sdks/banksettlementgroups/README.md)
+
+* [publicApiV1BankSettlementGroupsList](docs/sdks/banksettlementgroups/README.md#publicapiv1banksettlementgroupslist) - List bank settlement groups
+* [publicApiV1BankSettlementGroupsShow](docs/sdks/banksettlementgroups/README.md#publicapiv1banksettlementgroupsshow) - Retrieve a bank settlement group
+
+### [BankStatements](docs/sdks/bankstatements/README.md)
+
+* [publicApiV1BankStatementsImportConfirm](docs/sdks/bankstatements/README.md#publicapiv1bankstatementsimportconfirm) - Confirm a statement import
+* [publicApiV1BankStatementsDelete](docs/sdks/bankstatements/README.md#publicapiv1bankstatementsdelete) - Delete a bank statement
+* [publicApiV1BankStatementsShow](docs/sdks/bankstatements/README.md#publicapiv1bankstatementsshow) - Retrieve a bank statement
+* [publicApiV1BankStatementsList](docs/sdks/bankstatements/README.md#publicapiv1bankstatementslist) - List bank statements
+* [publicApiV1BankStatementsImportPreview](docs/sdks/bankstatements/README.md#publicapiv1bankstatementsimportpreview) - Preview a statement import
+
+### [BankTransactionAttachments](docs/sdks/banktransactionattachments/README.md)
+
+* [publicApiV1BankTransactionAttachmentsDelete](docs/sdks/banktransactionattachments/README.md#publicapiv1banktransactionattachmentsdelete) - Delete an attachment of a bank movement
+* [publicApiV1BankTransactionAttachmentsDownload](docs/sdks/banktransactionattachments/README.md#publicapiv1banktransactionattachmentsdownload) - Download an attachment of a bank movement
+* [publicApiV1BankTransactionAttachmentsList](docs/sdks/banktransactionattachments/README.md#publicapiv1banktransactionattachmentslist) - List the attachments of a bank movement
+* [publicApiV1BankTransactionAttachmentsUpload](docs/sdks/banktransactionattachments/README.md#publicapiv1banktransactionattachmentsupload) - Upload an attachment to a bank movement
+
+### [BankTransactions](docs/sdks/banktransactions/README.md)
+
+* [publicApiV1BankTransactionsCategorize](docs/sdks/banktransactions/README.md#publicapiv1banktransactionscategorize) - Categorize a bank movement
+* [publicApiV1BankTransactionsCreateExpense](docs/sdks/banktransactions/README.md#publicapiv1banktransactionscreateexpense) - Create the expense of a bank movement
+* [publicApiV1BankTransactionsCreateManual](docs/sdks/banktransactions/README.md#publicapiv1banktransactionscreatemanual) - Create a manual bank movement
+* [publicApiV1BankTransactionsList](docs/sdks/banktransactions/README.md#publicapiv1banktransactionslist) - List bank movements
+* [publicApiV1BankTransactionsDeleteManual](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsdeletemanual) - Delete a manual bank movement
+* [publicApiV1BankTransactionsShow](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsshow) - Retrieve a bank movement
+* [publicApiV1BankTransactionsUpdate](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsupdate) - Update a bank movement
+* [publicApiV1BankTransactionsReconciliationSuggestionsDismiss](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsreconciliationsuggestionsdismiss) - Dismiss a reconciliation suggestion
+* [publicApiV1BankTransactionsExport](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsexport) - Export bank movements
+* [publicApiV1BankTransactionsSuggestions](docs/sdks/banktransactions/README.md#publicapiv1banktransactionssuggestions) - List the suggestions of a bank movement
+* [publicApiV1BankTransactionsIgnore](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsignore) - Ignore a bank movement
+* [publicApiV1BankTransactionsReconciliationSuggestions](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsreconciliationsuggestions) - List the reconciliation suggestions of a bank movement
+* [publicApiV1BankTransactionsAllocations](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsallocations) - List the allocations of a bank movement
+* [publicApiV1BankTransactionsReconcile](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsreconcile) - Reconcile a bank movement
+* [publicApiV1BankTransactionsRestore](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsrestore) - Restore an ignored bank movement
+* [publicApiV1BankTransactionsSplit](docs/sdks/banktransactions/README.md#publicapiv1banktransactionssplit) - Split a bank movement
+* [publicApiV1BankTransactionsSuggestCategories](docs/sdks/banktransactions/README.md#publicapiv1banktransactionssuggestcategories) - Suggest categories for bank movements with AI
+* [publicApiV1BankTransactionsUnreconcile](docs/sdks/banktransactions/README.md#publicapiv1banktransactionsunreconcile) - Undo the reconciliation of a bank movement
+
 ### [Carriers](docs/sdks/carriers/README.md)
 
 * [publicApiV1CarriersCreate](docs/sdks/carriers/README.md#publicapiv1carrierscreate) - Create a carrier
@@ -712,6 +954,14 @@ if ($response->object !== null) {
 * [publicApiV1CarriersShow](docs/sdks/carriers/README.md#publicapiv1carriersshow) - Retrieve a carrier
 * [publicApiV1CarriersUpdate](docs/sdks/carriers/README.md#publicapiv1carriersupdate) - Update a carrier
 * [publicApiV1CarriersFindByCode](docs/sdks/carriers/README.md#publicapiv1carriersfindbycode) - Find a carrier by code
+
+### [CollectionAccountAssignments](docs/sdks/collectionaccountassignments/README.md)
+
+* [publicApiV1CollectionAccountAssignmentsInvoiceAssign](docs/sdks/collectionaccountassignments/README.md#publicapiv1collectionaccountassignmentsinvoiceassign) - Assign a collection account to an invoice
+* [publicApiV1CollectionAccountAssignmentsInvoiceRemove](docs/sdks/collectionaccountassignments/README.md#publicapiv1collectionaccountassignmentsinvoiceremove) - Remove the collection account of an invoice
+* [publicApiV1CollectionAccountAssignmentsSeriesAssign](docs/sdks/collectionaccountassignments/README.md#publicapiv1collectionaccountassignmentsseriesassign) - Assign a collection account to a series
+* [publicApiV1CollectionAccountAssignmentsSeriesRemove](docs/sdks/collectionaccountassignments/README.md#publicapiv1collectionaccountassignmentsseriesremove) - Remove the collection account of a series
+* [publicApiV1CollectionAccountAssignmentsList](docs/sdks/collectionaccountassignments/README.md#publicapiv1collectionaccountassignmentslist) - List collection account assignments
 
 ### [Companies](docs/sdks/companies/README.md)
 
@@ -1625,6 +1875,45 @@ if ($response->object !== null) {
 * [publicApiV1SelfBillingSettingsShow](docs/sdks/selfbillingsettings/README.md#publicapiv1selfbillingsettingsshow) - Retrieve the self-billing settings
 * [publicApiV1SelfBillingSettingsUpdate](docs/sdks/selfbillingsettings/README.md#publicapiv1selfbillingsettingsupdate) - Update the self-billing settings
 
+### [SepaBatches](docs/sdks/sepabatches/README.md)
+
+* [publicApiV1SepaBatchesAddItems](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesadditems) - Add items to a SEPA batch
+* [publicApiV1SepaBatchesCancel](docs/sdks/sepabatches/README.md#publicapiv1sepabatchescancel) - Cancel a SEPA batch
+* [publicApiV1SepaBatchesClose](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesclose) - Close a SEPA batch
+* [publicApiV1SepaBatchesCreate](docs/sdks/sepabatches/README.md#publicapiv1sepabatchescreate) - Create a SEPA batch
+* [publicApiV1SepaBatchesList](docs/sdks/sepabatches/README.md#publicapiv1sepabatcheslist) - List SEPA batches
+* [publicApiV1SepaBatchesDelete](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesdelete) - Delete a SEPA batch
+* [publicApiV1SepaBatchesShow](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesshow) - Retrieve a SEPA batch
+* [publicApiV1SepaBatchesDownloadFile](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesdownloadfile) - Download the file of a SEPA batch
+* [publicApiV1SepaBatchesIssue](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesissue) - Issue a SEPA batch
+* [publicApiV1SepaBatchesMarkSent](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesmarksent) - Mark a SEPA batch as sent
+* [publicApiV1SepaBatchesStatusReport](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesstatusreport) - Upload the status report of a SEPA batch
+* [publicApiV1SepaBatchesRemoveItem](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesremoveitem) - Remove an item from a SEPA batch
+* [publicApiV1SepaBatchesUpdateItem](docs/sdks/sepabatches/README.md#publicapiv1sepabatchesupdateitem) - Update an item of a SEPA batch
+
+### [SepaCreditorIdentifiers](docs/sdks/sepacreditoridentifiers/README.md)
+
+* [publicApiV1SepaCreditorIdentifiersArchive](docs/sdks/sepacreditoridentifiers/README.md#publicapiv1sepacreditoridentifiersarchive) - Archive a SEPA creditor identifier
+* [publicApiV1SepaCreditorIdentifiersCreate](docs/sdks/sepacreditoridentifiers/README.md#publicapiv1sepacreditoridentifierscreate) - Create a SEPA creditor identifier
+* [publicApiV1SepaCreditorIdentifiersList](docs/sdks/sepacreditoridentifiers/README.md#publicapiv1sepacreditoridentifierslist) - List SEPA creditor identifiers
+
+### [SepaMandates](docs/sdks/sepamandates/README.md)
+
+* [publicApiV1SepaMandatesConfirmB2b](docs/sdks/sepamandates/README.md#publicapiv1sepamandatesconfirmb2b) - Confirm a B2B SEPA mandate
+* [publicApiV1SepaMandatesCreate](docs/sdks/sepamandates/README.md#publicapiv1sepamandatescreate) - Create a SEPA mandate
+* [publicApiV1SepaMandatesList](docs/sdks/sepamandates/README.md#publicapiv1sepamandateslist) - List SEPA mandates
+* [publicApiV1SepaMandatesDelete](docs/sdks/sepamandates/README.md#publicapiv1sepamandatesdelete) - Delete a SEPA mandate
+* [publicApiV1SepaMandatesShow](docs/sdks/sepamandates/README.md#publicapiv1sepamandatesshow) - Retrieve a SEPA mandate
+* [publicApiV1SepaMandatesPdf](docs/sdks/sepamandates/README.md#publicapiv1sepamandatespdf) - Download the PDF of a SEPA mandate
+* [publicApiV1SepaMandatesSignatureLinkGenerate](docs/sdks/sepamandates/README.md#publicapiv1sepamandatessignaturelinkgenerate) - Generate the signature link of a SEPA mandate
+* [publicApiV1SepaMandatesSignatureLink](docs/sdks/sepamandates/README.md#publicapiv1sepamandatessignaturelink) - Retrieve the signature link status of a SEPA mandate
+* [publicApiV1SepaMandatesRecordEvidence](docs/sdks/sepamandates/README.md#publicapiv1sepamandatesrecordevidence) - Record the signature of a SEPA mandate
+* [publicApiV1SepaMandatesEvidence](docs/sdks/sepamandates/README.md#publicapiv1sepamandatesevidence) - Retrieve the evidence of a SEPA mandate
+* [publicApiV1SepaMandatesSignatureLinkRegenerate](docs/sdks/sepamandates/README.md#publicapiv1sepamandatessignaturelinkregenerate) - Regenerate the signature link of a SEPA mandate
+* [publicApiV1SepaMandatesRevoke](docs/sdks/sepamandates/README.md#publicapiv1sepamandatesrevoke) - Revoke a SEPA mandate
+* [publicApiV1SepaMandatesSignatureLinkRevoke](docs/sdks/sepamandates/README.md#publicapiv1sepamandatessignaturelinkrevoke) - Revoke the signature link of a SEPA mandate
+* [publicApiV1SepaMandatesSignatureLinkSend](docs/sdks/sepamandates/README.md#publicapiv1sepamandatessignaturelinksend) - Email the signature link of a SEPA mandate
+
 ### [Series](docs/sdks/series/README.md)
 
 * [publicApiV1SeriesArchive](docs/sdks/series/README.md#publicapiv1seriesarchive) - Archive a series
@@ -1931,6 +2220,11 @@ if ($response->object !== null) {
 * [publicApiV1TaxesSetDefaultForDocument](docs/sdks/taxes/README.md#publicapiv1taxessetdefaultfordocument) - Set tax default for a document type
 * [publicApiV1TaxesToggle](docs/sdks/taxes/README.md#publicapiv1taxestoggle) - Toggle tax active state
 
+### [TaxReportPayments](docs/sdks/taxreportpayments/README.md)
+
+* [publicApiV1TaxReportPaymentsList](docs/sdks/taxreportpayments/README.md#publicapiv1taxreportpaymentslist) - List tax report payments
+* [publicApiV1TaxReportPaymentsShow](docs/sdks/taxreportpayments/README.md#publicapiv1taxreportpaymentsshow) - Retrieve a tax report payment
+
 ### [TaxReports](docs/sdks/taxreports/README.md)
 
 * [publicApiV1TaxReportsDownload](docs/sdks/taxreports/README.md#publicapiv1taxreportsdownload) - Download tax report file
@@ -1999,6 +2293,59 @@ if ($response->object !== null) {
 * [publicApiV1TransportDocumentsReopen](docs/sdks/transportdocuments/README.md#publicapiv1transportdocumentsreopen) - Reopen a transport document
 * [publicApiV1TransportDocumentsSend](docs/sdks/transportdocuments/README.md#publicapiv1transportdocumentssend) - Send a transport document by email
 * [publicApiV1TransportDocumentsSupersede](docs/sdks/transportdocuments/README.md#publicapiv1transportdocumentssupersede) - Mark a transport document as superseded
+
+### [TreasuryAlertRules](docs/sdks/treasuryalertrules/README.md)
+
+* [publicApiV1TreasuryAlertRulesCreate](docs/sdks/treasuryalertrules/README.md#publicapiv1treasuryalertrulescreate) - Create a treasury alert rule
+* [publicApiV1TreasuryAlertRulesList](docs/sdks/treasuryalertrules/README.md#publicapiv1treasuryalertruleslist) - List treasury alert rules
+* [publicApiV1TreasuryAlertRulesDelete](docs/sdks/treasuryalertrules/README.md#publicapiv1treasuryalertrulesdelete) - Delete a treasury alert rule
+* [publicApiV1TreasuryAlertRulesShow](docs/sdks/treasuryalertrules/README.md#publicapiv1treasuryalertrulesshow) - Retrieve a treasury alert rule
+* [publicApiV1TreasuryAlertRulesUpdate](docs/sdks/treasuryalertrules/README.md#publicapiv1treasuryalertrulesupdate) - Update a treasury alert rule
+
+### [TreasuryBudgets](docs/sdks/treasurybudgets/README.md)
+
+* [publicApiV1TreasuryBudgetsCreate](docs/sdks/treasurybudgets/README.md#publicapiv1treasurybudgetscreate) - Create a treasury budget
+* [publicApiV1TreasuryBudgetsList](docs/sdks/treasurybudgets/README.md#publicapiv1treasurybudgetslist) - List treasury budgets
+* [publicApiV1TreasuryBudgetsDelete](docs/sdks/treasurybudgets/README.md#publicapiv1treasurybudgetsdelete) - Delete a treasury budget
+* [publicApiV1TreasuryBudgetsShow](docs/sdks/treasurybudgets/README.md#publicapiv1treasurybudgetsshow) - Retrieve a treasury budget
+* [publicApiV1TreasuryBudgetsUpdate](docs/sdks/treasurybudgets/README.md#publicapiv1treasurybudgetsupdate) - Update a treasury budget
+
+### [TreasuryDetectedRecurrences](docs/sdks/treasurydetectedrecurrences/README.md)
+
+* [publicApiV1TreasuryDetectedRecurrencesDismiss](docs/sdks/treasurydetectedrecurrences/README.md#publicapiv1treasurydetectedrecurrencesdismiss) - Dismiss a detected recurring outflow
+* [publicApiV1TreasuryDetectedRecurrencesList](docs/sdks/treasurydetectedrecurrences/README.md#publicapiv1treasurydetectedrecurrenceslist) - List detected recurring outflows
+* [publicApiV1TreasuryDetectedRecurrencesRestore](docs/sdks/treasurydetectedrecurrences/README.md#publicapiv1treasurydetectedrecurrencesrestore) - Restore a dismissed recurring outflow
+
+### [TreasuryForecast](docs/sdks/treasuryforecast/README.md)
+
+* [publicApiV1TreasuryForecastShow](docs/sdks/treasuryforecast/README.md#publicapiv1treasuryforecastshow) - Retrieve the treasury forecast
+
+### [TreasuryOverview](docs/sdks/treasuryoverview/README.md)
+
+* [publicApiV1TreasuryOverviewShow](docs/sdks/treasuryoverview/README.md#publicapiv1treasuryoverviewshow) - Retrieve the treasury overview
+
+### [TreasuryReports](docs/sdks/treasuryreports/README.md)
+
+* [publicApiV1TreasuryReportsBudgetVsActual](docs/sdks/treasuryreports/README.md#publicapiv1treasuryreportsbudgetvsactual) - Compare the budgets with the real spend
+* [publicApiV1TreasuryReportsPosition](docs/sdks/treasuryreports/README.md#publicapiv1treasuryreportsposition) - Retrieve the treasury position
+* [publicApiV1TreasuryReportsRealVsForecast](docs/sdks/treasuryreports/README.md#publicapiv1treasuryreportsrealvsforecast) - Compare the real cash flow with the forecast
+* [publicApiV1TreasuryReportsUnreconciledAging](docs/sdks/treasuryreports/README.md#publicapiv1treasuryreportsunreconciledaging) - Retrieve the aging of the unreconciled movements
+
+### [TreasuryScenarios](docs/sdks/treasuryscenarios/README.md)
+
+* [publicApiV1TreasuryScenariosCreate](docs/sdks/treasuryscenarios/README.md#publicapiv1treasuryscenarioscreate) - Create a treasury forecast scenario
+* [publicApiV1TreasuryScenariosList](docs/sdks/treasuryscenarios/README.md#publicapiv1treasuryscenarioslist) - List treasury forecast scenarios
+* [publicApiV1TreasuryScenariosDelete](docs/sdks/treasuryscenarios/README.md#publicapiv1treasuryscenariosdelete) - Delete a treasury forecast scenario
+* [publicApiV1TreasuryScenariosShow](docs/sdks/treasuryscenarios/README.md#publicapiv1treasuryscenariosshow) - Retrieve a treasury forecast scenario
+* [publicApiV1TreasuryScenariosUpdate](docs/sdks/treasuryscenarios/README.md#publicapiv1treasuryscenariosupdate) - Update a treasury forecast scenario
+
+### [TreasuryScheduledItems](docs/sdks/treasuryscheduleditems/README.md)
+
+* [publicApiV1TreasuryScheduledItemsCreate](docs/sdks/treasuryscheduleditems/README.md#publicapiv1treasuryscheduleditemscreate) - Create a scheduled treasury item
+* [publicApiV1TreasuryScheduledItemsList](docs/sdks/treasuryscheduleditems/README.md#publicapiv1treasuryscheduleditemslist) - List scheduled treasury items
+* [publicApiV1TreasuryScheduledItemsDelete](docs/sdks/treasuryscheduleditems/README.md#publicapiv1treasuryscheduleditemsdelete) - Delete a scheduled treasury item
+* [publicApiV1TreasuryScheduledItemsShow](docs/sdks/treasuryscheduleditems/README.md#publicapiv1treasuryscheduleditemsshow) - Retrieve a scheduled treasury item
+* [publicApiV1TreasuryScheduledItemsUpdate](docs/sdks/treasuryscheduleditems/README.md#publicapiv1treasuryscheduleditemsupdate) - Update a scheduled treasury item
 
 ### [Users](docs/sdks/users/README.md)
 
@@ -2180,9 +2527,9 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->contacts->publicApiV1ContactsArchive(
-    company: 'Pollich, Schiller and Kovacek',
-    contact: '<value>',
+$response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
+    company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
+    bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
     options: Utils\Options->builder()->setRetryConfig(
@@ -2231,9 +2578,9 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->contacts->publicApiV1ContactsArchive(
-    company: 'Pollich, Schiller and Kovacek',
-    contact: '<value>',
+$response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
+    company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
+    bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -2259,13 +2606,13 @@ By default an API error will raise a `Errors\APIException` exception, which has 
 | `$rawResponse` | *?\Psr\Http\Message\ResponseInterface*  | The raw HTTP response |
 | `$body`        | *string*                                | The response content  |
 
-When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `publicApiV1ContactsArchive` method throws the following exceptions:
+When custom error responses are specified for an operation, the SDK may also throw their associated exception. You can refer to respective *Errors* tables in SDK docs for more details on possible exception types for each operation. For example, the `publicApiV1BankRuleProposalsAccept` method throws the following exceptions:
 
-| Error Type          | Status Code                  | Content Type     |
-| ------------------- | ---------------------------- | ---------------- |
-| Errors\Error        | 400, 401, 403, 404, 422, 429 | application/json |
-| Errors\Error        | 500                          | application/json |
-| Errors\APIException | 4XX, 5XX                     | \*/\*            |
+| Error Type          | Status Code                       | Content Type     |
+| ------------------- | --------------------------------- | ---------------- |
+| Errors\Error        | 400, 401, 402, 403, 404, 422, 429 | application/json |
+| Errors\Error        | 500                               | application/json |
+| Errors\APIException | 4XX, 5XX                          | \*/\*            |
 
 ### Example
 
@@ -2288,9 +2635,9 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 try {
-    $response = $sdk->contacts->publicApiV1ContactsArchive(
-        company: 'Pollich, Schiller and Kovacek',
-        contact: '<value>',
+    $response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
+        company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
+        bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
         idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
         factuareaVersion: LocalDate::parse('2026-06-01')
 
@@ -2338,9 +2685,9 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->contacts->publicApiV1ContactsArchive(
-    company: 'Pollich, Schiller and Kovacek',
-    contact: '<value>',
+$response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
+    company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
+    bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01')
 

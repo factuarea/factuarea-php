@@ -173,7 +173,7 @@ class PurchaseInvoices
     /**
      * Bulk delete expenses
      *
-     * Delete up to 100 expenses by UUID in a single request. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`) for each entry that could not be deleted.
+     * Delete up to 100 expenses by UUID in a single request. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`) for each entry that could not be deleted. An expense with a bank payment in progress is kept and listed there as `resource_not_deletable`.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkDeletePurchaseInvoicesRequest  $body
      * @param  string  $company
@@ -298,7 +298,7 @@ class PurchaseInvoices
     /**
      * Bulk change expense status
      *
-     * Transition up to 50 expenses (by id) to `paid` in one call, each through the document state guard. The required `payment_date` is propagated as-is to every expense (never `now()`). Returns a `BulkPartialSuccessResult`; expenses that could not transition (not found or already paid) come back in `failures[]`.
+     * Transition up to 50 expenses (by id) to `paid` in one call, each through the document state guard. The required `payment_date` is propagated as-is to every expense (never `now()`). Returns a `BulkPartialSuccessResult`; expenses that could not transition come back in `failures[]`: not found, already paid, or with a bank payment in progress (`business_rule_violation`).
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkStatusPurchaseInvoicesV1Request  $body
      * @param  string  $company
@@ -553,6 +553,7 @@ class PurchaseInvoices
      * Delete an expense
      *
      * Delete an expense.
+     * - With a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`).
      *
      * @param  string  $company
      * @param  string  $purchaseInvoice
@@ -895,7 +896,7 @@ class PurchaseInvoices
     /**
      * Download the original expense file
      *
-     * Stream the original file attached to the expense when it was uploaded — a PDF or a scanned image (`image/jpeg`, `image/png`), the formats accepted on upload. Returns 404 if no attachment is present.
+     * Stream the original file attached to the expense when it was uploaded, in one of the formats accepted on upload: PDF, a scanned image (PNG or JPEG), XML or HTML. Returns 404 if no attachment is present.
      *
      * @param  string  $company
      * @param  string  $purchaseInvoice
@@ -1390,6 +1391,7 @@ class PurchaseInvoices
      * Record payment of an expense, using the optional `paid_on` date (defaults to today, never later than today).
      * - A draft expense with stock-managed lines registers its inbound stock exactly once on this transition.
      * - A pending expense already registered it, so marking it paid never duplicates stock.
+     * - With a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesMarkPaidRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesMarkPaidResponse
@@ -1857,6 +1859,7 @@ class PurchaseInvoices
      * Record a partial or total payment against an expense and append it to its ledger; returns `201` with a `Location` header.
      * - Returns `422` if amount is zero or above the balance, `paid_on` is future, or the expense is cancelled.
      * - When payments cover the total the expense settles on its own; no `mark_paid` call is needed.
+     * - With a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesRegisterPaymentRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesRegisterPaymentResponse
@@ -2324,9 +2327,10 @@ class PurchaseInvoices
     /**
      * Update an expense
      *
-     * Update an expense in `draft`, `pending` or `paid` status (a cancelled one returns 422).
-     * - Fiscal fields are locked when the quarter of `issued_on` is filed in modelo 130 (422 `purchase_invoice_fiscal_period_filed`). A total below what is already paid is 422 `purchase_invoice_total_below_paid_amount`.
-     * - Sending `lines` replaces the lines, and so the fixed assets: resend the `fixed_asset` block of an asset WITH its `id` to keep it. Omitting `lines` keeps every asset (the 422 codes of the assets are described on `lines[].fixed_asset`).
+     * Update a `draft`, `pending` or `paid` expense (a cancelled one returns 422).
+     * - Fiscal fields lock once the quarter of `issued_on` is filed in modelo 130 (422 `purchase_invoice_fiscal_period_filed`). A total below what is paid is 422 `purchase_invoice_total_below_paid_amount`.
+     * - Sending `lines` replaces them and their fixed assets: resend `fixed_asset` WITH its `id` to keep one; omitting `lines` keeps all (asset 422 codes: see `lines[].fixed_asset`).
+     * - With a bank payment in progress, a new total, supplier or bank account is 422 `business_rule_violation` (`expense_payment_in_progress`).
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseInvoicesUpdateResponse

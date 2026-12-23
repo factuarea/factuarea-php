@@ -86,7 +86,7 @@ class StripePayout
     public LocalDate $arrivalDate;
 
     /**
-     * Reconciliation state. `ingested` once persisted; `reconciled` (terminal) once matched against a bank statement transaction.
+     * Reconciliation state. `ingested` once persisted; `reconciled` once matched against a bank statement transaction. Undoing the reconciliation returns it to `ingested`.
      *
      * @var \Factuarea\Sdk\Models\Components\StripePayoutStatus $status
      */

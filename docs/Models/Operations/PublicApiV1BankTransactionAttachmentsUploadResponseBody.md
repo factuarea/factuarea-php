@@ -1,0 +1,8 @@
+# PublicApiV1BankTransactionAttachmentsUploadResponseBody
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `data`                                                                                                       | [Components\BankTransactionAttachment](../../Models/Components/BankTransactionAttachment.md)                 | :heavy_check_mark:                                                                                           | A receipt or supporting file of a movement. Metadata only: the content is downloaded with its own operation. |

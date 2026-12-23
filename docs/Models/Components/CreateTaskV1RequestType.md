@@ -21,3 +21,4 @@ Type of the entity.
 | `ReturnOrder`      | return_order       |
 | `GoodsReceipt`     | goods_receipt      |
 | `StockTransfer`    | stock_transfer     |
+| `BankMovement`     | bank_movement      |

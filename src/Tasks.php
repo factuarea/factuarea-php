@@ -581,7 +581,7 @@ class Tasks
      *
      * Create a task in a project; `project_id` and `title` are required.
      * - It starts in the first column unless you send `column_id` or a virtual `status` (`planned` for the backlog).
-     * - `entity_link` (`type` + `id`) links a document or contact atomically; if the entity is not found or accessible, 404 `linked_entity_not_found` and no task is created.
+     * - `entity_link` (`type` + `id`) links an entity atomically; if it is not found or accessible, 404 `linked_entity_not_found` and no task is created. A `bank_movement` also needs `bank_transactions:read` (403 `insufficient_scope`).
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateTaskV1Request  $body
      * @param  string  $company
@@ -1066,7 +1066,7 @@ class Tasks
     /**
      * List tasks linked to an entity
      *
-     * List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt or stock transfer; archived tasks are included and flagged.
+     * List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt, stock transfer or bank movement; archived tasks are included and flagged.
      * - An entity that does not exist or belongs to another company returns an empty list.
      * - Cursor-paginated: pass `next_cursor` as `starting_after`; `has_more` tells if there are more.
      *

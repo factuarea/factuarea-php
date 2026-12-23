@@ -1,0 +1,13 @@
+# PublicApiV1BankConnectionsListLinkQuota
+
+The plan quota of linked bank accounts of the whole company; it does not change with the page or the state filter. `null` when it cannot be resolved.
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `limit`                                                                                    | *int*                                                                                      | :heavy_check_mark:                                                                         | Maximum linked accounts of the plan; `null` without a cap.                                 |
+| `used`                                                                                     | *int*                                                                                      | :heavy_check_mark:                                                                         | Accounts linked across ALL the connections of the company.                                 |
+| `remaining`                                                                                | *int*                                                                                      | :heavy_check_mark:                                                                         | Places left; `null` without a cap.                                                         |
+| `upgradePlan`                                                                              | *string*                                                                                   | :heavy_check_mark:                                                                         | Lowest plan that admits one more linked account; `null` when none does or there is no cap. |

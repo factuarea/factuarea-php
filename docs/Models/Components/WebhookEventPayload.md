@@ -662,6 +662,15 @@ Components\WebhookEventPayloadPurchaseInvoiceMetadataChanged $value = /* values 
 Components\WebhookEventPayloadPurchaseInvoicePaymentRegistered $value = /* values here */
 ```
 
+### `Components\WebhookEventPayloadPurchaseInvoicePaymentReverted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadPurchaseInvoicePaymentReverted
+*/
+Components\WebhookEventPayloadPurchaseInvoicePaymentReverted $value = /* values here */
+```
+
 ### `Components\WebhookEventPayloadRecurringInvoiceCreated`
 
 ```php
@@ -1992,5 +2001,383 @@ Components\WebhookEventPayloadSelfBilledInvoiceRejected $value = /* values here 
 * @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSelfBilledInvoiceAnnulled
 */
 Components\WebhookEventPayloadSelfBilledInvoiceAnnulled $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankAccountCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankAccountCreated
+*/
+Components\WebhookEventPayloadBankAccountCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankAccountUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankAccountUpdated
+*/
+Components\WebhookEventPayloadBankAccountUpdated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankAccountArchived`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankAccountArchived
+*/
+Components\WebhookEventPayloadBankAccountArchived $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankAccountDefaultChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankAccountDefaultChanged
+*/
+Components\WebhookEventPayloadBankAccountDefaultChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankStatementImported`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankStatementImported
+*/
+Components\WebhookEventPayloadBankStatementImported $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankStatementDeleted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankStatementDeleted
+*/
+Components\WebhookEventPayloadBankStatementDeleted $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionCreated
+*/
+Components\WebhookEventPayloadBankTransactionCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionBooked`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionBooked
+*/
+Components\WebhookEventPayloadBankTransactionBooked $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionIgnored`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionIgnored
+*/
+Components\WebhookEventPayloadBankTransactionIgnored $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionRestored`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionRestored
+*/
+Components\WebhookEventPayloadBankTransactionRestored $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionDivided`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionDivided
+*/
+Components\WebhookEventPayloadBankTransactionDivided $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionReconciled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionReconciled
+*/
+Components\WebhookEventPayloadBankTransactionReconciled $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionUnreconciled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionUnreconciled
+*/
+Components\WebhookEventPayloadBankTransactionUnreconciled $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankConnectionCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankConnectionCreated
+*/
+Components\WebhookEventPayloadBankConnectionCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankConnectionExpiring`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankConnectionExpiring
+*/
+Components\WebhookEventPayloadBankConnectionExpiring $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankConnectionReauthorizationRequired`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankConnectionReauthorizationRequired
+*/
+Components\WebhookEventPayloadBankConnectionReauthorizationRequired $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankConnectionRevoked`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankConnectionRevoked
+*/
+Components\WebhookEventPayloadBankConnectionRevoked $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankConnectionSyncFailed`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankConnectionSyncFailed
+*/
+Components\WebhookEventPayloadBankConnectionSyncFailed $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankRuleCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankRuleCreated
+*/
+Components\WebhookEventPayloadBankRuleCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankRuleUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankRuleUpdated
+*/
+Components\WebhookEventPayloadBankRuleUpdated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankRuleDeleted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankRuleDeleted
+*/
+Components\WebhookEventPayloadBankRuleDeleted $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankRuleReordered`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankRuleReordered
+*/
+Components\WebhookEventPayloadBankRuleReordered $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankTransactionCategorized`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankTransactionCategorized
+*/
+Components\WebhookEventPayloadBankTransactionCategorized $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadTreasuryAlertTriggered`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadTreasuryAlertTriggered
+*/
+Components\WebhookEventPayloadTreasuryAlertTriggered $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadTreasuryAlertResolved`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadTreasuryAlertResolved
+*/
+Components\WebhookEventPayloadTreasuryAlertResolved $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaMandateCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaMandateCreated
+*/
+Components\WebhookEventPayloadSepaMandateCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaMandateSigned`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaMandateSigned
+*/
+Components\WebhookEventPayloadSepaMandateSigned $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaMandateRevoked`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaMandateRevoked
+*/
+Components\WebhookEventPayloadSepaMandateRevoked $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaBatchCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaBatchCreated
+*/
+Components\WebhookEventPayloadSepaBatchCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaBatchIssued`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaBatchIssued
+*/
+Components\WebhookEventPayloadSepaBatchIssued $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaBatchSettled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaBatchSettled
+*/
+Components\WebhookEventPayloadSepaBatchSettled $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaBatchReturned`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaBatchReturned
+*/
+Components\WebhookEventPayloadSepaBatchReturned $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadSepaBatchCancelled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadSepaBatchCancelled
+*/
+Components\WebhookEventPayloadSepaBatchCancelled $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankSettlementDetected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankSettlementDetected
+*/
+Components\WebhookEventPayloadBankSettlementDetected $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadTaxReportPaymentRecorded`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadTaxReportPaymentRecorded
+*/
+Components\WebhookEventPayloadTaxReportPaymentRecorded $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentCreated
+*/
+Components\WebhookEventPayloadBankPaymentCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentApproved`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentApproved
+*/
+Components\WebhookEventPayloadBankPaymentApproved $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentCancelled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentCancelled
+*/
+Components\WebhookEventPayloadBankPaymentCancelled $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentExecuted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentExecuted
+*/
+Components\WebhookEventPayloadBankPaymentExecuted $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentRejected`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentRejected
+*/
+Components\WebhookEventPayloadBankPaymentRejected $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentExpired`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentExpired
+*/
+Components\WebhookEventPayloadBankPaymentExpired $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadBankPaymentReconciled`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadBankPaymentReconciled
+*/
+Components\WebhookEventPayloadBankPaymentReconciled $value = /* values here */
 ```
 

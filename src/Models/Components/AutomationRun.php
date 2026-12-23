@@ -71,23 +71,6 @@ class AutomationRun
     public string $eventName;
 
     /**
-     * UUID v7 of the resource the triggering event happened on (the invoice that was paid, the quote that was accepted, …).
-     *
-     * @var string $eventAggregateId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('event_aggregate_id')]
-    public string $eventAggregateId;
-
-    /**
-     * The `data.object` of the triggering event, frozen at execution time. Its keys are those of the resource of `event_name`, so the shape varies with the trigger and it is returned verbatim.
-     *
-     * @var array<string, mixed> $eventPayload
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('event_payload')]
-    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>')]
-    public array $eventPayload;
-
-    /**
      * How deep this run sits in a chain of automations triggering one another (`0` for a run triggered directly by a business event). The platform caps the depth to stop runaway chains: a run over the cap is blocked with reason `chain_depth_exceeded`.
      *
      * @var int $chainDepth
@@ -140,12 +123,29 @@ class AutomationRun
     public ?AutomationRunDocument $document;
 
     /**
+     * UUID v7 of the resource the triggering event happened on (the invoice that was paid, the quote that was accepted, …). `null` when the run’s event needs a scope the reader does not hold (`bank_payment.*` without `bank_payments:read`), and always in the `automation_run.*` events of such a run.
+     *
+     * @var ?string $eventAggregateId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('event_aggregate_id')]
+    public ?string $eventAggregateId;
+
+    /**
      * When the triggering event happened (ISO 8601), or `null` when the emitter did not record it.
      *
      * @var ?\DateTime $eventOccurredOn
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('event_occurred_on')]
     public ?\DateTime $eventOccurredOn;
+
+    /**
+     * The `data.object` of the triggering event, frozen at execution time. Its keys are those of the resource of `event_name`, so the shape varies with the trigger and it is returned verbatim. `null` when the run’s event needs a scope the reader does not hold (`bank_payment.*` without `bank_payments:read`), and always in the `automation_run.*` events of such a run.
+     *
+     * @var ?array<string, mixed> $eventPayload
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('event_payload')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<string, mixed>|null')]
+    public ?array $eventPayload;
 
     /**
      * Identifier shared by everything that descends from the same originating event, so a chain of automations can be followed end to end. `null` when the emitter did not propagate one.
@@ -172,7 +172,7 @@ class AutomationRun
     public ?string $discardReasonLabel;
 
     /**
-     * Technical message of the last failure, or `null`. Free-form text meant for debugging: the classified reason of the outcome is `discard_reason` (and the `discard_reason` of each step), an orthogonal axis.
+     * Technical message of the last failure, or `null`. Free-form text meant for debugging: the classified reason of the outcome is `discard_reason` (and the `discard_reason` of each step), an orthogonal axis. It can quote the event, so it is also `null` wherever `event_payload` is withheld.
      *
      * @var ?string $lastError
      */
@@ -219,15 +219,15 @@ class AutomationRun
      * @param  array<string, mixed>  $ruleSnapshot
      * @param  string  $triggerType
      * @param  string  $eventName
-     * @param  string  $eventAggregateId
-     * @param  array<string, mixed>  $eventPayload
      * @param  int  $chainDepth
      * @param  \Factuarea\Sdk\Models\Components\AutomationRunStatus  $status
      * @param  int  $attempts
      * @param  array<\Factuarea\Sdk\Models\Components\AutomationRunStep>  $steps
      * @param  ?\Factuarea\Sdk\Models\Components\SubjectCompany  $subjectCompany
      * @param  ?\Factuarea\Sdk\Models\Components\AutomationRunDocument  $document
+     * @param  ?string  $eventAggregateId
      * @param  ?\DateTime  $eventOccurredOn
+     * @param  ?array<string, mixed>  $eventPayload
      * @param  ?string  $correlationId
      * @param  ?string  $discardReason
      * @param  ?string  $discardReasonLabel
@@ -238,7 +238,7 @@ class AutomationRun
      * @param  ?\DateTime  $updatedAt
      * @phpstan-pure
      */
-    public function __construct(string $id, AutomationRunObject $object, string $automationRuleId, int $ruleVersion, array $ruleSnapshot, string $triggerType, string $eventName, string $eventAggregateId, array $eventPayload, int $chainDepth, AutomationRunStatus $status, int $attempts, array $steps, ?SubjectCompany $subjectCompany = null, ?AutomationRunDocument $document = null, ?\DateTime $eventOccurredOn = null, ?string $correlationId = null, ?string $discardReason = null, ?string $discardReasonLabel = null, ?string $lastError = null, ?\DateTime $startedAt = null, ?\DateTime $finishedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
+    public function __construct(string $id, AutomationRunObject $object, string $automationRuleId, int $ruleVersion, array $ruleSnapshot, string $triggerType, string $eventName, int $chainDepth, AutomationRunStatus $status, int $attempts, array $steps, ?SubjectCompany $subjectCompany = null, ?AutomationRunDocument $document = null, ?string $eventAggregateId = null, ?\DateTime $eventOccurredOn = null, ?array $eventPayload = null, ?string $correlationId = null, ?string $discardReason = null, ?string $discardReasonLabel = null, ?string $lastError = null, ?\DateTime $startedAt = null, ?\DateTime $finishedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -247,15 +247,15 @@ class AutomationRun
         $this->ruleSnapshot = $ruleSnapshot;
         $this->triggerType = $triggerType;
         $this->eventName = $eventName;
-        $this->eventAggregateId = $eventAggregateId;
-        $this->eventPayload = $eventPayload;
         $this->chainDepth = $chainDepth;
         $this->status = $status;
         $this->attempts = $attempts;
         $this->steps = $steps;
         $this->subjectCompany = $subjectCompany;
         $this->document = $document;
+        $this->eventAggregateId = $eventAggregateId;
         $this->eventOccurredOn = $eventOccurredOn;
+        $this->eventPayload = $eventPayload;
         $this->correlationId = $correlationId;
         $this->discardReason = $discardReason;
         $this->discardReasonLabel = $discardReasonLabel;

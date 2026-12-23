@@ -3,10 +3,12 @@ info:
   title: Keep new optional constructor arguments at the end
   version: 1.0.0
   # The generator sorts constructor arguments by kind (required, optional,
-  # optional and nullable), each in the order of the contract. A new optional
-  # property can therefore land before arguments that callers already pass by
-  # position. Moving it to the end and marking it nullable keeps every published
-  # argument where it was; its PHP type and what travels on the wire do not change.
+  # optional and nullable, with a default), each in the order of the contract. A
+  # new optional property can therefore land before arguments that callers
+  # already pass by position. Moving it to the end and marking it nullable keeps
+  # every published argument where it was; its PHP type and what travels on the
+  # wire do not change. A query parameter also needs a `null` default: without it
+  # it stays ahead of the parameters that have one.
   # The filters make each block do nothing when the contract has no such property.
   # Generation input only. Once a release ships the order it gives, keep it.
 actions:
@@ -41,3 +43,117 @@ actions:
     remove: true
   - target: $.components.schemas.UpdateBusinessContactV1Request.properties.allow_duplicate_tax_id
     update: { type: [boolean, "null"] }
+
+  # Purchase invoice list filter: pending_supporting_document. A copy of the
+  # parameter is appended and the original removed, so it keeps its description.
+  - target: $.paths["/companies/{company}/purchase-invoices"].get[?@[?@.name=="pending_supporting_document"]]
+    update:
+      - { x-moved: true }
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@["x-moved"]]
+    copy: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="pending_supporting_document"]
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="pending_supporting_document" && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="pending_supporting_document"].schema
+    update: { type: [boolean, "null"], default: null }
+
+  # ErrorDetails. The contract now lists `reason` earlier than it was published,
+  # so it and the arguments published after it are appended again, in that order.
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.reason]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.reason
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.reason
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { reason: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.reason
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.bucket]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.bucket
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.bucket
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { bucket: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.bucket
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.requested_amount]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.requested_amount
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.requested_amount
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { requested_amount: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.requested_amount
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.deducted_in]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.deducted_in
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.deducted_in
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { deducted_in: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.deducted_in
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+
+  # ErrorDetails: difference, errors and used
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.difference]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.difference
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.difference
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { difference: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.difference
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.difference
+    update: { type: [string, "null"] }
+
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.errors]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.errors
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.errors
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { errors: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.errors
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.errors
+    update: { type: [array, "null"] }
+
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.used]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.used
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.used
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details[?@.zz_moved]
+    update: { used: {} }
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.used
+    copy: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.Error.properties.error.properties.details.properties.used
+    update: { type: [integer, "null"] }

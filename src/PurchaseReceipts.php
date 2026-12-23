@@ -1249,7 +1249,7 @@ class PurchaseReceipts
      *
      * Void an issued purchase receipt. IRREVERSIBLE: it requires an `Idempotency-Key`.
      * - The receipt keeps its number and is marked as voided, and its expense is cancelled. A `reason` is required.
-     * - If the quarter of that expense is already filed it returns 422 `purchase_invoice_fiscal_period_filed` and nothing changes; a draft returns 422 `invalid_status_transition`.
+     * - If that expense has a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`); if its quarter is already filed, 422 `purchase_invoice_fiscal_period_filed`. Nothing changes. A draft returns 422 `invalid_status_transition`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseReceiptsVoidRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1PurchaseReceiptsVoidResponse

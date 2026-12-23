@@ -167,5 +167,22 @@ enum CreateApiKeyV1RequestScope: string
     case NotificationsWrite = 'notifications:write';
     case SelfBillingRead = 'self_billing:read';
     case SelfBillingWrite = 'self_billing:write';
+    case BankAccountsRead = 'bank_accounts:read';
+    case BankAccountsWrite = 'bank_accounts:write';
+    case BankTransactionsRead = 'bank_transactions:read';
+    case BankTransactionsWrite = 'bank_transactions:write';
+    case BankTransactionsExport = 'bank_transactions:export';
+    case BankBalancesRead = 'bank_balances:read';
+    case BankConnectionsRead = 'bank_connections:read';
+    case BankConnectionsWrite = 'bank_connections:write';
+    case BankConnectionsConnect = 'bank_connections:connect';
+    case TreasuryRead = 'treasury:read';
+    case TreasuryWrite = 'treasury:write';
+    case SepaMandatesRead = 'sepa_mandates:read';
+    case SepaMandatesWrite = 'sepa_mandates:write';
+    case SepaBatchesRead = 'sepa_batches:read';
+    case SepaBatchesWrite = 'sepa_batches:write';
+    case BankPaymentsRead = 'bank_payments:read';
+    case BankPaymentsWrite = 'bank_payments:write';
     case Wildcard = '*';
 }

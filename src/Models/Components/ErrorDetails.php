@@ -22,7 +22,7 @@ class ErrorDetails
     public ?string $operationId = null;
 
     /**
-     * Employee-batch validation failures identified by the stable row_id; no employee was charged or created.
+     * Failures identified by a stable row_id, up to 1000. On employee batches: one per row that does not validate; no employee was charged or created. On 422 `sepa_batch_item_invalid` when issuing a SEPA batch: one per item that no longer matches what is owed (`row_id` is the item, `field` is `amount`); nothing is issued.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\RowError> $rowErrors
      */
@@ -309,6 +309,34 @@ class ErrorDetails
     public ?string $warehouseId = null;
 
     /**
+     * Difference between the settlement and the sum of its members, as a signed decimal string, on 422 `bank_settlement_difference_confirmation_required`: confirm it with `confirm_difference` `true`.
+     *
+     * @var ?string $difference
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('difference')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $difference = null;
+
+    /**
+     * Errors of the amortization schedule, one per line (`line` and `message`), on 422 `bank_loan_schedule_invalid`. Correct those lines and send the schedule again.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\DetailsError> $errors
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('errors')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\DetailsError>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $errors = null;
+
+    /**
+     * Bank accounts already linked, on bank_connection_limit_reached; `limit` is the cap of the plan.
+     *
+     * @var ?int $used
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('used')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $used = null;
+
+    /**
      * @param  ?string  $operationId
      * @param  ?array<\Factuarea\Sdk\Models\Components\RowError>  $rowErrors
      * @param  ?array<string>  $rowIds
@@ -341,9 +369,12 @@ class ErrorDetails
      * @param  ?array<string>  $deductedIn
      * @param  ?\DateTime  $periodEnd
      * @param  ?string  $warehouseId
+     * @param  ?string  $difference
+     * @param  ?array<\Factuarea\Sdk\Models\Components\DetailsError>  $errors
+     * @param  ?int  $used
      * @phpstan-pure
      */
-    public function __construct(?string $operationId = null, ?array $rowErrors = null, ?array $rowIds = null, ?array $fieldErrors = null, ?string $existingResourceId = null, ?string $paymentSetupUrl = null, ?array $allowedValues = null, ?string $offendingField = null, ?float $expected = null, ?float $received = null, ?string $variantId = null, ?int $activeRules = null, ?int $limit = null, ?string $resource = null, ?int $current = null, ?string $lineId = null, ?string $pending = null, ?string $requestedQuantity = null, ?string $physicalQuantity = null, ?int $requested = null, ?int $groupIndex = null, ?array $months = null, ?string $currentTaxId = null, ?string $requestedTaxId = null, ?ErrorRecurringInvoice $recurringInvoice = null, ?string $advanceInvoiceNumber = null, ?string $reason = null, ?Bucket $bucket = null, ?string $requestedAmount = null, ?array $deductedIn = null, ?\DateTime $periodEnd = null, ?string $warehouseId = null)
+    public function __construct(?string $operationId = null, ?array $rowErrors = null, ?array $rowIds = null, ?array $fieldErrors = null, ?string $existingResourceId = null, ?string $paymentSetupUrl = null, ?array $allowedValues = null, ?string $offendingField = null, ?float $expected = null, ?float $received = null, ?string $variantId = null, ?int $activeRules = null, ?int $limit = null, ?string $resource = null, ?int $current = null, ?string $lineId = null, ?string $pending = null, ?string $requestedQuantity = null, ?string $physicalQuantity = null, ?int $requested = null, ?int $groupIndex = null, ?array $months = null, ?string $currentTaxId = null, ?string $requestedTaxId = null, ?ErrorRecurringInvoice $recurringInvoice = null, ?string $advanceInvoiceNumber = null, ?string $reason = null, ?Bucket $bucket = null, ?string $requestedAmount = null, ?array $deductedIn = null, ?\DateTime $periodEnd = null, ?string $warehouseId = null, ?string $difference = null, ?array $errors = null, ?int $used = null)
     {
         $this->operationId = $operationId;
         $this->rowErrors = $rowErrors;
@@ -377,5 +408,8 @@ class ErrorDetails
         $this->deductedIn = $deductedIn;
         $this->periodEnd = $periodEnd;
         $this->warehouseId = $warehouseId;
+        $this->difference = $difference;
+        $this->errors = $errors;
+        $this->used = $used;
     }
 }

@@ -24,4 +24,5 @@ enum IntegrationEventProvider: string
     case Woocommerce = 'woocommerce';
     case Shopify = 'shopify';
     case Prestashop = 'prestashop';
+    case EnableBanking = 'enable_banking';
 }

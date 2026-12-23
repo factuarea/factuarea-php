@@ -80,6 +80,7 @@ if ($response->object !== null) {
 Create an automation rule from a trigger, an optional condition tree and an ordered list of actions; the server assigns the `id`.
 - It is created in `draft` and does not fire until activated via `POST /v1/companies/{company}/automations/rules/{rule}/activate`.
 - A trigger outside your catalog or an action without adapter returns 422.
+- A `bank_payment.*` trigger also needs the `bank_payments:read` scope, which `*` does not include: without it, 403 `insufficient_scope`.
 
 ### Example Usage: api_key_expired
 
@@ -624,6 +625,7 @@ if ($response->object !== null) {
 Partially update an automation rule: omitted fields keep their value, and `""` in `description` clears it.
 - Every edit seals a NEW version and bumps `current_version`; past runs keep their original definition.
 - The status is unchanged: an active rule stays active.
+- Switching to a `bank_payment.*` trigger, or changing the conditions or actions of a rule that has one, also needs `bank_payments:read` (403 `insufficient_scope`).
 
 ### Example Usage
 
@@ -705,7 +707,7 @@ if ($response->object !== null) {
 
 Simulate what a rule would do against a sample event, without executing anything; read scope.
 - `event_payload` or `event_aggregate_id` (a real company document); with both, `event_payload` wins.
-- Only `event_aggregate_id` reads the document, so it also needs `automation_runs:read`.
+- Only `event_aggregate_id` reads the document, so it also needs `automation_runs:read`; a bank payment also needs `bank_payments:read`.
 - An unevaluable condition returns 200 with `condition_error`.
 
 ### Example Usage: api_key_expired

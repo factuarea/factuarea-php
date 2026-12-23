@@ -1,0 +1,13 @@
+# History
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `periodStart`                                                              | [\DateTime](https://www.php.net/manual/en/class.datetime.php)              | :heavy_check_mark:                                                         | First day of the period.                                                   |
+| `periodEnd`                                                                | [\DateTime](https://www.php.net/manual/en/class.datetime.php)              | :heavy_check_mark:                                                         | Last day of the period.                                                    |
+| `budget`                                                                   | *string*                                                                   | :heavy_check_mark:                                                         | Budget in force in that period, as a decimal string.                       |
+| `spent`                                                                    | *string*                                                                   | :heavy_check_mark:                                                         | Spend of the categories with a budget in that period, as a decimal string. |
+| `deviation`                                                                | *string*                                                                   | :heavy_check_mark:                                                         | Budget minus spend, signed, as a decimal string.                           |
+| `isCurrent`                                                                | *bool*                                                                     | :heavy_check_mark:                                                         | Whether it is the requested period.                                        |

@@ -1,0 +1,10 @@
+# PublicApiV1BankConnectionsListMeta
+
+Metadata of the listing.
+
+
+## Fields
+
+| Field                                                                                                                                                 | Type                                                                                                                                                  | Required                                                                                                                                              | Description                                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `linkQuota`                                                                                                                                           | [Operations\PublicApiV1BankConnectionsListLinkQuota](../../Models/Operations/PublicApiV1BankConnectionsListLinkQuota.md)                              | :heavy_check_mark:                                                                                                                                    | The plan quota of linked bank accounts of the whole company; it does not change with the page or the state filter. `null` when it cannot be resolved. |
