@@ -43,7 +43,10 @@ final class RawRequest
 {
     /**
      * @param  array<string, mixed>  $options  Guzzle request options: `query`, `json`, `body`, `multipart`, `headers`.
-     * @param  array<string, string|int>  $pathParams  Values for the `{name}` placeholders of `$path`; each is URL-encoded.
+     * @param  array<string, string|int>  $pathParams  Values for the `{name}` placeholders of `$path`; each is URL-encoded
+     *                                                 and cannot be empty, `.` or `..`.
+     *
+     * @throws \InvalidArgumentException Before sending, for a missing or refused value or a path with `.` or `..` segments.
      */
     public static function send(Factuarea $sdk, string $method, string $path, array $options = [], array $pathParams = []): ResponseInterface
     {
@@ -57,10 +60,16 @@ final class RawRequest
                 throw new \InvalidArgumentException(sprintf('Missing value for the path parameter "{%s}".', $match[1]));
             }
 
-            return rawurlencode((string) $pathParams[$match[1]]);
+            return PathParameter::encode($match[1], (string) $pathParams[$match[1]]);
         }, $path);
         if ($path === null || ! str_starts_with($path, '/')) {
             throw new \InvalidArgumentException('The path must start with "/" (it is relative to the API base URL, which already ends in /v1).');
+        }
+        // A value written straight into `$path` cannot climb out of its resource either.
+        foreach (explode('/', substr($path, 0, strcspn($path, '?#'))) as $segment) {
+            if (preg_match('/^(\.|%2e){1,2}$/i', $segment) === 1) {
+                throw new \InvalidArgumentException('The path cannot contain "." or ".." segments; pass identifiers in $pathParams.');
+            }
         }
 
         $rawHeaders = $options['headers'] ?? [];

@@ -4,6 +4,30 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.15.1] — 2026-12-23
+
+Same pinned contract, same default `Factuarea-Version` (`2026-10-01`) and no
+signature changes.
+
+### Changed
+
+- **Identifiers are percent-encoded into their path segment.** Every value of a
+  path parameter, in the generated methods and in `RawRequest`, travels as data of
+  one segment: `/`, `?`, `#`, `%`, spaces and accented letters are encoded
+  (`F-2026/001` travels as `F-2026%2F001`). Pass values as they are, without
+  encoding them first.
+- **An empty value, `.` and `..` are not accepted as path parameters.** The call
+  throws `InvalidArgumentException` and nothing is sent. `RawRequest` does not
+  accept `.` or `..` segments written into `$path` either.
+- **The base URL must be `https://`.** `http://` is accepted for `localhost` and
+  loopback addresses only. `FactuareaClient::create()` throws
+  `InvalidArgumentException` for any other address; a client assembled with
+  `Factuarea::builder()` throws it on the first request, before sending.
+- **`WebhookVerifier` requires a signing secret.** With an empty one, `verify()`
+  and `assertSignature()` throw `WebhookSignatureException`.
+- **The Spec sync workflow runs a pinned Speakeasy release** (`1.814.8`), checked
+  against its SHA-256.
+
 ## [0.15.0] — 2026-12-23
 
 Pins the public contract published on 2026-12-23. It has the same **1022

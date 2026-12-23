@@ -1,0 +1,4 @@
+# Generated files that are maintained by hand. Speakeasy does not modify a file listed here.
+# How to take a newer version of one from the generator: docs/REGENERATION.md.
+src/Utils/PathParameters.php
+src/Utils/SecurityClient.php

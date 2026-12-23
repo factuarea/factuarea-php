@@ -13,14 +13,20 @@ namespace Factuarea\Sdk\Custom\Webhooks;
 /**
  * Thrown when a webhook signature cannot be verified.
  *
- * Reasons include a missing or malformed `Factuarea-Signature` header, a
- * timestamp outside the allowed tolerance (replay protection), or a payload
- * whose HMAC does not match any of the signatures advertised by the header.
+ * Reasons include a missing signing secret, a missing or malformed
+ * `Factuarea-Signature` header, a timestamp outside the allowed tolerance
+ * (replay protection), or a payload whose HMAC does not match any of the
+ * signatures advertised by the header.
  *
  * The exception message never contains the signing secret.
  */
 final class WebhookSignatureException extends \RuntimeException
 {
+    public static function missingSecret(): self
+    {
+        return new self('Missing or empty webhook signing secret.');
+    }
+
     public static function missingHeader(): self
     {
         return new self('Missing or empty Factuarea-Signature header.');

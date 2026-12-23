@@ -33,7 +33,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 php:
-  version: 0.15.0
+  version: 0.15.1
   additionalDependencies:
     autoload: {}
     autoload-dev: {}
@@ -45,7 +45,7 @@ php:
   defaultErrorName: APIException
   enableOpenEnums: false
   fixFlags:
-    encodePathParams: false
+    encodePathParams: true
     preserveEmptyObjects: false
   flattenGlobalSecurity: true
   forwardCompatibleEnumsByDefault: false

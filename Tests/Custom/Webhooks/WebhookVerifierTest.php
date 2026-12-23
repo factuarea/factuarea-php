@@ -143,6 +143,21 @@ final class WebhookVerifierTest extends TestCase
         $this->assertSame('invoice.created', $event['type']);
     }
 
+    public function test_rejects_an_empty_secret_even_when_the_signature_was_made_with_it(): void
+    {
+        $payload = '{"type":"invoice.paid"}';
+        $now = 1_700_000_000;
+
+        foreach (['', '  '] as $secret) {
+            try {
+                $this->verifier->verify($payload, $this->sign($payload, $now, [$secret]), $secret, 300, $now);
+                $this->fail('Expected WebhookSignatureException.');
+            } catch (WebhookSignatureException $e) {
+                $this->assertStringContainsString('signing secret', $e->getMessage());
+            }
+        }
+    }
+
     public function test_rejects_an_empty_header(): void
     {
         $this->expectException(WebhookSignatureException::class);

@@ -29,7 +29,8 @@ State of the three pieces:
 - **`schedule`** of this receiver: active (restored 2026-11-05, evidence in the
   workflow header).
 - **Receiver runs on PHP 8.3.** From 2026-12-12 to this wave every run failed:
-  the workflow installs the latest Speakeasy, whose 1.814.4 pinned `laravel/pint`
+  the workflow installed the latest Speakeasy (it now installs a pinned release,
+  checked against its SHA-256), whose 1.814.4 pinned `laravel/pint`
   1.32.3 (PHP 8.3) in the generated `composer.json`, and `composer install` ran on
   PHP 8.2. The `spec-sync/update` pull request of 2026-11-30 stayed 34 operations
   behind; this wave replaces it.
@@ -61,7 +62,9 @@ What it does:
 3. If they differ: re-pins the spec (pretty-printed), regenerates with the
    Speakeasy CLI (the retry-casing overlay in `.speakeasy/workflow.yaml` is
    applied automatically), installs dependencies, and runs PHPUnit on PHP 8.3.
-4. Opens a **pull request** with the diff. It **never pushes to `main`** — every
+4. Opens a **pull request** with the diff, from a separate job: the one that runs the
+   generator and the tests has read-only permissions, and this one only applies the
+   resulting patch. It **never pushes to `main`** — every
    spec change is reviewed, the version bumped, and the changelog updated by hand.
 
 ### Required secret

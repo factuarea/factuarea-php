@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Custom;
 
 use Factuarea\Sdk\Custom\Idempotency\IdempotencyClient;
+use Factuarea\Sdk\Custom\Request\BaseUrl;
 use Factuarea\Sdk\Custom\Request\RequestOverrides;
 use Factuarea\Sdk\Custom\Request\RequestOverridesClient;
 use Factuarea\Sdk\Custom\Version\FactuareaVersionHook;
@@ -56,7 +57,11 @@ final class FactuareaClient
      * @param  string  $apiKey  Your secret API key (`fact_live_…` or `fact_test_…`).
      *                          NEVER expose this in a browser or mobile client.
      * @param  ?string  $baseUrl  Optional server URL override (self-hosted / staging).
-     *                            Defaults to the production base URL.
+     *                            Defaults to the production base URL. It must be
+     *                            `https://`; `http://` is only accepted for
+     *                            `localhost` and loopback addresses.
+     *
+     * @throws \InvalidArgumentException For any other base URL.
      */
     public static function create(
         #[\SensitiveParameter] string $apiKey,
@@ -66,8 +71,11 @@ final class FactuareaClient
             ->setSecurity(new Security(bearerAuth: $apiKey))
             ->setClient(new RequestOverridesClient(new IdempotencyClient(new Client(['timeout' => 60]))));
 
-        if ($baseUrl !== null) {
-            $builder->setServerUrl(rtrim($baseUrl, '/'));
+        // An empty value (an unset environment variable) means the default URL.
+        $baseUrl = rtrim($baseUrl ?? '', '/');
+        if ($baseUrl !== '') {
+            BaseUrl::assertSecure($baseUrl);
+            $builder->setServerUrl($baseUrl);
         }
 
         $sdk = $builder->build();

@@ -74,7 +74,7 @@ final class WebhookVerifier
      *
      * @param  string  $payload  The exact raw request body, byte-for-byte as received.
      * @param  string  $signatureHeader  The value of the `Factuarea-Signature` header.
-     * @param  string  $secret  The endpoint signing secret (`whsec_...`).
+     * @param  string  $secret  The endpoint signing secret (`whsec_...`); it cannot be empty.
      * @param  int  $toleranceSeconds  Maximum allowed age of the delivery in seconds.
      * @param  ?int  $now  Override the current unix time (testing); defaults to time().
      * @return array<string, mixed> The decoded JSON event payload.
@@ -110,6 +110,11 @@ final class WebhookVerifier
         int $toleranceSeconds = self::DEFAULT_TOLERANCE_SECONDS,
         ?int $now = null,
     ): void {
+        // An unset variable arrives as '' (`getenv()` returns false): there is nothing to verify against.
+        if (trim($secret) === '') {
+            throw WebhookSignatureException::missingSecret();
+        }
+
         if (trim($signatureHeader) === '') {
             throw WebhookSignatureException::missingHeader();
         }
