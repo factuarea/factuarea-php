@@ -275,7 +275,7 @@ class Video
     /**
      * Upload a video to a product
      *
-     * Attach a video file (mp4, mov, avi or webm; up to 50 MB) to the product. Replaces any existing video.
+     * Attach a video file (mp4, mov, avi or webm; up to 10 MB) to the product. Replaces any existing video.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsVideoUploadRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ProductsVideoUploadResponse

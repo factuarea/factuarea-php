@@ -1,0 +1,43 @@
+overlay: 1.1.0
+info:
+  title: Keep new optional constructor arguments at the end
+  version: 1.0.0
+  # The generator sorts constructor arguments by kind (required, optional,
+  # optional and nullable), each in the order of the contract. A new optional
+  # property can therefore land before arguments that callers already pass by
+  # position. Moving it to the end and marking it nullable keeps every published
+  # argument where it was; its PHP type and what travels on the wire do not change.
+  # The filters make each block do nothing when the contract has no such property.
+  # Generation input only. Once a release ships the order it gives, keep it.
+actions:
+  # CreateBusinessContactV1Request: allow_duplicate_tax_id
+  - target: $.components.schemas.CreateBusinessContactV1Request[?@.allow_duplicate_tax_id]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreateBusinessContactV1Request.properties.zz_moved
+    copy: $.components.schemas.CreateBusinessContactV1Request.properties.allow_duplicate_tax_id
+  - target: $.components.schemas.CreateBusinessContactV1Request.properties.allow_duplicate_tax_id
+    remove: true
+  - target: $.components.schemas.CreateBusinessContactV1Request[?@.zz_moved]
+    update: { allow_duplicate_tax_id: {} }
+  - target: $.components.schemas.CreateBusinessContactV1Request.properties.allow_duplicate_tax_id
+    copy: $.components.schemas.CreateBusinessContactV1Request.properties.zz_moved
+  - target: $.components.schemas.CreateBusinessContactV1Request.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.CreateBusinessContactV1Request.properties.allow_duplicate_tax_id
+    update: { type: [boolean, "null"] }
+
+  # UpdateBusinessContactV1Request: allow_duplicate_tax_id
+  - target: $.components.schemas.UpdateBusinessContactV1Request[?@.allow_duplicate_tax_id]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdateBusinessContactV1Request.properties.zz_moved
+    copy: $.components.schemas.UpdateBusinessContactV1Request.properties.allow_duplicate_tax_id
+  - target: $.components.schemas.UpdateBusinessContactV1Request.properties.allow_duplicate_tax_id
+    remove: true
+  - target: $.components.schemas.UpdateBusinessContactV1Request[?@.zz_moved]
+    update: { allow_duplicate_tax_id: {} }
+  - target: $.components.schemas.UpdateBusinessContactV1Request.properties.allow_duplicate_tax_id
+    copy: $.components.schemas.UpdateBusinessContactV1Request.properties.zz_moved
+  - target: $.components.schemas.UpdateBusinessContactV1Request.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.UpdateBusinessContactV1Request.properties.allow_duplicate_tax_id
+    update: { type: [boolean, "null"] }

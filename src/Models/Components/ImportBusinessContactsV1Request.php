@@ -12,7 +12,7 @@ use Factuarea\Sdk\Utils\SpeakeasyMetadata;
 class ImportBusinessContactsV1Request
 {
     /**
-     * Maximum file size: 10240 kilobytes.
+     * CSV, TXT, XLSX or XLS file, up to 10 MB and 25,000 data rows; split a bigger file.
      *
      * @var \Factuarea\Sdk\Models\Components\ImportBusinessContactsV1RequestFile $file
      */
@@ -20,7 +20,7 @@ class ImportBusinessContactsV1Request
     public ImportBusinessContactsV1RequestFile $file;
 
     /**
-     * $mapping
+     * Map of contact field (a column of the import template) to file header. Omit it when the headers of the file are those of the template. Send one part per entry, named `mapping[name]`, or a single `mapping` part with the whole object as JSON.
      *
      * @var ?array<string, string> $mapping
      */
@@ -28,11 +28,11 @@ class ImportBusinessContactsV1Request
     public ?array $mapping = null;
 
     /**
-     * $targetRoles
+     * Roles of the rows that state none. Send one part per role, each named `target_roles[]`. A single `target_roles` field with one role, or with several separated by commas, is also accepted; repeating `target_roles` without the brackets keeps only the last one.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\ImportBusinessContactsV1RequestTargetRole> $targetRoles
      */
-    #[SpeakeasyMetadata('multipartForm:name=target_roles')]
+    #[SpeakeasyMetadata('multipartForm:name=target_roles[]')]
     public ?array $targetRoles = null;
 
     /**
@@ -43,6 +43,7 @@ class ImportBusinessContactsV1Request
     public ?ImportBusinessContactsV1RequestConflictStrategy $conflictStrategy = null;
 
     /**
+     * When true, the rows are classified and nothing is imported. Send it as `true` or `false` (`1` and `0` are also accepted).
      *
      * @var ?bool $dryRun
      */

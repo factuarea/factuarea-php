@@ -30,19 +30,19 @@ entirely in `src/Custom/` for this reason.
 `spec/openapi.json` is a copy of the Factuarea public OpenAPI document (OpenAPI
 3.1) published at `https://docs.factuarea.com/api/openapi`, with no `x-codeSamples`
 (docs-only snippets) and pretty-printed, the way the Spec sync workflow pins it. The
-`0.14.0` pin is the document the portal published on 2026-12-19 (production
-`v1.18.48`), the same one `https://api.factuarea.com/v1/openapi.json` serves. It is
-committed so the SDK is reproducible from this repo alone.
+`0.15.0` pin is the document the portal published on 2026-12-23. It is committed
+so the SDK is reproducible from this repo alone.
 
 | Pin | Value |
 | --- | --- |
 | Operations | **1022** over **815** paths: 937 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `60a0cbcc542d0d897db233915b004e2c2619ef71ad262136d55722dfcfdc8c77` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `af90e4a07d3402cf677df11c50fd54c46d779a8ce5cc7422fd0e57e4a9fc33e0` |
+| SHA-256 of the file | `181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `10e489175514db4805fd8b89bd1248d0a7660534ba41f23bec57de6815cd4a38` |
 
-`src/` is generated from this pin (Speakeasy `1.814.7`, generator `2.973.8`):
-**1022 typed methods, one per operation**. Against the 969-operation contract of
-`0.13.0` it adds **53 operations** and removes none: self-billed invoices, their
+`src/` is generated from this pin (Speakeasy `1.814.8`, generator `2.973.9`):
+**1022 typed methods, one per operation**, the same operations as `0.14.0`; what
+changes is in [`CHANGELOG.md`](../CHANGELOG.md). Against the 969-operation
+contract of `0.13.0`, `0.14.0` added **53 operations**: self-billed invoices, their
 agreements and settings, purchase receipts, the VeriFactu XML downloads and
 requirement remissions, contact logos, public-link regeneration and refunds (see
 [`CHANGELOG.md`](../CHANGELOG.md)). The `0.13.0` pin was the final contract of
@@ -135,6 +135,22 @@ they were published with (`ImportBusinessContactsV1RequestTargetRole` and
 `PreviewBusinessContactImportV1RequestTargetRole`). Without it a regeneration
 renames both to `…TargetRoles`. It has no effect on a contract that still names
 the property `target_roles`.
+
+### Overlay: new arguments at the end
+
+`.speakeasy/overlays/append-new-arguments.yaml` keeps released constructor
+arguments where they were. The generator sorts arguments by kind (required,
+optional, optional and nullable), each in the order of the contract, so a new
+optional property can land before arguments that callers pass by position. The
+overlay moves it to the end of its schema and marks it nullable; its PHP type and
+what travels on the wire do not change. It uses the `copy` action of Overlay
+1.1.0, so the definition is not duplicated, and its filters make it do nothing on
+a contract without the property.
+
+`Tests/Custom/Compatibility/PublishedSignaturesTest.php` fails when a released
+argument moves or disappears, also in the Spec sync run, which then opens no pull
+request. For a new property, add a block like the ones in the overlay. Once a
+release ships the order it gives, keep the block.
 
 ### Overlay: product options namespace
 

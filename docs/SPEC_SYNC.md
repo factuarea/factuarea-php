@@ -7,16 +7,20 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
-## Wave note — 2026-12-19
+## Wave note — 2026-12-23
 
-The pinned `spec/openapi.json` of this wave (`0.14.0`) is the document the portal
-published on 2026-12-19 (SHA-256
-`60a0cbcc542d0d897db233915b004e2c2619ef71ad262136d55722dfcfdc8c77`, 1022
+The pinned `spec/openapi.json` of this wave (`0.15.0`) is the document the portal
+published on 2026-12-23 (SHA-256
+`181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b`, 1022
 operations over 815 paths). Its canonical fingerprint is
-`af90e4a07d3402cf677df11c50fd54c46d779a8ce5cc7422fd0e57e4a9fc33e0`, the same as
+`10e489175514db4805fd8b89bd1248d0a7660534ba41f23bec57de6815cd4a38`, the same as
 the published document's. It comes from the JavaScript procedure of
 `factuarea-node`; the `jq` digests of the compare step are comparable only with
 each other, never with this value.
+
+Since this wave, a run whose generation would move a released argument fails in
+PHPUnit and opens no pull request (see
+[`REGENERATION.md`](REGENERATION.md#overlay-new-arguments-at-the-end)).
 
 State of the three pieces:
 

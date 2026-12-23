@@ -28,7 +28,7 @@
 
 ## publicApiV1PurchaseInvoicesAttachFile
 
-Upload the original PDF document for an expense as `multipart/form-data`. Replaces any previously attached file. Returns the updated expense.
+Upload the document of an expense as `multipart/form-data` (`file`): PDF, PNG, JPEG, XML or HTML, up to 10 MB. Replaces any previously attached file. Returns the updated expense.
 
 ### Example Usage: api_key_revoked
 
