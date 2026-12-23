@@ -32,3 +32,6 @@ Typed reason the step was parked, from a CLOSED catalogue — never free-form te
 | `ModuleNotAccessible`                | module_not_accessible                |
 | `StepAttemptsExhausted`              | step_attempts_exhausted              |
 | `RunExecutionTimeout`                | run_execution_timeout                |
+| `BankTransactionTargetNotFound`      | bank_transaction_target_not_found    |
+| `BankExpenseNeedsConfirmation`       | bank_expense_needs_confirmation      |
+| `BankExpenseNotApplicable`           | bank_expense_not_applicable          |

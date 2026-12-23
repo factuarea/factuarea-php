@@ -1,0 +1,8 @@
+# PublicApiV1BankTransactionsReconciliationSuggestionsDismissResponseBody
+
+
+## Fields
+
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                               | [Components\BankReconciliationSuggestionDismissal](../../Models/Components/BankReconciliationSuggestionDismissal.md) | :heavy_check_mark:                                                                                                   | Result of dismissing a reconciliation suggestion: its identifier and its new state.                                  |

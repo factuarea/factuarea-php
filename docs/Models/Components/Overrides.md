@@ -1,0 +1,12 @@
+# Overrides
+
+Parameters of the kind of finding, all optional: `model`, `period` and `expense_category_id`. Any other key is rejected.
+
+
+## Fields
+
+| Field                                                                                                               | Type                                                                                                                | Required                                                                                                            | Description                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `model`                                                                                                             | *?string*                                                                                                           | :heavy_minus_sign:                                                                                                  | Tax model of an AEAT charge whose bank text does not carry it (`303`, `130`, `111`…); a string or an integer.       |
+| `period`                                                                                                            | *?string*                                                                                                           | :heavy_minus_sign:                                                                                                  | Period of that charge: `2026-Q2` for a quarterly model or `2026` for a yearly one; a string or an integer.          |
+| `expenseCategoryId`                                                                                                 | *?string*                                                                                                           | :heavy_minus_sign:                                                                                                  | Id (UUID v7) of the expense category of the expense the finding creates. A category of another company answers 422. |

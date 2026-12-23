@@ -1,0 +1,12 @@
+# LastNotice
+
+
+## Fields
+
+| Field                                                                           | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `ruleId`                                                                        | *string*                                                                        | :heavy_check_mark:                                                              | Identifier (UUID v7) of the rule.                                               |
+| `type`                                                                          | [Operations\LastNoticeType](../../Models/Operations/LastNoticeType.md)          | :heavy_check_mark:                                                              | Type of the rule.                                                               |
+| `accountId`                                                                     | *string*                                                                        | :heavy_check_mark:                                                              | Identifier (UUID v7) of the account; `null` when the rule covers every account. |
+| `at`                                                                            | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                   | :heavy_check_mark:                                                              | When the notice was raised (ISO 8601).                                          |
+| `counterpartyName`                                                              | *string*                                                                        | :heavy_check_mark:                                                              | Counterparty of the unusual charge; `null` in the other types.                  |

@@ -12,6 +12,7 @@
 List the steps of a run in execution order with cursor pagination.
 - Same step documents as the run detail, without the two heavy frozen snapshots; cheaper to poll.
 - `step_index` identifies a step: it is what you replay.
+- Without `bank_payments:read`, steps of a `bank_payment.*` run have an empty `result` and a `null` `last_error`.
 
 ### Example Usage: notificacion
 

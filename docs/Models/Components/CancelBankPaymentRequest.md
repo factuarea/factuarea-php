@@ -1,0 +1,10 @@
+# CancelBankPaymentRequest
+
+Cancel a payment order before it is authorized at the bank. The body is optional: `reason` is free text of up to 200 characters. Unknown keys are rejected with 400 `parameter_unknown`.
+
+
+## Fields
+
+| Field                                                                                                                                                  | Type                                                                                                                                                   | Required                                                                                                                                               | Description                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `reason`                                                                                                                                               | *?string*                                                                                                                                              | :heavy_minus_sign:                                                                                                                                     | Why the order is cancelled: free text of up to 200 characters without line breaks. Optional; it is kept with the order and the API does not return it. |

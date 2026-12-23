@@ -1,0 +1,9 @@
+# UpdateTreasuryBudgetV1Request
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `amount`                                                                                                     | *?string*                                                                                                    | :heavy_minus_sign:                                                                                           | Amount of the period as a positive decimal string with at most two decimals (`350.00`), up to 9999999999.99. |
+| `endsOn`                                                                                                     | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                | :heavy_minus_sign:                                                                                           | End of validity (`YYYY-MM-DD`, a real day), or `null` to leave the budget without an end.                    |

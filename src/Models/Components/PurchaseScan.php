@@ -407,6 +407,15 @@ class PurchaseScan
     public ?PurchaseScanOrderMatching $orderMatching = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseScanPendingExpenseMatching $pendingExpenseMatching
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pending_expense_matching')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseScanPendingExpenseMatching|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PurchaseScanPendingExpenseMatching $pendingExpenseMatching = null;
+
+    /**
      * @param  string  $id
      * @param  int  $version
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanSource  $source
@@ -459,9 +468,10 @@ class PurchaseScan
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanSupplierResolution  $supplierResolution
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanConversionReadiness  $conversionReadiness
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanOrderMatching  $orderMatching
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanPendingExpenseMatching  $pendingExpenseMatching
      * @phpstan-pure
      */
-    public function __construct(string $id, int $version, PurchaseScanSource $source, PurchaseScanStatus $status, string $originalFilename, string $mimeType, int $pageCount, \DateTime $receivedAt, PurchaseScanUploadedBy $uploadedBy, int $issueCount, array $availableActions, int $fileRevision, int $bytes, \DateTime $updatedAt, PurchaseScanPreview $preview, PurchaseScanReview $review, PurchaseScanExtraction $extraction, array $lines, array $issues, array $attempts, int $attemptsTotal, array $audit, int $auditTotal, bool $sourceRetained, PurchaseScanReviewFields $reviewFields, PurchaseScanAutomation $automation, bool $canSaveReview, bool $canConvert, bool $canLinkExisting, bool $canOverrideDuplicate, bool $canRetry, bool $canReplaceSource, bool $canArchive, bool $canRestore, bool $canDownloadSource, bool $canViewPurchaseInvoice, ?string $supplierId = null, ?string $supplierName = null, ?string $documentNumber = null, ?LocalDate $issueDate = null, ?string $currency = null, ?string $total = null, ?string $purchaseInvoiceId = null, ?PurchaseScanLastError $lastError = null, ?\DateTime $deferredUntil = null, ?PurchaseScanDeferredReason $deferredReason = null, ?int $extractionRevision = null, ?PurchaseScanDuplicate $duplicate = null, ?PurchaseScanLinkedPurchaseInvoice $linkedPurchaseInvoice = null, ?PurchaseScanSupplierResolution $supplierResolution = null, ?PurchaseScanConversionReadiness $conversionReadiness = null, ?PurchaseScanOrderMatching $orderMatching = null)
+    public function __construct(string $id, int $version, PurchaseScanSource $source, PurchaseScanStatus $status, string $originalFilename, string $mimeType, int $pageCount, \DateTime $receivedAt, PurchaseScanUploadedBy $uploadedBy, int $issueCount, array $availableActions, int $fileRevision, int $bytes, \DateTime $updatedAt, PurchaseScanPreview $preview, PurchaseScanReview $review, PurchaseScanExtraction $extraction, array $lines, array $issues, array $attempts, int $attemptsTotal, array $audit, int $auditTotal, bool $sourceRetained, PurchaseScanReviewFields $reviewFields, PurchaseScanAutomation $automation, bool $canSaveReview, bool $canConvert, bool $canLinkExisting, bool $canOverrideDuplicate, bool $canRetry, bool $canReplaceSource, bool $canArchive, bool $canRestore, bool $canDownloadSource, bool $canViewPurchaseInvoice, ?string $supplierId = null, ?string $supplierName = null, ?string $documentNumber = null, ?LocalDate $issueDate = null, ?string $currency = null, ?string $total = null, ?string $purchaseInvoiceId = null, ?PurchaseScanLastError $lastError = null, ?\DateTime $deferredUntil = null, ?PurchaseScanDeferredReason $deferredReason = null, ?int $extractionRevision = null, ?PurchaseScanDuplicate $duplicate = null, ?PurchaseScanLinkedPurchaseInvoice $linkedPurchaseInvoice = null, ?PurchaseScanSupplierResolution $supplierResolution = null, ?PurchaseScanConversionReadiness $conversionReadiness = null, ?PurchaseScanOrderMatching $orderMatching = null, ?PurchaseScanPendingExpenseMatching $pendingExpenseMatching = null)
     {
         $this->id = $id;
         $this->version = $version;
@@ -515,5 +525,6 @@ class PurchaseScan
         $this->supplierResolution = $supplierResolution;
         $this->conversionReadiness = $conversionReadiness;
         $this->orderMatching = $orderMatching;
+        $this->pendingExpenseMatching = $pendingExpenseMatching;
     }
 }

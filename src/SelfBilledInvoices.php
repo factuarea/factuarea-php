@@ -172,7 +172,7 @@ class SelfBilledInvoices
      *
      * Annul a self-billed invoice that is issued, accepted or rejected. IRREVERSIBLE: it requires an `Idempotency-Key`.
      * - The invoice keeps its number and is marked as annulled, its expense is cancelled and its VERI*FACTU record is annulled. A `reason` is required.
-     * - If the quarter of that expense is already filed it returns 422 `purchase_invoice_fiscal_period_filed` and nothing changes; a draft or an annulled invoice returns 422 `invalid_status_transition`.
+     * - If that expense has a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`); if its quarter is already filed, 422 `purchase_invoice_fiscal_period_filed`. Nothing changes. A draft or an annulled invoice returns 422 `invalid_status_transition`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1SelfBilledInvoicesAnnulRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1SelfBilledInvoicesAnnulResponse

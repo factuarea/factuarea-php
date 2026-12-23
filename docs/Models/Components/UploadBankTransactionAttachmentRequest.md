@@ -1,0 +1,8 @@
+# UploadBankTransactionAttachmentRequest
+
+
+## Fields
+
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `file`                                                                                                                         | [Components\UploadBankTransactionAttachmentRequestFile](../../Models/Components/UploadBankTransactionAttachmentRequestFile.md) | :heavy_check_mark:                                                                                                             | Receipt of the movement (PDF, JPEG, PNG, WebP or XML), up to 10 MB; its type is decided by its content.                        |

@@ -345,7 +345,7 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesBulkDelete
 
-Delete up to 100 expenses by UUID in a single request. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`) for each entry that could not be deleted.
+Delete up to 100 expenses by UUID in a single request. Returns a `BulkPartialSuccessResult` with `total`, `successful` and `failed` counts plus a `failures` list (`id` + `error_code` + Spanish `error_message`) for each entry that could not be deleted. An expense with a bank payment in progress is kept and listed there as `resource_not_deletable`.
 
 ### Example Usage: api_key_revoked
 
@@ -637,7 +637,7 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesBulkStatus
 
-Transition up to 50 expenses (by id) to `paid` in one call, each through the document state guard. The required `payment_date` is propagated as-is to every expense (never `now()`). Returns a `BulkPartialSuccessResult`; expenses that could not transition (not found or already paid) come back in `failures[]`.
+Transition up to 50 expenses (by id) to `paid` in one call, each through the document state guard. The required `payment_date` is propagated as-is to every expense (never `now()`). Returns a `BulkPartialSuccessResult`; expenses that could not transition come back in `failures[]`: not found, already paid, or with a bank payment in progress (`business_rule_violation`).
 
 ### Example Usage: api_key_revoked
 
@@ -1472,6 +1472,41 @@ if ($response->paginatedList !== null) {
     // handle response
 }
 ```
+### Example Usage: pending_supporting_document
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.list" method="get" path="/companies/{company}/purchase-invoices" example="pending_supporting_document" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1PurchaseInvoicesListRequest(
+    company: 'b0de14eb-8171-4073-93ef-448267c4dc7c',
+    sort: Operations\PublicApiV1PurchaseInvoicesListSort::MinusCreated,
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+);
+
+$response = $sdk->purchaseInvoices->publicApiV1PurchaseInvoicesList(
+    request: $request
+);
+
+if ($response->paginatedList !== null) {
+    // handle response
+}
+```
 ### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.purchase_invoices.list" method="get" path="/companies/{company}/purchase-invoices" example="success" -->
@@ -1529,6 +1564,7 @@ if ($response->paginatedList !== null) {
 ## publicApiV1PurchaseInvoicesDelete
 
 Delete an expense.
+- With a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`).
 
 ### Example Usage
 
@@ -1646,9 +1682,10 @@ if ($response->object !== null) {
 
 ## publicApiV1PurchaseInvoicesUpdate
 
-Update an expense in `draft`, `pending` or `paid` status (a cancelled one returns 422).
-- Fiscal fields are locked when the quarter of `issued_on` is filed in modelo 130 (422 `purchase_invoice_fiscal_period_filed`). A total below what is already paid is 422 `purchase_invoice_total_below_paid_amount`.
-- Sending `lines` replaces the lines, and so the fixed assets: resend the `fixed_asset` block of an asset WITH its `id` to keep it. Omitting `lines` keeps every asset (the 422 codes of the assets are described on `lines[].fixed_asset`).
+Update a `draft`, `pending` or `paid` expense (a cancelled one returns 422).
+- Fiscal fields lock once the quarter of `issued_on` is filed in modelo 130 (422 `purchase_invoice_fiscal_period_filed`). A total below what is paid is 422 `purchase_invoice_total_below_paid_amount`.
+- Sending `lines` replaces them and their fixed assets: resend `fixed_asset` WITH its `id` to keep one; omitting `lines` keeps all (asset 422 codes: see `lines[].fixed_asset`).
+- With a bank payment in progress, a new total, supplier or bank account is 422 `business_rule_violation` (`expense_payment_in_progress`).
 
 ### Example Usage: api_key_revoked
 
@@ -2025,7 +2062,7 @@ if ($response->statusCode === 200) {
 
 ## publicApiV1PurchaseInvoicesFile
 
-Stream the original file attached to the expense when it was uploaded — a PDF or a scanned image (`image/jpeg`, `image/png`), the formats accepted on upload. Returns 404 if no attachment is present.
+Stream the original file attached to the expense when it was uploaded, in one of the formats accepted on upload: PDF, a scanned image (PNG or JPEG), XML or HTML. Returns 404 if no attachment is present.
 
 ### Example Usage
 
@@ -2645,6 +2682,7 @@ if ($response->object !== null) {
 Record a partial or total payment against an expense and append it to its ledger; returns `201` with a `Location` header.
 - Returns `422` if amount is zero or above the balance, `paid_on` is future, or the expense is cancelled.
 - When payments cover the total the expense settles on its own; no `mark_paid` call is needed.
+- With a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`).
 
 ### Example Usage: api_key_revoked
 
@@ -2955,6 +2993,7 @@ if ($response->object !== null) {
 Record payment of an expense, using the optional `paid_on` date (defaults to today, never later than today).
 - A draft expense with stock-managed lines registers its inbound stock exactly once on this transition.
 - A pending expense already registered it, so marking it paid never duplicates stock.
+- With a bank payment in progress it returns 422 `business_rule_violation` (`expense_payment_in_progress`).
 
 ### Example Usage
 

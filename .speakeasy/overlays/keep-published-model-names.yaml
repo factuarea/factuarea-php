@@ -1,7 +1,8 @@
 overlay: 1.0.0
 info:
-  title: Keep the published names of the contact import role enums
-  version: 1.0.0
+  title: Keep the published names of model classes
+  version: 1.1.0
+  # Generation input only: the pinned spec is unchanged.
 actions:
   # The contract now names the role list of a contact import `target_roles[]`, so
   # that every role reaches the server. The generator derives the enum name from
@@ -11,3 +12,37 @@ actions:
     update: { title: ImportBusinessContactsV1RequestTargetRole }
   - target: $.components.schemas.PreviewBusinessContactImportV1Request.properties["target_roles[]"].items
     update: { title: PreviewBusinessContactImportV1RequestTargetRole }
+  # Banking and treasury add inline schemas that share a property name with some
+  # already published. Speakeasy then prefixes both sides with the parent name,
+  # which would rename classes that callers import. Titling the new schemas takes
+  # them out of the contest, so the published ones keep their names.
+  - target: $.components.schemas.BankStatementImportPreview.properties.statements.items.properties.blocked_reason
+    update: { title: BankStatementImportPreviewBlockedReason }
+  - target: $.components.schemas.TreasuryUnreconciledAgingReport.properties.buckets.items
+    update: { title: TreasuryUnreconciledAgingReportBucket }
+  - target: $.components.schemas.EventDataBankConnectionSyncFailed.properties.error_code
+    update: { title: EventDataBankConnectionSyncFailedErrorCode }
+  - target: $.components.schemas.BankDetectionFinding.properties.evidence
+    update: { title: BankDetectionFindingEvidence }
+  - target: $.components.schemas.BankLoanSchedulePreview.properties.rows.items
+    update: { title: BankLoanSchedulePreviewRow }
+  - target: $.components.schemas.BankStatementImportPreview.properties.statements.items.properties.rows.items
+    update: { title: BankStatementImportPreviewRow }
+  - target: $.components.schemas.TreasuryForecast.properties.scenario
+    update: { title: TreasuryForecastScenario }
+  - target: $.components.schemas.TreasuryForecast.properties.scenario_comparison.items.properties.scenario
+    update: { title: ScenarioComparisonScenario }
+  - target: $.components.schemas.BankAiSuggestionBatch.properties.skipped
+    update: { title: BankAiSuggestionBatchSkipped }
+  - target: $.components.schemas.EventDataBankConnectionExpiring.properties.stage
+    update: { title: EventDataBankConnectionExpiringStage }
+  - target: $.paths["/companies/{company}/bank-accounts"].get.parameters[?(@.name=="type")].schema
+    update: { title: BankAccountsListType }
+  - target: $.paths["/companies/{company}/treasury/alert-rules"].get.parameters[?(@.name=="type")].schema
+    update: { title: TreasuryAlertRulesListType }
+  - target: $.paths["/companies/{company}/treasury/forecast"].get.parameters[?(@.name=="type[]")].schema.items
+    update: { title: TreasuryForecastShowType }
+  - target: $.components.schemas.TreasuryAlertRuleList.properties.meta.properties.summary.properties.triggered_rules.items.properties.type
+    update: { title: TriggeredRuleType }
+  - target: $.components.schemas.TreasuryAlertRuleList.properties.meta.properties.summary.properties.last_notices.items.properties.type
+    update: { title: LastNoticeType }

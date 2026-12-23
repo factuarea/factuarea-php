@@ -1,0 +1,11 @@
+# BankPositionAccount
+
+
+## Fields
+
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `bankAccountId`                                                                             | *string*                                                                                    | :heavy_check_mark:                                                                          | Identifier (UUID v7) of the treasury account.                                               |
+| `currency`                                                                                  | *string*                                                                                    | :heavy_check_mark:                                                                          | ISO 4217 currency of the balance, in capitals.                                              |
+| `balance`                                                                                   | *string*                                                                                    | :heavy_check_mark:                                                                          | Balance of the account with sign, as an exact decimal string with two decimals (`3000.30`). |
+| `balanceDate`                                                                               | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                               | :heavy_check_mark:                                                                          | Date of the balance, or `null` when it is not known.                                        |

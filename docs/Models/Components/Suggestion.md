@@ -1,0 +1,12 @@
+# Suggestion
+
+
+## Fields
+
+| Field                                                                             | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `transactionId`                                                                   | *string*                                                                          | :heavy_check_mark:                                                                | Identifier (UUID v7) of the suggested movement.                                   |
+| `expenseCategoryId`                                                               | *string*                                                                          | :heavy_check_mark:                                                                | Identifier (UUID v7) of the suggested expense category.                           |
+| `expenseCategoryName`                                                             | *string*                                                                          | :heavy_check_mark:                                                                | Name of the suggested category.                                                   |
+| `confidence`                                                                      | *string*                                                                          | :heavy_check_mark:                                                                | Confidence as a decimal string from `0` to `1` with four decimals (`0.8500`).     |
+| `reason`                                                                          | *string*                                                                          | :heavy_check_mark:                                                                | Short reason of the suggestion, up to 200 characters, with any IBAN in it masked. |

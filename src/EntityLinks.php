@@ -50,7 +50,7 @@ class EntityLinks
     /**
      * Link a task to an entity
      *
-     * Link a task to a Factuarea entity (`entity_type` + `entity_id`). An entity that does not exist, belongs to another company or whose module is not accessible returns 404 `linked_entity_not_found`. Linking it again returns the existing link. The response `entity_id` is `null` when the credential does not cover the read scope of the linked document.
+     * Link a task to a Factuarea entity (`entity_type` + `entity_id`). An entity that does not exist, belongs to another company or whose module is not accessible returns 404 `linked_entity_not_found`. Linking it again returns the existing link. Linking a `bank_movement` also needs `bank_transactions:read` (403 `insufficient_scope`). The response `entity_id` is `null` when the credential does not cover the read scope of the linked document.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1TasksEntityLinksCreateRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1TasksEntityLinksCreateResponse

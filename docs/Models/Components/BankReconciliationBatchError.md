@@ -1,0 +1,10 @@
+# BankReconciliationBatchError
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `bankTransactionId`                                                                    | *string*                                                                               | :heavy_check_mark:                                                                     | Identifier (UUID v7) of the movement that failed.                                      |
+| `code`                                                                                 | *string*                                                                               | :heavy_check_mark:                                                                     | Stable error code of the failure, as the single reconciliation would have answered it. |
+| `message`                                                                              | *string*                                                                               | :heavy_check_mark:                                                                     | Message of the failure.                                                                |

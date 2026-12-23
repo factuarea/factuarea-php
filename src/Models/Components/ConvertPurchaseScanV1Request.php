@@ -36,15 +36,26 @@ class ConvertPurchaseScanV1Request
     public ?string $purchaseOrderId = null;
 
     /**
+     * Expense created from the bank that still lacks its supporting document, taken from `pending_expense_matching.candidates`. Choosing one attaches the original of the scan to that expense instead of creating a purchase, and the scan ends linked to it. It must belong to the company, not be cancelled, come from the bank and have no file yet; otherwise the call is rejected with a 422 and nothing changes. Requires the `edit` capability for expenses. `null` or absent converts as usual.
+     *
+     * @var ?string $attachToPurchaseInvoiceId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('attach_to_purchase_invoice_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $attachToPurchaseInvoiceId = null;
+
+    /**
      * @param  int  $expectedVersion
      * @param  ?bool  $allowCreateSupplier
      * @param  ?string  $purchaseOrderId
+     * @param  ?string  $attachToPurchaseInvoiceId
      * @phpstan-pure
      */
-    public function __construct(int $expectedVersion, ?bool $allowCreateSupplier = null, ?string $purchaseOrderId = null)
+    public function __construct(int $expectedVersion, ?bool $allowCreateSupplier = null, ?string $purchaseOrderId = null, ?string $attachToPurchaseInvoiceId = null)
     {
         $this->expectedVersion = $expectedVersion;
         $this->allowCreateSupplier = $allowCreateSupplier;
         $this->purchaseOrderId = $purchaseOrderId;
+        $this->attachToPurchaseInvoiceId = $attachToPurchaseInvoiceId;
     }
 }

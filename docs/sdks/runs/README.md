@@ -14,6 +14,7 @@ List automation runs of the company with cursor pagination, oldest first.
 - Filter by `status`, `automation_rule_id`, `document` or creation window; use `ending_before` to go backwards.
 - `document` is the exact number of the document that triggered the run and only matches within the 30-day retention of the event; each run carries that `document` (`type`, `id`, `number`, `origin`) or `null`.
 - Needs the dedicated `automation_runs:read` scope, because runs embed the triggering event data.
+- Without `bank_payments:read`, runs of a `bank_payment.*` trigger come without the event content.
 
 ### Example Usage
 
@@ -135,6 +136,7 @@ if ($response->object !== null) {
 
 Retrieve one run with its frozen definition version, the triggering event `data.object` and its steps in order.
 - The snapshots keep old runs readable after the rule changes.
+- Without `bank_payments:read`, a `bank_payment.*` run has `event_payload`, `event_aggregate_id` and `last_error` as `null` and empty step `result`; its `automation_run.*` events never carry them.
 - A run of another company returns 404 `automation_run_not_found`.
 
 ### Example Usage

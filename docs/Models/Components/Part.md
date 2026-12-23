@@ -1,0 +1,10 @@
+# Part
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `amount`                                                                                              | *string*                                                                                              | :heavy_check_mark:                                                                                    | Signed decimal string of the part (for example `-60.00`), with the sign of the movement and not zero. |
+| `category`                                                                                            | *string*                                                                                              | :heavy_check_mark:                                                                                    | Category of the part: free text up to 100 characters.                                                 |
+| `note`                                                                                                | *?string*                                                                                             | :heavy_minus_sign:                                                                                    | Note of the part, up to 255 characters; optional.                                                     |

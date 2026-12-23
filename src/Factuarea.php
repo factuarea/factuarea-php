@@ -42,7 +42,7 @@ namespace Factuarea\Sdk;
  * - Resources created with a `fact_test_` key are **not visible** from a `fact_live_` key, and vice versa.
  * - Test fiscal numbering uses the sandbox's own series and **never** consumes or alters the sequential numbering of your production series.
  *
- * The functional surface is **identical** in both environments: the same endpoints and operations are available in test as in live.
+ * Both environments publish the same endpoints, but some that act on third parties, such as banking, SEPA remittances, payment gateway auto-invoicing and most webhook operations, answer `403` `module_not_available_in_sandbox` to a `fact_test_` key.
  *
  * ### External effects neutralized in test
  *
@@ -62,6 +62,8 @@ class Factuarea
         /** Production */
         'https://api.factuarea.com/v1',
     ];
+
+    public BankRuleProposals $bankRuleProposals;
 
     public Contacts $contacts;
 
@@ -87,6 +89,8 @@ class Factuarea
 
     public SalesOrders $salesOrders;
 
+    public SepaBatches $sepaBatches;
+
     public DeliveryNotes $deliveryNotes;
 
     public StockTransfers $stockTransfers;
@@ -97,9 +101,13 @@ class Factuarea
 
     public SelfBilledInvoices $selfBilledInvoices;
 
+    public BankLoans $bankLoans;
+
     public ManagedAccounts $managedAccounts;
 
     public AbsenceRequests $absenceRequests;
+
+    public BankPayments $bankPayments;
 
     public Returns $returns;
 
@@ -109,6 +117,8 @@ class Factuarea
 
     public AbsenceTypes $absenceTypes;
 
+    public BankAccounts $bankAccounts;
+
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
     public Packs $packs;
@@ -117,6 +127,8 @@ class Factuarea
 
     public PurchaseScans $purchaseScans;
 
+    public SepaCreditorIdentifiers $sepaCreditorIdentifiers;
+
     public Series $series;
 
     public PdfTemplates $pdfTemplates;
@@ -124,6 +136,8 @@ class Factuarea
     public Warehouses $warehouses;
 
     public WorkSchedules $workSchedules;
+
+    public CollectionAccountAssignments $collectionAccountAssignments;
 
     public StockAvailability $stockAvailability;
 
@@ -151,11 +165,23 @@ class Factuarea
 
     public TransportDocuments $transportDocuments;
 
+    public BankTransactions $bankTransactions;
+
     public TimeEntries $timeEntries;
 
     public MonthlyTimeRecordCloses $monthlyTimeRecordCloses;
 
+    public BankDetectionFindings $bankDetectionFindings;
+
+    public BankStatements $bankStatements;
+
+    public SepaMandates $sepaMandates;
+
     public Stores $stores;
+
+    public BankReconciliationBatches $bankReconciliationBatches;
+
+    public BankRules $bankRules;
 
     public Carriers $carriers;
 
@@ -179,7 +205,19 @@ class Factuarea
 
     public TaskLabels $taskLabels;
 
+    public TreasuryAlertRules $treasuryAlertRules;
+
+    public TreasuryBudgets $treasuryBudgets;
+
+    public TreasuryScenarios $treasuryScenarios;
+
+    public TreasuryScheduledItems $treasuryScheduledItems;
+
     public WebhookEndpoints $webhookEndpoints;
+
+    public BankTransactionAttachments $bankTransactionAttachments;
+
+    public TreasuryDetectedRecurrences $treasuryDetectedRecurrences;
 
     public WarehouseStock $warehouseStock;
 
@@ -217,9 +255,19 @@ class Factuarea
 
     public TimeTrackingSettings $timeTrackingSettings;
 
+    public BankConnectionAccounts $bankConnectionAccounts;
+
     public AbsenceBalances $absenceBalances;
 
     public Developers $developers;
+
+    public BankConnections $bankConnections;
+
+    public BankInstitutions $bankInstitutions;
+
+    public BankInternalTransfers $bankInternalTransfers;
+
+    public BankSettlementGroups $bankSettlementGroups;
 
     public StockMovements $stockMovements;
 
@@ -238,6 +286,20 @@ class Factuarea
     public PayrollExportFormats $payrollExportFormats;
 
     public PurchaseScanEmails $purchaseScanEmails;
+
+    public TaxReportPayments $taxReportPayments;
+
+    public BankReconciliations $bankReconciliations;
+
+    public BankConnectionAuthorizations $bankConnectionAuthorizations;
+
+    public BankPosition $bankPosition;
+
+    public TreasuryReports $treasuryReports;
+
+    public TreasuryForecast $treasuryForecast;
+
+    public TreasuryOverview $treasuryOverview;
 
     public Shopify $shopify;
 
@@ -259,6 +321,7 @@ class Factuarea
     public function __construct(
         public SDKConfiguration $sdkConfiguration,
     ) {
+        $this->bankRuleProposals = new BankRuleProposals($this->sdkConfiguration);
         $this->contacts = new Contacts($this->sdkConfiguration);
         $this->account = new Account($this->sdkConfiguration);
         $this->proformas = new Proformas($this->sdkConfiguration);
@@ -271,25 +334,31 @@ class Factuarea
         $this->recurringInvoices = new RecurringInvoices($this->sdkConfiguration);
         $this->purchaseOrders = new PurchaseOrders($this->sdkConfiguration);
         $this->salesOrders = new SalesOrders($this->sdkConfiguration);
+        $this->sepaBatches = new SepaBatches($this->sdkConfiguration);
         $this->deliveryNotes = new DeliveryNotes($this->sdkConfiguration);
         $this->stockTransfers = new StockTransfers($this->sdkConfiguration);
         $this->tasks = new Tasks($this->sdkConfiguration);
         $this->invoices = new Invoices($this->sdkConfiguration);
         $this->selfBilledInvoices = new SelfBilledInvoices($this->sdkConfiguration);
+        $this->bankLoans = new BankLoans($this->sdkConfiguration);
         $this->managedAccounts = new ManagedAccounts($this->sdkConfiguration);
         $this->absenceRequests = new AbsenceRequests($this->sdkConfiguration);
+        $this->bankPayments = new BankPayments($this->sdkConfiguration);
         $this->returns = new Returns($this->sdkConfiguration);
         $this->timeCorrections = new TimeCorrections($this->sdkConfiguration);
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
+        $this->bankAccounts = new BankAccounts($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
         $this->purchaseScans = new PurchaseScans($this->sdkConfiguration);
+        $this->sepaCreditorIdentifiers = new SepaCreditorIdentifiers($this->sdkConfiguration);
         $this->series = new Series($this->sdkConfiguration);
         $this->pdfTemplates = new PdfTemplates($this->sdkConfiguration);
         $this->warehouses = new Warehouses($this->sdkConfiguration);
         $this->workSchedules = new WorkSchedules($this->sdkConfiguration);
+        $this->collectionAccountAssignments = new CollectionAccountAssignments($this->sdkConfiguration);
         $this->stockAvailability = new StockAvailability($this->sdkConfiguration);
         $this->products = new Products($this->sdkConfiguration);
         $this->storefront = new Storefront($this->sdkConfiguration);
@@ -303,9 +372,15 @@ class Factuarea
         $this->employeeSeatOfferRedemptions = new EmployeeSeatOfferRedemptions($this->sdkConfiguration);
         $this->gestoriaSeatOfferRedemptions = new GestoriaSeatOfferRedemptions($this->sdkConfiguration);
         $this->transportDocuments = new TransportDocuments($this->sdkConfiguration);
+        $this->bankTransactions = new BankTransactions($this->sdkConfiguration);
         $this->timeEntries = new TimeEntries($this->sdkConfiguration);
         $this->monthlyTimeRecordCloses = new MonthlyTimeRecordCloses($this->sdkConfiguration);
+        $this->bankDetectionFindings = new BankDetectionFindings($this->sdkConfiguration);
+        $this->bankStatements = new BankStatements($this->sdkConfiguration);
+        $this->sepaMandates = new SepaMandates($this->sdkConfiguration);
         $this->stores = new Stores($this->sdkConfiguration);
+        $this->bankReconciliationBatches = new BankReconciliationBatches($this->sdkConfiguration);
+        $this->bankRules = new BankRules($this->sdkConfiguration);
         $this->carriers = new Carriers($this->sdkConfiguration);
         $this->stripeAutoinvoicing = new StripeAutoinvoicing($this->sdkConfiguration);
         $this->employees = new Employees($this->sdkConfiguration);
@@ -317,7 +392,13 @@ class Factuarea
         $this->stockReservations = new StockReservations($this->sdkConfiguration);
         $this->storefrontKeys = new StorefrontKeys($this->sdkConfiguration);
         $this->taskLabels = new TaskLabels($this->sdkConfiguration);
+        $this->treasuryAlertRules = new TreasuryAlertRules($this->sdkConfiguration);
+        $this->treasuryBudgets = new TreasuryBudgets($this->sdkConfiguration);
+        $this->treasuryScenarios = new TreasuryScenarios($this->sdkConfiguration);
+        $this->treasuryScheduledItems = new TreasuryScheduledItems($this->sdkConfiguration);
         $this->webhookEndpoints = new WebhookEndpoints($this->sdkConfiguration);
+        $this->bankTransactionAttachments = new BankTransactionAttachments($this->sdkConfiguration);
+        $this->treasuryDetectedRecurrences = new TreasuryDetectedRecurrences($this->sdkConfiguration);
         $this->warehouseStock = new WarehouseStock($this->sdkConfiguration);
         $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);
         $this->taxReports = new TaxReports($this->sdkConfiguration);
@@ -336,8 +417,13 @@ class Factuarea
         $this->taxCatalog = new TaxCatalog($this->sdkConfiguration);
         $this->absenceCalendar = new AbsenceCalendar($this->sdkConfiguration);
         $this->timeTrackingSettings = new TimeTrackingSettings($this->sdkConfiguration);
+        $this->bankConnectionAccounts = new BankConnectionAccounts($this->sdkConfiguration);
         $this->absenceBalances = new AbsenceBalances($this->sdkConfiguration);
         $this->developers = new Developers($this->sdkConfiguration);
+        $this->bankConnections = new BankConnections($this->sdkConfiguration);
+        $this->bankInstitutions = new BankInstitutions($this->sdkConfiguration);
+        $this->bankInternalTransfers = new BankInternalTransfers($this->sdkConfiguration);
+        $this->bankSettlementGroups = new BankSettlementGroups($this->sdkConfiguration);
         $this->stockMovements = new StockMovements($this->sdkConfiguration);
         $this->eventCatalog = new EventCatalog($this->sdkConfiguration);
         $this->events = new Events($this->sdkConfiguration);
@@ -347,6 +433,13 @@ class Factuarea
         $this->paymentMethods = new PaymentMethods($this->sdkConfiguration);
         $this->payrollExportFormats = new PayrollExportFormats($this->sdkConfiguration);
         $this->purchaseScanEmails = new PurchaseScanEmails($this->sdkConfiguration);
+        $this->taxReportPayments = new TaxReportPayments($this->sdkConfiguration);
+        $this->bankReconciliations = new BankReconciliations($this->sdkConfiguration);
+        $this->bankConnectionAuthorizations = new BankConnectionAuthorizations($this->sdkConfiguration);
+        $this->bankPosition = new BankPosition($this->sdkConfiguration);
+        $this->treasuryReports = new TreasuryReports($this->sdkConfiguration);
+        $this->treasuryForecast = new TreasuryForecast($this->sdkConfiguration);
+        $this->treasuryOverview = new TreasuryOverview($this->sdkConfiguration);
         $this->shopify = new Shopify($this->sdkConfiguration);
         $this->woocommerce = new Woocommerce($this->sdkConfiguration);
         $this->initHooks();

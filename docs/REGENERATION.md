@@ -27,27 +27,33 @@ entirely in `src/Custom/` for this reason.
 
 ## The pinned spec
 
-`spec/openapi.json` is a copy of the Factuarea public OpenAPI document (OpenAPI
-3.1) published at `https://docs.factuarea.com/api/openapi`, with no `x-codeSamples`
-(docs-only snippets) and pretty-printed, the way the Spec sync workflow pins it. The
-`0.15.0` pin is the document the portal published on 2026-12-23. It is committed
-so the SDK is reproducible from this repo alone.
+`spec/openapi.json` is the Factuarea public OpenAPI document (OpenAPI 3.1) in the
+form the documentation portal serves it at
+`https://docs.factuarea.com/api/openapi`: without `x-codeSamples` (docs-only
+snippets), pretty-printed with two spaces and a final newline, and with
+integer-like keys, such as response status codes, in ascending order (see
+[The form of the pin](#the-form-of-the-pin)). The `0.16.0` pin is the final
+contract of banking and treasury; until the portal publishes it, that URL still
+serves the previous contract (see [`SPEC_SYNC.md`](SPEC_SYNC.md)). The pin is
+committed so the SDK is reproducible from this repo alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **1022** over **815** paths: 937 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `10e489175514db4805fd8b89bd1248d0a7660534ba41f23bec57de6815cd4a38` |
+| Operations | **1168** over **924** paths: 1083 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `b2e1882ee6f8a8e4e7ddc9b6c52d8d0872dba167a3f382438e5ec13c0c2b2f16` |
 
 `src/` is generated from this pin (Speakeasy `1.814.8`, generator `2.973.9`):
-**1022 typed methods, one per operation**, the same operations as `0.14.0`; what
-changes is in [`CHANGELOG.md`](../CHANGELOG.md). Against the 969-operation
-contract of `0.13.0`, `0.14.0` added **53 operations**: self-billed invoices, their
-agreements and settings, purchase receipts, the VeriFactu XML downloads and
-requirement remissions, contact logos, public-link regeneration and refunds (see
-[`CHANGELOG.md`](../CHANGELOG.md)). The `0.13.0` pin was the final contract of
-the ERP release (+218 operations: orders, stock, purchasing, returns, carriers and
-the storefront API). The history of the earlier pins, in short: the `0.9.0` pin added the 50
+**1168 typed methods, one per operation**. Against the 1022-operation contract of
+`0.15.0` it adds **146 operations** and removes none: banking and treasury (see
+[Banking and treasury contract](#banking-and-treasury-contract-regenerated-0160)
+and [`CHANGELOG.md`](../CHANGELOG.md)). The `0.15.0` pin carried the same
+operations as `0.14.0`, which added 53 (self-billing, purchase receipts, the
+VeriFactu XML downloads and requirement remissions, contact logos, public-link
+regeneration and refunds). The `0.13.0`
+pin was the final contract of the ERP release (+218 operations: orders, stock,
+purchasing, returns, carriers and the storefront API). The history of the earlier
+pins, in short: the `0.9.0` pin added the 50
 document-template operations and 22 more (packs, promotions, product web channels,
 account seats) and generated the 12 seat offer redemption operations that `0.8.0`
 could not; the `0.10.0` pin dropped the legacy client events with their models; the
@@ -84,7 +90,9 @@ SPEAKEASY_API_KEY="…" speakeasy run --target all --auto-yes --skip-testing
 ```
 
 This reads `.speakeasy/workflow.yaml`, applies the overlays (see below), and
-regenerates `src/`, `docs/`, `composer.json`, `phpunit.xml`, etc. Then:
+regenerates `src/`, `docs/`, `composer.json`, `phpunit.xml`, etc. That command
+also uploads to the Speakeasy registry: for a contract that is not published yet,
+see [Generating without uploading](#generating-without-uploading). Then:
 
 ```bash
 # Resolve dependencies on PHP 8.3, the minimum the SDK supports (see note).
@@ -127,25 +135,23 @@ This is an upstream Speakeasy runtime bug; if a future Speakeasy release makes t
 regex case-insensitive, remove the overlay and its `overlays:` entry in
 `.speakeasy/workflow.yaml`.
 
-### Overlay: published enum names
-
-`.speakeasy/overlays/keep-published-model-names.yaml` titles the items of
-`target_roles[]` in the two contact import bodies, so the enums keep the names
-they were published with (`ImportBusinessContactsV1RequestTargetRole` and
-`PreviewBusinessContactImportV1RequestTargetRole`). Without it a regeneration
-renames both to `…TargetRoles`. It has no effect on a contract that still names
-the property `target_roles`.
-
 ### Overlay: new arguments at the end
 
 `.speakeasy/overlays/append-new-arguments.yaml` keeps released constructor
 arguments where they were. The generator sorts arguments by kind (required,
-optional, optional and nullable), each in the order of the contract, so a new
-optional property can land before arguments that callers pass by position. The
-overlay moves it to the end of its schema and marks it nullable; its PHP type and
-what travels on the wire do not change. It uses the `copy` action of Overlay
-1.1.0, so the definition is not duplicated, and its filters make it do nothing on
-a contract without the property.
+optional, optional and nullable, with a default), each in the order of the
+contract, so a new optional property can land before arguments that callers pass
+by position. The overlay moves it to the end of its schema and marks it nullable;
+its PHP type and what travels on the wire do not change. A new query parameter is
+moved the same way and also needs a `null` default. When the contract moves a
+published property instead, as with `reason` in the error details, that property
+and the ones published after it are appended again in the published order. It
+uses the `copy` action of Overlay 1.1.0, so no definition is duplicated, and its
+filters make it do nothing on a contract without the property.
+
+It cannot keep a published argument whose property becomes nullable: the
+generator has no required nullable argument, so it moves among the optional ones.
+That is the case of `AutomationRun` in `0.16.0`.
 
 `Tests/Custom/Compatibility/PublishedSignaturesTest.php` fails when a released
 argument moves or disappears, also in the Spec sync run, which then opens no pull
@@ -179,9 +185,34 @@ Both generated methods carry no retry at all: they send the request once. A
 dropped connection raises (the `afterError` hook rethrows it); the caller repeats
 the call with the same `Idempotency-Key`, which the API answers by replaying the
 first outcome. On every other operation, `Custom\Request\NoRetry::options()`
-disables the status-code retries per call (the generated code ignores a per-call
-`Options::setRetryConfig()`: its `else` branch rebuilds the default backoff, so
-only `retryCodes` is honoured).
+disables the status-code retries per call. A per-call
+`Options::setRetryConfig()` is honoured too: with `RetryConfigNone` the request
+is sent once.
+
+### Overlay: published model names
+
+`.speakeasy/overlays/keep-published-model-names.yaml` keeps eleven published model
+classes under their names.
+
+Two of them are the role enums of the contact imports
+(`ImportBusinessContactsV1RequestTargetRole` and
+`PreviewBusinessContactImportV1RequestTargetRole`). The overlay titles the items
+of `target_roles[]` in both bodies; without it a regeneration renames both to
+`…TargetRoles`. Those two actions have no effect on a contract that still names
+the property `target_roles`.
+
+The other nine are there because banking and treasury add inline schemas that
+share a property name with schemas already published (`rows`, `bucket`, `type`…),
+and Speakeasy then prefixes both sides with the parent name. The overlay sets a
+`title` on each new competing schema, so the published one keeps the short name.
+
+The titles go on the new schemas on purpose: `x-speakeasy-name-override` on the
+published side also renames the property, and a `title` there does not win the
+collision. When a later contract adds another schema competing for one of these
+names, add its title here, and after every regeneration check that no file under
+`src/Models/` was deleted. An action whose target does not exist is ignored, so
+the overlay also applies to the previous contract. Remove it only to rename those
+classes in a breaking release.
 
 ### Manual layer for field presence and extra headers
 
@@ -577,6 +608,141 @@ speakeasy run --target all --auto-yes --skip-testing --pinned
   (`dev-latest` conflicts with the PHP versions that carry an open advisory).
   Running it with the platform requirement of `php` ignored resolves it; `vendor/`
   and `composer.lock` are not committed, so this changes nothing in the repository.
+
+---
+
+## Banking and treasury contract: regenerated (0.16.0)
+
+The `0.16.0` pin (1168 operations, see [The pinned spec](#the-pinned-spec)) was
+regenerated locally with Speakeasy `1.814.8` (generator `2.973.9`) and the six
+overlays of `workflow.yaml` in order.
+
+- **Result:** 1168 typed methods, one per operation: 146 added, none removed. 32
+  resource classes (31 root properties and `bankLoans->installments`), 572
+  component models and 486 operation models are added. No class or method is
+  removed or renamed. `src/Custom/`, `src/Hooks/` and `examples/` are untouched.
+  The only released constructor that changes is that of `AutomationRun` (see
+  [`CHANGELOG.md`](../CHANGELOG.md)).
+- **Nested groups:** `bankLoans.installments` flattens into `Installments`. No new
+  group clashes with a short name the generated classes import, and
+  `src/Options.php` still does not exist.
+- **Replaced classes:** none, thanks to
+  [the overlay of published names](#overlay-published-model-names). Without it the
+  generator renames these:
+
+| Published class, kept | Name without the overlay |
+| --- | --- |
+| `Components\BlockedReasonEnum` | `PurchaseOrderReceivingPlanBlockedReason` |
+| `Components\Bucket` | `ErrorBucket` |
+| `Components\ErrorCode` | `InvoiceWithCheckoutBlocksErrorCode` |
+| `Components\Evidence` | `PurchaseScanExtractedFieldEvidence` |
+| `Components\Row` | `BusinessContactImportPreviewRow` |
+| `Components\Scenario` | `ScenarioEnum` |
+| `Components\Skipped` | `ProductStockBulkUpdateResultSkipped` |
+| `Components\StageEnum` | `StorefrontOrderTrackingShipmentStage` |
+| `Operations\Type` | `PublicApiV1WarehousesListType` |
+| `Components\ImportBusinessContactsV1RequestTargetRole` | `ImportBusinessContactsV1RequestTargetRoles` |
+| `Components\PreviewBusinessContactImportV1RequestTargetRole` | `PreviewBusinessContactImportV1RequestTargetRoles` |
+
+- **Overlays:** none new since `0.15.0`; `keep-published-model-names.yaml` and
+  `append-new-arguments.yaml` grow. Matched nodes in this pin:
+
+| Overlay | Matches |
+| --- | --- |
+| `retry-status-code-casing.yaml` | 1166 of 1168 operations (the two FACe operations declare no retries) |
+| `product-options-namespace.yaml` | 2 |
+| `drop-speakeasy-pagination.yaml` | 1 |
+| `face-no-retry.yaml` | 0 |
+| `keep-published-model-names.yaml` | 17 actions, one schema each |
+| `append-new-arguments.yaml` | the two contact bodies, the `pending_supporting_document` filter and seven properties of the error details |
+
+- **Files the generator does not track:** compared with the new `gen.lock`, the
+  only leftovers are `Components\CreateChildApiKeyV1RequestScope`,
+  `Components\Total`, `Operations\Meta` and their docs, untracked since `0.13.0`
+  and left as they are.
+- **Unstable output:** `CreatePdfTemplatePreviewRequest2` types its fields with the
+  `…4` or the `…6` enums, and its class and its doc page change independently
+  from one run to the next. Run again until both match the committed version.
+
+### The form of the pin
+
+The portal serves the document after parsing it in JavaScript, which moves
+integer-like keys to ascending order. The generator keeps the order of the
+document (`maintainOpenAPIOrder`), so pinning an export that lists `201` before
+`200` swaps the `…Body1`/`…Body2` classes, and the next Spec sync swaps them
+back. Write the pin from an export like this:
+
+```bash
+node -e 'const fs = require("node:fs"); fs.writeFileSync("spec/openapi.json", JSON.stringify(JSON.parse(fs.readFileSync(process.argv[1], "utf8")), null, 2) + "\n")' /path/to/export.json
+```
+
+### Generating without uploading
+
+`speakeasy run` uploads the pinned document and the code samples to the
+`registry` locations of `workflow.yaml`, plus a lint report and an API change
+report. For a contract that is not published yet, generate in a throwaway copy:
+
+1. Copy the repository, `.git` included, to a temporary directory.
+2. In the copy's `.speakeasy/workflow.yaml`, remove both `registry` blocks and give
+   `codeSamples` a local file, `output: code-samples.local.yaml` (the CLI requires
+   one of the two).
+3. Run it with the Speakeasy version recorded in `.speakeasy/gen.lock`:
+
+   ```bash
+   speakeasy run --target all --auto-yes --skip-testing \
+     --minimal --skip-upload-spec --skip-compile --pinned
+   ```
+
+4. Bring the result back, deletions included, without `workflow.yaml`,
+   `workflow.lock` or the code samples file.
+
+`--skip-upload-spec` on its own only skips the document: the code samples and both
+reports are still uploaded. The CLI still sends its usual telemetry, which holds no
+copy of the document. An older CLI is not equivalent: `1.813.4` generates a runtime
+that no longer retries connection errors.
+
+### PHP 8.3 container
+
+The host needs neither PHP nor Composer. Build the image once:
+
+```bash
+docker build -t factuarea-php-sdk-php83:local - <<'DOCKERFILE'
+FROM php:8.3-cli
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+DOCKERFILE
+```
+
+Then, from the repo root:
+
+```bash
+run() { docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/app -w /app factuarea-php-sdk-php83:local "$@"; }
+
+run composer update
+run ./vendor/bin/phpunit Tests/Custom/Client/BankingTreasuryContractTest.php
+run ./vendor/bin/phpunit Tests/Custom/Client/BankingTreasuryWireTest.php
+run composer test
+run ./vendor/bin/phpstan analyse src --level=5 --memory-limit=2g --no-progress
+run ./vendor/bin/phpstan analyse src/Custom --level=8 --memory-limit=2g --no-progress
+run ./vendor/bin/phpstan analyse examples/document-templates.php --level=8 --memory-limit=2g --no-progress
+run ./vendor/bin/pint --test src/Custom Tests examples
+```
+
+The compile step is skipped during generation, so also load every class under
+`src/` (a short script calling `class_exists`, `enum_exists` and
+`interface_exists` on each) to catch a name clash.
+
+### Tests
+
+- `Tests/Custom/Client/BankingTreasuryContractTest.php` pins by hand the banking
+  and treasury resources and methods, the mandatory idempotency key of the
+  irreversible operations, the filters and body fields and the new webhook events.
+- `Tests/Custom/Client/BankingTreasuryWireTest.php` pins what travels on the wire:
+  uploads, downloads, decimal amounts, explicit nulls and lists in uploads.
+- `Tests/Custom/PurchaseScans/PurchaseScansUploadTest.php` decodes the whole
+  pinned document, which no longer fits in 128 MB. It lifts `memory_limit` only
+  while it reads it; `phpunit.xml` is regenerated, so a limit set there would be
+  lost.
 
 ---
 

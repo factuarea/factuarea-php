@@ -1,0 +1,19 @@
+# Week
+
+
+## Fields
+
+| Field                                                          | Type                                                           | Required                                                       | Description                                                    |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| `weekStart`                                                    | [\DateTime](https://www.php.net/manual/en/class.datetime.php)  | :heavy_check_mark:                                             | First day of the week.                                         |
+| `weekEnd`                                                      | [\DateTime](https://www.php.net/manual/en/class.datetime.php)  | :heavy_check_mark:                                             | Last day of the week.                                          |
+| `collections`                                                  | *string*                                                       | :heavy_check_mark:                                             | Column `collections` of the week, signed, as a decimal string. |
+| `recurring`                                                    | *string*                                                       | :heavy_check_mark:                                             | Column `recurring` of the week, signed, as a decimal string.   |
+| `payments`                                                     | *string*                                                       | :heavy_check_mark:                                             | Column `payments` of the week, signed, as a decimal string.    |
+| `taxes`                                                        | *string*                                                       | :heavy_check_mark:                                             | Column `taxes` of the week, signed, as a decimal string.       |
+| `refunds`                                                      | *string*                                                       | :heavy_check_mark:                                             | Column `refunds` of the week, signed, as a decimal string.     |
+| `scheduled`                                                    | *string*                                                       | :heavy_check_mark:                                             | Column `scheduled` of the week, signed, as a decimal string.   |
+| `detected`                                                     | *string*                                                       | :heavy_check_mark:                                             | Column `detected` of the week, signed, as a decimal string.    |
+| `other`                                                        | *string*                                                       | :heavy_check_mark:                                             | Column `other` of the week, signed, as a decimal string.       |
+| `net`                                                          | *string*                                                       | :heavy_check_mark:                                             | Column `net` of the week, signed, as a decimal string.         |
+| `cumulative`                                                   | *string*                                                       | :heavy_check_mark:                                             | Column `cumulative` of the week, signed, as a decimal string.  |

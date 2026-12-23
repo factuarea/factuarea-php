@@ -1,0 +1,13 @@
+# HistorySummary
+
+Summary of the closed periods with a budget; `null` without history.
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `averageSpent`                                                                                     | *string*                                                                                           | :heavy_check_mark:                                                                                 | Average spend of the closed periods with a budget, as a decimal string; `null` when there is none. |
+| `closedPeriods`                                                                                    | *int*                                                                                              | :heavy_check_mark:                                                                                 | Closed periods with a budget in the summary.                                                       |
+| `mostMargin`                                                                                       | [Components\MostMargin](../../Models/Components/MostMargin.md)                                     | :heavy_check_mark:                                                                                 | The period with the most margin; `null` when none left any.                                        |
+| `overBudget`                                                                                       | array<[Components\OverBudget](../../Models/Components/OverBudget.md)>                              | :heavy_check_mark:                                                                                 | The periods in which the budget was exceeded.                                                      |

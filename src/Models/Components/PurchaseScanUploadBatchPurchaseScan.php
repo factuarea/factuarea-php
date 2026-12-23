@@ -414,6 +414,15 @@ class PurchaseScanUploadBatchPurchaseScan
     public ?PurchaseScanOrderMatching $orderMatching = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\PurchaseScanPendingExpenseMatching $pendingExpenseMatching
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pending_expense_matching')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\PurchaseScanPendingExpenseMatching|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?PurchaseScanPendingExpenseMatching $pendingExpenseMatching = null;
+
+    /**
      * @param  string  $id
      * @param  int  $version
      * @param  \Factuarea\Sdk\Models\Components\PurchaseScanUploadBatchSource  $source
@@ -467,9 +476,10 @@ class PurchaseScanUploadBatchPurchaseScan
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanUploadBatchSupplierResolution  $supplierResolution
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanUploadBatchConversionReadiness  $conversionReadiness
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanOrderMatching  $orderMatching
+     * @param  ?\Factuarea\Sdk\Models\Components\PurchaseScanPendingExpenseMatching  $pendingExpenseMatching
      * @phpstan-pure
      */
-    public function __construct(string $id, int $version, PurchaseScanUploadBatchSource $source, PurchaseScanUploadBatchStatus $status, string $originalFilename, string $mimeType, int $pageCount, \DateTime $receivedAt, PurchaseScanUploadBatchUploadedBy $uploadedBy, int $issueCount, array $availableActions, int $fileRevision, int $bytes, \DateTime $updatedAt, PurchaseScanUploadBatchPreview $preview, PurchaseScanUploadBatchReview $review, PurchaseScanUploadBatchExtraction $extraction, array $lines, array $issues, array $attempts, int $attemptsTotal, array $audit, int $auditTotal, bool $sourceRetained, PurchaseScanUploadBatchReviewFields $reviewFields, PurchaseScanUploadBatchAutomation $automation, bool $canSaveReview, bool $canConvert, bool $canLinkExisting, bool $canOverrideDuplicate, bool $canRetry, bool $canReplaceSource, bool $canArchive, bool $canRestore, bool $canDownloadSource, bool $canViewPurchaseInvoice, int $itemIndex, ?string $supplierId = null, ?string $supplierName = null, ?string $documentNumber = null, ?LocalDate $issueDate = null, ?string $currency = null, ?string $total = null, ?string $purchaseInvoiceId = null, ?PurchaseScanUploadBatchLastError $lastError = null, ?\DateTime $deferredUntil = null, ?PurchaseScanUploadBatchDeferredReason $deferredReason = null, ?int $extractionRevision = null, ?PurchaseScanUploadBatchDuplicate $duplicate = null, ?PurchaseScanUploadBatchLinkedPurchaseInvoice $linkedPurchaseInvoice = null, ?PurchaseScanUploadBatchSupplierResolution $supplierResolution = null, ?PurchaseScanUploadBatchConversionReadiness $conversionReadiness = null, ?PurchaseScanOrderMatching $orderMatching = null)
+    public function __construct(string $id, int $version, PurchaseScanUploadBatchSource $source, PurchaseScanUploadBatchStatus $status, string $originalFilename, string $mimeType, int $pageCount, \DateTime $receivedAt, PurchaseScanUploadBatchUploadedBy $uploadedBy, int $issueCount, array $availableActions, int $fileRevision, int $bytes, \DateTime $updatedAt, PurchaseScanUploadBatchPreview $preview, PurchaseScanUploadBatchReview $review, PurchaseScanUploadBatchExtraction $extraction, array $lines, array $issues, array $attempts, int $attemptsTotal, array $audit, int $auditTotal, bool $sourceRetained, PurchaseScanUploadBatchReviewFields $reviewFields, PurchaseScanUploadBatchAutomation $automation, bool $canSaveReview, bool $canConvert, bool $canLinkExisting, bool $canOverrideDuplicate, bool $canRetry, bool $canReplaceSource, bool $canArchive, bool $canRestore, bool $canDownloadSource, bool $canViewPurchaseInvoice, int $itemIndex, ?string $supplierId = null, ?string $supplierName = null, ?string $documentNumber = null, ?LocalDate $issueDate = null, ?string $currency = null, ?string $total = null, ?string $purchaseInvoiceId = null, ?PurchaseScanUploadBatchLastError $lastError = null, ?\DateTime $deferredUntil = null, ?PurchaseScanUploadBatchDeferredReason $deferredReason = null, ?int $extractionRevision = null, ?PurchaseScanUploadBatchDuplicate $duplicate = null, ?PurchaseScanUploadBatchLinkedPurchaseInvoice $linkedPurchaseInvoice = null, ?PurchaseScanUploadBatchSupplierResolution $supplierResolution = null, ?PurchaseScanUploadBatchConversionReadiness $conversionReadiness = null, ?PurchaseScanOrderMatching $orderMatching = null, ?PurchaseScanPendingExpenseMatching $pendingExpenseMatching = null)
     {
         $this->id = $id;
         $this->version = $version;
@@ -524,5 +534,6 @@ class PurchaseScanUploadBatchPurchaseScan
         $this->supplierResolution = $supplierResolution;
         $this->conversionReadiness = $conversionReadiness;
         $this->orderMatching = $orderMatching;
+        $this->pendingExpenseMatching = $pendingExpenseMatching;
     }
 }

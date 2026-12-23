@@ -1,0 +1,12 @@
+# TriggeredRule
+
+
+## Fields
+
+| Field                                                                           | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `ruleId`                                                                        | *string*                                                                        | :heavy_check_mark:                                                              | Identifier (UUID v7) of the rule.                                               |
+| `type`                                                                          | [Operations\TriggeredRuleType](../../Models/Operations/TriggeredRuleType.md)    | :heavy_check_mark:                                                              | Type of the rule.                                                               |
+| `accountId`                                                                     | *string*                                                                        | :heavy_check_mark:                                                              | Identifier (UUID v7) of the account; `null` when the rule covers every account. |
+| `since`                                                                         | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                   | :heavy_check_mark:                                                              | Start of the episode (ISO 8601).                                                |
+| `cooldownHours`                                                                 | *int*                                                                           | :heavy_check_mark:                                                              | Cooldown of the rule in hours.                                                  |

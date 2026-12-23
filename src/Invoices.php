@@ -5188,6 +5188,7 @@ class Invoices
      *
      * Emails a payment reminder to the customer for this invoice. Accepts optional `email`, `subject`, `message`, `cc`, `bcc` overrides.
      * - 422 `reminder_not_applicable` when no reminder can be sent, e.g. the invoice was replaced by a corrective invoice (remind from the corrective) or nothing is outstanding after its corrective invoices.
+     * - 422 `invoice_in_sepa_batch` while the invoice is in an issued or sent SEPA collection batch: the bank collects it. It clears if the item is returned or rejected, or the batch is cancelled.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesSendReminderRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1InvoicesSendReminderResponse

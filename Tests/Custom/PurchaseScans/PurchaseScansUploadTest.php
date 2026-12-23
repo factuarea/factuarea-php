@@ -66,12 +66,23 @@ final class PurchaseScansUploadTest extends TestCase
 
     private function successEnvelope(): string
     {
-        $spec = json_decode(
-            (string) file_get_contents(__DIR__.'/../../../spec/openapi.json'),
-            true,
-            flags: JSON_THROW_ON_ERROR,
-        );
-        $envelope = $spec['paths']['/companies/{company}/purchase-scans']['post']['responses']['202']['content']['application/json']['examples']['success']['value'];
+        // Decoding the whole pinned document takes more than the default 128 MB. The limit is
+        // lifted only while the example is read, and the decoded document is released at once.
+        $memoryLimit = (string) ini_get('memory_limit');
+        ini_set('memory_limit', '-1');
+
+        try {
+            $spec = json_decode(
+                (string) file_get_contents(__DIR__.'/../../../spec/openapi.json'),
+                true,
+                flags: JSON_THROW_ON_ERROR,
+            );
+            $envelope = $spec['paths']['/companies/{company}/purchase-scans']['post']['responses']['202']['content']['application/json']['examples']['success']['value'];
+            unset($spec);
+        } finally {
+            ini_set('memory_limit', $memoryLimit);
+        }
+
         $first = $envelope['data']['accepted'][0];
         $first['original_filename'] = 'factura-1.pdf';
         $first['item_index'] = 0;

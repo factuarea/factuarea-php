@@ -1,0 +1,8 @@
+# PublicApiV1BankReconciliationsPreviewResponseBody
+
+
+## Fields
+
+| Field                                                                                                              | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `data`                                                                                                             | [Components\BankReconciliationPreview](../../Models/Components/BankReconciliationPreview.md)                       | :heavy_check_mark:                                                                                                 | What a reconciliation would write, computed without writing anything. It has no `id`: it is not a stored resource. |

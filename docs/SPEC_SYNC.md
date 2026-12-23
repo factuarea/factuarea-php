@@ -7,18 +7,26 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
-## Wave note — 2026-12-23
+## Wave note — banking and treasury
 
-The pinned `spec/openapi.json` of this wave (`0.15.0`) is the document the portal
-published on 2026-12-23 (SHA-256
-`181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b`, 1022
-operations over 815 paths). Its canonical fingerprint is
-`10e489175514db4805fd8b89bd1248d0a7660534ba41f23bec57de6815cd4a38`, the same as
-the published document's. It comes from the JavaScript procedure of
-`factuarea-node`; the `jq` digests of the compare step are comparable only with
-each other, never with this value.
+The pinned `spec/openapi.json` of this wave (`0.16.0`) is the final contract of
+banking and treasury, in the form the documentation portal serves it (SHA-256
+`6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6`, 1168
+operations over 924 paths). Its canonical fingerprint is
+`b2e1882ee6f8a8e4e7ddc9b6c52d8d0872dba167a3f382438e5ec13c0c2b2f16`. It comes from
+the JavaScript procedure of `factuarea-node`; the `jq` digests of the compare step
+are comparable only with each other, never with this value. The previous wave
+(`0.15.0`) pinned the document published on 2026-12-23 (SHA-256
+`181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b`).
 
-Since this wave, a run whose generation would move a released argument fails in
+**Until the portal publishes banking and treasury, do not merge a Spec sync pull
+request.** `$SPEC_URL` still serves an earlier contract, so any run (schedule,
+dispatch or manual) finds a difference and opens a `spec-sync/update` pull request
+that replaces this pin with an older one and withdraws the banking and treasury
+operations. Close it or leave it unmerged. Once the portal publishes this
+contract, the compare step finds nothing to do.
+
+Since `0.15.0`, a run whose generation would move a released argument fails in
 PHPUnit and opens no pull request (see
 [`REGENERATION.md`](REGENERATION.md#overlay-new-arguments-at-the-end)).
 
@@ -28,11 +36,7 @@ State of the three pieces:
   that repo dispatches here.
 - **`schedule`** of this receiver: active (restored 2026-11-05, evidence in the
   workflow header).
-- **Receiver runs on PHP 8.3.** From 2026-12-12 to this wave every run failed:
-  the workflow installs the latest Speakeasy, whose 1.814.4 pinned `laravel/pint`
-  1.32.3 (PHP 8.3) in the generated `composer.json`, and `composer install` ran on
-  PHP 8.2. The `spec-sync/update` pull request of 2026-11-30 stayed 34 operations
-  behind; this wave replaces it.
+- **Receiver** runs on PHP 8.3.
 
 ---
 
