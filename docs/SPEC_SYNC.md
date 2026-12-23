@@ -62,7 +62,9 @@ What it does:
 3. If they differ: re-pins the spec (pretty-printed), regenerates with the
    Speakeasy CLI (the retry-casing overlay in `.speakeasy/workflow.yaml` is
    applied automatically), installs dependencies, and runs PHPUnit on PHP 8.3.
-4. Opens a **pull request** with the diff. It **never pushes to `main`** — every
+4. Opens a **pull request** with the diff, from a separate job: the one that runs the
+   generator and the tests has read-only permissions, and this one only applies the
+   resulting patch. It **never pushes to `main`** — every
    spec change is reviewed, the version bumped, and the changelog updated by hand.
 
 ### Required secret

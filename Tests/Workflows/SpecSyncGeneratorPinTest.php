@@ -29,6 +29,20 @@ final class SpecSyncGeneratorPinTest extends TestCase
         $this->assertStringContainsString('speakeasy run --target all --auto-yes --skip-testing --pinned', $workflow);
     }
 
+    public function test_the_job_that_runs_the_generated_code_cannot_write_to_the_repository(): void
+    {
+        $workflow = self::read('.github/workflows/spec-sync.yml');
+        $openPr = strpos($workflow, "\n  open-pr:\n");
+        $this->assertNotFalse($openPr);
+        $generation = substr($workflow, 0, $openPr);
+        $publication = substr($workflow, $openPr);
+
+        $this->assertMatchesRegularExpression('/^permissions:\n  contents: read\n(?!  )/m', $generation);
+        $this->assertDoesNotMatchRegularExpression('/^\s*[a-z-]+:\s*write\b/m', $generation);
+        $this->assertStringContainsString('speakeasy run', $generation);
+        $this->assertDoesNotMatchRegularExpression('~speakeasy run|composer install|vendor/bin/~', $publication);
+    }
+
     public function test_the_workflow_and_the_generator_configuration_name_the_same_version(): void
     {
         $this->assertSame(1, preg_match('/SPEAKEASY_VERSION: "([0-9.]+)"/', self::read('.github/workflows/spec-sync.yml'), $job));
