@@ -2,13 +2,13 @@ lockVersion: 2.0.0
 id: 98d34df7-c69e-4c42-ac3e-efa7417c1332
 management:
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
   releaseVersion: 0.14.0
 persistentEdits:
-  generation_id: 8b8d1f10-13cb-438f-8ed9-6ea5e8d11aea
-  pristine_commit_hash: 5d8015e9c3151cd474668bdd1348e507518f4f6e
-  pristine_tree_hash: 6b700cea3a3b1ec4e4b6adf1ce8e822b2bfdc512
+  generation_id: 1bbbcaeb-4704-44e6-a6b5-7d3f6ee9f570
+  pristine_commit_hash: 82efc6746d6a248904ec78b0df50a7f0eeb9049e
+  pristine_tree_hash: c543ab4126252dc0fbae189239bb85c39254a4d8
 features:
   php:
     additionalProperties: 0.1.1
@@ -2385,8 +2385,8 @@ trackedFiles:
     pristine_git_object: 168e5b87eca0d7bfc5e8d04f18c884e3b07f9738
   docs/Models/Components/CreateBusinessContactV1Request.md:
     id: 9a3ce5a0291d
-    last_write_checksum: sha1:9d02b6132b203ef5319573772b286d573098dd0b
-    pristine_git_object: 1b2f136d5033e5fafabf41c529bbd0d5623b3e94
+    last_write_checksum: sha1:d5d7051942dee1bfe8824392647a5638cffba88d
+    pristine_git_object: c2ac5fd4a80328957f49536db58a61ca372bb78a
   docs/Models/Components/CreateBusinessContactV1RequestAddress.md:
     id: ff1ec239d91b
     last_write_checksum: sha1:5b84951b9bc37685ea35903a81ba1ce1bb707279
@@ -5897,8 +5897,8 @@ trackedFiles:
     pristine_git_object: d8f449a4cab74b8092d09abad1abfe05b301d57f
   docs/Models/Components/ImportBusinessContactsV1Request.md:
     id: daf32bb8db50
-    last_write_checksum: sha1:934919be50dcefe873bf4b31776385eae321d2fa
-    pristine_git_object: 8488152006d917f7d8ef9bdea718abaecb103f31
+    last_write_checksum: sha1:b306f670f5b5ab2d3d60dd932b2d88c9f985dcfd
+    pristine_git_object: bd77916d6660132504c78e197d0f01094d263174
   docs/Models/Components/ImportBusinessContactsV1RequestConflictStrategy.md:
     id: 010f4593c715
     last_write_checksum: sha1:316b0235b716fb08776393f85b94061bb71757ba
@@ -5917,32 +5917,32 @@ trackedFiles:
     pristine_git_object: 5f8d50e54eedc22db80c5e7c2eb997ea1d2c656f
   docs/Models/Components/ImportPurchaseOrdersV1Request.md:
     id: 663a46fd8e9d
-    last_write_checksum: sha1:8d77193a0a8fccc6334f1640a7452d0b2f822548
-    pristine_git_object: fd605b801d16028b59c6e417eb1b028f835fe62c
+    last_write_checksum: sha1:fe8e6f7899dd0414f2dc7d5f74378ee5fa8feb43
+    pristine_git_object: ac125e275a71862594ac6d26913ce8d8a18d3d7f
   docs/Models/Components/ImportPurchaseOrdersV1RequestFile.md:
     id: a3d7aecc8b89
     last_write_checksum: sha1:c0a1c9e1ca9bc19ad4153b2a2326879d9c59d030
     pristine_git_object: 16d2bd0b09150da2010caf4e2801d0ebbed9a775
   docs/Models/Components/ImportSalesOrdersV1Request.md:
     id: 8dc3cc81da16
-    last_write_checksum: sha1:0db7aae0378aa52ae16687c4d1f4b83acefafbd7
-    pristine_git_object: d47158992072e878525900d5da2d6339356002e4
+    last_write_checksum: sha1:626df6672a2e734f527dab1ee2b7109ee8fde3c9
+    pristine_git_object: 1bc56c55aab76867b0708c3b514646e327658398
   docs/Models/Components/ImportSalesOrdersV1RequestFile.md:
     id: 2749180e9942
     last_write_checksum: sha1:6ccf62125797334c94658106573ad89436c40996
     pristine_git_object: 4caca7a0ca02b4217a844d8f972130c18a501700
   docs/Models/Components/ImportWarehouseStockV1Request.md:
     id: 87f4ffd93a01
-    last_write_checksum: sha1:ae9022e919f0da67db916bc9ea86d1031e200c3e
-    pristine_git_object: 621ca485636a084332613e065650d7fb9efdccc1
+    last_write_checksum: sha1:eb8741b1bb62ddc92d8e52d21ddccaf0de89c210
+    pristine_git_object: c1f04434b90a46b35bdb0c748a0457d06eec2201
   docs/Models/Components/ImportWarehouseStockV1RequestFile.md:
     id: e780a421e8fc
     last_write_checksum: sha1:923d9a66e79986bd8533f978aa033c2ca4f54629
     pristine_git_object: 17309962dbf8c4c9e3f32fd9c8fc6dbf5120106d
   docs/Models/Components/ImportWarehousesV1Request.md:
     id: 8fe0e0deba03
-    last_write_checksum: sha1:88cc86bfc8eedd9ed69241acb4511a75092c0505
-    pristine_git_object: ec46123680845d41fbf5b7e01d8d546c9e3a0bf9
+    last_write_checksum: sha1:7a2902a01b77ae2b5038e47fb4c653e73124d8df
+    pristine_git_object: dca6d4338735d0ab8454dfa2e59e9ee952036da7
   docs/Models/Components/ImportWarehousesV1RequestFile.md:
     id: 1aaabd8634bd
     last_write_checksum: sha1:65cedb907b1b2a4703db9cd9022e0569db292904
@@ -8353,8 +8353,8 @@ trackedFiles:
     pristine_git_object: 9eafebe1d496d6f684326db45b375429b032cf27
   docs/Models/Components/PreviewBusinessContactImportV1Request.md:
     id: a6f18e6542fc
-    last_write_checksum: sha1:c4a3a68b953ba251f609434a0768b41b5c54ed5c
-    pristine_git_object: d6852624729a13b7eab96e9f41f6c386fcb77ac6
+    last_write_checksum: sha1:ec8336846dad197da4ba43e11e5b3e7f89aaf6b5
+    pristine_git_object: 5e1a1343fe11f5cad8184754c93a21519b111d29
   docs/Models/Components/PreviewBusinessContactImportV1RequestConflictStrategy.md:
     id: e378826cdff9
     last_write_checksum: sha1:1e2aff1dfba0964ec91ba02d3f6658ee35f5054d
@@ -13553,8 +13553,8 @@ trackedFiles:
     pristine_git_object: 282bba0f0f48152c69cf3b28052425aba26b0d61
   docs/Models/Components/UpdateBusinessContactV1Request.md:
     id: 948a5ce5a5a9
-    last_write_checksum: sha1:5d440b79064c950d763711569504c0921bdf1f91
-    pristine_git_object: 22b4d0112b3ca88d393f4750aea9eeb74f5f64cc
+    last_write_checksum: sha1:5258177bc454e454865e9a20be9b4e7c18158050
+    pristine_git_object: 8a711a84d378d51d06a28fd9d2e9ebb84d577ce9
   docs/Models/Components/UpdateBusinessContactV1RequestAddress.md:
     id: e76ab79c77fd
     last_write_checksum: sha1:13f1998c7094b19604dc0e3121bcaaf6f18318cb
@@ -29029,8 +29029,8 @@ trackedFiles:
     pristine_git_object: c02b87233fc01a5fa6329471303db0a69f337e98
   docs/sdks/buyer/README.md:
     id: d5fcc50fc484
-    last_write_checksum: sha1:1034e4583b0a69b395e297d24bf81bc79685ba2b
-    pristine_git_object: 3a4c557238b24dea8386190c35aa7245c679b2d1
+    last_write_checksum: sha1:bc9e10634e3433b7e44bf23e1d00d7f40540825e
+    pristine_git_object: 1af3e0e481a28f507afc2ec8ea6773ff372db360
   docs/sdks/buyeridentity/README.md:
     id: 7eb5849a2073
     last_write_checksum: sha1:6d15646844abaf25ba6ebf39db6132df4a3dbea5
@@ -29493,8 +29493,8 @@ trackedFiles:
     pristine_git_object: 9340c07f0823f04b968dfbd9ca5e69a539894293
   docs/sdks/salesorders/README.md:
     id: b59874ba3d1a
-    last_write_checksum: sha1:05181e965902044b83bd7e1c72957d135e000641
-    pristine_git_object: 76764ab59ea89afc663722517bd7aff45be46de5
+    last_write_checksum: sha1:799f894ab7acce3f7dfbf898b38db5bc0df52509
+    pristine_git_object: bd407186ba500dbdb069859177c998b4f30c5d75
   docs/sdks/salesordersimports/README.md:
     id: 5d51397e9c5c
     last_write_checksum: sha1:7baca03e255d0d96ceec697f498cc24c28b3daaf
@@ -29849,8 +29849,8 @@ trackedFiles:
     pristine_git_object: d7efdf325505f01a842453431985368328a26b76
   src/Buyer.php:
     id: bb197cb88c70
-    last_write_checksum: sha1:ea607845a8d9c0fd821a0383d480f2de693c343d
-    pristine_git_object: c02a37605acc049bf314963d0c6160f74fccd7e6
+    last_write_checksum: sha1:fe23161b9e59a99fe5d5b277393ddb7ae0a338d3
+    pristine_git_object: 9c07b276aff74ccd2cc99476a08b5468e4261d92
   src/BuyerIdentity.php:
     id: 189e9ce048aa
     last_write_checksum: sha1:a0df91937a26b5ee8432ea1099e2cd076eaa736e
@@ -32473,8 +32473,8 @@ trackedFiles:
     pristine_git_object: 0ee8f7fcd7d978df1cceb6cd4229c8d9bb20ef2b
   src/Models/Components/CreateBusinessContactV1Request.php:
     id: 7adfa212944b
-    last_write_checksum: sha1:9f89a161563ad4b17487009d1c44203802b77dc7
-    pristine_git_object: 50706064e2c7fc86bfd597e956b32368e4a15ebe
+    last_write_checksum: sha1:88b96a038e09c243317872ac8ef4f107ffef0eaa
+    pristine_git_object: 0eb8f6f64f025ac71a320c27eca5ca8d63b3f6ad
   src/Models/Components/CreateBusinessContactV1RequestAddress.php:
     id: 89e6a7efe91b
     last_write_checksum: sha1:0c50fe4ece1818d219dff454578da17df7dda8c3
@@ -35825,8 +35825,8 @@ trackedFiles:
     pristine_git_object: 3b8274deeed6ed8ed3b6872c71cd645f5b1d8898
   src/Models/Components/ImportBusinessContactsV1Request.php:
     id: e6f100b04d05
-    last_write_checksum: sha1:fb1c43ccad67fce8b2ab867f26bacda436f726be
-    pristine_git_object: ef3c4db7a969023ae85a13fc4bf611f2f0c89e2f
+    last_write_checksum: sha1:579ef634bf3db25e9a4a91954cfb21591cdf7c8d
+    pristine_git_object: 934bae398b2b1a37d34015897e3d6fa4bfaffd16
   src/Models/Components/ImportBusinessContactsV1RequestConflictStrategy.php:
     id: a6d8885aa823
     last_write_checksum: sha1:98a70bb678e5d4864cd4c9cba37685e54f67509e
@@ -35845,32 +35845,32 @@ trackedFiles:
     pristine_git_object: 2e5e2eb3c2ddcc97fd4c90a09d04c3e74e092372
   src/Models/Components/ImportPurchaseOrdersV1Request.php:
     id: 26fc0b3897a5
-    last_write_checksum: sha1:2c379a6cc73d45816007764d288764a9ec68fecb
-    pristine_git_object: e391af4b9bb4da0f1868bd47f09925ca1065c217
+    last_write_checksum: sha1:c67a552c193f2830a9ed59b4f1e91271bdb14070
+    pristine_git_object: faf44b989575c1f4e142aeea48f77da8b0bea4ba
   src/Models/Components/ImportPurchaseOrdersV1RequestFile.php:
     id: ba0020a46b44
     last_write_checksum: sha1:c365329eb91c26e7a628b4cb4304c6c8f495821f
     pristine_git_object: 412d38fa629ad27af9af82624bf9cd7661c52d9c
   src/Models/Components/ImportSalesOrdersV1Request.php:
     id: f3ee8c562353
-    last_write_checksum: sha1:356e56e9ea1400c493218dca26279b2ccc7bdfd7
-    pristine_git_object: 5704f32d6e2ca64eb371c7be81dcad74315cb61a
+    last_write_checksum: sha1:3d3db0b015d0270b7415d50d7d6d8f9645a0a696
+    pristine_git_object: 89874029f5a7c8a673577e3d61ea7c5e2e5fe3b9
   src/Models/Components/ImportSalesOrdersV1RequestFile.php:
     id: c676d65f00cf
     last_write_checksum: sha1:49d7a0597d48308f6deadc0f278e5102f9a87ee3
     pristine_git_object: 9f4a25d42c925de8c9013492f5847a2a95f304ab
   src/Models/Components/ImportWarehouseStockV1Request.php:
     id: 0ee4dc4fbf46
-    last_write_checksum: sha1:47ba39df3b4ad413fa8c67bfa5414d525d74478d
-    pristine_git_object: afa9a0394e2d76614933b3995ebc2e90276b98e7
+    last_write_checksum: sha1:8905dd7258cbfd00c407387c6ee961143d5752c6
+    pristine_git_object: 509bb01da77062a24283eab64fe68156c08c4421
   src/Models/Components/ImportWarehouseStockV1RequestFile.php:
     id: 4e3f29ed59ab
     last_write_checksum: sha1:23252b33e603e6c3668cc8d15b390dc475457266
     pristine_git_object: b2ce8043fee8a69c73107c04408f15c131224052
   src/Models/Components/ImportWarehousesV1Request.php:
     id: fea9f3fe66b6
-    last_write_checksum: sha1:35ff80be9e3fd21c552ec0e0e8e5a0fae4a611e1
-    pristine_git_object: e9d2de2d854b0d59d3b8535c2a5ecd772849c5d0
+    last_write_checksum: sha1:05cc997521e6af705a18fc1e5f26589383e593b4
+    pristine_git_object: b5d7de4f2c8ddbe86063878fcb72f1993b961a2c
   src/Models/Components/ImportWarehousesV1RequestFile.php:
     id: 29424f0540c5
     last_write_checksum: sha1:f6405386607d22acf6cc0a70d62f305dfb173b89
@@ -38257,8 +38257,8 @@ trackedFiles:
     pristine_git_object: d300090241101bc599e3727e980da33ea6aa92a3
   src/Models/Components/PreviewBusinessContactImportV1Request.php:
     id: e6da0f62e285
-    last_write_checksum: sha1:0fcf111b546116247b54e4386b04cce51969d3b9
-    pristine_git_object: ddd4ebd71822f0a55bb9733e42dec2904a307533
+    last_write_checksum: sha1:fe3f44d0e52cee6b3c45950afb2685ed56a18227
+    pristine_git_object: 22d2f5efe96c013fdc3ae45acb4205891a278cc6
   src/Models/Components/PreviewBusinessContactImportV1RequestConflictStrategy.php:
     id: 7a62dcabe07f
     last_write_checksum: sha1:7b8156464b6796acdeb1b019ebe4087f9d994b28
@@ -43421,8 +43421,8 @@ trackedFiles:
     pristine_git_object: 1124e00d1f6515ded1573f15486f0093fed3b7a0
   src/Models/Components/UpdateBusinessContactV1Request.php:
     id: f33c9c871c36
-    last_write_checksum: sha1:08a26d902bfb893af0ce06b4fc55e56f5a59dd9c
-    pristine_git_object: 186e5bd172172206fff9fd315f6ba39ab184ea3d
+    last_write_checksum: sha1:da02a6b55893cae2c1a4fcbe7087595fb98c9ad5
+    pristine_git_object: 3c753b72fde3bc52f9b18abafb987ead7b51be64
   src/Models/Components/UpdateBusinessContactV1RequestAddress.php:
     id: 93ac28f6ae77
     last_write_checksum: sha1:196e29caa976eb147c9b8b0dbe013a52442af7e7
@@ -58977,12 +58977,12 @@ trackedFiles:
     pristine_git_object: 481e97196ddc16a5987aacbcd1720ae37df4682d
   src/SDKConfiguration.php:
     id: 9d60ab0bec0b
-    last_write_checksum: sha1:3c9a97e9e4d454988aee0ec63e9ad95a449bf7fb
-    pristine_git_object: 3c861cdc585a3399d537adb69b157f1f2afc1cc3
+    last_write_checksum: sha1:2103f3dd665a226b593a5653de988569482fa6a3
+    pristine_git_object: f8aec35f6be40b567b58236355982f19e909e08b
   src/SalesOrders.php:
     id: a67e3e60cdb7
-    last_write_checksum: sha1:f59b1dbd041dd99d34ccab85552888dbcda8de49
-    pristine_git_object: 3dbbfa65491d3ee4a2a1a04928c8b4777e96c97f
+    last_write_checksum: sha1:f67d5c34f01e5bd619ab75c169cdf6451260e62b
+    pristine_git_object: ad322b18974b174d6991050600c0ae7e679ae28e
   src/SalesOrdersImports.php:
     id: 0e9387dbb4a8
     last_write_checksum: sha1:249413721a68ce1e73e7f644d130cd778a58de47

@@ -36,6 +36,15 @@ class CreateBusinessContactV1Request
     public array $roles;
 
     /**
+     * Confirmation that another contact of the company may keep the same tax ID or alternative identification (for example another site or centre of the same entity). Send `true` only after confirming it with the person; without it, or with `false`, a fiscal identity already used by another contact is rejected with 409. It is a permission of this request: it is not stored and never returned.
+     *
+     * @var ?bool $allowDuplicateTaxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('allow_duplicate_tax_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $allowDuplicateTaxId = null;
+
+    /**
      *
      * @var ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddress $address
      */
@@ -278,6 +287,7 @@ class CreateBusinessContactV1Request
      * @param  string  $name
      * @param  \Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestKind  $kind
      * @param  array<\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestRole>  $roles
+     * @param  ?bool  $allowDuplicateTaxId
      * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddress  $address
      * @param  ?array<string>  $billingEmails
      * @param  ?array<string>  $tags
@@ -307,11 +317,12 @@ class CreateBusinessContactV1Request
      * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestSupplierProfile  $supplierProfile
      * @phpstan-pure
      */
-    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null)
+    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?bool $allowDuplicateTaxId = null, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null)
     {
         $this->name = $name;
         $this->kind = $kind;
         $this->roles = $roles;
+        $this->allowDuplicateTaxId = $allowDuplicateTaxId;
         $this->address = $address;
         $this->billingEmails = $billingEmails;
         $this->tags = $tags;

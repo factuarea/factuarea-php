@@ -25,7 +25,7 @@ class ImportWarehousesV1Request
     public ImportWarehousesV1RequestFile $file;
 
     /**
-     * Map of file column header to warehouse field. It must include at least `code`, `name`, `address_line1`, `city` and `postal_code`.
+     * Map of file column header to warehouse field. It must include at least `code`, `name`, `address_line1`, `city` and `postal_code`. Send one part per entry, named `mapping[Column header]`, or a single `mapping` part with the whole object as JSON; use JSON when a header contains `]`.
      *
      * @var array<string, string> $mapping
      */
