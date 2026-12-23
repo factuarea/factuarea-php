@@ -11,7 +11,8 @@ ever unavailable.
 
 | Path                     | Owner      | Regenerated? |
 | ------------------------ | ---------- | ------------ |
-| `src/` (except `Custom/`) | Speakeasy  | **Yes** — never edit by hand |
+| `src/` (except `Custom/`) | Speakeasy  | **Yes** — never edit by hand, save the files listed in `.genignore` |
+| Files in `.genignore`    | maintainers | **No** — see [Generated files maintained by hand](#generated-files-maintained-by-hand) |
 | `src/Custom/`            | maintainers | **No** — hand-written runtime helpers |
 | `Tests/`                 | maintainers | **No** — hand-written tests |
 | `spec/openapi.json`      | upstream   | replaced on spec update (pinned copy) |
@@ -22,6 +23,36 @@ code.** Speakeasy only writes files it tracks in `.speakeasy/gen.lock`. Anything
 under `src/Custom/` and `Tests/` is untracked and therefore safe. The hand-written
 runtime (webhook verifier, idempotency client, page iterator, client factory) lives
 entirely in `src/Custom/` for this reason.
+
+---
+
+## Generated files maintained by hand
+
+Two files of the generated layer carry a rule the SDK cannot do without and are
+listed in `.genignore`, so Speakeasy does not write them:
+
+| File | Hand edit | Rule it calls |
+| --- | --- | --- |
+| `src/Utils/PathParameters.php` | `encodeSegments()` around every path value | `Custom\Request\PathParameter`: percent-encodes the value into one segment; refuses `""`, `.` and `..` |
+| `src/Utils/SecurityClient.php` | a check before each of its four send methods | `Custom\Request\BaseUrl`: credentials only travel over `https://`, or `http://` to loopback |
+
+`gen.yaml` also sets `php.fixFlags.encodePathParams: true`, the generator's own
+encoding. It does not cover `.` and `..` (percent-encoding leaves dots as they
+are), so the hand edit stays. With the file in `.genignore` the two never apply
+to the same value; if a future generator also encodes somewhere else,
+`Tests/Custom/Request/PathParameterTest.php` fails because the value arrives
+encoded twice.
+
+After a regeneration run `composer test`: `PathParameterTest` and `BaseUrlTest`
+go through generated methods and fail if either rule is missing. To take a newer
+version of one of these files from the generator (for instance after upgrading
+Speakeasy):
+
+1. Comment out its line in `.genignore` and regenerate.
+2. Compare with `git diff` and put the hand edit back on the new version.
+3. Restore the line, run `composer test` and commit both.
+
+The header comment of each file says the same, for whoever opens it first.
 
 ---
 
@@ -72,7 +103,9 @@ pinned document and regenerate (below). Bump the version in
 Prerequisites:
 
 - [Speakeasy CLI](https://www.speakeasy.com/docs/speakeasy-cli/getting-started)
-  (`brew install speakeasy-api/homebrew-tap/speakeasy`).
+  in the version `speakeasyVersion` names in `.speakeasy/workflow.yaml`. The Spec
+  sync workflow downloads that release and checks its SHA-256, so to upgrade the
+  generator change the version in both files and the checksum in the workflow.
 - A Speakeasy API key for the `factuarea/factuarea` workspace, provided via the
   `SPEAKEASY_API_KEY` environment variable. **Never commit the key or paste it
   into any file.**
@@ -80,8 +113,11 @@ Prerequisites:
 Run, from the repo root:
 
 ```bash
-SPEAKEASY_API_KEY="…" speakeasy run --target all --auto-yes --skip-testing
+SPEAKEASY_API_KEY="…" speakeasy run --target all --auto-yes --skip-testing --pinned
 ```
+
+`--pinned` runs the installed binary instead of downloading the one the workflow
+file names, so install that same version first.
 
 This reads `.speakeasy/workflow.yaml`, applies the overlays (see below), and
 regenerates `src/`, `docs/`, `composer.json`, `phpunit.xml`, etc. Then:

@@ -25,7 +25,8 @@ State of the three pieces:
 - **`schedule`** of this receiver: active (restored 2026-11-05, evidence in the
   workflow header).
 - **Receiver runs on PHP 8.3.** From 2026-12-12 to this wave every run failed:
-  the workflow installs the latest Speakeasy, whose 1.814.4 pinned `laravel/pint`
+  the workflow installed the latest Speakeasy (it now installs a pinned release,
+  checked against its SHA-256), whose 1.814.4 pinned `laravel/pint`
   1.32.3 (PHP 8.3) in the generated `composer.json`, and `composer install` ran on
   PHP 8.2. The `spec-sync/update` pull request of 2026-11-30 stayed 34 operations
   behind; this wave replaces it.
