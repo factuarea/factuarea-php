@@ -13,6 +13,13 @@ annotated `v*` tag, and the rest is automated (design D6, task 5.2).
    - Add a `## [x.y.z] — YYYY-MM-DD` section to [`CHANGELOG.md`](../CHANGELOG.md).
    - If the default `Factuarea-Version` changed, update
      `FactuareaVersionHook::DEFAULT_VERSION` and [`docs/VERSIONING.md`](VERSIONING.md).
+   - Refresh the released signatures and review the diff of
+     `Tests/Custom/Compatibility/published-signatures.txt`. New lines and new
+     arguments at the end are expected; anything that moves or disappears is a
+     breaking change and needs its changelog entry:
+     ```bash
+     UPDATE_PUBLISHED_SIGNATURES=1 vendor/bin/phpunit Tests/Custom/Compatibility
+     ```
 2. **Tag** the commit and push the tag:
    ```bash
    git tag -a v0.1.0 -m "v0.1.0"

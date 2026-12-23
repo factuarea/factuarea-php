@@ -1,5 +1,5 @@
 workflowVersion: 1.0.0
-speakeasyVersion: 1.814.7
+speakeasyVersion: 1.814.8
 sources:
     Factuarea Public API:
         inputs:
@@ -9,6 +9,8 @@ sources:
             - location: .speakeasy/overlays/product-options-namespace.yaml
             - location: .speakeasy/overlays/drop-speakeasy-pagination.yaml
             - location: .speakeasy/overlays/face-no-retry.yaml
+            - location: .speakeasy/overlays/keep-published-model-names.yaml
+            - location: .speakeasy/overlays/append-new-arguments.yaml
         output: .speakeasy/out.openapi.yaml
         registry:
             location: registry.speakeasyapi.dev/factuarea/factuarea/factuarea-public-api

@@ -80,7 +80,8 @@ or renamed, its concrete replacement.
 | `0.12.0`    | `2026-10-01`        | Investment goods, expense category management, the Modelo 130 filing mark, the VAT registers and the Stripe auto-invoicing settings for customers outside Spain: +15/−0 operations, all 751 generated; 3 resource classes and 98 model classes added, none removed, 2 renamed, 1 request class of the PDF template preview re-pointed back. |
 | `0.13.0`    | `2026-10-01`        | Orders, stock, purchasing, returns, carriers and storefront (the ERP release): +218/−0 operations, 969 over 774 paths, all 969 generated; 52 resource classes and 1,579 model classes added, 24 classes replaced by renamed ones, 42 webhook events and 33 API key scopes added. |
 | `0.14.0`    | `2026-10-01`        | Self-billing, purchase receipts and the VeriFactu XML: +53/−0 operations, 1022 over 815 paths, all 1022 generated; 8 resource classes and 326 model classes added, 5 enums renamed, 6 webhook events and 2 API key scopes added; PHP 8.3 minimum. |
-| `0.14.1`    | `2026-10-01`        | Path parameters are percent-encoded, the base URL must be `https://` (or loopback) and webhook verification requires a secret: +0/−0 operations, same pin, no signature changes. |
+| `0.15.0`    | `2026-10-01`        | Contact imports send every role and contacts can confirm a shared tax ID: +0/−0 operations, 1022 over 815 paths, all 1022 generated; no class added or removed and no released argument moves. |
+| `0.15.1`    | `2026-10-01`        | Path parameters are percent-encoded, the base URL must be `https://` (or loopback) and webhook verification requires a secret: +0/−0 operations, same pin, no signature changes. |
 
 When a new spec is pinned (see [`SPEC_SYNC.md`](SPEC_SYNC.md)):
 

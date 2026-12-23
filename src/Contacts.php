@@ -1547,7 +1547,7 @@ class Contacts
      * Import contacts from CSV with target roles, field mapping, conflict strategy and optional `dry_run`.
      * - Returns an `import_uuid` with 200 (sync) or 202 (queued); `dry_run` is synchronous and uses no quota.
      * - Exhausted allowance returns 429 `import_row_quota_exceeded`; an empty file 422 subcode `empty_import`.
-     * - CSV, TXT, XLSX or XLS up to 10 MB.
+     * - CSV, TXT, XLSX or XLS up to 10 MB and 25,000 data rows, or 422 `import_row_limit_exceeded`: split the file.
      * - A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
      *
      * @param  \Factuarea\Sdk\Models\Components\ImportBusinessContactsV1Request  $body
@@ -2050,7 +2050,8 @@ class Contacts
     /**
      * Preview a contact import
      *
-     * Validate a contact import without writing. Each row is classified as `create`, `update`, `add_role`, `merge_candidate`, `skip`, `conflict` or `invalid`; ambiguous identities are never merged automatically. A file containing only column headers returns 200 with total 0, no rows and source_headers preserved in their original order, so clients can inspect template columns before adding data.
+     * Validate a contact import without writing. Each row is classified as `create`, `update`, `add_role`, `merge_candidate`, `skip`, `conflict` or `invalid`; ambiguous identities are never merged automatically. A file with only column headers returns 200 with total 0 and `source_headers` in their original order.
+     * - Up to 10 MB and 25,000 data rows; more rows return 422 `import_row_limit_exceeded`: split the file.
      * - A row whose `external_id` starts with the reserved prefix `channel-holder:` is invalid, with its error on `external_id`.
      *
      * @param  \Factuarea\Sdk\Models\Components\PreviewBusinessContactImportV1Request  $body

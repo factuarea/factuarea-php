@@ -8,9 +8,9 @@
 
 ## publicApiV1SalesOrdersBuyerUpdate
 
-Replace the buyer identity of a sales order (name, email, phone, optional tax id) or link it to a contact, without touching anything else.
-- In a draft all of it changes. Once confirmed the identity is fixed: send it IDENTICAL with `business_contact_id` to link a real contact while something is pending to serve; another identity is 422 `sales_order_not_editable` (`param` `buyer`).
-- A terminal order or one with nothing left to serve is 422 `sales_order_not_editable` (`param` `business_contact`).
+Replace the buyer identity of a sales order (name, email, phone, optional tax id) or link it to a contact.
+- In a draft all of it changes. Once confirmed the identity is fixed: send it IDENTICAL with `business_contact_id` to link a real contact while something is pending to serve or to invoice; another identity is 422 `sales_order_not_editable` (`param` `buyer`).
+- A terminal order or one with nothing left to serve or to invoice is 422 `sales_order_not_editable` (`param` `business_contact`).
 - The generic buyer contact of a sales channel is never linked: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired

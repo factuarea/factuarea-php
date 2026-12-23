@@ -20,7 +20,7 @@ class ImportSalesOrdersV1Request
     public ImportSalesOrdersV1RequestFile $file;
 
     /**
-     * Map of file column header to target field. It must include at least `document_number`, `date`, `buyer_name`, `line_description`, `line_quantity` and `line_price`.
+     * Map of file column header to target field. It must include at least `document_number`, `date`, `buyer_name`, `line_description`, `line_quantity` and `line_price`. Send one part per entry, named `mapping[Column header]`, or a single `mapping` part with the whole object as JSON; use JSON when a header contains `]`.
      *
      * @var array<string, string> $mapping
      */
@@ -28,7 +28,7 @@ class ImportSalesOrdersV1Request
     public array $mapping;
 
     /**
-     * When true, series codes that do not exist yet are created automatically (named `Importada {code}`).
+     * When true, series codes that do not exist yet are created automatically (named `Importada {code}`). Send it as `true` or `false` (`1` and `0` are also accepted).
      *
      * @var ?bool $autoCreateSeries
      */

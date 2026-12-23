@@ -159,8 +159,8 @@ jobs:
         # in .speakeasy/workflow.yaml, and the checksum (listed in the release's
         # `checksums.txt`). Tests/Workflows/SpecSyncGeneratorPinTest holds them together.
         env:
-          SPEAKEASY_VERSION: "1.814.7"
-          SPEAKEASY_SHA256: 7ad70e1d69c67ede0c31d248ffcfe14eedbe92617ecfc8a734484cd18f776acc
+          SPEAKEASY_VERSION: "1.814.8"
+          SPEAKEASY_SHA256: cb753f263785ee646697391fc4834f367b524c4cf5693872b256109c32ed68b6
         run: |
           set -euo pipefail
           archive="$RUNNER_TEMP/speakeasy.zip"
