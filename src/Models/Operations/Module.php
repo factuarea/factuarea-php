@@ -31,6 +31,7 @@ enum Module: string
     case ControlHorario = 'control_horario';
     case Automations = 'automations';
     case Tasks = 'tasks';
+    case Crm = 'crm';
     case SalesOrders = 'sales_orders';
     case PurchaseOrders = 'purchase_orders';
     case Warehouses = 'warehouses';

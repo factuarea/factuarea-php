@@ -262,10 +262,47 @@ class UpdateDeliveryNoteRequest
     public ?array $customFields = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestRecipient|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateDeliveryNoteRequestRecipient $recipient = null;
+
+    /**
+     *
+     * @var ?int $expectedRecipientVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_recipient_version')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $expectedRecipientVersion = null;
+
+    /**
+     *
+     * @var ?string $expectedDocumentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_document_revision')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $expectedDocumentRevision = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestDeliveryPurpose $deliveryPurpose
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_purpose')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestDeliveryPurpose|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateDeliveryNoteRequestDeliveryPurpose $deliveryPurpose = null;
+
+    /**
      * @param  ?string  $clientId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestRepriceStrategy  $repriceStrategy
      * @param  ?int  $expectedSelectionVersion
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestLine>  $lines
+     * @param  ?int  $expectedRecipientVersion
+     * @param  ?string  $expectedDocumentRevision
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestDeliveryPurpose  $deliveryPurpose
      * @param  ?string  $seriesId
      * @param  ?LocalDate  $deliveryDate
      * @param  ?string  $notes
@@ -291,9 +328,10 @@ class UpdateDeliveryNoteRequest
      * @param  ?array<string, string>  $metadata
      * @param  ?array<string>  $tags
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestCustomField>  $customFields
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateDeliveryNoteRequestRecipient  $recipient
      * @phpstan-pure
      */
-    public function __construct(?string $clientId = null, ?UpdateDeliveryNoteRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?array $lines = null, ?string $seriesId = null, ?LocalDate $deliveryDate = null, ?string $notes = null, ?string $internalNotes = null, ?string $referenceNumber = null, ?string $transportDetails = null, ?string $deliveryAddress = null, ?string $deliveryCity = null, ?string $deliveryPostalCode = null, ?string $deliveryProvince = null, ?string $deliveryCountry = null, ?string $vehiclePlate = null, ?string $driverName = null, ?string $driverTaxId = null, ?string $trackingNumber = null, ?string $carrierCompany = null, ?string $receivedByName = null, ?string $receivedByTaxId = null, ?array $billingEmails = null, ?string $externalId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null)
+    public function __construct(?string $clientId = null, ?UpdateDeliveryNoteRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?array $lines = null, ?string $seriesId = null, ?LocalDate $deliveryDate = null, ?string $notes = null, ?string $internalNotes = null, ?string $referenceNumber = null, ?string $transportDetails = null, ?string $deliveryAddress = null, ?string $deliveryCity = null, ?string $deliveryPostalCode = null, ?string $deliveryProvince = null, ?string $deliveryCountry = null, ?string $vehiclePlate = null, ?string $driverName = null, ?string $driverTaxId = null, ?string $trackingNumber = null, ?string $carrierCompany = null, ?string $receivedByName = null, ?string $receivedByTaxId = null, ?array $billingEmails = null, ?string $externalId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?UpdateDeliveryNoteRequestRecipient $recipient = null, ?int $expectedRecipientVersion = null, ?string $expectedDocumentRevision = null, ?UpdateDeliveryNoteRequestDeliveryPurpose $deliveryPurpose = null)
     {
         $this->clientId = $clientId;
         $this->repriceStrategy = $repriceStrategy;
@@ -324,5 +362,9 @@ class UpdateDeliveryNoteRequest
         $this->metadata = $metadata;
         $this->tags = $tags;
         $this->customFields = $customFields;
+        $this->recipient = $recipient;
+        $this->expectedRecipientVersion = $expectedRecipientVersion;
+        $this->expectedDocumentRevision = $expectedDocumentRevision;
+        $this->deliveryPurpose = $deliveryPurpose;
     }
 }

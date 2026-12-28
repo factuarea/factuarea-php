@@ -50,8 +50,9 @@ class BankDetectionFindings
     /**
      * Confirm a bank detection finding
      *
-     * Confirm a finding: run its proposed action (link the transfer, group the settlement, create the expense, record the tax payment, match the installment…). IRREVERSIBLE, so an `Idempotency-Key` is required. The body only carries the explicit confirmations and the `overrides`.
+     * Confirm a finding: run its proposed action (link the transfer, group the settlement, create the expense, record the tax payment…). IRREVERSIBLE (`Idempotency-Key`). The body only carries the confirmations and the `overrides`.
      * - Some actions need a second scope (403 `insufficient_scope`): `purchase_invoices:write` for an expense, a POS settlement or a loan installment, `tax_reports:write` for a tax payment.
+     * - That section must be in the plan and open to the person who created the key (403).
      * - Responds 200 with the finding. Requires the `bank_transactions:write` scope.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1BankDetectionFindingsConfirmRequest  $request

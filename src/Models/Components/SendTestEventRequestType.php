@@ -129,9 +129,6 @@ enum SendTestEventRequestType: string
     case FacturaeFaceStatusChanged = 'facturae.face_status_changed';
     case FacturaeFaceCancellationRequested = 'facturae.face_cancellation_requested';
     case PayoutReconciled = 'payout.reconciled';
-    case MandateActivated = 'mandate.activated';
-    case MandateCancelled = 'mandate.cancelled';
-    case MandateExpired = 'mandate.expired';
     case EmployeeCreated = 'employee.created';
     case EmployeeUpdated = 'employee.updated';
     case EmployeeDeactivated = 'employee.deactivated';

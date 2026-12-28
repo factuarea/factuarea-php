@@ -212,11 +212,38 @@ class UpdateProformaRequest
     public ?array $customFields = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateProformaRequestRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateProformaRequestRecipient|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateProformaRequestRecipient $recipient = null;
+
+    /**
+     *
+     * @var ?int $expectedRecipientVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_recipient_version')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $expectedRecipientVersion = null;
+
+    /**
+     *
+     * @var ?string $expectedDocumentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_document_revision')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $expectedDocumentRevision = null;
+
+    /**
      * @param  ?string  $clientId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateProformaRequestRepriceStrategy  $repriceStrategy
      * @param  ?int  $expectedSelectionVersion
      * @param  ?LocalDate  $issuedOn
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateProformaRequestLine>  $lines
+     * @param  ?int  $expectedRecipientVersion
+     * @param  ?string  $expectedDocumentRevision
      * @param  ?string  $seriesId
      * @param  ?string  $priceListId
      * @param  ?string  $pdfTemplateId
@@ -235,9 +262,10 @@ class UpdateProformaRequest
      * @param  ?array<string, string>  $metadata
      * @param  ?array<string>  $tags
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateProformaRequestCustomField>  $customFields
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateProformaRequestRecipient  $recipient
      * @phpstan-pure
      */
-    public function __construct(?string $clientId = null, ?UpdateProformaRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?LocalDate $issuedOn = null, ?array $lines = null, ?string $seriesId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?LocalDate $validUntil = null, ?int $validityDays = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $reference = null, ?string $paymentMethod = null, ?int $paymentTerms = null, ?float $shippingCost = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?UpdateProformaRequestOperationRegime $operationRegime = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null)
+    public function __construct(?string $clientId = null, ?UpdateProformaRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?LocalDate $issuedOn = null, ?array $lines = null, ?string $seriesId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?LocalDate $validUntil = null, ?int $validityDays = null, ?string $notes = null, ?string $termsAndConditions = null, ?string $reference = null, ?string $paymentMethod = null, ?int $paymentTerms = null, ?float $shippingCost = null, ?string $deliveryTerms = null, ?LocalDate $estimatedDeliveryDate = null, ?UpdateProformaRequestOperationRegime $operationRegime = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?UpdateProformaRequestRecipient $recipient = null, ?int $expectedRecipientVersion = null, ?string $expectedDocumentRevision = null)
     {
         $this->clientId = $clientId;
         $this->repriceStrategy = $repriceStrategy;
@@ -262,5 +290,8 @@ class UpdateProformaRequest
         $this->metadata = $metadata;
         $this->tags = $tags;
         $this->customFields = $customFields;
+        $this->recipient = $recipient;
+        $this->expectedRecipientVersion = $expectedRecipientVersion;
+        $this->expectedDocumentRevision = $expectedDocumentRevision;
     }
 }

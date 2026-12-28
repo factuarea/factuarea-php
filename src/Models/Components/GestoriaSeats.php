@@ -37,7 +37,7 @@ class GestoriaSeats
     public ?int $activeCompanies;
 
     /**
-     * Taxable base of one seat per billing cycle, in euros as a 2-decimal string.
+     * Taxable base of one seat per billing cycle, in euros as a 2-decimal string. With tiered pricing it is the average of the billed seats; what each seat costs is in `pricing`.
      *
      * @var ?string $unitAmount
      */
@@ -69,7 +69,7 @@ class GestoriaSeats
     public ?string $totalPerSeat;
 
     /**
-     * Projected recurring total of the seat line: `unit_amount` × `quantity` plus the VAT on that amount, as Stripe charges it (not `total_per_seat` × `quantity`, which rounds VAT per seat). In euros as a 2-decimal string. Null when VAT is not resolved.
+     * Projected recurring total of the seat line: its taxable base plus the VAT on that amount, as Stripe charges it (not `total_per_seat` × `quantity`, which rounds per seat). With tiered pricing the base is the sum of the tiers, not `unit_amount` × `quantity`. In euros as a 2-decimal string. Null when VAT is not resolved.
      *
      * @var ?string $recurringTotal
      */
@@ -110,6 +110,15 @@ class GestoriaSeats
     public ?\DateTime $endsAt;
 
     /**
+     * Price of the additional tax ID seats by tier, with the same shape as in the seats status, or null when the price could not be read.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AdditionalNifPricing $pricing
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pricing')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AdditionalNifPricing|null')]
+    public ?AdditionalNifPricing $pricing;
+
+    /**
      * @param  ?string  $status
      * @param  ?int  $quantity
      * @param  ?int  $activeCompanies
@@ -122,9 +131,10 @@ class GestoriaSeats
      * @param  ?\Factuarea\Sdk\Models\Components\GestoriaSeatsBillingInterval  $billingInterval
      * @param  ?\DateTime  $nextInvoiceAt
      * @param  ?\DateTime  $endsAt
+     * @param  ?\Factuarea\Sdk\Models\Components\AdditionalNifPricing  $pricing
      * @phpstan-pure
      */
-    public function __construct(?string $status = null, ?int $quantity = null, ?int $activeCompanies = null, ?string $unitAmount = null, ?int $taxRate = null, ?string $taxAmount = null, ?string $totalPerSeat = null, ?string $recurringTotal = null, ?string $currency = null, ?GestoriaSeatsBillingInterval $billingInterval = null, ?\DateTime $nextInvoiceAt = null, ?\DateTime $endsAt = null)
+    public function __construct(?string $status = null, ?int $quantity = null, ?int $activeCompanies = null, ?string $unitAmount = null, ?int $taxRate = null, ?string $taxAmount = null, ?string $totalPerSeat = null, ?string $recurringTotal = null, ?string $currency = null, ?GestoriaSeatsBillingInterval $billingInterval = null, ?\DateTime $nextInvoiceAt = null, ?\DateTime $endsAt = null, ?AdditionalNifPricing $pricing = null)
     {
         $this->status = $status;
         $this->quantity = $quantity;
@@ -138,5 +148,6 @@ class GestoriaSeats
         $this->billingInterval = $billingInterval;
         $this->nextInvoiceAt = $nextInvoiceAt;
         $this->endsAt = $endsAt;
+        $this->pricing = $pricing;
     }
 }

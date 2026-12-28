@@ -79,6 +79,8 @@ final class PurchaseScansUploadTest extends TestCase
             );
             $envelope = $spec['paths']['/companies/{company}/purchase-scans']['post']['responses']['202']['content']['application/json']['examples']['success']['value'];
             unset($spec);
+            // Hand the freed memory back, or the previous limit is refused as already exceeded.
+            gc_mem_caches();
         } finally {
             ini_set('memory_limit', $memoryLimit);
         }

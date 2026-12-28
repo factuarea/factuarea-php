@@ -14,8 +14,9 @@
 ## publicApiV1BankRulesCreate
 
 Create a rule: `name` (1 to 80 characters), `conditions` (1 to 6, one per type), `action` and what the action needs (`expense_category_id`, `contact_id`, `tax_treatment`), plus `autocreate`. It goes last in the order.
-- Send the IBAN of a counterparty complete in `iban`; a masked value is rejected. An invalid rule answers 422 `bank_rule_invalid`; a plan that does not allow another rule, 402 `bank_rule_limit_exceeded`.
+- Send the `iban` of a counterparty complete, never masked. An invalid rule answers 422 `bank_rule_invalid`; a plan that does not allow another rule, 402 `bank_rule_limit_exceeded`.
 - Responds 201 with the rule and a `Location` header. Requires the `bank_transactions:write` scope.
+- A `create_expense` rule with `autocreate` also needs `purchase_invoices:write`.
 
 ### Example Usage: factuarea_version_invalid_format
 
@@ -378,6 +379,7 @@ if ($response->object !== null) {
 Edit a rule partially: send only what changes. `conditions` replaces the whole list. `expense_category_id`, `contact_id` and `tax_treatment` accept `null` to clear them.
 - `active: false` pauses the rule: it is not evaluated but still counts against the plan limit. A rule that keeps an archived category answers 422 `bank_rule_invalid` until you send another one or `null`.
 - Responds 200 with the rule. Requires the `bank_transactions:write` scope.
+- If the rule stays active as `create_expense` with `autocreate`, it also needs `purchase_invoices:write`.
 
 ### Example Usage
 

@@ -12,6 +12,14 @@ namespace Factuarea\Sdk\Models\Operations;
 /** Payment gateway or integration that produced the event. */
 enum Provider: string
 {
+    case Gmail = 'gmail';
+    case MicrosoftGraph = 'microsoft_graph';
+    case GoogleCalendar = 'google_calendar';
+    case Hubspot = 'hubspot';
+    case Holded = 'holded';
+    case Pipedrive = 'pipedrive';
+    case MetaLeadAds = 'meta_lead_ads';
+    case WhatsappCloud = 'whatsapp_cloud';
     case Stripe = 'stripe';
     case Gocardless = 'gocardless';
     case Monei = 'monei';

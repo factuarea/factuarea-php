@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** AdditionalNifSeatChangePreview - Preview, without charging or writing, of setting the contracted seats of additional tax IDs to `contracted_seats`: the amount charged today when it is a purchase; for a reduction the amount is 0, the pending reduction it would schedule (without selection), how many tax IDs would have to be chosen and the offer package it would lose. `amount`, `tax_amount` and `total` are euro 2-decimal strings; `recurring_total_cents` stays in cents, as its name states. */
+/** AdditionalNifSeatChangePreview - Preview, without charging or writing, of setting the contracted seats of additional tax IDs to `contracted_seats`: the amount charged today when it is a purchase; for a reduction the amount is 0, the pending reduction it would schedule (without selection), how many tax IDs would have to be chosen and the offer package it would lose. `amount`, `tax_amount` and `total` are euro 2-decimal strings; every `*_cents` field stays in cents, as its name states. */
 class AdditionalNifSeatChangePreview
 {
     /**
@@ -161,7 +161,7 @@ class AdditionalNifSeatChangePreview
     public ContractedSeats $seats;
 
     /**
-     * Projected recurring total with VAT, in cents; null when VAT is not calculable.
+     * Projected recurring total of `recurring_quantity` seats with VAT, in cents. In a reduction it is what the renewal will charge, and 0 when no seats are left. Null when the payment provider does not answer, the price could not be read or VAT is not calculable; when the reduction loses an offer package (see `offer_package_loss`); and when the quantity does not change or the account is not billed.
      *
      * @var ?int $recurringTotalCents
      */
@@ -195,6 +195,53 @@ class AdditionalNifSeatChangePreview
     public ?SeatOfferPackageLoss $offerPackageLoss;
 
     /**
+     * The resulting seats by price tier. Empty when none are left or when the price could not be read. Present only when the change buys or reduces seats of a billed account.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow> $tierBreakdown
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tier_breakdown')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $tierBreakdown = null;
+
+    /**
+     * true when the amount charged today is a local estimate because the payment provider could not simulate the invoice. Always false in a reduction. Present only when the change buys or reduces seats of a billed account.
+     *
+     * @var ?bool $estimated
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('estimated')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $estimated = null;
+
+    /**
+     * The seats a reduction releases, by price tier. Empty in a purchase. Present only when the change buys or reduces seats of a billed account.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow> $releasedTierBreakdown
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('released_tier_breakdown')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $releasedTierBreakdown = null;
+
+    /**
+     * Monthly price without VAT, in cents, of the first seat bought or, in a reduction, of the last seat released. Null when the price could not be read. Present only when the change buys or reduces seats of a billed account.
+     *
+     * @var ?int $marginalUnitAmountCents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('marginal_unit_amount_cents')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $marginalUnitAmountCents = null;
+
+    /**
+     * How much the monthly fee goes down with the reduction, in cents without VAT. Null in a purchase and when the price could not be read. Present only when the change buys or reduces seats of a billed account.
+     *
+     * @var ?int $monthlySavingCents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('monthly_saving_cents')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $monthlySavingCents = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\AdditionalNifSeatChangePreviewObject  $object
      * @param  string  $amount
      * @param  string  $taxAmount
@@ -217,9 +264,14 @@ class AdditionalNifSeatChangePreview
      * @param  ?\DateTime  $nextInvoiceAt
      * @param  ?\Factuarea\Sdk\Models\Components\PendingSeatReduction  $pendingReduction
      * @param  ?\Factuarea\Sdk\Models\Components\SeatOfferPackageLoss  $offerPackageLoss
+     * @param  ?array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow>  $tierBreakdown
+     * @param  ?bool  $estimated
+     * @param  ?array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow>  $releasedTierBreakdown
+     * @param  ?int  $marginalUnitAmountCents
+     * @param  ?int  $monthlySavingCents
      * @phpstan-pure
      */
-    public function __construct(AdditionalNifSeatChangePreviewObject $object, string $amount, string $taxAmount, string $total, ProductEnum $product, int $currentContracted, int $targetContracted, int $seatsToBuy, string $currency, int $recurringQuantity, int $deactivationsRequired, bool $cancelsPendingReduction, bool $chargesNow, bool $requiresPaymentMethod, bool $requiresActivePlan, bool $includedInTrial, AppliesWhen $appliesWhen, ContractedSeats $seats, ?int $recurringTotalCents = null, ?\DateTime $nextInvoiceAt = null, ?PendingSeatReduction $pendingReduction = null, ?SeatOfferPackageLoss $offerPackageLoss = null)
+    public function __construct(AdditionalNifSeatChangePreviewObject $object, string $amount, string $taxAmount, string $total, ProductEnum $product, int $currentContracted, int $targetContracted, int $seatsToBuy, string $currency, int $recurringQuantity, int $deactivationsRequired, bool $cancelsPendingReduction, bool $chargesNow, bool $requiresPaymentMethod, bool $requiresActivePlan, bool $includedInTrial, AppliesWhen $appliesWhen, ContractedSeats $seats, ?int $recurringTotalCents = null, ?\DateTime $nextInvoiceAt = null, ?PendingSeatReduction $pendingReduction = null, ?SeatOfferPackageLoss $offerPackageLoss = null, ?array $tierBreakdown = null, ?bool $estimated = null, ?array $releasedTierBreakdown = null, ?int $marginalUnitAmountCents = null, ?int $monthlySavingCents = null)
     {
         $this->object = $object;
         $this->amount = $amount;
@@ -243,5 +295,10 @@ class AdditionalNifSeatChangePreview
         $this->nextInvoiceAt = $nextInvoiceAt;
         $this->pendingReduction = $pendingReduction;
         $this->offerPackageLoss = $offerPackageLoss;
+        $this->tierBreakdown = $tierBreakdown;
+        $this->estimated = $estimated;
+        $this->releasedTierBreakdown = $releasedTierBreakdown;
+        $this->marginalUnitAmountCents = $marginalUnitAmountCents;
+        $this->monthlySavingCents = $monthlySavingCents;
     }
 }

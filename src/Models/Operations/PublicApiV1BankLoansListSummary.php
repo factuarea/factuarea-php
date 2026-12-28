@@ -21,14 +21,6 @@ class PublicApiV1BankLoansListSummary
     public int $activeCount;
 
     /**
-     * Outstanding principal of the active loans, as a decimal string.
-     *
-     * @var string $outstandingPrincipal
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('outstanding_principal')]
-    public string $outstandingPrincipal;
-
-    /**
      * Installments due in the next calendar month.
      *
      * @var \Factuarea\Sdk\Models\Operations\NextMonth $nextMonth
@@ -56,6 +48,14 @@ class PublicApiV1BankLoansListSummary
     public CreditLines $creditLines;
 
     /**
+     * Outstanding principal of the active loans, as a decimal string; `null` without `bank_balances:read` when it adds the drawn amount of a credit line.
+     *
+     * @var ?string $outstandingPrincipal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('outstanding_principal')]
+    public ?string $outstandingPrincipal;
+
+    /**
      * The next installment to be charged; `null` when there is none.
      *
      * @var ?\Factuarea\Sdk\Models\Operations\NextCharge $nextCharge
@@ -66,20 +66,20 @@ class PublicApiV1BankLoansListSummary
 
     /**
      * @param  int  $activeCount
-     * @param  string  $outstandingPrincipal
      * @param  \Factuarea\Sdk\Models\Operations\NextMonth  $nextMonth
      * @param  \Factuarea\Sdk\Models\Operations\InterestYear  $interestYear
      * @param  \Factuarea\Sdk\Models\Operations\CreditLines  $creditLines
+     * @param  ?string  $outstandingPrincipal
      * @param  ?\Factuarea\Sdk\Models\Operations\NextCharge  $nextCharge
      * @phpstan-pure
      */
-    public function __construct(int $activeCount, string $outstandingPrincipal, NextMonth $nextMonth, InterestYear $interestYear, CreditLines $creditLines, ?NextCharge $nextCharge = null)
+    public function __construct(int $activeCount, NextMonth $nextMonth, InterestYear $interestYear, CreditLines $creditLines, ?string $outstandingPrincipal = null, ?NextCharge $nextCharge = null)
     {
         $this->activeCount = $activeCount;
-        $this->outstandingPrincipal = $outstandingPrincipal;
         $this->nextMonth = $nextMonth;
         $this->interestYear = $interestYear;
         $this->creditLines = $creditLines;
+        $this->outstandingPrincipal = $outstandingPrincipal;
         $this->nextCharge = $nextCharge;
     }
 }

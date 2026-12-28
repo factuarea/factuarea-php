@@ -1393,11 +1393,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1TasksDuplicate
 
@@ -1662,7 +1662,7 @@ if ($response->object !== null) {
 
 ## publicApiV1TasksLinked
 
-List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt, stock transfer or bank movement; archived tasks are included and flagged.
+List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt, stock transfer, lead, opportunity, service ticket or bank movement; archived tasks are included and flagged.
 - An entity that does not exist or belongs to another company returns an empty list.
 - Cursor-paginated: pass `next_cursor` as `starting_after`; `has_more` tells if there are more.
 

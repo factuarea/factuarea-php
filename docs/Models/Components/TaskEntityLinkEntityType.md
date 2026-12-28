@@ -21,4 +21,6 @@ Type of the linked entity.
 | `ReturnOrder`      | return_order       |
 | `GoodsReceipt`     | goods_receipt      |
 | `StockTransfer`    | stock_transfer     |
+| `Opportunity`      | opportunity        |
+| `ServiceTicket`    | service_ticket     |
 | `BankMovement`     | bank_movement      |

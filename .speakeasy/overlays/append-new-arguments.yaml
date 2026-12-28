@@ -157,3 +157,368 @@ actions:
     remove: true
   - target: $.components.schemas.Error.properties.error.properties.details.properties.used
     update: { type: [integer, "null"] }
+
+  # From here on, a scalar is not moved: made nullable with a `null` default it
+  # already goes after every published argument, and the `null` is never sent.
+  # Objects and arrays ignore that default, so they are moved as above.
+
+  # Price of the seats by tier
+  - target: $.components.schemas.CompanySeatChargePreview.properties.marginal_unit_amount_cents
+    update: { default: null }
+  - target: $.components.schemas.CompanySeatChargePreview[?@.tier_breakdown]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CompanySeatChargePreview.properties.zz_moved
+    copy: $.components.schemas.CompanySeatChargePreview.properties.tier_breakdown
+  - target: $.components.schemas.CompanySeatChargePreview.properties.tier_breakdown
+    remove: true
+  - target: $.components.schemas.CompanySeatChargePreview[?@.zz_moved]
+    update: { tier_breakdown: {} }
+  - target: $.components.schemas.CompanySeatChargePreview.properties.tier_breakdown
+    copy: $.components.schemas.CompanySeatChargePreview.properties.zz_moved
+  - target: $.components.schemas.CompanySeatChargePreview.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.CompanySeatChargePreview.properties.tier_breakdown
+    update: { type: [array, "null"] }
+  - target: $.components.schemas.CompanySeatChargePreview.properties.estimated
+    update: { type: [boolean, "null"], default: null }
+
+  # Managed accounts: pricing model, welcome discount and the tax ID of the preview
+  - target: $.components.schemas.ManagedAccountImportPreview.properties.cost.properties.pricing_model
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.ManagedAccountPlanChangePreview.properties.pricing_model
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.ManagedAccountPlanChangePreview[?@.welcome_offer]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.ManagedAccountPlanChangePreview.properties.zz_moved
+    copy: $.components.schemas.ManagedAccountPlanChangePreview.properties.welcome_offer
+  - target: $.components.schemas.ManagedAccountPlanChangePreview.properties.welcome_offer
+    remove: true
+  - target: $.components.schemas.ManagedAccountPlanChangePreview[?@.zz_moved]
+    update: { welcome_offer: {} }
+  - target: $.components.schemas.ManagedAccountPlanChangePreview.properties.welcome_offer
+    copy: $.components.schemas.ManagedAccountPlanChangePreview.properties.zz_moved
+  - target: $.components.schemas.ManagedAccountPlanChangePreview.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.pricing_model
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.ManagedAccountProvisioningPreview[?@.welcome_offer]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.zz_moved
+    copy: $.components.schemas.ManagedAccountProvisioningPreview.properties.welcome_offer
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.welcome_offer
+    remove: true
+  - target: $.components.schemas.ManagedAccountProvisioningPreview[?@.zz_moved]
+    update: { welcome_offer: {} }
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.welcome_offer
+    copy: $.components.schemas.ManagedAccountProvisioningPreview.properties.zz_moved
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.account_monthly_amount_cents
+    update: { default: null }
+  - target: $.components.schemas.ManagedAccountProvisioningPreview.properties.additional_nif_next_cents
+    update: { default: null }
+  - target: $.components.schemas.ManagedAccountWithClaim[?@.welcome_offer]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.ManagedAccountWithClaim.properties.zz_moved
+    copy: $.components.schemas.ManagedAccountWithClaim.properties.welcome_offer
+  - target: $.components.schemas.ManagedAccountWithClaim.properties.welcome_offer
+    remove: true
+  - target: $.components.schemas.ManagedAccountWithClaim[?@.zz_moved]
+    update: { welcome_offer: {} }
+  - target: $.components.schemas.ManagedAccountWithClaim.properties.welcome_offer
+    copy: $.components.schemas.ManagedAccountWithClaim.properties.zz_moved
+  - target: $.components.schemas.ManagedAccountWithClaim.properties.zz_moved
+    remove: true
+  - target: $.paths["/accounts/provisioning-preview"].get[?@[?@.name=="tax_id"]]
+    update:
+      - { x-moved: "tax_id" }
+  - target: $.paths["/accounts/provisioning-preview"].get.parameters[?@["x-moved"]=="tax_id"]
+    copy: $.paths["/accounts/provisioning-preview"].get.parameters[?@.name=="tax_id"]
+  - target: $.paths["/accounts/provisioning-preview"].get.parameters[?(@.name=="tax_id") && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/accounts/provisioning-preview"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  - target: $.paths["/accounts/provisioning-preview"].get.parameters[?@.name=="tax_id"].schema
+    update: { type: [string, "null"], default: null }
+
+  # An imported row with its claim adds `claim_token` and `claim_url` to
+  # ManagedAccountImportRow, so the welcome discount of the row is added after them.
+  - target: $.components.schemas.ManagedAccountImport.properties.rows.items[?@[?@["$ref"]=="#/components/schemas/ManagedAccountImportRow"]]
+    update:
+      - { type: object, properties: { welcome_offer: {} } }
+  - target: $.components.schemas.ManagedAccountImport.properties.rows.items.allOf[2].properties.welcome_offer
+    copy: $.components.schemas.ManagedAccountImportRow.properties.welcome_offer
+  - target: $.components.schemas.ManagedAccountImport.properties.rows.items.allOf[0]["$ref"]
+    remove: true
+  - target: $.components.schemas.ManagedAccountImport.properties.rows.items.allOf[0]
+    copy: $.components.schemas.ManagedAccountImportRow
+  - target: $.components.schemas.ManagedAccountImport.properties.rows.items.allOf[0].properties.welcome_offer
+    remove: true
+  - target: $.components.schemas.ManagedAccountImport.properties.rows.items.allOf[0].required[?@=="welcome_offer"]
+    remove: true
+
+  # Creating a contact answers the contact plus `duplicate_candidates`, in a schema
+  # that repeats every property of BusinessContact. The generator would return
+  # another class and rename the inline ones of BusinessContact, so the property
+  # goes at the end of the published class, null in any other response.
+  - target: $.components.schemas.BusinessContact[?@.lead.anyOf]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.BusinessContact.properties.zz_moved
+    copy: $.components.schemas.BusinessContact.properties.lead
+  - target: $.components.schemas.BusinessContact.properties.lead
+    remove: true
+  - target: $.components.schemas.BusinessContact[?@.zz_moved]
+    update: { lead: {} }
+  - target: $.components.schemas.BusinessContact.properties.lead
+    copy: $.components.schemas.BusinessContact.properties.zz_moved
+  - target: $.components.schemas.BusinessContact.properties.zz_moved
+    remove: true
+  - target: $.components[?@.BusinessContactCreated].BusinessContact.properties
+    update: { duplicate_candidates: {} }
+  - target: $.components.schemas.BusinessContact.properties.duplicate_candidates
+    copy: $.components.schemas.BusinessContactCreated.allOf[1].properties.duplicate_candidates
+  - target: $.components.schemas.BusinessContact.properties.duplicate_candidates
+    update: { type: [array, "null"] }
+  - target: $.paths["/companies/{company}/contacts"].post.responses[*].content["application/json"].schema.properties[?@["$ref"]=="#/components/schemas/BusinessContactCreated"]
+    update: { $ref: "#/components/schemas/BusinessContact" }
+  - target: $.components.schemas.BusinessContactCreated
+    remove: true
+
+  # Contacts: counters, the name of an imported row and the list filters
+  - target: $.components.schemas.BusinessContactStats.properties.by_lead_status
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.BusinessContactStats.properties.by_lead_stage
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.name
+    update: { default: null }
+  - target: $.paths["/companies/{company}/contacts"].get[?@[?@.name=="lead_status[]"]]
+    update:
+      - { x-moved: "lead_status[]" }
+      - { x-moved: "lead_stage[]" }
+      - { x-moved: "lead_lifecycle[]" }
+      - { x-moved: "owner_id[]" }
+      - { x-moved: "lead_source[]" }
+      - { x-moved: "has_owner" }
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]=="lead_status[]"]
+    copy: $.paths["/companies/{company}/contacts"].get.parameters[?@.name=="lead_status[]"]
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]=="lead_stage[]"]
+    copy: $.paths["/companies/{company}/contacts"].get.parameters[?@.name=="lead_stage[]"]
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]=="lead_lifecycle[]"]
+    copy: $.paths["/companies/{company}/contacts"].get.parameters[?@.name=="lead_lifecycle[]"]
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]=="owner_id[]"]
+    copy: $.paths["/companies/{company}/contacts"].get.parameters[?@.name=="owner_id[]"]
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]=="lead_source[]"]
+    copy: $.paths["/companies/{company}/contacts"].get.parameters[?@.name=="lead_source[]"]
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]=="has_owner"]
+    copy: $.paths["/companies/{company}/contacts"].get.parameters[?@.name=="has_owner"]
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?(@.name=="lead_status[]" || @.name=="lead_stage[]" || @.name=="lead_lifecycle[]" || @.name=="owner_id[]" || @.name=="lead_source[]" || @.name=="has_owner") && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/companies/{company}/contacts"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  - target: $.paths["/companies/{company}/contacts/search"].get[?@[?@.name=="lead_status[]"]]
+    update:
+      - { x-moved: "lead_status[]" }
+      - { x-moved: "lead_stage[]" }
+      - { x-moved: "lead_lifecycle[]" }
+      - { x-moved: "owner_id[]" }
+      - { x-moved: "lead_source[]" }
+      - { x-moved: "has_owner" }
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]=="lead_status[]"]
+    copy: $.paths["/companies/{company}/contacts/search"].get.parameters[?@.name=="lead_status[]"]
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]=="lead_stage[]"]
+    copy: $.paths["/companies/{company}/contacts/search"].get.parameters[?@.name=="lead_stage[]"]
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]=="lead_lifecycle[]"]
+    copy: $.paths["/companies/{company}/contacts/search"].get.parameters[?@.name=="lead_lifecycle[]"]
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]=="owner_id[]"]
+    copy: $.paths["/companies/{company}/contacts/search"].get.parameters[?@.name=="owner_id[]"]
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]=="lead_source[]"]
+    copy: $.paths["/companies/{company}/contacts/search"].get.parameters[?@.name=="lead_source[]"]
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]=="has_owner"]
+    copy: $.paths["/companies/{company}/contacts/search"].get.parameters[?@.name=="has_owner"]
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?(@.name=="lead_status[]" || @.name=="lead_stage[]" || @.name=="lead_lifecycle[]" || @.name=="owner_id[]" || @.name=="lead_source[]" || @.name=="has_owner") && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/companies/{company}/contacts/search"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  - target: $.paths["/companies/{company}/contacts/stats"].get[?@[?@.name=="lead_status[]"]]
+    update:
+      - { x-moved: "lead_status[]" }
+      - { x-moved: "lead_stage[]" }
+      - { x-moved: "lead_lifecycle[]" }
+      - { x-moved: "owner_id[]" }
+      - { x-moved: "lead_source[]" }
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@["x-moved"]=="lead_status[]"]
+    copy: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@.name=="lead_status[]"]
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@["x-moved"]=="lead_stage[]"]
+    copy: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@.name=="lead_stage[]"]
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@["x-moved"]=="lead_lifecycle[]"]
+    copy: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@.name=="lead_lifecycle[]"]
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@["x-moved"]=="owner_id[]"]
+    copy: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@.name=="owner_id[]"]
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@["x-moved"]=="lead_source[]"]
+    copy: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@.name=="lead_source[]"]
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?(@.name=="lead_status[]" || @.name=="lead_stage[]" || @.name=="lead_lifecycle[]" || @.name=="owner_id[]" || @.name=="lead_source[]") && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/companies/{company}/contacts/stats"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  # Over `maxMethodParams` the generator would replace the published `$company` of
+  # the counters with a request object.
+  - target: $.paths["/companies/{company}/contacts/stats"].get
+    update: { x-speakeasy-max-method-params: 7 }
+
+  # Documents: recipient, revision token and purpose of the delivery
+  - target: $.components.schemas.DeliveryNote[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.DeliveryNote.properties.zz_moved
+    copy: $.components.schemas.DeliveryNote.properties.recipient
+  - target: $.components.schemas.DeliveryNote.properties.recipient
+    remove: true
+  - target: $.components.schemas.DeliveryNote[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.DeliveryNote.properties.recipient
+    copy: $.components.schemas.DeliveryNote.properties.zz_moved
+  - target: $.components.schemas.DeliveryNote.properties.zz_moved
+    remove: true
+  # Its last published arguments are not required, and a required one goes first.
+  - target: $.components.schemas.DeliveryNote.required[?@=="recipient"]
+    remove: true
+  - target: $.components.schemas.DeliveryNote.properties.document_revision
+    update: { default: null }
+  - target: $.components.schemas.DeliveryNote.properties.delivery_purpose
+    update: { default: null }
+
+  # Document bodies
+  - target: $.components.schemas.AcceptQuoteRequest.properties.acceptance_method
+    update: { default: null }
+  - target: $.components.schemas.ConvertDeliveryNoteRequest.properties.document_promotion_json
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.ConvertProformaRequest.properties.document_promotion_json
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.ConvertQuoteRequest.properties.document_promotion_json
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.MarkDeliveredRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.MarkDeliveredRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.CreateDeliveryNoteRequest[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.zz_moved
+    copy: $.components.schemas.CreateDeliveryNoteRequest.properties.recipient
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.recipient
+    remove: true
+  - target: $.components.schemas.CreateDeliveryNoteRequest[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.recipient
+    copy: $.components.schemas.CreateDeliveryNoteRequest.properties.zz_moved
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.recipient
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.CreateDeliveryNoteRequest.properties.delivery_purpose
+    update: { default: null }
+  - target: $.components.schemas.CreateProformaRequest[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreateProformaRequest.properties.zz_moved
+    copy: $.components.schemas.CreateProformaRequest.properties.recipient
+  - target: $.components.schemas.CreateProformaRequest.properties.recipient
+    remove: true
+  - target: $.components.schemas.CreateProformaRequest[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.CreateProformaRequest.properties.recipient
+    copy: $.components.schemas.CreateProformaRequest.properties.zz_moved
+  - target: $.components.schemas.CreateProformaRequest.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.CreateProformaRequest.properties.recipient
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.CreateProformaRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.CreateProformaRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.CreateQuoteRequest[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreateQuoteRequest.properties.zz_moved
+    copy: $.components.schemas.CreateQuoteRequest.properties.recipient
+  - target: $.components.schemas.CreateQuoteRequest.properties.recipient
+    remove: true
+  - target: $.components.schemas.CreateQuoteRequest[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.CreateQuoteRequest.properties.recipient
+    copy: $.components.schemas.CreateQuoteRequest.properties.zz_moved
+  - target: $.components.schemas.CreateQuoteRequest.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.CreateQuoteRequest.properties.recipient
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.CreateQuoteRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.CreateQuoteRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.UpdateDeliveryNoteRequest[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.zz_moved
+    copy: $.components.schemas.UpdateDeliveryNoteRequest.properties.recipient
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.recipient
+    remove: true
+  - target: $.components.schemas.UpdateDeliveryNoteRequest[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.recipient
+    copy: $.components.schemas.UpdateDeliveryNoteRequest.properties.zz_moved
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.recipient
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.delivery_purpose
+    update: { default: null }
+  - target: $.components.schemas.UpdateProformaRequest[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdateProformaRequest.properties.zz_moved
+    copy: $.components.schemas.UpdateProformaRequest.properties.recipient
+  - target: $.components.schemas.UpdateProformaRequest.properties.recipient
+    remove: true
+  - target: $.components.schemas.UpdateProformaRequest[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.UpdateProformaRequest.properties.recipient
+    copy: $.components.schemas.UpdateProformaRequest.properties.zz_moved
+  - target: $.components.schemas.UpdateProformaRequest.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.UpdateProformaRequest.properties.recipient
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.UpdateProformaRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.UpdateProformaRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+  - target: $.components.schemas.UpdateQuoteRequest[?@.recipient]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdateQuoteRequest.properties.zz_moved
+    copy: $.components.schemas.UpdateQuoteRequest.properties.recipient
+  - target: $.components.schemas.UpdateQuoteRequest.properties.recipient
+    remove: true
+  - target: $.components.schemas.UpdateQuoteRequest[?@.zz_moved]
+    update: { recipient: {} }
+  - target: $.components.schemas.UpdateQuoteRequest.properties.recipient
+    copy: $.components.schemas.UpdateQuoteRequest.properties.zz_moved
+  - target: $.components.schemas.UpdateQuoteRequest.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.UpdateQuoteRequest.properties.recipient
+    update: { type: [object, "null"] }
+  - target: $.components.schemas.UpdateQuoteRequest.properties.expected_recipient_version
+    update: { type: [integer, "null"], default: null }
+  - target: $.components.schemas.UpdateQuoteRequest.properties.expected_document_revision
+    update: { type: [string, "null"], default: null }
+
+  # `client_id` is now nullable in the updates, which would move it after the
+  # arguments that are not. An unassigned field and a `null` travel the same
+  # (omitted), so the published type loses nothing. To send an explicit `null`, use
+  # `RequestOverrides::run(clear: ['client_id'])`.
+  - target: $.components.schemas.UpdateDeliveryNoteRequest.properties.client_id
+    update: { type: string }
+  - target: $.components.schemas.UpdateProformaRequest.properties.client_id
+    update: { type: string }
+  - target: $.components.schemas.UpdateQuoteRequest.properties.client_id
+    update: { type: string }

@@ -337,11 +337,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| Errors\Error                      | 400, 401, 402, 403, 404, 422, 429 | application/json                  |
-| Errors\Error                      | 500                               | application/json                  |
-| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
+| Errors\Error                           | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1PurchaseInvoicesBulkDelete
 
@@ -2062,7 +2062,7 @@ if ($response->statusCode === 200) {
 
 ## publicApiV1PurchaseInvoicesFile
 
-Stream the original file attached to the expense when it was uploaded, in one of the formats accepted on upload: PDF, a scanned image (PNG or JPEG), XML or HTML. Returns 404 if no attachment is present.
+Stream the original file attached to the expense when it was uploaded, in one of the formats accepted on upload: PDF, a scanned image (PNG or JPEG), XML or HTML. PDF and images are returned with their own content type and `Content-Disposition: inline`; any other stored file is returned as `application/octet-stream` with `Content-Disposition: attachment`. Returns 404 if no attachment is present.
 
 ### Example Usage
 

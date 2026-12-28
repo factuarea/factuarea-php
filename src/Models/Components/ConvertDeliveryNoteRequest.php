@@ -101,6 +101,14 @@ class ConvertDeliveryNoteRequest
     public ?string $targetSeriesId = null;
 
     /**
+     *
+     * @var ?string $documentPromotionJson
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_promotion_json')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $documentPromotionJson = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ConvertDeliveryNoteRequestTarget  $target
      * @param  ?string  $presentationPrecondition
      * @param  ?string  $expectedSelectionVersion
@@ -110,10 +118,11 @@ class ConvertDeliveryNoteRequest
      * @param  ?string  $expectedCommercialIdentityRevisionId
      * @param  ?string  $purpose
      * @param  ?string  $format
+     * @param  ?string  $documentPromotionJson
      * @param  ?string  $targetSeriesId
      * @phpstan-pure
      */
-    public function __construct(ConvertDeliveryNoteRequestTarget $target, ?string $presentationPrecondition = null, ?string $expectedSelectionVersion = null, ?string $expectedSourceToken = null, ?string $expectedPreviewContextFingerprint = null, ?string $expectedTemplateRevisionId = null, ?string $expectedCommercialIdentityRevisionId = null, ?string $purpose = null, ?string $format = null, ?string $targetSeriesId = null)
+    public function __construct(ConvertDeliveryNoteRequestTarget $target, ?string $presentationPrecondition = null, ?string $expectedSelectionVersion = null, ?string $expectedSourceToken = null, ?string $expectedPreviewContextFingerprint = null, ?string $expectedTemplateRevisionId = null, ?string $expectedCommercialIdentityRevisionId = null, ?string $purpose = null, ?string $format = null, ?string $targetSeriesId = null, ?string $documentPromotionJson = null)
     {
         $this->target = $target;
         $this->presentationPrecondition = $presentationPrecondition;
@@ -125,5 +134,6 @@ class ConvertDeliveryNoteRequest
         $this->purpose = $purpose;
         $this->format = $format;
         $this->targetSeriesId = $targetSeriesId;
+        $this->documentPromotionJson = $documentPromotionJson;
     }
 }

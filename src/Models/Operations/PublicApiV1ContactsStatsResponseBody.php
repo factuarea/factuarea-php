@@ -12,7 +12,7 @@ use Factuarea\Sdk\Models\Components;
 class PublicApiV1ContactsStatsResponseBody
 {
     /**
-     * Aggregated counters for canonical identities and their cumulative customer, supplier and fiscal lead roles. A contact with multiple roles is counted once in `total` and in each applicable role counter.
+     * Aggregated counters for canonical identities and their cumulative customer, supplier and lead roles. A contact with multiple roles is counted once in `total` and in each applicable role counter.
      *
      * @var \Factuarea\Sdk\Models\Components\BusinessContactStats $data
      */

@@ -77,6 +77,54 @@ class PublicApiV1ContactsSearchRequest
     public ?string $startingAfter = null;
 
     /**
+     * Only contacts whose commercial profile has these statuses: `open`, `disqualified` or `converted`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadStatus> $leadStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_status[]')]
+    public ?array $leadStatus = null;
+
+    /**
+     * Only contacts whose commercial profile is in these stages: `inbox`, `contacted` or `qualified`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadStage> $leadStage
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_stage[]')]
+    public ?array $leadStage = null;
+
+    /**
+     * Only contacts whose commercial profile is at these points of the Lead lifecycle: `new`, `contacted`, `qualified`, `converted` or `disqualified`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadLifecycle> $leadLifecycle
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_lifecycle[]')]
+    public ?array $leadLifecycle = null;
+
+    /**
+     * Only contacts whose commercial profile is assigned to these people, by public identifier (UUID v7).
+     *
+     * @var ?array<string> $ownerId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=owner_id[]')]
+    public ?array $ownerId = null;
+
+    /**
+     * Only contacts whose commercial profile has these origins, for example `manual`, `public_form`, `import` or `referral`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadSource> $leadSource
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_source[]')]
+    public ?array $leadSource = null;
+
+    /**
+     * `true` returns only contacts whose commercial profile has a person in charge and `false` only those without one. Contacts without a commercial profile match neither.
+     *
+     * @var ?bool $hasOwner
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=has_owner')]
+    public ?bool $hasOwner = null;
+
+    /**
      * @param  string  $company
      * @param  string  $q
      * @param  ?LocalDate  $factuareaVersion
@@ -85,9 +133,15 @@ class PublicApiV1ContactsSearchRequest
      * @param  ?\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchRoleStatus  $roleStatus
      * @param  ?int  $limit
      * @param  ?string  $startingAfter
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadStatus>  $leadStatus
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadStage>  $leadStage
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadLifecycle>  $leadLifecycle
+     * @param  ?array<string>  $ownerId
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchLeadSource>  $leadSource
+     * @param  ?bool  $hasOwner
      * @phpstan-pure
      */
-    public function __construct(string $company, string $q, ?LocalDate $factuareaVersion = null, ?array $roles = null, ?PublicApiV1ContactsSearchRoleMatch $roleMatch = null, ?PublicApiV1ContactsSearchRoleStatus $roleStatus = null, ?int $limit = null, ?string $startingAfter = null)
+    public function __construct(string $company, string $q, ?LocalDate $factuareaVersion = null, ?array $roles = null, ?PublicApiV1ContactsSearchRoleMatch $roleMatch = null, ?PublicApiV1ContactsSearchRoleStatus $roleStatus = null, ?int $limit = null, ?string $startingAfter = null, ?array $leadStatus = null, ?array $leadStage = null, ?array $leadLifecycle = null, ?array $ownerId = null, ?array $leadSource = null, ?bool $hasOwner = null)
     {
         $this->company = $company;
         $this->q = $q;
@@ -97,5 +151,11 @@ class PublicApiV1ContactsSearchRequest
         $this->roleStatus = $roleStatus;
         $this->limit = $limit;
         $this->startingAfter = $startingAfter;
+        $this->leadStatus = $leadStatus;
+        $this->leadStage = $leadStage;
+        $this->leadLifecycle = $leadLifecycle;
+        $this->ownerId = $ownerId;
+        $this->leadSource = $leadSource;
+        $this->hasOwner = $hasOwner;
     }
 }

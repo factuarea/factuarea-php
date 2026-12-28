@@ -109,6 +109,14 @@ class ConvertQuoteRequest
     public ?LocalDate $dueOn = null;
 
     /**
+     *
+     * @var ?string $documentPromotionJson
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_promotion_json')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $documentPromotionJson = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ConvertQuoteRequestTarget  $target
      * @param  ?string  $presentationPrecondition
      * @param  ?string  $expectedSelectionVersion
@@ -118,11 +126,12 @@ class ConvertQuoteRequest
      * @param  ?string  $expectedCommercialIdentityRevisionId
      * @param  ?string  $purpose
      * @param  ?string  $format
+     * @param  ?string  $documentPromotionJson
      * @param  ?LocalDate  $issuedOn
      * @param  ?LocalDate  $dueOn
      * @phpstan-pure
      */
-    public function __construct(ConvertQuoteRequestTarget $target, ?string $presentationPrecondition = null, ?string $expectedSelectionVersion = null, ?string $expectedSourceToken = null, ?string $expectedPreviewContextFingerprint = null, ?string $expectedTemplateRevisionId = null, ?string $expectedCommercialIdentityRevisionId = null, ?string $purpose = null, ?string $format = null, ?LocalDate $issuedOn = null, ?LocalDate $dueOn = null)
+    public function __construct(ConvertQuoteRequestTarget $target, ?string $presentationPrecondition = null, ?string $expectedSelectionVersion = null, ?string $expectedSourceToken = null, ?string $expectedPreviewContextFingerprint = null, ?string $expectedTemplateRevisionId = null, ?string $expectedCommercialIdentityRevisionId = null, ?string $purpose = null, ?string $format = null, ?LocalDate $issuedOn = null, ?LocalDate $dueOn = null, ?string $documentPromotionJson = null)
     {
         $this->target = $target;
         $this->presentationPrecondition = $presentationPrecondition;
@@ -135,5 +144,6 @@ class ConvertQuoteRequest
         $this->format = $format;
         $this->issuedOn = $issuedOn;
         $this->dueOn = $dueOn;
+        $this->documentPromotionJson = $documentPromotionJson;
     }
 }

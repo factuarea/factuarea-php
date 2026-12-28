@@ -26,5 +26,7 @@ enum CreateTaskV1RequestType: string
     case ReturnOrder = 'return_order';
     case GoodsReceipt = 'goods_receipt';
     case StockTransfer = 'stock_transfer';
+    case Opportunity = 'opportunity';
+    case ServiceTicket = 'service_ticket';
     case BankMovement = 'bank_movement';
 }

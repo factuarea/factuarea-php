@@ -171,6 +171,16 @@ class ManagedAccountImportManagedAccountImportRow
     public ?string $claimUrl;
 
     /**
+     * Welcome discount of the new `managed_account` row, or `null` when none applies (no welcome campaign is open, its tax ID already had one, the account already exists or the row is not charged). `monthly_amount_cents` of the row never includes it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountImportWelcomeOffer $welcomeOffer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcome_offer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountImportWelcomeOffer|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ManagedAccountImportWelcomeOffer $welcomeOffer = null;
+
+    /**
      * @param  int  $line
      * @param  \Factuarea\Sdk\Models\Components\RowStatus  $status
      * @param  array<string, string>  $errors
@@ -190,9 +200,10 @@ class ManagedAccountImportManagedAccountImportRow
      * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountImportCustomersCode  $customersCode
      * @param  ?string  $claimToken
      * @param  ?string  $claimUrl
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountImportWelcomeOffer  $welcomeOffer
      * @phpstan-pure
      */
-    public function __construct(int $line, RowStatus $status, array $errors, array $errorCodes, int $monthlyAmountCents, int $prorationAmountCents, ManagedAccountImportCustomersStatus $customersStatus, int $customersQueued, ?ManagedAccountImportMode $mode = null, ?string $externalRef = null, ?string $taxId = null, ?string $code = null, ?string $plan = null, ?string $accountId = null, ?string $name = null, ?string $companyId = null, ?ManagedAccountImportCustomersCode $customersCode = null, ?string $claimToken = null, ?string $claimUrl = null)
+    public function __construct(int $line, RowStatus $status, array $errors, array $errorCodes, int $monthlyAmountCents, int $prorationAmountCents, ManagedAccountImportCustomersStatus $customersStatus, int $customersQueued, ?ManagedAccountImportMode $mode = null, ?string $externalRef = null, ?string $taxId = null, ?string $code = null, ?string $plan = null, ?string $accountId = null, ?string $name = null, ?string $companyId = null, ?ManagedAccountImportCustomersCode $customersCode = null, ?string $claimToken = null, ?string $claimUrl = null, ?ManagedAccountImportWelcomeOffer $welcomeOffer = null)
     {
         $this->line = $line;
         $this->status = $status;
@@ -213,5 +224,6 @@ class ManagedAccountImportManagedAccountImportRow
         $this->customersCode = $customersCode;
         $this->claimToken = $claimToken;
         $this->claimUrl = $claimUrl;
+        $this->welcomeOffer = $welcomeOffer;
     }
 }

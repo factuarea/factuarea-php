@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Operations;
 
 use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Models\Components;
 use Factuarea\Sdk\Utils\SpeakeasyMetadata;
 class PublicApiV1ContactsAssignContactRoleRequest
 {
@@ -53,19 +54,28 @@ class PublicApiV1ContactsAssignContactRoleRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AssignContactRoleV1Request $body
+     */
+    #[SpeakeasyMetadata('request:mediaType=application/json')]
+    public ?Components\AssignContactRoleV1Request $body = null;
+
+    /**
      * @param  string  $company
      * @param  string  $contact
      * @param  string  $role
      * @param  ?string  $idempotencyKey
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?\Factuarea\Sdk\Models\Components\AssignContactRoleV1Request  $body
      * @phpstan-pure
      */
-    public function __construct(string $company, string $contact, string $role, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, string $contact, string $role, ?string $idempotencyKey = null, ?LocalDate $factuareaVersion = null, ?Components\AssignContactRoleV1Request $body = null)
     {
         $this->company = $company;
         $this->contact = $contact;
         $this->role = $role;
         $this->idempotencyKey = $idempotencyKey;
         $this->factuareaVersion = $factuareaVersion;
+        $this->body = $body;
     }
 }

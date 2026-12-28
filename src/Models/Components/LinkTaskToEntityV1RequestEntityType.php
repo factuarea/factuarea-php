@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** Entity type: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product`, `employee`, `sales_order`, `purchase_order`, `return_order`, `goods_receipt`, `stock_transfer` or `bank_movement`. */
+/** Entity type: `invoice`, `quote`, `proforma`, `delivery_note`, `purchase_invoice`, `recurring_invoice`, `contact`, `product`, `employee`, `sales_order`, `purchase_order`, `return_order`, `goods_receipt`, `stock_transfer`, `opportunity`, `service_ticket` or `bank_movement`. */
 enum LinkTaskToEntityV1RequestEntityType: string
 {
     case Invoice = 'invoice';
@@ -26,5 +26,7 @@ enum LinkTaskToEntityV1RequestEntityType: string
     case ReturnOrder = 'return_order';
     case GoodsReceipt = 'goods_receipt';
     case StockTransfer = 'stock_transfer';
+    case Opportunity = 'opportunity';
+    case ServiceTicket = 'service_ticket';
     case BankMovement = 'bank_movement';
 }

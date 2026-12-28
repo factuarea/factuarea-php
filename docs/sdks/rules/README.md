@@ -18,6 +18,7 @@
 Put an automation rule into service: every event of its trigger is evaluated against its current version. Returns 200 with the new state.
 - Only a `draft` or `paused` rule can be activated; an active one returns 422.
 - Quota and budget are not pre-checked; see `GET /v1/companies/{company}/automations/usage`.
+- A rule whose `emit_webhook` action re-emits the event payload also needs the read scopes of its trigger, as subscribing to it does (403 `insufficient_scope`).
 
 ### Example Usage
 
@@ -81,6 +82,7 @@ Create an automation rule from a trigger, an optional condition tree and an orde
 - It is created in `draft` and does not fire until activated via `POST /v1/companies/{company}/automations/rules/{rule}/activate`.
 - A trigger outside your catalog or an action without adapter returns 422.
 - A `bank_payment.*` trigger also needs the `bank_payments:read` scope, which `*` does not include: without it, 403 `insufficient_scope`.
+- A rule whose `emit_webhook` re-emits the event payload also needs the read scopes of its trigger (403 `insufficient_scope`).
 
 ### Example Usage: api_key_expired
 
@@ -626,6 +628,7 @@ Partially update an automation rule: omitted fields keep their value, and `""` i
 - Every edit seals a NEW version and bumps `current_version`; past runs keep their original definition.
 - The status is unchanged: an active rule stays active.
 - Switching to a `bank_payment.*` trigger, or changing the conditions or actions of a rule that has one, also needs `bank_payments:read` (403 `insufficient_scope`).
+- A rule whose `emit_webhook` action re-emits the event payload also needs the read scopes of its trigger, as subscribing to it does (403 `insufficient_scope`).
 
 ### Example Usage
 

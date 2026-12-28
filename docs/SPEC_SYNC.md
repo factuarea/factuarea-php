@@ -7,24 +7,27 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
-## Wave note — banking and treasury
+## Wave note — documents above the plan limit and seat prices
 
-The pinned `spec/openapi.json` of this wave (`0.16.0`) is the final contract of
-banking and treasury, in the form the documentation portal serves it (SHA-256
-`6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6`, 1168
-operations over 924 paths). Its canonical fingerprint is
-`b2e1882ee6f8a8e4e7ddc9b6c52d8d0872dba167a3f382438e5ec13c0c2b2f16`. It comes from
+The pinned `spec/openapi.json` of this wave (`0.17.0`) goes ahead of the published
+one: it is a contract the API does not serve yet (SHA-256
+`2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02`, 1170
+operations over 926 paths). Its canonical fingerprint is
+`6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b`. It comes from
 the JavaScript procedure of `factuarea-node`; the `jq` digests of the compare step
 are comparable only with each other, never with this value. The previous wave
-(`0.15.0`) pinned the document published on 2026-12-23 (SHA-256
-`181ccf8164d3bca17c7562c3f944b03df4a4874f84e3d1ca4ec1ac9e77b8046b`).
+(`0.16.0`) pinned the contract of banking and treasury (SHA-256
+`6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6`).
 
-**Until the portal publishes banking and treasury, do not merge a Spec sync pull
-request.** `$SPEC_URL` still serves an earlier contract, so any run (schedule,
-dispatch or manual) finds a difference and opens a `spec-sync/update` pull request
-that replaces this pin with an older one and withdraws the banking and treasury
-operations. Close it or leave it unmerged. Once the portal publishes this
-contract, the compare step finds nothing to do.
+**Do not tag `0.17.0` until the API serves this contract.** First pin again the
+document the portal publishes at that moment and regenerate: it may differ from
+this one, and the SDK reads as required several response fields that the API does
+not send yet.
+
+**Until then, do not merge a Spec sync pull request either.** `$SPEC_URL` still
+serves the previous contract, so any run (schedule, dispatch or manual) finds a
+difference and opens a `spec-sync/update` pull request that replaces this pin with
+an older one. Close it or leave it unmerged.
 
 Since `0.15.0`, a run whose generation would move a released argument fails in
 PHPUnit and opens no pull request (see

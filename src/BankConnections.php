@@ -166,9 +166,10 @@ class BankConnections
     /**
      * Reauthorize a bank connection
      *
-     * Renew the consent of a connection: it creates an authorization of purpose `reauthorize` and returns the bank `url`, like starting one. The bank comes from the connection; the body only takes `return_url` and `language`.
+     * Renew the consent of a connection: it creates an authorization of purpose `reauthorize` and returns the bank `url`, like starting one. The body only takes `return_url` and `language`.
      * - Responds 201 with the authorization, the `url` ONLY there and a `Location`. When completed, the new session replaces the old one.
      * - Requires the `bank_connections:connect` scope, which `*` does not cover: the API key must list it explicitly, and it is never granted to OAuth clients.
+     * - The person who created the key must still administer the company; otherwise it answers 403 `forbidden_action`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1BankConnectionsReauthorizeRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1BankConnectionsReauthorizeResponse
@@ -284,9 +285,10 @@ class BankConnections
     /**
      * Revoke a bank connection
      *
-     * Revoke a connection: it drops the stored session and unlinks its accounts (statements, movements and balances already received are kept). IRREVERSIBLE: it cannot be reconnected, only replaced, so an `Idempotency-Key` is required.
+     * Revoke a connection: it drops the stored session and unlinks its accounts; what was already received is kept. IRREVERSIBLE (`Idempotency-Key`).
      * - Responds 200 with the revoked connection; revoking one already revoked returns it again.
-     * - Requires the `bank_connections:connect` scope, which `*` does not cover: the API key must list it explicitly, and it is never granted to OAuth clients.
+     * - Requires the `bank_connections:connect` scope, listed explicitly in the API key (`*` does not cover it), and its creator must still administer the company (403 `forbidden_action`).
+     * - It also works on a deactivated company or without the bank module in the plan.
      *
      * @param  string  $company
      * @param  string  $connection

@@ -46,7 +46,7 @@ class PublicApiV1ProformasSendRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
-     * Proforma send accepts the `presentation_precondition` object with exactly seven fields and the optional `expected_presentation_uuid`. The object is required when revisioned presentation is enabled for the company and the document has no retained capture yet (a missing precondition returns 428 `pdf_presentation_precondition_required`); an already captured document is re-sent as captured without it and without creating a new version; otherwise it is ignored.
+     * Proforma send accepts the `presentation_precondition` object with exactly seven fields and the optional `expected_presentation_uuid`. The object is required when revisioned presentation is enabled for the company and the document has no retained capture yet (a missing precondition returns 428 `pdf_presentation_precondition_required`); an already captured document is re-sent as captured without it and without creating a new version; otherwise it is ignored. Build it from a `persisted_draft` preview of this document (`POST /v1/companies/{company}/pdf-template-previews`): the artifact's `selection_version`, `source_token`, `expected_preview_context_fingerprint`, `template_revision_id` and `commercial_identity_revision_id`, with `purpose` `complete` and `format` `a4`. That preview needs the `pdfs:read` and `pdf_templates:read` scopes, besides the scope of this operation.
      *
      * @var ?\Factuarea\Sdk\Models\Components\SendProformaRequest $body
      */

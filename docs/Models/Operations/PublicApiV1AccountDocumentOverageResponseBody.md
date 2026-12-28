@@ -1,0 +1,8 @@
+# PublicApiV1AccountDocumentOverageResponseBody
+
+
+## Fields
+
+| Field                                                                                                         | Type                                                                                                          | Required                                                                                                      | Description                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                        | [Components\AccountDocumentOverage](../../Models/Components/AccountDocumentOverage.md)                        | :heavy_check_mark:                                                                                            | Documents above the plan limit for the tax IDs in the credential scope. The totals add up those tax IDs only. |

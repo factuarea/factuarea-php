@@ -1,6 +1,6 @@
 # SendQuoteRequest
 
-Email a quote. Optional body: `to` (string), `cc[]` and `bcc[]` (arrays of emails), `subject` (max 200 characters), `body` (string) and, when revisioned presentation is enabled, `presentation_precondition` and `expected_presentation_uuid`. If the client has no email and `to` is absent, it returns 422 `missing_required_param`. A draft quote is numbered (`draft` → `pending`) and then sent in one step: the reviewed `presentation_precondition` is checked by the numbering, which captures what was reviewed, and the email carries that capture.
+Email a quote. Optional body: `to` (string), `cc[]` and `bcc[]` (arrays of emails), `subject` (max 200 characters), `body` (string) and, when revisioned presentation is enabled, `presentation_precondition` and `expected_presentation_uuid`. If the client has no email and `to` is absent, it returns 422 `missing_required_param`. A draft quote is numbered (`draft` → `pending`) and then sent in one step: the reviewed `presentation_precondition` is checked by the numbering, which captures what was reviewed, and the email carries that capture. Up to 10 distinct addresses in total across `to`, `cc` and `bcc`, ignoring letter case and counting the recipient taken from the document when `to` is omitted. Above that the request is rejected with 422 `too_many_recipients` and nothing is sent.
 
 
 ## Fields

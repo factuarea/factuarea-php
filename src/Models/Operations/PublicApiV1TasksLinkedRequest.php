@@ -21,7 +21,7 @@ class PublicApiV1TasksLinkedRequest
     public string $company;
 
     /**
-     * Type of the entity the tasks are linked to. The schema lists the accepted values: sales and purchase documents, ERP orders, receipts and transfers, contacts, products and employees.
+     * Type of the entity the tasks are linked to. The schema lists the accepted values: sales and purchase documents, ERP orders, receipts and transfers, CRM records, contacts, products and employees.
      *
      * @var \Factuarea\Sdk\Models\Operations\EntityType $entityType
      */

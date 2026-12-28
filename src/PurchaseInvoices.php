@@ -137,7 +137,7 @@ class PurchaseInvoices
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -896,7 +896,7 @@ class PurchaseInvoices
     /**
      * Download the original expense file
      *
-     * Stream the original file attached to the expense when it was uploaded, in one of the formats accepted on upload: PDF, a scanned image (PNG or JPEG), XML or HTML. Returns 404 if no attachment is present.
+     * Stream the original file attached to the expense when it was uploaded, in one of the formats accepted on upload: PDF, a scanned image (PNG or JPEG), XML or HTML. PDF and images are returned with their own content type and `Content-Disposition: inline`; any other stored file is returned as `application/octet-stream` with `Content-Disposition: attachment`. Returns 404 if no attachment is present.
      *
      * @param  string  $company
      * @param  string  $purchaseInvoice
@@ -939,7 +939,7 @@ class PurchaseInvoices
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
         }
-        $httpOptions['headers']['Accept'] = 'application/pdf;q=1, image/jpeg;q=0.7, image/png;q=0';
+        $httpOptions['headers']['Accept'] = 'application/octet-stream;q=1, application/pdf;q=0.8, image/jpeg;q=0.5, image/png;q=0';
         $httpOptions['headers']['user-agent'] = $this->sdkConfiguration->userAgent;
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.purchase_invoices.file', null, $this->sdkConfiguration->securitySource);
@@ -994,6 +994,17 @@ class PurchaseInvoices
                     rawResponse: $httpResponse,
                     headers: $httpResponse->getHeaders(),
                     twoHundredImagePngBytes: $obj);
+            } elseif (Utils\Utils::matchContentType($contentType, 'application/octet-stream')) {
+                $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
+
+                $obj = $httpResponse->getBody()->getContents();
+
+                return new Operations\PublicApiV1PurchaseInvoicesFileResponse(
+                    statusCode: $statusCode,
+                    contentType: $contentType,
+                    rawResponse: $httpResponse,
+                    headers: $httpResponse->getHeaders(),
+                    twoHundredApplicationOctetStreamBytes: $obj);
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }

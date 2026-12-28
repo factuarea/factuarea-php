@@ -12,7 +12,7 @@ use Brick\DateTime\LocalDate;
 class CreateEmployeeRequest
 {
     /**
-     * Employee first name.
+     * Employee first name, without web addresses or domain names.
      *
      * @var string $firstName
      */
@@ -20,7 +20,7 @@ class CreateEmployeeRequest
     public string $firstName;
 
     /**
-     * Employee last name.
+     * Employee last name, without web addresses or domain names.
      *
      * @var string $lastName
      */

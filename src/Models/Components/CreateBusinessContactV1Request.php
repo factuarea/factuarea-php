@@ -13,13 +13,6 @@ class CreateBusinessContactV1Request
 {
     /**
      *
-     * @var string $name
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('name')]
-    public string $name;
-
-    /**
-     *
      * @var \Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestKind $kind
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('kind')]
@@ -36,6 +29,16 @@ class CreateBusinessContactV1Request
     public array $roles;
 
     /**
+     * Name of the contact. Required unless `roles` is only `lead` and `email`, `phone` or `mobile` is sent: the name is then taken from that value.
+     *
+     * @var ?string $name
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('name')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $name = null;
+
+    /**
+     * Fiscal address. The names the response uses (`line1`, `line2`, `country`) are accepted as well as `line_1`, `line_2`, `country_code`, so an address can be sent back as it was read.
      *
      * @var ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddress $address
      */
@@ -151,9 +154,7 @@ class CreateBusinessContactV1Request
     public ?string $commercialName = null;
 
     /**
-     * Optional delivery address of the contact. `line_1` accepts 255 characters although the column holds 500;
-     *
-     * the other parts follow the postal address limits, except `line_2` (100) and `postal_code` (10).
+     * Delivery address. The names the response uses (`line1`, `line2`, `country`) are accepted as well as `line_1`, `line_2`, `country_code`, so an address can be sent back as it was read.
      *
      * @var ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress
      */
@@ -284,9 +285,9 @@ class CreateBusinessContactV1Request
     public ?bool $allowDuplicateTaxId = null;
 
     /**
-     * @param  string  $name
      * @param  \Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestKind  $kind
      * @param  array<\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestRole>  $roles
+     * @param  ?string  $name
      * @param  ?\Factuarea\Sdk\Models\Components\CreateBusinessContactV1RequestAddress  $address
      * @param  ?array<string>  $billingEmails
      * @param  ?array<string>  $tags
@@ -317,11 +318,11 @@ class CreateBusinessContactV1Request
      * @param  ?bool  $allowDuplicateTaxId
      * @phpstan-pure
      */
-    public function __construct(string $name, CreateBusinessContactV1RequestKind $kind, array $roles, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null, ?bool $allowDuplicateTaxId = null)
+    public function __construct(CreateBusinessContactV1RequestKind $kind, array $roles, ?string $name = null, ?CreateBusinessContactV1RequestAddress $address = null, ?array $billingEmails = null, ?array $tags = null, ?bool $accumulate347 = null, ?array $bankAccounts = null, ?string $taxId = null, ?CreateBusinessContactV1RequestAlternativeIdType $alternativeIdType = null, ?string $alternativeIdValue = null, ?CreateBusinessContactV1RequestAlternativeIdCountryCode $alternativeIdCountryCode = null, ?CreateBusinessContactV1RequestAlternativeId $alternativeId = null, ?string $vatId = null, ?string $businessName = null, ?string $commercialName = null, ?CreateBusinessContactV1RequestDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?float $latitude = null, ?float $longitude = null, ?CreateBusinessContactV1RequestCustomerProfile $customerProfile = null, ?CreateBusinessContactV1RequestSupplierProfile $supplierProfile = null, ?bool $allowDuplicateTaxId = null)
     {
-        $this->name = $name;
         $this->kind = $kind;
         $this->roles = $roles;
+        $this->name = $name;
         $this->address = $address;
         $this->billingEmails = $billingEmails;
         $this->tags = $tags;

@@ -11,6 +11,8 @@ sources:
             - location: .speakeasy/overlays/face-no-retry.yaml
             - location: .speakeasy/overlays/keep-published-model-names.yaml
             - location: .speakeasy/overlays/append-new-arguments.yaml
+            - location: .speakeasy/overlays/global-security.yaml
+            - location: .speakeasy/overlays/usage-examples.yaml
         output: .speakeasy/out.openapi.yaml
         registry:
             location: registry.speakeasyapi.dev/factuarea/factuarea/factuarea-public-api

@@ -48,17 +48,29 @@ class AcceptQuoteRequest
     public ?string $expectedPresentationUuid = null;
 
     /**
+     * Channel through which the customer accepted the quote.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AcceptanceMethod $acceptanceMethod
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('acceptance_method')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AcceptanceMethod|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?AcceptanceMethod $acceptanceMethod = null;
+
+    /**
      * @param  ?\Factuarea\Sdk\Models\Components\QuotePresentationPrecondition  $presentationPrecondition
      * @param  ?LocalDate  $acceptedOn
      * @param  ?string  $notes
+     * @param  ?\Factuarea\Sdk\Models\Components\AcceptanceMethod  $acceptanceMethod
      * @param  ?string  $expectedPresentationUuid
      * @phpstan-pure
      */
-    public function __construct(?QuotePresentationPrecondition $presentationPrecondition = null, ?LocalDate $acceptedOn = null, ?string $notes = null, ?string $expectedPresentationUuid = null)
+    public function __construct(?QuotePresentationPrecondition $presentationPrecondition = null, ?LocalDate $acceptedOn = null, ?string $notes = null, ?string $expectedPresentationUuid = null, ?AcceptanceMethod $acceptanceMethod = null)
     {
         $this->presentationPrecondition = $presentationPrecondition;
         $this->acceptedOn = $acceptedOn;
         $this->notes = $notes;
         $this->expectedPresentationUuid = $expectedPresentationUuid;
+        $this->acceptanceMethod = $acceptanceMethod;
     }
 }

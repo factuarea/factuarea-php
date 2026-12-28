@@ -9,11 +9,11 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** FindSalesOrderByExternalIdRequest - Look up a sales order by the reference of the system that created it. `external_id` is required, at most 100 characters, and unique per company. An unknown reference — or one that belongs to another company — returns not found, with no difference between the two cases. */
+/** FindSalesOrderByExternalIdRequest - Look up a sales order by the reference of the system that created it. `external_id` is required, at most 100 characters, and unique per company among the orders of your own systems. A reference typed by a shopper of your custom storefront never takes it: such an order is returned only when no other order has that reference, so check `channel`. An unknown reference — or one that belongs to another company — returns not found, with no difference between the two cases. */
 class FindSalesOrderByExternalIdRequest
 {
     /**
-     * Reference the system that created the order uses to identify it, up to 100 characters and unique per company. It travels in the body and not in the URL because an external key may carry characters that would break a path.
+     * Reference the system that created the order uses to identify it, up to 100 characters and unique per company among the orders of your own systems. It travels in the body and not in the URL because an external key may carry characters that would break a path.
      *
      * @var string $externalId
      */

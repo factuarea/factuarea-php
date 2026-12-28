@@ -12,13 +12,6 @@ use Brick\DateTime\LocalDate;
 class CreateDeliveryNoteRequest
 {
     /**
-     *
-     * @var string $clientId
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('client_id')]
-    public string $clientId;
-
-    /**
      * $lines
      *
      * @var array<\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestLine> $lines
@@ -35,6 +28,14 @@ class CreateDeliveryNoteRequest
     #[\Speakeasy\Serializer\Annotation\SerializedName('expected_selection_version')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?int $expectedSelectionVersion = null;
+
+    /**
+     *
+     * @var ?string $clientId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('client_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $clientId = null;
 
     /**
      *
@@ -268,9 +269,46 @@ class CreateDeliveryNoteRequest
     public ?array $customFields = null;
 
     /**
-     * @param  string  $clientId
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestRecipient|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateDeliveryNoteRequestRecipient $recipient = null;
+
+    /**
+     *
+     * @var ?int $expectedRecipientVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_recipient_version')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $expectedRecipientVersion = null;
+
+    /**
+     *
+     * @var ?string $expectedDocumentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_document_revision')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $expectedDocumentRevision = null;
+
+    /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestDeliveryPurpose $deliveryPurpose
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_purpose')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestDeliveryPurpose|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?CreateDeliveryNoteRequestDeliveryPurpose $deliveryPurpose = null;
+
+    /**
      * @param  array<\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestLine>  $lines
      * @param  ?int  $expectedSelectionVersion
+     * @param  ?int  $expectedRecipientVersion
+     * @param  ?string  $expectedDocumentRevision
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestDeliveryPurpose  $deliveryPurpose
+     * @param  ?string  $clientId
      * @param  ?string  $seriesId
      * @param  ?LocalDate  $deliveryDate
      * @param  ?string  $notes
@@ -298,13 +336,14 @@ class CreateDeliveryNoteRequest
      * @param  ?array<string, string>  $metadata
      * @param  ?array<string>  $tags
      * @param  ?array<\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestCustomField>  $customFields
+     * @param  ?\Factuarea\Sdk\Models\Components\CreateDeliveryNoteRequestRecipient  $recipient
      * @phpstan-pure
      */
-    public function __construct(string $clientId, array $lines, ?int $expectedSelectionVersion = null, ?string $seriesId = null, ?LocalDate $deliveryDate = null, ?string $notes = null, ?string $internalNotes = null, ?string $referenceNumber = null, ?string $transportDetails = null, ?string $deliveryAddress = null, ?string $deliveryCity = null, ?string $deliveryPostalCode = null, ?string $deliveryProvince = null, ?string $deliveryCountry = null, ?string $vehiclePlate = null, ?string $driverName = null, ?string $driverTaxId = null, ?string $trackingNumber = null, ?string $carrierCompany = null, ?string $receivedByName = null, ?string $receivedByTaxId = null, ?array $billingEmails = null, ?string $externalId = null, ?CreateDeliveryNoteRequestCurrency $currency = null, ?string $priceListId = null, ?CreateDeliveryNoteRequestRepriceStrategy $repriceStrategy = null, ?string $pdfTemplateId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null)
+    public function __construct(array $lines, ?int $expectedSelectionVersion = null, ?string $clientId = null, ?string $seriesId = null, ?LocalDate $deliveryDate = null, ?string $notes = null, ?string $internalNotes = null, ?string $referenceNumber = null, ?string $transportDetails = null, ?string $deliveryAddress = null, ?string $deliveryCity = null, ?string $deliveryPostalCode = null, ?string $deliveryProvince = null, ?string $deliveryCountry = null, ?string $vehiclePlate = null, ?string $driverName = null, ?string $driverTaxId = null, ?string $trackingNumber = null, ?string $carrierCompany = null, ?string $receivedByName = null, ?string $receivedByTaxId = null, ?array $billingEmails = null, ?string $externalId = null, ?CreateDeliveryNoteRequestCurrency $currency = null, ?string $priceListId = null, ?CreateDeliveryNoteRequestRepriceStrategy $repriceStrategy = null, ?string $pdfTemplateId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?CreateDeliveryNoteRequestRecipient $recipient = null, ?int $expectedRecipientVersion = null, ?string $expectedDocumentRevision = null, ?CreateDeliveryNoteRequestDeliveryPurpose $deliveryPurpose = null)
     {
-        $this->clientId = $clientId;
         $this->lines = $lines;
         $this->expectedSelectionVersion = $expectedSelectionVersion;
+        $this->clientId = $clientId;
         $this->seriesId = $seriesId;
         $this->deliveryDate = $deliveryDate;
         $this->notes = $notes;
@@ -332,5 +371,9 @@ class CreateDeliveryNoteRequest
         $this->metadata = $metadata;
         $this->tags = $tags;
         $this->customFields = $customFields;
+        $this->recipient = $recipient;
+        $this->expectedRecipientVersion = $expectedRecipientVersion;
+        $this->expectedDocumentRevision = $expectedDocumentRevision;
+        $this->deliveryPurpose = $deliveryPurpose;
     }
 }

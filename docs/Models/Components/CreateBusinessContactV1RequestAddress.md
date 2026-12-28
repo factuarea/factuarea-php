@@ -1,5 +1,7 @@
 # CreateBusinessContactV1RequestAddress
 
+Fiscal address. The names the response uses (`line1`, `line2`, `country`) are accepted as well as `line_1`, `line_2`, `country_code`, so an address can be sent back as it was read.
+
 
 ## Fields
 

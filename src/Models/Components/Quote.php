@@ -326,6 +326,22 @@ class Quote
     public ?DocumentPresentationState $presentation;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DocumentRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentRecipient|null')]
+    public ?DocumentRecipient $recipient;
+
+    /**
+     * Opaque revision token of the document facts. Send it back as `expected_document_revision` on the next write or action to detect a concurrent change (409). `null` for a document that predates the token.
+     *
+     * @var ?string $documentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_revision')]
+    public ?string $documentRevision;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\QuoteObject  $object
      * @param  string  $number
@@ -365,9 +381,11 @@ class Quote
      * @param  ?\DateTime  $linkExpiresAt
      * @param  ?\Factuarea\Sdk\Models\Components\QuoteSalesOrder  $salesOrder
      * @param  ?\Factuarea\Sdk\Models\Components\DocumentPresentationState  $presentation
+     * @param  ?\Factuarea\Sdk\Models\Components\DocumentRecipient  $recipient
+     * @param  ?string  $documentRevision
      * @phpstan-pure
      */
-    public function __construct(string $id, QuoteObject $object, string $number, SeriesRef $series, ConvertibleClientRef $client, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $operationRegime, array $lines, array $tags, array $customFields, bool $linkIsActive, QuoteLinkState $linkState, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?\DateTime $approvedAt = null, ?\DateTime $rejectedAt = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $notes = null, ?string $terms = null, ?string $reference = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?QuoteSalesOrder $salesOrder = null, ?DocumentPresentationState $presentation = null)
+    public function __construct(string $id, QuoteObject $object, string $number, SeriesRef $series, ConvertibleClientRef $client, string $status, LocalDate $issuedOn, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, string $operationRegime, array $lines, array $tags, array $customFields, bool $linkIsActive, QuoteLinkState $linkState, DocumentPdfOutputState $pdfOutputState, \DateTime $createdAt, \DateTime $updatedAt, ?string $priceListId = null, ?string $priceListName = null, ?LocalDate $validUntil = null, ?\DateTime $acceptedAt = null, ?\DateTime $approvedAt = null, ?\DateTime $rejectedAt = null, ?string $convertedToId = null, ?string $convertedInvoiceNumber = null, ?string $notes = null, ?string $terms = null, ?string $reference = null, ?string $externalId = null, ?array $metadata = null, ?\DateTime $linkExpiresAt = null, ?QuoteSalesOrder $salesOrder = null, ?DocumentPresentationState $presentation = null, ?DocumentRecipient $recipient = null, ?string $documentRevision = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -408,5 +426,7 @@ class Quote
         $this->linkExpiresAt = $linkExpiresAt;
         $this->salesOrder = $salesOrder;
         $this->presentation = $presentation;
+        $this->recipient = $recipient;
+        $this->documentRevision = $documentRevision;
     }
 }

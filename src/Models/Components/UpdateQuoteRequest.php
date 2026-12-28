@@ -147,12 +147,39 @@ class UpdateQuoteRequest
     public ?array $customFields = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\UpdateQuoteRequestRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdateQuoteRequestRecipient|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?UpdateQuoteRequestRecipient $recipient = null;
+
+    /**
+     *
+     * @var ?int $expectedRecipientVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_recipient_version')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $expectedRecipientVersion = null;
+
+    /**
+     *
+     * @var ?string $expectedDocumentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_document_revision')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $expectedDocumentRevision = null;
+
+    /**
      * @param  ?string  $clientId
      * @param  ?\Factuarea\Sdk\Models\Components\UpdateQuoteRequestRepriceStrategy  $repriceStrategy
      * @param  ?int  $expectedSelectionVersion
      * @param  ?LocalDate  $issuedOn
      * @param  ?LocalDate  $validUntil
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateQuoteRequestLine>  $lines
+     * @param  ?int  $expectedRecipientVersion
+     * @param  ?string  $expectedDocumentRevision
      * @param  ?string  $seriesId
      * @param  ?string  $priceListId
      * @param  ?string  $pdfTemplateId
@@ -162,9 +189,10 @@ class UpdateQuoteRequest
      * @param  ?array<string, string>  $metadata
      * @param  ?array<string>  $tags
      * @param  ?array<\Factuarea\Sdk\Models\Components\UpdateQuoteRequestCustomField>  $customFields
+     * @param  ?\Factuarea\Sdk\Models\Components\UpdateQuoteRequestRecipient  $recipient
      * @phpstan-pure
      */
-    public function __construct(?string $clientId = null, ?UpdateQuoteRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?LocalDate $issuedOn = null, ?LocalDate $validUntil = null, ?array $lines = null, ?string $seriesId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?string $notes = null, ?string $terms = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null)
+    public function __construct(?string $clientId = null, ?UpdateQuoteRequestRepriceStrategy $repriceStrategy = null, ?int $expectedSelectionVersion = null, ?LocalDate $issuedOn = null, ?LocalDate $validUntil = null, ?array $lines = null, ?string $seriesId = null, ?string $priceListId = null, ?string $pdfTemplateId = null, ?string $notes = null, ?string $terms = null, ?string $externalId = null, ?array $metadata = null, ?array $tags = null, ?array $customFields = null, ?UpdateQuoteRequestRecipient $recipient = null, ?int $expectedRecipientVersion = null, ?string $expectedDocumentRevision = null)
     {
         $this->clientId = $clientId;
         $this->repriceStrategy = $repriceStrategy;
@@ -181,5 +209,8 @@ class UpdateQuoteRequest
         $this->metadata = $metadata;
         $this->tags = $tags;
         $this->customFields = $customFields;
+        $this->recipient = $recipient;
+        $this->expectedRecipientVersion = $expectedRecipientVersion;
+        $this->expectedDocumentRevision = $expectedDocumentRevision;
     }
 }

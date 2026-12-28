@@ -114,14 +114,6 @@ class BankLoan
     public BankLoanStatus $status;
 
     /**
-     * `true` when the amount drawn exceeds the limit of the credit line.
-     *
-     * @var bool $overLimit
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('over_limit')]
-    public bool $overLimit;
-
-    /**
      * Number of installments of the schedule.
      *
      * @var int $installmentsCount
@@ -152,14 +144,6 @@ class BankLoan
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('schedule_locked')]
     public bool $scheduleLocked;
-
-    /**
-     * Outstanding principal as a decimal string; in a credit line, the amount drawn when it is known.
-     *
-     * @var string $outstandingPrincipal
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('outstanding_principal')]
-    public string $outstandingPrincipal;
 
     /**
      * When the loan was created (ISO 8601).
@@ -210,7 +194,7 @@ class BankLoan
     public ?string $creditAccountId;
 
     /**
-     * Amount drawn from a credit line as a decimal string; `null` when the balance is unknown.
+     * Amount drawn from a credit line as a decimal string; `null` when the balance is unknown or the credential lacks `bank_balances:read`.
      *
      * @var ?string $drawn
      */
@@ -218,12 +202,28 @@ class BankLoan
     public ?string $drawn;
 
     /**
-     * Available of a credit line (limit minus drawn, never below zero) as a decimal string; `null` when the drawn amount is unknown.
+     * Available of a credit line (limit minus drawn, never below zero) as a decimal string; `null` when the drawn amount is unknown or the credential lacks `bank_balances:read`.
      *
      * @var ?string $available
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('available')]
     public ?string $available;
+
+    /**
+     * `true` when the amount drawn exceeds the limit of the credit line; `null` in a credit line read without `bank_balances:read`.
+     *
+     * @var ?bool $overLimit
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('over_limit')]
+    public ?bool $overLimit;
+
+    /**
+     * Outstanding principal as a decimal string; in a credit line, the amount drawn when it is known, and `null` without `bank_balances:read`.
+     *
+     * @var ?string $outstandingPrincipal
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('outstanding_principal')]
+    public ?string $outstandingPrincipal;
 
     /**
      * Next pending installment; `null` when none is left.
@@ -255,12 +255,10 @@ class BankLoan
      * @param  string  $chargeAccountId
      * @param  \Factuarea\Sdk\Models\Components\ScheduleSource  $scheduleSource
      * @param  \Factuarea\Sdk\Models\Components\BankLoanStatus  $status
-     * @param  bool  $overLimit
      * @param  int  $installmentsCount
      * @param  int  $matchedInstallmentsCount
      * @param  int  $remainingInstallmentsCount
      * @param  bool  $scheduleLocked
-     * @param  string  $outstandingPrincipal
      * @param  \DateTime  $createdAt
      * @param  ?string  $lenderName
      * @param  ?string  $reference
@@ -269,11 +267,13 @@ class BankLoan
      * @param  ?string  $creditAccountId
      * @param  ?string  $drawn
      * @param  ?string  $available
+     * @param  ?bool  $overLimit
+     * @param  ?string  $outstandingPrincipal
      * @param  ?\Factuarea\Sdk\Models\Components\NextInstallment  $nextInstallment
      * @param  ?LocalDate  $lastDueDate
      * @phpstan-pure
      */
-    public function __construct(string $id, BankLoanObject $object, string $name, BankLoanKind $kind, string $principal, string $annualRatePercent, int $termMonths, BankLoanPeriodicity $periodicity, LocalDate $firstInstallmentDate, string $chargeAccountId, ScheduleSource $scheduleSource, BankLoanStatus $status, bool $overLimit, int $installmentsCount, int $matchedInstallmentsCount, int $remainingInstallmentsCount, bool $scheduleLocked, string $outstandingPrincipal, \DateTime $createdAt, ?string $lenderName = null, ?string $reference = null, ?\DateTime $archivedAt = null, ?string $creditLimit = null, ?string $creditAccountId = null, ?string $drawn = null, ?string $available = null, ?NextInstallment $nextInstallment = null, ?LocalDate $lastDueDate = null)
+    public function __construct(string $id, BankLoanObject $object, string $name, BankLoanKind $kind, string $principal, string $annualRatePercent, int $termMonths, BankLoanPeriodicity $periodicity, LocalDate $firstInstallmentDate, string $chargeAccountId, ScheduleSource $scheduleSource, BankLoanStatus $status, int $installmentsCount, int $matchedInstallmentsCount, int $remainingInstallmentsCount, bool $scheduleLocked, \DateTime $createdAt, ?string $lenderName = null, ?string $reference = null, ?\DateTime $archivedAt = null, ?string $creditLimit = null, ?string $creditAccountId = null, ?string $drawn = null, ?string $available = null, ?bool $overLimit = null, ?string $outstandingPrincipal = null, ?NextInstallment $nextInstallment = null, ?LocalDate $lastDueDate = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -287,12 +287,10 @@ class BankLoan
         $this->chargeAccountId = $chargeAccountId;
         $this->scheduleSource = $scheduleSource;
         $this->status = $status;
-        $this->overLimit = $overLimit;
         $this->installmentsCount = $installmentsCount;
         $this->matchedInstallmentsCount = $matchedInstallmentsCount;
         $this->remainingInstallmentsCount = $remainingInstallmentsCount;
         $this->scheduleLocked = $scheduleLocked;
-        $this->outstandingPrincipal = $outstandingPrincipal;
         $this->createdAt = $createdAt;
         $this->lenderName = $lenderName;
         $this->reference = $reference;
@@ -301,6 +299,8 @@ class BankLoan
         $this->creditAccountId = $creditAccountId;
         $this->drawn = $drawn;
         $this->available = $available;
+        $this->overLimit = $overLimit;
+        $this->outstandingPrincipal = $outstandingPrincipal;
         $this->nextInstallment = $nextInstallment;
         $this->lastDueDate = $lastDueDate;
     }

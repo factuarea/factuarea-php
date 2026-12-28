@@ -452,6 +452,34 @@ class DeliveryNote
     public ?string $totalGrossWeightKg = null;
 
     /**
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DocumentRecipient $recipient
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('recipient')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentRecipient|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?DocumentRecipient $recipient = null;
+
+    /**
+     * Opaque revision token of the document facts. Send it back as `expected_document_revision` on the next write or action to detect a concurrent change (409). `null` for a document that predates the token.
+     *
+     * @var ?string $documentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_revision')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $documentRevision = null;
+
+    /**
+     * Why the goods are delivered. `null` when not set.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DeliveryNoteDeliveryPurpose $deliveryPurpose
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('delivery_purpose')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DeliveryNoteDeliveryPurpose|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?DeliveryNoteDeliveryPurpose $deliveryPurpose = null;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\DeliveryNoteObject  $object
      * @param  string  $number
@@ -506,9 +534,12 @@ class DeliveryNote
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
      * @param  ?string  $totalGrossWeightKg
+     * @param  ?string  $documentRevision
+     * @param  ?\Factuarea\Sdk\Models\Components\DeliveryNoteDeliveryPurpose  $deliveryPurpose
+     * @param  ?\Factuarea\Sdk\Models\Components\DocumentRecipient  $recipient
      * @phpstan-pure
      */
-    public function __construct(string $id, DeliveryNoteObject $object, string $number, SeriesRef $series, ClientRef $client, DeliveryNoteStatus $status, DeliveryNoteFulfilmentStatus $fulfilmentStatus, string $fulfilmentStatusLabel, array $billingEmails, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, array $lines, array $tags, array $customFields, DocumentPdfOutputState $pdfOutputState, ?string $priceListId = null, ?string $priceListName = null, ?DeliveryNoteCarrier $carrier = null, ?LocalDate $expectedDeliveryDate = null, ?string $packagesReference = null, ?string $trackingUrl = null, ?LocalDate $issuedOn = null, ?LocalDate $deliveryDate = null, ?string $deliveryAddress = null, ?string $deliveryCity = null, ?string $deliveryPostalCode = null, ?string $deliveryProvince = null, ?string $deliveryCountry = null, ?\DateTime $signedAt = null, ?string $signedBy = null, ?string $signatureImageUrl = null, ?string $transportDetails = null, ?string $vehiclePlate = null, ?Driver $driver = null, ?Tracking $tracking = null, ?ReceivedBy $receivedBy = null, ?int $linesWithoutWeightCount = null, ?string $notes = null, ?string $externalId = null, ?string $referenceNumber = null, ?array $metadata = null, ?string $convertedToId = null, ?DeliveryNoteSalesOrder $salesOrder = null, ?DeliveryNoteWarehouse $warehouse = null, ?string $consigneeName = null, ?DocumentPresentationState $presentation = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?string $totalGrossWeightKg = null)
+    public function __construct(string $id, DeliveryNoteObject $object, string $number, SeriesRef $series, ClientRef $client, DeliveryNoteStatus $status, DeliveryNoteFulfilmentStatus $fulfilmentStatus, string $fulfilmentStatusLabel, array $billingEmails, string $subtotal, string $taxesTotal, string $totalVat, string $totalRetention, string $totalSurcharge, string $total, string $currency, array $lines, array $tags, array $customFields, DocumentPdfOutputState $pdfOutputState, ?string $priceListId = null, ?string $priceListName = null, ?DeliveryNoteCarrier $carrier = null, ?LocalDate $expectedDeliveryDate = null, ?string $packagesReference = null, ?string $trackingUrl = null, ?LocalDate $issuedOn = null, ?LocalDate $deliveryDate = null, ?string $deliveryAddress = null, ?string $deliveryCity = null, ?string $deliveryPostalCode = null, ?string $deliveryProvince = null, ?string $deliveryCountry = null, ?\DateTime $signedAt = null, ?string $signedBy = null, ?string $signatureImageUrl = null, ?string $transportDetails = null, ?string $vehiclePlate = null, ?Driver $driver = null, ?Tracking $tracking = null, ?ReceivedBy $receivedBy = null, ?int $linesWithoutWeightCount = null, ?string $notes = null, ?string $externalId = null, ?string $referenceNumber = null, ?array $metadata = null, ?string $convertedToId = null, ?DeliveryNoteSalesOrder $salesOrder = null, ?DeliveryNoteWarehouse $warehouse = null, ?string $consigneeName = null, ?DocumentPresentationState $presentation = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?string $totalGrossWeightKg = null, ?DocumentRecipient $recipient = null, ?string $documentRevision = null, ?DeliveryNoteDeliveryPurpose $deliveryPurpose = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -564,5 +595,8 @@ class DeliveryNote
         $this->createdAt = $createdAt;
         $this->updatedAt = $updatedAt;
         $this->totalGrossWeightKg = $totalGrossWeightKg;
+        $this->recipient = $recipient;
+        $this->documentRevision = $documentRevision;
+        $this->deliveryPurpose = $deliveryPurpose;
     }
 }

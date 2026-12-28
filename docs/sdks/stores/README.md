@@ -15,6 +15,7 @@
 Connects an e-commerce store to the company; auto-invoicing stays OFF until you enable it.
 - `external_store_id` is unique per provider (`store_already_connected`).
 - `remote_base_url` must pass the outbound policy (`store_url_not_allowed`).
+- Each WooCommerce or PrestaShop store has its own API key: a further one is rejected (`business_rule_violation`, subcode `store_credentials_required`) and is connected from the app.
 
 ### Example Usage: factuarea_version_invalid_format
 

@@ -183,6 +183,15 @@ class ManagedAccount
     public ?\DateTime $planRenewsAt;
 
     /**
+     * Welcome discount in force for this account, or `null` when it has none: it already ended, it was never granted (no welcome campaign was open, or its tax ID had already had one) or the account is not charged to your account.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountWelcomeOffer $welcomeOffer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcome_offer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountWelcomeOffer|null')]
+    public ?ManagedAccountWelcomeOffer $welcomeOffer;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountObject  $object
      * @param  string  $externalRef
@@ -203,9 +212,10 @@ class ManagedAccount
      * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountClaim1  $claim
      * @param  ?\DateTime  $paymentAssumedAt
      * @param  ?\DateTime  $planRenewsAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountWelcomeOffer  $welcomeOffer
      * @phpstan-pure
      */
-    public function __construct(string $id, ManagedAccountObject $object, string $externalRef, ManagedAccountStatus $status, ManagedAccountEnvironment $environment, ManagedAccountPlan $plan, string $billingInterval, ManagedAccountAccessLevel $accessLevel, string $displayName, array $companies, bool $claimed, ManagedAccountManagement $management, bool $paidByProvider, \DateTime $createdAt, ?ManagedAccountPendingPlan $pendingPlan = null, ?ManagedAccountLanguage $language = null, ?\DateTime $claimedAt = null, ?ManagedAccountClaim1 $claim = null, ?\DateTime $paymentAssumedAt = null, ?\DateTime $planRenewsAt = null)
+    public function __construct(string $id, ManagedAccountObject $object, string $externalRef, ManagedAccountStatus $status, ManagedAccountEnvironment $environment, ManagedAccountPlan $plan, string $billingInterval, ManagedAccountAccessLevel $accessLevel, string $displayName, array $companies, bool $claimed, ManagedAccountManagement $management, bool $paidByProvider, \DateTime $createdAt, ?ManagedAccountPendingPlan $pendingPlan = null, ?ManagedAccountLanguage $language = null, ?\DateTime $claimedAt = null, ?ManagedAccountClaim1 $claim = null, ?\DateTime $paymentAssumedAt = null, ?\DateTime $planRenewsAt = null, ?ManagedAccountWelcomeOffer $welcomeOffer = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -227,5 +237,6 @@ class ManagedAccount
         $this->claim = $claim;
         $this->paymentAssumedAt = $paymentAssumedAt;
         $this->planRenewsAt = $planRenewsAt;
+        $this->welcomeOffer = $welcomeOffer;
     }
 }

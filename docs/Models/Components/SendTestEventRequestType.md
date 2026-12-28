@@ -123,9 +123,6 @@
 | `FacturaeFaceStatusChanged`              | facturae.face_status_changed             |
 | `FacturaeFaceCancellationRequested`      | facturae.face_cancellation_requested     |
 | `PayoutReconciled`                       | payout.reconciled                        |
-| `MandateActivated`                       | mandate.activated                        |
-| `MandateCancelled`                       | mandate.cancelled                        |
-| `MandateExpired`                         | mandate.expired                          |
 | `EmployeeCreated`                        | employee.created                         |
 | `EmployeeUpdated`                        | employee.updated                         |
 | `EmployeeDeactivated`                    | employee.deactivated                     |

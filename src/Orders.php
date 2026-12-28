@@ -54,10 +54,10 @@ class Orders
     /**
      * Start the checkout of a storefront order
      *
-     * Issue the payment address a shopper is sent to in order to pay an already placed order; returns the address, its expiry and whether it was simulated.
-     * - Authenticated with the publishable storefront key. Amount, currency and gateway account come from the order; any sent in the body is ignored.
-     * - The body takes only the RELATIVE return path (max 512 chars) and the full-invoice request. Asking again while valid returns the SAME address, so no idempotency key is needed.
-     * - 422 `sales_order_not_payable` or `payment_provider_not_connected`; 404 `sales_order_not_found`.
+     * Issue the address where a shopper pays a placed order; returns it with its expiry and whether it was simulated.
+     * - Uses the publishable storefront key. Amount, currency and gateway account come from the order; any sent in the body is ignored.
+     * - The body takes only a RELATIVE return path (max 512 chars) and the full-invoice request. Asking again while valid returns the SAME address: no idempotency key needed.
+     * - 422 `sales_order_not_payable`/`payment_provider_not_connected`; 404 `sales_order_not_found`; 410 `link_expired`/`link_revoked` on a closed order link, creating no payment session.
      *
      * @param  string  $company
      * @param  string  $order
@@ -145,7 +145,7 @@ class Orders
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['401', '403', '404', '409', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['401', '403', '404', '409', '410', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

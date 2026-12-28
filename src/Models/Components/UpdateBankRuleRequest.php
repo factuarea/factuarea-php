@@ -42,7 +42,7 @@ class UpdateBankRuleRequest
     public ?UpdateBankRuleRequestAction $action = null;
 
     /**
-     * Lets `create_expense` create the expense by itself when it is the only active rule that matches the movement (otherwise it suggests it). `create_income` never creates, it only suggests. Only these two actions admit the mark.
+     * Lets `create_expense` create the expense by itself when it is the only active rule that matches the movement (otherwise it suggests it). `create_income` never creates, it only suggests. Only these two actions admit the mark. A `create_expense` rule with the mark also needs `purchase_invoices:write`.
      *
      * @var ?bool $autocreate
      */

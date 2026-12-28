@@ -29,13 +29,23 @@ class PublicApiV1ManagedAccountsProvisioningPreviewRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Tax ID (NIF/CIF/NIE) of the holder, optional: `welcome_offer` is `null` when it already had the welcome discount, granted once per tax ID. Without it, the discount is assumed to apply.
+     *
+     * @var ?string $taxId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=tax_id')]
+    public ?string $taxId = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan  $plan
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?string  $taxId
      * @phpstan-pure
      */
-    public function __construct(PublicApiV1ManagedAccountsProvisioningPreviewPlan $plan, ?LocalDate $factuareaVersion = null)
+    public function __construct(PublicApiV1ManagedAccountsProvisioningPreviewPlan $plan, ?LocalDate $factuareaVersion = null, ?string $taxId = null)
     {
         $this->plan = $plan;
         $this->factuareaVersion = $factuareaVersion;
+        $this->taxId = $taxId;
     }
 }

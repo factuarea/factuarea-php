@@ -155,6 +155,15 @@ class ManagedAccountImportRow
     public ?ManagedAccountImportRowCustomersCode $customersCode;
 
     /**
+     * Welcome discount of the new `managed_account` row, or `null` when none applies (no welcome campaign is open, its tax ID already had one, the account already exists or the row is not charged). `monthly_amount_cents` of the row never includes it.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountImportRowWelcomeOffer $welcomeOffer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcome_offer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountImportRowWelcomeOffer|null')]
+    public ?ManagedAccountImportRowWelcomeOffer $welcomeOffer;
+
+    /**
      * @param  int  $line
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountImportRowStatus  $status
      * @param  array<string, string>  $errors
@@ -172,9 +181,10 @@ class ManagedAccountImportRow
      * @param  ?string  $name
      * @param  ?string  $companyId
      * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountImportRowCustomersCode  $customersCode
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountImportRowWelcomeOffer  $welcomeOffer
      * @phpstan-pure
      */
-    public function __construct(int $line, ManagedAccountImportRowStatus $status, array $errors, array $errorCodes, int $monthlyAmountCents, int $prorationAmountCents, ManagedAccountImportRowCustomersStatus $customersStatus, int $customersQueued, ?ManagedAccountImportRowMode $mode = null, ?string $externalRef = null, ?string $taxId = null, ?string $code = null, ?string $plan = null, ?string $accountId = null, ?string $name = null, ?string $companyId = null, ?ManagedAccountImportRowCustomersCode $customersCode = null)
+    public function __construct(int $line, ManagedAccountImportRowStatus $status, array $errors, array $errorCodes, int $monthlyAmountCents, int $prorationAmountCents, ManagedAccountImportRowCustomersStatus $customersStatus, int $customersQueued, ?ManagedAccountImportRowMode $mode = null, ?string $externalRef = null, ?string $taxId = null, ?string $code = null, ?string $plan = null, ?string $accountId = null, ?string $name = null, ?string $companyId = null, ?ManagedAccountImportRowCustomersCode $customersCode = null, ?ManagedAccountImportRowWelcomeOffer $welcomeOffer = null)
     {
         $this->line = $line;
         $this->status = $status;
@@ -193,5 +203,6 @@ class ManagedAccountImportRow
         $this->name = $name;
         $this->companyId = $companyId;
         $this->customersCode = $customersCode;
+        $this->welcomeOffer = $welcomeOffer;
     }
 }

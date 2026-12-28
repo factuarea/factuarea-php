@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** BusinessContactStats - Aggregated counters for canonical identities and their cumulative customer, supplier and fiscal lead roles. A contact with multiple roles is counted once in `total` and in each applicable role counter. */
+/** BusinessContactStats - Aggregated counters for canonical identities and their cumulative customer, supplier and lead roles. A contact with multiple roles is counted once in `total` and in each applicable role counter. */
 class BusinessContactStats
 {
     /**
@@ -147,6 +147,24 @@ class BusinessContactStats
     public int $newThisMonth;
 
     /**
+     * Contacts with a commercial profile, by status.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ByLeadStatus $byLeadStatus
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('by_lead_status')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ByLeadStatus|null')]
+    public ?ByLeadStatus $byLeadStatus;
+
+    /**
+     * Contacts with a commercial profile, by stage.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ByLeadStage $byLeadStage
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('by_lead_stage')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ByLeadStage|null')]
+    public ?ByLeadStage $byLeadStage;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\BusinessContactStatsObject  $object
      * @param  int  $total
      * @param  int  $customer
@@ -166,9 +184,11 @@ class BusinessContactStats
      * @param  int  $withEmail
      * @param  int  $withPhone
      * @param  int  $newThisMonth
+     * @param  ?\Factuarea\Sdk\Models\Components\ByLeadStatus  $byLeadStatus
+     * @param  ?\Factuarea\Sdk\Models\Components\ByLeadStage  $byLeadStage
      * @phpstan-pure
      */
-    public function __construct(BusinessContactStatsObject $object, int $total, int $customer, int $supplier, int $unassigned, int $lead, int $activeLead, int $inactiveLead, int $dualRole, int $person, int $company, int $activeCustomer, int $inactiveCustomer, int $activeSupplier, int $inactiveSupplier, int $archived, int $withEmail, int $withPhone, int $newThisMonth)
+    public function __construct(BusinessContactStatsObject $object, int $total, int $customer, int $supplier, int $unassigned, int $lead, int $activeLead, int $inactiveLead, int $dualRole, int $person, int $company, int $activeCustomer, int $inactiveCustomer, int $activeSupplier, int $inactiveSupplier, int $archived, int $withEmail, int $withPhone, int $newThisMonth, ?ByLeadStatus $byLeadStatus = null, ?ByLeadStage $byLeadStage = null)
     {
         $this->object = $object;
         $this->total = $total;
@@ -189,5 +209,7 @@ class BusinessContactStats
         $this->withEmail = $withEmail;
         $this->withPhone = $withPhone;
         $this->newThisMonth = $newThisMonth;
+        $this->byLeadStatus = $byLeadStatus;
+        $this->byLeadStage = $byLeadStage;
     }
 }

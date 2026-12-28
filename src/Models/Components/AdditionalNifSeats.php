@@ -63,15 +63,25 @@ class AdditionalNifSeats
     public ?int $maxAdditionalNifs;
 
     /**
+     * Price of the additional tax ID seats of the account, or null when the price could not be read or when the account is paid by its provider.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\AdditionalNifPricing $pricing
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pricing')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\AdditionalNifPricing|null')]
+    public ?AdditionalNifPricing $pricing;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\AdditionalNifSeatsObject  $object
      * @param  bool  $subscribed
      * @param  int  $quantity
      * @param  bool  $seatsBillable
      * @param  \Factuarea\Sdk\Models\Components\ContractedSeats  $seats
      * @param  ?int  $maxAdditionalNifs
+     * @param  ?\Factuarea\Sdk\Models\Components\AdditionalNifPricing  $pricing
      * @phpstan-pure
      */
-    public function __construct(AdditionalNifSeatsObject $object, bool $subscribed, int $quantity, bool $seatsBillable, ContractedSeats $seats, ?int $maxAdditionalNifs = null)
+    public function __construct(AdditionalNifSeatsObject $object, bool $subscribed, int $quantity, bool $seatsBillable, ContractedSeats $seats, ?int $maxAdditionalNifs = null, ?AdditionalNifPricing $pricing = null)
     {
         $this->object = $object;
         $this->subscribed = $subscribed;
@@ -79,5 +89,6 @@ class AdditionalNifSeats
         $this->seatsBillable = $seatsBillable;
         $this->seats = $seats;
         $this->maxAdditionalNifs = $maxAdditionalNifs;
+        $this->pricing = $pricing;
     }
 }

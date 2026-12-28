@@ -97,10 +97,317 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsAssignContactRole
 
-Assign `customer`, `supplier`, or `lead` to a contact without changing its other roles. Assigning an already-present role is idempotent and returns the canonical contact.
+Assign `customer`, `supplier` or `lead` to a contact; repeating an active role changes nothing.
+- A Lead without tax identity needs `tax_id` or `alternative_id_*` for `customer` or `supplier`: 422 `contact_requires_fiscal_identity`.
+- `customer` turns a Lead into a customer (`lead` becomes inactive), even if its customer role was inactive.
+- `lead` on an active customer is 422 `lead_customer_roles_exclusive`.
 - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
-### Example Usage
+### Example Usage: api_key_expired
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="api_key_expired" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'Windler - Roob',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: api_key_revoked
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="api_key_revoked" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'Grimes, Smith and Hills',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: invalid_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="invalid_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'Haley Inc',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: ip_not_allowed
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="ip_not_allowed" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'Koch, Dach and Zulauf',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: missing_api_key
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="missing_api_key" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'Schroeder - Walker',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: parameter_invalid_format
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="parameter_invalid_format" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'e9f8b794-7618-41d8-af55-cc5abd986a32',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: parameter_invalid_range
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="parameter_invalid_range" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: '69bb274a-bcaa-4f85-9980-a46f857152f7',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: parameter_unknown
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="parameter_unknown" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+$request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
+    company: 'd3d42ce7-56e4-4d50-bfcb-72fa90c322b5',
+    contact: '<value>',
+    role: '<value>',
+    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
+);
+
+$response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
+    request: $request
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.contacts.assign_contact_role" method="post" path="/companies/{company}/contacts/{contact}/roles/{role}" example="success" -->
 ```php
@@ -127,6 +434,7 @@ $request = new Operations\PublicApiV1ContactsAssignContactRoleRequest(
     role: '<value>',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
     factuareaVersion: LocalDate::parse('2026-06-01'),
+    body: new Components\AssignContactRoleV1Request(),
 );
 
 $response = $sdk->contacts->publicApiV1ContactsAssignContactRole(
@@ -150,15 +458,16 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| Errors\Error                           | 400, 401, 402, 403, 404, 409, 422, 429 | application/json                       |
+| Errors\Error                           | 500                                    | application/json                       |
+| Errors\APIException                    | 4XX, 5XX                               | \*/\*                                  |
 
 ## publicApiV1ContactsRemoveContactRole
 
 Remove one role and its directional profile only when it has no historical or active references. A referenced role returns 422 and can be deactivated instead; removing the final role leaves the contact as unassigned while preserving its identity and history.
+- A Lead without tax identity keeps its `lead` role: removing it is 422 `prospect_requires_lead_role`.
 - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage
@@ -754,7 +1063,7 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsBulkChangeContactRoleStatus
 
-Set one customer, supplier or fiscal lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
+Set one customer, supplier or lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
 - The generic buyer contact of a sales channel is never modified: it fails in `failures` with `business_rule_violation` and the rest still succeed.
 
 ### Example Usage: api_key_expired
@@ -2376,7 +2685,9 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsChangeContactRoleStatus
 
-Set one commercial role to `active` or `inactive`. The other role and the platform RBAC role of every user remain unchanged.
+Set one commercial role to `active` or `inactive`. The platform RBAC role of every user remains unchanged.
+- Activating `customer` turns a Lead into a customer (`lead` becomes inactive).
+- Activating `lead` while `customer` is active is 422 `lead_customer_roles_exclusive`.
 - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
 ### Example Usage: api_key_expired
@@ -2920,10 +3231,11 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsCreate
 
-Create one canonical contact with no role or any combination of `customer`, `supplier` and `lead`; the response `id` is a UUID v7.
-- A repeated `Idempotency-Key` replays the original response without duplicating the contact.
-- An existing `external_id` is updated idempotently within the company.
-- An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
+Create a contact with any of `customer`, `supplier` and `lead`, or none (never `lead` with `customer`). A Lead needs no tax ID.
+- A repeated `Idempotency-Key` replays the original response.
+- An existing `external_id` is updated: adding `lead` to an active customer is 422 `lead_customer_roles_exclusive`.
+- That update is 422 `contact_requires_fiscal_identity` if it would clear the tax ID of a customer or supplier.
+- An `external_id` with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
 
 ### Example Usage: api_key_expired
 
@@ -3772,6 +4084,7 @@ if ($response->object !== null) {
 ## publicApiV1ContactsUpdate
 
 Update only the common identity and contact fields. Roles and directional profiles have explicit endpoints so changing customer data can never overwrite supplier defaults. A duplicate fiscal identity or external ID returns 409.
+- Clearing the tax identity of a customer or supplier is 422 `contact_requires_fiscal_identity`.
 - An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
 - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
 
@@ -5523,6 +5836,11 @@ if ($response->object !== null) {
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `company`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of the company. Get it from `GET /v1/me` (`data.scope[].id`).                                                                                                                                                                                                                                                                                    |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+| `leadStatus`                                                                                                                                                                                                                                                                                                                                                                 | array<[Operations\PublicApiV1ContactsStatsLeadStatus](../../Models/Operations/PublicApiV1ContactsStatsLeadStatus.md)>                                                                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Only contacts whose commercial profile has these statuses: `open`, `disqualified` or `converted`.                                                                                                                                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                              |
+| `leadStage`                                                                                                                                                                                                                                                                                                                                                                  | array<[Operations\PublicApiV1ContactsStatsLeadStage](../../Models/Operations/PublicApiV1ContactsStatsLeadStage.md)>                                                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Only contacts whose commercial profile is in these stages: `inbox`, `contacted` or `qualified`.                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                              |
+| `leadLifecycle`                                                                                                                                                                                                                                                                                                                                                              | array<[Operations\PublicApiV1ContactsStatsLeadLifecycle](../../Models/Operations/PublicApiV1ContactsStatsLeadLifecycle.md)>                                                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Only contacts whose commercial profile is at these points of the Lead lifecycle: `new`, `contacted`, `qualified`, `converted` or `disqualified`.                                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                                                                                                                              |
+| `ownerId`                                                                                                                                                                                                                                                                                                                                                                    | array<*string*>                                                                                                                                                                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Only contacts whose commercial profile is assigned to these people, by public identifier (UUID v7).                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                                                              |
+| `leadSource`                                                                                                                                                                                                                                                                                                                                                                 | array<[Operations\PublicApiV1ContactsStatsLeadSource](../../Models/Operations/PublicApiV1ContactsStatsLeadSource.md)>                                                                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Only contacts whose commercial profile has these origins, for example `manual`, `public_form`, `import` or `referral`.                                                                                                                                                                                                                                                       |                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Response
 
@@ -5530,11 +5848,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
-| Errors\Error            | 500                     | application/json        |
-| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
+| Errors\Error                 | 500                          | application/json             |
+| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
 
 ## publicApiV1ContactsImport
 
@@ -6891,7 +7209,7 @@ if ($response->object !== null) {
 
 ## publicApiV1ContactsSearch
 
-Search contacts by name, fiscal identity, email, phone, mobile or external ID, optionally restricted to customer, supplier or fiscal lead roles and role status. Results are tenant-scoped and cursor-paginated.
+Search contacts by name, fiscal identity, email, phone, mobile or external ID, optionally restricted to customer, supplier or lead roles and role status. Results are tenant-scoped and cursor-paginated.
 
 ### Example Usage
 

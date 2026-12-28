@@ -21,7 +21,7 @@ class UpdateRecurringInvoiceRequestAutoDelivery
     public ?bool $sendAutomatically = null;
 
     /**
-     * $recipients
+     * Addresses each generated invoice is emailed to. Together with `auto_delivery.cc`, up to 10 distinct addresses in total, ignoring letter case; above that the request is rejected with 422 `parameter_invalid_value`, subcode `auto_delivery_too_many_recipients` and `param` `auto_delivery.cc`.
      *
      * @var ?array<string> $recipients
      */
@@ -31,7 +31,7 @@ class UpdateRecurringInvoiceRequestAutoDelivery
     public ?array $recipients = null;
 
     /**
-     * $cc
+     * Addresses that receive a copy of each emailed invoice. Together with `auto_delivery.recipients`, up to 10 distinct addresses in total, ignoring letter case.
      *
      * @var ?array<string> $cc
      */

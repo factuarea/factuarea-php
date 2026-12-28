@@ -12,7 +12,7 @@ use Brick\DateTime\LocalDate;
 class UpdateEmployeeRequest
 {
     /**
-     * Employee first name.
+     * Employee first name. A new value cannot contain web addresses or domain names.
      *
      * @var ?string $firstName
      */
@@ -21,7 +21,7 @@ class UpdateEmployeeRequest
     public ?string $firstName = null;
 
     /**
-     * Employee last name.
+     * Employee last name. A new value cannot contain web addresses or domain names.
      *
      * @var ?string $lastName
      */

@@ -21,11 +21,31 @@ class MarkDeliveredRequest
     public ?LocalDate $deliveryDate = null;
 
     /**
+     *
+     * @var ?int $expectedRecipientVersion
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_recipient_version')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $expectedRecipientVersion = null;
+
+    /**
+     *
+     * @var ?string $expectedDocumentRevision
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('expected_document_revision')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $expectedDocumentRevision = null;
+
+    /**
      * @param  ?LocalDate  $deliveryDate
+     * @param  ?int  $expectedRecipientVersion
+     * @param  ?string  $expectedDocumentRevision
      * @phpstan-pure
      */
-    public function __construct(?LocalDate $deliveryDate = null)
+    public function __construct(?LocalDate $deliveryDate = null, ?int $expectedRecipientVersion = null, ?string $expectedDocumentRevision = null)
     {
         $this->deliveryDate = $deliveryDate;
+        $this->expectedRecipientVersion = $expectedRecipientVersion;
+        $this->expectedDocumentRevision = $expectedDocumentRevision;
     }
 }

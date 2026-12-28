@@ -20,6 +20,7 @@ enum EventDataAutomationRunStepDeadLetteredDiscardReason: string
     case MonthlyBudgetExhausted = 'monthly_budget_exhausted';
     case TenantMismatch = 'tenant_mismatch';
     case SandboxNeutralized = 'sandbox_neutralized';
+    case AuthorPermissionMissing = 'author_permission_missing';
     case ActionTypeUnregistered = 'action_type_unregistered';
     case ActionParametersInvalid = 'action_parameters_invalid';
     case ChannelIntegrationInactive = 'channel_integration_inactive';

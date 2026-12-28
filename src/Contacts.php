@@ -294,7 +294,10 @@ class Contacts
     /**
      * Assign a contact role
      *
-     * Assign `customer`, `supplier`, or `lead` to a contact without changing its other roles. Assigning an already-present role is idempotent and returns the canonical contact.
+     * Assign `customer`, `supplier` or `lead` to a contact; repeating an active role changes nothing.
+     * - A Lead without tax identity needs `tax_id` or `alternative_id_*` for `customer` or `supplier`: 422 `contact_requires_fiscal_identity`.
+     * - `customer` turns a Lead into a customer (`lead` becomes inactive), even if its customer role was inactive.
+     * - `lead` on an active customer is 422 `lead_customer_roles_exclusive`.
      * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsAssignContactRoleRequest  $request
@@ -327,6 +330,10 @@ class Contacts
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/contacts/{contact}/roles/{role}', Operations\PublicApiV1ContactsAssignContactRoleRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+        $body = Utils\Utils::serializeRequestBody($request, 'body', 'json');
+        if ($body !== null) {
+            $httpOptions = array_merge_recursive($httpOptions, $body);
+        }
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -370,7 +377,7 @@ class Contacts
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '402', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -533,7 +540,7 @@ class Contacts
     /**
      * Change contact role status in bulk
      *
-     * Set one customer, supplier or fiscal lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
+     * Set one customer, supplier or lead role to `active` or `inactive` for up to 500 contact `ids`, with partial success per UUID. The operation never changes the other commercial roles or user RBAC.
      * - The generic buyer contact of a sales channel is never modified: it fails in `failures` with `business_rule_violation` and the rest still succeed.
      *
      * @param  \Factuarea\Sdk\Models\Components\BulkChangeContactRoleStatusV1Request  $body
@@ -912,7 +919,9 @@ class Contacts
     /**
      * Change a contact role status
      *
-     * Set one commercial role to `active` or `inactive`. The other role and the platform RBAC role of every user remain unchanged.
+     * Set one commercial role to `active` or `inactive`. The platform RBAC role of every user remains unchanged.
+     * - Activating `customer` turns a Lead into a customer (`lead` becomes inactive).
+     * - Activating `lead` while `customer` is active is 422 `lead_customer_roles_exclusive`.
      * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsChangeContactRoleStatusRequest  $request
@@ -1029,10 +1038,11 @@ class Contacts
     /**
      * Create a contact
      *
-     * Create one canonical contact with no role or any combination of `customer`, `supplier` and `lead`; the response `id` is a UUID v7.
-     * - A repeated `Idempotency-Key` replays the original response without duplicating the contact.
-     * - An existing `external_id` is updated idempotently within the company.
-     * - An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
+     * Create a contact with any of `customer`, `supplier` and `lead`, or none (never `lead` with `customer`). A Lead needs no tax ID.
+     * - A repeated `Idempotency-Key` replays the original response.
+     * - An existing `external_id` is updated: adding `lead` to an active customer is 422 `lead_customer_roles_exclusive`.
+     * - That update is 422 `contact_requires_fiscal_identity` if it would clear the tax ID of a customer or supplier.
+     * - An `external_id` with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateBusinessContactV1Request  $body
      * @param  string  $company
@@ -2178,6 +2188,7 @@ class Contacts
      * Remove a contact role
      *
      * Remove one role and its directional profile only when it has no historical or active references. A referenced role returns 422 and can be deactivated instead; removing the final role leaves the contact as unassigned while preserving its identity and history.
+     * - A Lead without tax identity keeps its `lead` role: removing it is 422 `prospect_requires_lead_role`.
      * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsRemoveContactRoleRequest  $request
@@ -2412,7 +2423,7 @@ class Contacts
     /**
      * Search contacts
      *
-     * Search contacts by name, fiscal identity, email, phone, mobile or external ID, optionally restricted to customer, supplier or fiscal lead roles and role status. Results are tenant-scoped and cursor-paginated.
+     * Search contacts by name, fiscal identity, email, phone, mobile or external ID, optionally restricted to customer, supplier or lead roles and role status. Results are tenant-scoped and cursor-paginated.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsSearchResponse
@@ -2648,10 +2659,15 @@ class Contacts
      *
      * @param  string  $company
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadStatus>  $leadStatus
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadStage>  $leadStage
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadLifecycle>  $leadLifecycle
+     * @param  ?array<string>  $ownerId
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadSource>  $leadSource
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1ContactsStats(string $company, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ContactsStatsResponse
+    public function publicApiV1ContactsStats(string $company, ?LocalDate $factuareaVersion = null, ?array $leadStatus = null, ?array $leadStage = null, ?array $leadLifecycle = null, ?array $ownerId = null, ?array $leadSource = null, ?Options $options = null): Operations\PublicApiV1ContactsStatsResponse
     {
         $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
         if ($retryConfig === null) {
@@ -2676,11 +2692,18 @@ class Contacts
         $request = new Operations\PublicApiV1ContactsStatsRequest(
             company: $company,
             factuareaVersion: $factuareaVersion,
+            leadStatus: $leadStatus,
+            leadStage: $leadStage,
+            leadLifecycle: $leadLifecycle,
+            ownerId: $ownerId,
+            leadSource: $leadSource,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/companies/{company}/contacts/stats', Operations\PublicApiV1ContactsStatsRequest::class, $request);
         $urlOverride = null;
         $httpOptions = ['http_errors' => false];
+
+        $qp = Utils\Utils::getQueryParams(Operations\PublicApiV1ContactsStatsRequest::class, $request, $urlOverride);
         $httpOptions = array_merge_recursive($httpOptions, Utils\Utils::getHeaders($request));
         if (! array_key_exists('headers', $httpOptions)) {
             $httpOptions['headers'] = [];
@@ -2690,6 +2713,7 @@ class Contacts
         $httpRequest = new \GuzzleHttp\Psr7\Request('GET', $url);
         $hookContext = new HookContext($this->sdkConfiguration, $baseUrl, 'public-api.v1.contacts.stats', null, $this->sdkConfiguration->securitySource);
         $httpRequest = $this->sdkConfiguration->hooks->beforeRequest(new Hooks\BeforeRequestContext($hookContext), $httpRequest);
+        $httpOptions['query'] = Utils\QueryParameters::standardizeQueryParams($httpRequest, $qp);
         $httpOptions = Utils\Utils::convertHeadersToOptions($httpRequest, $httpOptions);
         $httpRequest = Utils\Utils::removeHeaders($httpRequest);
         try {
@@ -2724,7 +2748,7 @@ class Contacts
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 
@@ -2761,6 +2785,7 @@ class Contacts
      * Update a contact
      *
      * Update only the common identity and contact fields. Roles and directional profiles have explicit endpoints so changing customer data can never overwrite supplier defaults. A duplicate fiscal identity or external ID returns 409.
+     * - Clearing the tax identity of a customer or supplier is 422 `contact_requires_fiscal_identity`.
      * - An `external_id` starting with the reserved prefix `channel-holder:` is 422 `validation_failed` (`param` `external_id`).
      * - The generic buyer contact of a sales channel is never modified: 422 `contact_is_channel_holder`.
      *

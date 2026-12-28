@@ -29,7 +29,7 @@ class ClockActionRequest
     public ClockActionRequestSource $source;
 
     /**
-     * Clock entry timestamp in ISO 8601 (defaults to the server instant).
+     * Clock entry timestamp in ISO 8601 (defaults to the server instant). More than five minutes ahead of the server instant answers 422 `clock_time_outside_window`.
      *
      * @var ?\DateTime $occurredAt
      */
