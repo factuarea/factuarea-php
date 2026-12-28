@@ -4,6 +4,133 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
+## [0.17.0] — Unreleased
+
+Adds the documents above the plan limit, the price of the additional tax IDs by
+tier and the welcome discount of managed accounts, on top of `0.16.0`. The spec
+declares **1170 operations** over **926 paths** (+2 / −0; 1084 operations under
+`/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root) and every
+one of them has a typed method. One resource class, 71 component models and 18
+operation models are added. No method or class is removed or renamed; some
+arguments move, see below. The default `Factuarea-Version` is unchanged
+(`2026-10-01`). In `0.x` a breaking change travels in a `minor`.
+
+The models follow the contract, and several new response fields are always
+present in it: this version cannot read an API that does not serve them yet.
+
+### Added
+
+- **Documents above the plan limit**:
+  `account->publicApiV1AccountDocumentOverage()` reads, for every company in the
+  scope of the key, the documents of its annual window, the limit, the ones above
+  it, their price and the amount still to be settled (`AccountDocumentOverage`,
+  `AccountDocumentOverageCompany`, `AccountDocumentOverageWindow`,
+  `AccountDocumentOverageMode`, `AccountDocumentOverageReason`,
+  `AccountDocumentOverageObject`, `CompanyMode`, `CompanyReason`).
+  `AccountBilling::$documentOverage` carries the summary and the price of each
+  plan (`DocumentOverage`, `Rate`, `AccountBillingMode`, `AccountBillingReason`).
+- **Seat prices by tier**: `pricing` in `AdditionalNifSeats` and in the
+  `gestoriaSeats` of `AccountBilling` (`AdditionalNifPricing`,
+  `AdditionalNifPricingInterval`, `Model`, `Tier`, `AdditionalNifTierBreakdownRow`).
+  `CompanySeatChargePreview` gains `marginalUnitAmountCents`, `tierBreakdown` and
+  `estimated`; `AdditionalNifSeatChangePreview` gains those three plus
+  `releasedTierBreakdown` and `monthlySavingCents`.
+- **Managed accounts**: `welcomeOffer`, the welcome discount of the account
+  (`ManagedAccountWelcomeOffer`, `ManagedAccountWithClaimWelcomeOffer`,
+  `ManagedAccountPlanChangePreviewWelcomeOffer`,
+  `ManagedAccountProvisioningPreviewWelcomeOffer`,
+  `ManagedAccountImportRowWelcomeOffer`, `ManagedAccountImportWelcomeOffer`), and
+  `pricingModel` in the previews of a new account, a plan change and an import
+  (`ManagedAccountProvisioningPreviewPricingModel`,
+  `ManagedAccountPlanChangePreviewPricingModel`,
+  `ManagedAccountImportPreviewPricingModel`). The preview of a new account takes
+  the `taxId` of the holder and answers `accountMonthlyAmountCents` and
+  `additionalNifNextCents`.
+- **A new account webhook event**, `account.document_quota_threshold_crossed`.
+- **Automation statistics**: `automations->stats->publicApiV1AutomationsStatsShow()`
+  counts the runs of the last days, in total, per day and per rule
+  (`AutomationStats`, `AutomationStatsTotals`, `ByDay`, `AutomationStatsByRule`,
+  `AutomationStatsObject`).
+- **Contacts**: creating one answers the contacts that look like it in
+  `BusinessContact::$duplicateCandidates` (`DuplicateCandidate`, `Strength`,
+  `BusinessContactReason`), `null` in any other response. Assigning a role takes a
+  body with the tax ID, the address and the defaults of the role
+  (`AssignContactRoleV1Request`, `…Address`, `…CountryCode`,
+  `…AlternativeIdType`, `…AlternativeIdCountryCode`, `…CustomerProfile`,
+  `…SupplierProfile` and the `…OperationRegime` and `…PaymentMethod` of both). A
+  contact with the `lead` role carries its profile in `$lead`
+  (`ContactLeadSummary`, `…Status`, `…Stage`, `…Restriction`, `EstimatedValue`),
+  the counters add `$byLeadStatus` and `$byLeadStage` (`ByLeadStatus`,
+  `ByLeadStage`), and the list, the search and the counters filter by it
+  (`PublicApiV1Contacts{List,Search,Stats}Lead{Lifecycle,Source,Stage,Status}`).
+- **Quotes, proformas and delivery notes**: `recipient` and `documentRevision` in
+  the document (`DocumentRecipient`, `DocumentRecipientKind`, `Snapshot`), and
+  `recipient`, `expectedRecipientVersion` and `expectedDocumentRevision` when
+  creating or updating one
+  (`{Create,Update}{Quote,Proforma,DeliveryNote}Request{Recipient,Kind}`).
+  Delivery notes have a `deliveryPurpose` (`DeliveryNoteDeliveryPurpose`,
+  `CreateDeliveryNoteRequestDeliveryPurpose`,
+  `UpdateDeliveryNoteRequestDeliveryPurpose`), accepting a quote takes the
+  `acceptanceMethod` (`AcceptanceMethod`) and the three conversions take
+  `documentPromotionJson`.
+- **Sales orders** can be created with `pricesIncludeTax`.
+- The attachment of an expense is also read when it is neither a PDF nor an image,
+  in `twoHundredApplicationOctetStreamBytes`.
+
+The operation models of the two new methods are `PublicApiV1AccountDocumentOverage`
+and `PublicApiV1AutomationsStatsShow`, each with `…Request`, `…Response` and
+`…ResponseBody`. The contract also has enum values that no published operation
+uses yet; they are not listed here.
+
+### Changed — breaking
+
+Named arguments are not affected, except where a value can now be `null`.
+
+- **`CreateQuoteRequest`, `CreateProformaRequest` and `CreateDeliveryNoteRequest`:
+  `$clientId` is optional**, because a document can be created without a client.
+  It was the first argument and now goes after the required ones.
+- **`CreateBusinessContactV1Request`: `$name` is optional**, because a contact
+  whose only role is `lead` can be created with its email or phone. It was the
+  first argument and now goes after `$kind` and `$roles`.
+- **Values that can be `null`, and move among the optional arguments of their
+  constructor**: `BankLoan::$overLimit` and `$outstandingPrincipal`,
+  `CreditLines::$drawn` and `$available` and
+  `PublicApiV1BankLoansListSummary::$outstandingPrincipal`, for a key without
+  `bank_balances:read`; and `TaskUploadLink::$url`, when the request is repeated
+  with the same `Idempotency-Key`.
+- **`$options` is no longer the third argument** of
+  `contacts->publicApiV1ContactsStats()` and
+  `managedAccounts->publicApiV1ManagedAccountsProvisioningPreview()`: the new
+  filters go before it. Pass it as `options:`.
+- **`$headers` is no longer the seventh argument of the constructor** of
+  `PublicApiV1PurchaseInvoicesFileResponse`, which only the SDK builds.
+- **`SendTestEventRequestType` loses `MandateActivated`, `MandateCancelled` and
+  `MandateExpired`.** The API withdraws those three test events and there is no
+  replacement; the `sepa_mandate.*` events are other ones and stay.
+
+### Changed
+
+- `ManagedAccountPlanChangePreview::$proratedAmountCents` can be negative, a
+  credit, when `pricingModel` is `graduated`.
+- The preview of a plan change, the preview of an import and the import itself
+  can answer `503` when the price of a managed account cannot be read.
+- With tiered prices, `GestoriaSeats::$unitAmount` is the average of the billed
+  seats; what each one costs is in `pricing`.
+
+### Notes
+
+- How an account is priced is always in the response: `pricing->model` for the
+  additional tax IDs (`flat` or `graduated`) and `pricingModel` for the managed
+  accounts (`plan` or `graduated`).
+- SHA-256 of the pin
+  `2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02`; canonical
+  SHA-256 `6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b`.
+- Generated with Speakeasy `1.814.8` (generator `2.973.9`). Two overlays are new:
+  `global-security.yaml` keeps `account->publicApiV1AccountShow()` on the
+  credential of the client, and `usage-examples.yaml` chooses the examples of
+  `USAGE.md`. The ones of published names and arguments cover the new schemas:
+  `BusinessContact` is still what creating a contact answers.
+
 ## [0.16.0] — 2026-12-23
 
 Pins the final contract of banking and treasury on top of `0.15.0`. The spec

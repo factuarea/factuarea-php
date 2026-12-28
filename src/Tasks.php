@@ -1066,7 +1066,7 @@ class Tasks
     /**
      * List tasks linked to an entity
      *
-     * List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt, stock transfer or bank movement; archived tasks are included and flagged.
+     * List the tasks of any project linked to a Factuarea entity (`entity_type` + `entity_id`): an invoice, quote, pro forma, delivery note, purchase invoice, recurring invoice, contact, product, employee, sales order, purchase order, return, goods receipt, stock transfer, lead, opportunity, service ticket or bank movement; archived tasks are included and flagged.
      * - An entity that does not exist or belongs to another company returns an empty list.
      * - Cursor-paginated: pass `next_cursor` as `starting_after`; `has_more` tells if there are more.
      *
@@ -1961,7 +1961,7 @@ class Tasks
             } else {
                 throw new \Factuarea\Sdk\Models\Errors\APIException('Unknown content type received', $statusCode, $httpResponse->getBody()->getContents(), $httpResponse);
             }
-        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '422', '429'])) {
+        } elseif (Utils\Utils::matchStatusCodes($statusCode, ['400', '401', '403', '404', '409', '422', '429'])) {
             if (Utils\Utils::matchContentType($contentType, 'application/json')) {
                 $httpResponse = $this->sdkConfiguration->hooks->afterSuccess(new Hooks\AfterSuccessContext($hookContext), $httpResponse);
 

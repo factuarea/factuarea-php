@@ -1,6 +1,6 @@
 # PublicApiV1ContactsListCountryCode
 
-Exact ISO 3166-1 alpha-2 country code.
+ISO 3166-1 alpha-2 country code (e.g. `ES`), exact match.
 
 
 ## Values

@@ -123,7 +123,7 @@ class BankPayment
     public \DateTime $createdAt;
 
     /**
-     * URL of the bank where the holder authorizes the payment. SECRET: only while the order is `pending_sca` and the authorization has not expired, `null` otherwise, in the repetition of an idempotent request and in webhook events.
+     * URL of the bank where the holder authorizes the payment. SECRET: only for a credential with `bank_payments:write` whose creator may currently order payments, while the order is `pending_sca` and the authorization has not expired; `null` otherwise, in the repetition of an idempotent request and in webhook events.
      *
      * @var ?string $authorizationUrl
      */

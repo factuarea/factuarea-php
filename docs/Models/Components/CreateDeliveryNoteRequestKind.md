@@ -1,0 +1,9 @@
+# CreateDeliveryNoteRequestKind
+
+
+## Values
+
+| Name              | Value             |
+| ----------------- | ----------------- |
+| `Unassigned`      | unassigned        |
+| `BusinessContact` | business_contact  |

@@ -1,6 +1,6 @@
 # BulkSendQuotesV1Request
 
-Email several quotes in one request (queued), up to 200 per batch. `ids` is an array of quote UUIDs; the optional `to`/`cc` arrays and `subject`/`message`/`language` overrides apply to the whole batch (when `to` is omitted, each quote uses its client email).
+Email several quotes in one request (queued), up to 200 per batch. `ids` is an array of quote UUIDs; the optional `to`/`cc` arrays and `subject`/`message`/`language` overrides apply to the whole batch (when `to` is omitted, each quote uses its client email). Each email takes up to 10 distinct addresses in total across `to` and `cc`, ignoring letter case. A request whose `to` and `cc` already exceed it is rejected with 422 `too_many_recipients`; a document that exceeds it once its client email is added is reported in `failures[]` with `error_code` `too_many_recipients` and is left unchanged.
 
 
 ## Fields

@@ -407,9 +407,9 @@ Preview, with no effect, provisioning a NEW managed account of the `plan` in the
 - With a `fact_test_` key every amount is 0.
 - Requires the privileged `accounts:read` scope.
 
-### Example Usage
+### Example Usage: with_welcome_offer
 
-<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.provisioning_preview" method="get" path="/accounts/provisioning-preview" -->
+<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.provisioning_preview" method="get" path="/accounts/provisioning-preview" example="with_welcome_offer" -->
 ```php
 declare(strict_types=1);
 
@@ -432,7 +432,42 @@ $sdk = Sdk\Factuarea::builder()
 
 $response = $sdk->managedAccounts->publicApiV1ManagedAccountsProvisioningPreview(
     plan: Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan::Enterprise,
-    factuareaVersion: LocalDate::parse('2026-06-01')
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    taxId: null
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: without_welcome_offer
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.managed_accounts.provisioning_preview" method="get" path="/accounts/provisioning-preview" example="without_welcome_offer" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->managedAccounts->publicApiV1ManagedAccountsProvisioningPreview(
+    plan: Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan::Enterprise,
+    factuareaVersion: LocalDate::parse('2026-06-01'),
+    taxId: null
 
 );
 
@@ -447,6 +482,7 @@ if ($response->object !== null) {
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plan`                                                                                                                                                                                                                                                                                                                                                                       | [Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan](../../Models/Operations/PublicApiV1ManagedAccountsProvisioningPreviewPlan.md)                                                                                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Plan of the managed account to provision: `emprendedor`, `empresario` or `integral` (`enterprise` returns 422 `managed_account_plan_not_self_serve`).                                                                                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                                                              |
 | `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+| `taxId`                                                                                                                                                                                                                                                                                                                                                                      | *?string*                                                                                                                                                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Tax ID (NIF/CIF/NIE) of the holder, optional: `welcome_offer` is `null` when it already had the welcome discount, granted once per tax ID. Without it, the discount is assumed to apply.                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### Response
 

@@ -296,9 +296,9 @@ class BankTransactions
      * Create the expense of a bank movement
      *
      * Create, pay and reconcile the expense of a debit movement. IRREVERSIBLE (`Idempotency-Key`). Scopes `bank_transactions:write` and `purchase_invoices:write`.
-     * - `tax_treatment` is required; send `supplier_id`, or `create_supplier` with `counterparty_tax_id` and `counterparty_name` (needs `contacts:write`).
-     * - Filed quarter or probable duplicate: 422; resend with `confirm_filed_period` or `confirm_probable_expense`, same key.
-     * - 422 `bank_movement_not_booked` until the bank books it; `bank_expense_not_reconciled` if its expense exists but was unreconciled.
+     * - `tax_treatment` is required; send `supplier_id`, or `create_supplier` with `counterparty_tax_id` and `counterparty_name`. Creating or changing a contact needs `contacts:write`.
+     * - Filed quarter or probable duplicate: 422; resend with `confirm_filed_period` or `confirm_probable_expense`.
+     * - 422 `bank_movement_not_booked` until the bank books it; `bank_expense_not_reconciled` if it was undone.
      * - Responds 201 with a `Location` header.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1BankTransactionsCreateExpenseRequest  $request
@@ -1028,11 +1028,11 @@ class BankTransactions
     /**
      * Reconcile a bank movement
      *
-     * Reconcile ONE movement with its documents. IRREVERSIBLE except via `POST …/unreconcile`: send an `Idempotency-Key`.
+     * Reconcile ONE movement with documents. IRREVERSIBLE except via `POST …/unreconcile`: send an `Idempotency-Key`.
      * - `allocations` (1 to 50: `destination` `{type, id}`, decimal-string `amount`, `mode`) and `payment_date`; `wrote` (default) pays, `matched_only` only links.
-     * - Paying an expense with another bank payment in progress is 422 `business_rule_violation` (`expense_payment_in_progress`).
-     * - `register_difference_as_commission` (see `confirm_filed_period`, `supplier_contact_id`) books a short payment as a bank fee.
-     * - 200 with the active allocations; 503 during reconciliation maintenance.
+     * - An expense with a bank payment in progress: 422 `business_rule_violation` (`expense_payment_in_progress`).
+     * - `register_difference_as_commission` books a short payment as a bank fee: it needs `purchase_invoices:write`, plus `contacts:write` without `supplier_contact_id`.
+     * - 200 with the active allocations; 503 in maintenance.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1BankTransactionsReconcileRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1BankTransactionsReconcileResponse

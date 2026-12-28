@@ -14,6 +14,7 @@
 
 Revoke a pending invitation by its `id` (UUID v7): it becomes `revoked` and its link can no longer be accepted.
 - It never removes an existing member; returns 204.
+- An `admin` invite needs a scope covering every tax ID; else 403, or 422 `grant_company_not_in_account` for a `member` grant outside it.
 - 422 `business_rule_violation` if already accepted or revoked; 404 `invitation_not_found` if unknown or of another account. Requires the `invitations:write` scope, which `*` does not cover: the API key must list it explicitly.
 
 ### Example Usage

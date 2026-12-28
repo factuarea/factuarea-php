@@ -318,7 +318,40 @@ Preview, without charging or writing, setting the contracted additional tax ID s
 - Amounts are 2-decimal euro strings; above the account cap it returns 422 `additional_nif_limit_reached`.
 - 403 `billing_managed_by_provider` when the provider manages billing.
 
-### Example Usage
+### Example Usage: reduction
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.preview" method="get" path="/accounts/{account}/additional-nif-seats/preview" example="reduction" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->additionalNifSeats->publicApiV1AdditionalNifSeatsPreview(
+    account: '5ee34e72-19fb-421d-ae47-ec14f909ce98',
+    contractedSeats: 226007,
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+### Example Usage: success
 
 <!-- UsageSnippet language="php" operationID="public-api.v1.additional-nif-seats.preview" method="get" path="/accounts/{account}/additional-nif-seats/preview" example="success" -->
 ```php

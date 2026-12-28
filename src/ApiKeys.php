@@ -419,6 +419,7 @@ class ApiKeys
      * Rotate the secret of an API key: a fresh `prefix` + `secret` is returned in plaintext exactly once. Irreversible.
      * - The previous secret keeps working for a 24-hour grace window; rotating again in that window replaces it at once.
      * - A key with scopes the calling key does not cover returns 403 `insufficient_scope` and nothing is rotated.
+     * - A key with `bank_payments:*` or `bank_connections:connect` is rotated only by a key of the same person (403 `privileged_scope_required`).
      *
      * @param  string  $account
      * @param  string  $apiKey

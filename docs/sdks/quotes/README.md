@@ -825,11 +825,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1QuotesBulkPdf
 
@@ -1429,11 +1429,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1QuotesBulkStatus
 
@@ -1775,11 +1775,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1QuotesConvert
 
@@ -2591,7 +2591,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateQuoteRequest(
-    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
     issuedOn: LocalDate::parse('2026-12-07'),
     validUntil: LocalDate::parse('2024-11-23'),
     metadata: [
@@ -2774,7 +2773,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateQuoteRequest(
-    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
     issuedOn: LocalDate::parse('2026-12-07'),
     validUntil: LocalDate::parse('2024-11-23'),
     metadata: [
@@ -2817,7 +2815,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateQuoteRequest(
-    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
     issuedOn: LocalDate::parse('2026-12-07'),
     validUntil: LocalDate::parse('2024-11-23'),
     metadata: [
@@ -2860,7 +2857,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateQuoteRequest(
-    clientId: 'bf67ca96-451e-467c-9d6a-36a985fcb29d',
     issuedOn: LocalDate::parse('2026-12-07'),
     validUntil: LocalDate::parse('2024-11-23'),
     metadata: [
@@ -3016,11 +3012,11 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1QuotesShow
 
@@ -4169,11 +4165,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1QuotesStats
 

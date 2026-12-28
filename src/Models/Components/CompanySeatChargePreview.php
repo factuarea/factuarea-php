@@ -181,6 +181,33 @@ class CompanySeatChargePreview
     public ?SeatOfferPackageLoss $offerPackageLoss;
 
     /**
+     * The resulting seats by price tier; a single row when every seat costs the same. Empty when the price could not be read.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow> $tierBreakdown
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tier_breakdown')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow>|null')]
+    public ?array $tierBreakdown;
+
+    /**
+     * Monthly price without VAT, in cents, of the first tax ID that would be bought: the position after the contracted seats. Null when the price could not be read.
+     *
+     * @var ?int $marginalUnitAmountCents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('marginal_unit_amount_cents')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $marginalUnitAmountCents = null;
+
+    /**
+     * true when the amount charged today is a local estimate because the payment provider could not simulate the invoice.
+     *
+     * @var ?bool $estimated
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('estimated')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $estimated = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\CompanySeatChargePreviewObject  $object
      * @param  string  $amount
      * @param  string  $taxAmount
@@ -203,9 +230,12 @@ class CompanySeatChargePreview
      * @param  ?\Factuarea\Sdk\Models\Components\CompanySeatChargePreviewZeroReason  $zeroReason
      * @param  ?\Factuarea\Sdk\Models\Components\ContractedSeats  $seats
      * @param  ?\Factuarea\Sdk\Models\Components\SeatOfferPackageLoss  $offerPackageLoss
+     * @param  ?array<\Factuarea\Sdk\Models\Components\AdditionalNifTierBreakdownRow>  $tierBreakdown
+     * @param  ?int  $marginalUnitAmountCents
+     * @param  ?bool  $estimated
      * @phpstan-pure
      */
-    public function __construct(CompanySeatChargePreviewObject $object, string $amount, string $taxAmount, string $total, CompanySeatChargePreviewCurrency $currency, bool $requiresPaymentMethod, bool $requiresActivePlan, bool $includedInTrial, bool $alreadyCovered, bool $isFirstSeat, int $freeSeatsUsed, int $seatsToBuy, bool $includedInSeats, bool $cancelsPendingReduction, ?int $taxRate = null, ?\DateTime $nextInvoiceDate = null, ?int $recurringQuantity = null, ?int $recurringBaseCents = null, ?int $recurringTotalCents = null, ?CompanySeatChargePreviewZeroReason $zeroReason = null, ?ContractedSeats $seats = null, ?SeatOfferPackageLoss $offerPackageLoss = null)
+    public function __construct(CompanySeatChargePreviewObject $object, string $amount, string $taxAmount, string $total, CompanySeatChargePreviewCurrency $currency, bool $requiresPaymentMethod, bool $requiresActivePlan, bool $includedInTrial, bool $alreadyCovered, bool $isFirstSeat, int $freeSeatsUsed, int $seatsToBuy, bool $includedInSeats, bool $cancelsPendingReduction, ?int $taxRate = null, ?\DateTime $nextInvoiceDate = null, ?int $recurringQuantity = null, ?int $recurringBaseCents = null, ?int $recurringTotalCents = null, ?CompanySeatChargePreviewZeroReason $zeroReason = null, ?ContractedSeats $seats = null, ?SeatOfferPackageLoss $offerPackageLoss = null, ?array $tierBreakdown = null, ?int $marginalUnitAmountCents = null, ?bool $estimated = null)
     {
         $this->object = $object;
         $this->amount = $amount;
@@ -229,5 +259,8 @@ class CompanySeatChargePreview
         $this->zeroReason = $zeroReason;
         $this->seats = $seats;
         $this->offerPackageLoss = $offerPackageLoss;
+        $this->tierBreakdown = $tierBreakdown;
+        $this->marginalUnitAmountCents = $marginalUnitAmountCents;
+        $this->estimated = $estimated;
     }
 }

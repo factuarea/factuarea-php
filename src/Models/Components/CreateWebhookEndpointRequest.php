@@ -29,7 +29,7 @@ class CreateWebhookEndpointRequest
     public array $enabledEvents;
 
     /**
-     * Custom HTTP headers (string → string) added to every delivery request for a webhook endpoint. Max 20 entries, each value ≤ 1024 chars. Header names are normalized to Title-Case. Reserved names (`Host`, `Content-Type`, `Factuarea-Signature`, `X-Forwarded-*`, …) are rejected. Empty object when none are set. Never put secrets here — values are returned verbatim by the API.
+     * Custom HTTP headers (string → string) added to every delivery request for a webhook endpoint. Max 20 entries, each value ≤ 1024 chars. Header names are normalized to Title-Case. Reserved names (`Host`, `Content-Type`, `Content-Length`, `User-Agent`, `Idempotency-Key`, `Factuarea-*`, `X-Forwarded-*`, connection headers, …) are rejected, as are values with line breaks or control characters. Redirects are not followed, so the headers never reach another origin; their values are removed from the stored response body. Empty object when none are set. Values are write-only: responses list every header name with `<redacted>` in place of its value. Sending `<redacted>` back on update keeps the stored value, unless the update changes the scheme, host, port or path of `url`: then send the real values again or remove them (`custom_headers: {}`) in the same request, or it is rejected. A change to the query string or fragment alone keeps them. On create `<redacted>` is rejected.
      *
      * @var ?array<string, string> $customHeaders
      */

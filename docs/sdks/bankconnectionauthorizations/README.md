@@ -72,6 +72,7 @@ if ($response->object !== null) {
 Start the connection of a bank: send `institution_name` and `institution_country` as the bank listing returns them, `psu_type` and an HTTPS `return_url`. Send the holder to the `url` of the response.
 - Responds 201 with the authorization, the bank `url` ONLY in this response and a `Location` to its read; poll it until `completed`.
 - Requires the `bank_connections:connect` scope, which `*` does not cover: the API key must list it explicitly, and it is never granted to OAuth clients.
+- The person who created the key must still administer the company; otherwise it answers 403 `forbidden_action`.
 
 ### Example Usage: factuarea_version_invalid_format
 

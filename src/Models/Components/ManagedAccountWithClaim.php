@@ -215,6 +215,15 @@ class ManagedAccountWithClaim
     public ?\DateTime $claimExpiresAt;
 
     /**
+     * Welcome discount in force for this account, or `null` when it has none: it already ended, it was never granted (no welcome campaign was open, or its tax ID had already had one) or the account is not charged to your account.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountWithClaimWelcomeOffer $welcomeOffer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcome_offer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountWithClaimWelcomeOffer|null')]
+    public ?ManagedAccountWithClaimWelcomeOffer $welcomeOffer;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountWithClaimObject  $object
      * @param  string  $externalRef
@@ -239,9 +248,10 @@ class ManagedAccountWithClaim
      * @param  ?string  $claimToken
      * @param  ?string  $claimUrl
      * @param  ?\DateTime  $claimExpiresAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountWithClaimWelcomeOffer  $welcomeOffer
      * @phpstan-pure
      */
-    public function __construct(string $id, ManagedAccountWithClaimObject $object, string $externalRef, ManagedAccountWithClaimStatus $status, ManagedAccountWithClaimEnvironment $environment, ManagedAccountWithClaimPlan $plan, string $billingInterval, ManagedAccountWithClaimAccessLevel $accessLevel, string $displayName, array $companies, bool $claimed, ManagedAccountWithClaimManagement $management, bool $paidByProvider, \DateTime $createdAt, bool $reactivated, ?ManagedAccountWithClaimPendingPlan $pendingPlan = null, ?ManagedAccountWithClaimLanguage $language = null, ?\DateTime $claimedAt = null, ?ManagedAccountWithClaimClaim $claim = null, ?\DateTime $paymentAssumedAt = null, ?\DateTime $planRenewsAt = null, ?string $claimToken = null, ?string $claimUrl = null, ?\DateTime $claimExpiresAt = null)
+    public function __construct(string $id, ManagedAccountWithClaimObject $object, string $externalRef, ManagedAccountWithClaimStatus $status, ManagedAccountWithClaimEnvironment $environment, ManagedAccountWithClaimPlan $plan, string $billingInterval, ManagedAccountWithClaimAccessLevel $accessLevel, string $displayName, array $companies, bool $claimed, ManagedAccountWithClaimManagement $management, bool $paidByProvider, \DateTime $createdAt, bool $reactivated, ?ManagedAccountWithClaimPendingPlan $pendingPlan = null, ?ManagedAccountWithClaimLanguage $language = null, ?\DateTime $claimedAt = null, ?ManagedAccountWithClaimClaim $claim = null, ?\DateTime $paymentAssumedAt = null, ?\DateTime $planRenewsAt = null, ?string $claimToken = null, ?string $claimUrl = null, ?\DateTime $claimExpiresAt = null, ?ManagedAccountWithClaimWelcomeOffer $welcomeOffer = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -267,5 +277,6 @@ class ManagedAccountWithClaim
         $this->claimToken = $claimToken;
         $this->claimUrl = $claimUrl;
         $this->claimExpiresAt = $claimExpiresAt;
+        $this->welcomeOffer = $welcomeOffer;
     }
 }

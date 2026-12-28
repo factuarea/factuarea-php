@@ -13,7 +13,7 @@ shipments, stock movements and the storefront API, with bulk imports of
 warehouses, opening stock, sales orders and purchase orders; and banking and
 treasury: bank accounts, connections, statements and transactions,
 reconciliation and bank rules, SEPA mandates and remittances, treasury
-forecasting and bank payments. All 1168 operations of the public API have a
+forecasting and bank payments. All 1170 operations of the public API have a
 typed method.
 
 Type-safe, PSR-4, built on Guzzle, with automatic retries, automatic idempotency,
@@ -373,6 +373,52 @@ $factuarea->bankTransactions->publicApiV1BankTransactionsReconcile(
 );
 ```
 
+### Documents above the plan limit and seat prices
+
+`account->publicApiV1AccountDocumentOverage()` tells, for every company in the
+scope of the key, how many documents of its annual window are above the limit of
+the plan, what each one costs and what is still to be settled. It only needs
+`account:read`.
+
+```php
+use Factuarea\Sdk\Custom\FactuareaClient;
+use Factuarea\Sdk\Models\Components\AccountDocumentOverageMode;
+
+$factuarea = FactuareaClient::create((string) getenv('FACTUAREA_API_KEY'));
+$accountId = (string) $factuarea->account->publicApiV1AccountShow()->object?->data->account->id;
+
+$overage = $factuarea->account->publicApiV1AccountDocumentOverage($accountId)->object?->data;
+
+if ($overage?->mode === AccountDocumentOverageMode::Billable) {
+    echo 'To be settled: ', $overage->accruedAmount, ' EUR before VAT', PHP_EOL;
+} else {
+    // `blocked` or `off`. Without a reason, another account pays for the company.
+    echo 'Not charged: ', $overage?->reason->value ?? 'paid by another account', PHP_EOL;
+}
+
+foreach ($overage->companies ?? [] as $company) {
+    printf(
+        "%s: %d documents, limit %s, %d above it\n",
+        $company->name,
+        $company->used,
+        $company->limit ?? 'none',
+        $company->units,
+    );
+}
+```
+
+The price of the additional tax IDs is in `pricing`, both in
+`additionalNifSeats->publicApiV1AdditionalNifSeatsStatus()` and in the
+`gestoriaSeats` of `account->publicApiV1AccountBilling()`: `model` (`flat` or
+`graduated`), the `tiers`, the price of the next seat and the contracted seats by
+tier. The previews of a seat change and of a new company carry the resulting
+breakdown. Managed accounts and their previews carry `welcomeOffer`, the welcome
+discount, and the previews say in `pricingModel` how those accounts are priced.
+
+Mind the units: `pricing`, the breakdowns and `welcomeOffer` are integer cents
+without VAT, and the document overage is a decimal string in euros. Read the
+prices from the response instead of keeping a copy of them.
+
 ---
 
 ## API reference
@@ -547,7 +593,9 @@ composer update
 <!-- Start SDK Example Usage [usage] -->
 ## SDK Example Usage
 
-### Example
+### Read the calling credential
+
+Tells which account and which companies the API key reaches.
 
 ```php
 declare(strict_types=1);
@@ -568,10 +616,40 @@ $sdk = Sdk\Factuarea::builder()
 
 
 
-$response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
-    company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
-    bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
-    idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+$response = $sdk->account->publicApiV1AccountShow(
+    factuareaVersion: LocalDate::parse('2026-06-01')
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Read the documents above the plan limit
+
+The account identifier is the `data->account->id` of the previous response.
+
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->account->publicApiV1AccountDocumentOverage(
+    account: 'b423657e-576a-45eb-8951-83203126b31f',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -677,6 +755,7 @@ if ($response->object !== null) {
 ### [Account](docs/sdks/account/README.md)
 
 * [publicApiV1AccountBilling](docs/sdks/account/README.md#publicapiv1accountbilling) - Retrieve account billing details
+* [publicApiV1AccountDocumentOverage](docs/sdks/account/README.md#publicapiv1accountdocumentoverage) - Retrieve the document overage of the account
 * [publicApiV1AccountUsage](docs/sdks/account/README.md#publicapiv1accountusage) - Retrieve account usage for the current period
 * [publicApiV1AccountShow](docs/sdks/account/README.md#publicapiv1accountshow) - Retrieve the calling credential
 * [publicApiV1AccountProvisioningUsage](docs/sdks/account/README.md#publicapiv1accountprovisioningusage) - Retrieve provisioning usage
@@ -804,6 +883,10 @@ if ($response->object !== null) {
 
 * [publicApiV1AutomationsRunsStepsList](docs/sdks/steps/README.md#publicapiv1automationsrunsstepslist) - List the steps of an automation run
 * [publicApiV1AutomationsRunsStepsReplay](docs/sdks/steps/README.md#publicapiv1automationsrunsstepsreplay) - Replay one step of an automation run
+
+### [Automations.Stats](docs/sdks/stats/README.md)
+
+* [publicApiV1AutomationsStatsShow](docs/sdks/stats/README.md#publicapiv1automationsstatsshow) - Retrieve automation run statistics
 
 ### [Automations.Usage](docs/sdks/usage/README.md)
 

@@ -110,7 +110,7 @@ class ManagedAccountProvisioningPreview
     public ?\DateTime $nextInvoiceDate;
 
     /**
-     * Monthly price of the requested plan, without VAT, in cents, or `null`.
+     * What the new account adds to your monthly fee, without VAT and without the welcome discount, in cents, or `null`. With `pricing_model: plan` it is the monthly price of the requested plan; with `graduated` it can be lower than `account_monthly_amount_cents`, because one more account can move others to a cheaper tier.
      *
      * @var ?int $unitAmountCents
      */
@@ -150,6 +150,43 @@ class ManagedAccountProvisioningPreview
     public ?string $zeroReason;
 
     /**
+     * Welcome discount the new account would get if it were provisioned now, or `null` when none applies: no welcome campaign is open, `pricing_model` is `plan`, nothing is really charged or the tax ID already had one. It is granted once per tax ID: without `tax_id` it is announced assuming that the tax ID never had one.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewWelcomeOffer $welcomeOffer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcome_offer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewWelcomeOffer|null')]
+    public ?ManagedAccountProvisioningPreviewWelcomeOffer $welcomeOffer;
+
+    /**
+     * How your managed accounts are priced. `plan`: each account pays the price of its plan. `graduated`: the price depends on how many managed accounts and additional tax IDs you already pay for.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewPricingModel $pricingModel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pricing_model')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewPricingModel|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ManagedAccountProvisioningPreviewPricingModel $pricingModel = null;
+
+    /**
+     * What you will pay per month for this account, without VAT and without the welcome discount, in cents. `null` with `pricing_model: plan` and when nothing is really charged.
+     *
+     * @var ?int $accountMonthlyAmountCents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('account_monthly_amount_cents')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $accountMonthlyAmountCents = null;
+
+    /**
+     * Monthly price of the first additional tax ID of this account, without VAT, in cents. `null` with `pricing_model: plan`, when nothing is really charged and when the plan admits no additional tax IDs.
+     *
+     * @var ?int $additionalNifNextCents
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('additional_nif_next_cents')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $additionalNifNextCents = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewObject  $object
      * @param  int  $amountCents
      * @param  string  $currency
@@ -167,9 +204,13 @@ class ManagedAccountProvisioningPreview
      * @param  ?int  $recurringBaseCents
      * @param  ?int  $recurringTotalCents
      * @param  ?string  $zeroReason
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewWelcomeOffer  $welcomeOffer
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountProvisioningPreviewPricingModel  $pricingModel
+     * @param  ?int  $accountMonthlyAmountCents
+     * @param  ?int  $additionalNifNextCents
      * @phpstan-pure
      */
-    public function __construct(ManagedAccountProvisioningPreviewObject $object, int $amountCents, string $currency, bool $isFirstSeat, bool $requiresPaymentMethod, bool $requiresActivePlan, bool $includedInTrial, bool $alreadyCovered, ?int $taxAmountCents = null, ?int $totalCents = null, ?int $taxRate = null, ?\DateTime $nextInvoiceDate = null, ?int $unitAmountCents = null, ?int $recurringQuantity = null, ?int $recurringBaseCents = null, ?int $recurringTotalCents = null, ?string $zeroReason = null)
+    public function __construct(ManagedAccountProvisioningPreviewObject $object, int $amountCents, string $currency, bool $isFirstSeat, bool $requiresPaymentMethod, bool $requiresActivePlan, bool $includedInTrial, bool $alreadyCovered, ?int $taxAmountCents = null, ?int $totalCents = null, ?int $taxRate = null, ?\DateTime $nextInvoiceDate = null, ?int $unitAmountCents = null, ?int $recurringQuantity = null, ?int $recurringBaseCents = null, ?int $recurringTotalCents = null, ?string $zeroReason = null, ?ManagedAccountProvisioningPreviewWelcomeOffer $welcomeOffer = null, ?ManagedAccountProvisioningPreviewPricingModel $pricingModel = null, ?int $accountMonthlyAmountCents = null, ?int $additionalNifNextCents = null)
     {
         $this->object = $object;
         $this->amountCents = $amountCents;
@@ -188,5 +229,9 @@ class ManagedAccountProvisioningPreview
         $this->recurringBaseCents = $recurringBaseCents;
         $this->recurringTotalCents = $recurringTotalCents;
         $this->zeroReason = $zeroReason;
+        $this->welcomeOffer = $welcomeOffer;
+        $this->pricingModel = $pricingModel;
+        $this->accountMonthlyAmountCents = $accountMonthlyAmountCents;
+        $this->additionalNifNextCents = $additionalNifNextCents;
     }
 }

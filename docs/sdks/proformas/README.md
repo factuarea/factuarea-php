@@ -1083,11 +1083,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ProformasBulkPdf
 
@@ -1695,11 +1695,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ProformasBulkStatus
 
@@ -2017,11 +2017,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ProformasConvert
 
@@ -3025,7 +3025,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
     issuedOn: LocalDate::parse('2024-06-19'),
     metadata: [
         'erp_code' => 'IVA-GEN',
@@ -3207,7 +3206,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
     issuedOn: LocalDate::parse('2024-06-19'),
     metadata: [
         'erp_code' => 'IVA-GEN',
@@ -3253,7 +3251,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
     issuedOn: LocalDate::parse('2024-06-19'),
     metadata: [
         'erp_code' => 'IVA-GEN',
@@ -3299,7 +3296,6 @@ $sdk = Sdk\Factuarea::builder()
     ->build();
 
 $body = new Components\CreateProformaRequest(
-    clientId: '001df6de-e321-4ee3-93e9-40f39892c20a',
     issuedOn: LocalDate::parse('2024-06-19'),
     metadata: [
         'erp_code' => 'IVA-GEN',
@@ -3458,11 +3454,11 @@ if ($response->statusCode === 200) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ProformasShow
 
@@ -4613,11 +4609,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ProformasStats
 

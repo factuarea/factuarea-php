@@ -49,7 +49,7 @@ class ManagedAccountPlanChangePreview
     public Effective $effective;
 
     /**
-     * Prorated net amount charged to your account at once, in cents (upgrade only; 0 otherwise).
+     * Prorated net amount charged to your account at once, in cents (upgrade only; 0 otherwise). With `pricing_model: graduated` it can be negative, a credit: the change can move other accounts to a cheaper tier.
      *
      * @var int $proratedAmountCents
      */
@@ -57,7 +57,7 @@ class ManagedAccountPlanChangePreview
     public int $proratedAmountCents;
 
     /**
-     * Monthly fee of the requested plan on the next periodic invoice, in cents (0 when not charged to your account).
+     * Monthly fee of the requested plan on the next periodic invoice, in cents (0 when not charged to your account). With `pricing_model: graduated` it is what you will pay per month for the whole account: plan, additional tax IDs and employee seats, without the welcome discount.
      *
      * @var int $nextInvoiceAmountCents
      */
@@ -98,6 +98,25 @@ class ManagedAccountPlanChangePreview
     public ?\DateTime $renewsAt;
 
     /**
+     * Welcome discount this account would keep with the requested plan, or `null` when it has none or it would have ended by the time that plan starts being paid.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewWelcomeOffer $welcomeOffer
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('welcome_offer')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewWelcomeOffer|null')]
+    public ?ManagedAccountPlanChangePreviewWelcomeOffer $welcomeOffer;
+
+    /**
+     * How your managed accounts are priced. `plan`: each account pays the price of its plan. `graduated`: the price depends on how many managed accounts and additional tax IDs you already pay for.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewPricingModel $pricingModel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pricing_model')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewPricingModel|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ManagedAccountPlanChangePreviewPricingModel $pricingModel = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewObject  $object
      * @param  \Factuarea\Sdk\Models\Components\FromPlan  $fromPlan
      * @param  \Factuarea\Sdk\Models\Components\ToPlan  $toPlan
@@ -108,9 +127,11 @@ class ManagedAccountPlanChangePreview
      * @param  array<\Factuarea\Sdk\Models\Components\Deactivate>  $deactivates
      * @param  ?\DateTime  $effectiveAt
      * @param  ?\DateTime  $renewsAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewWelcomeOffer  $welcomeOffer
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountPlanChangePreviewPricingModel  $pricingModel
      * @phpstan-pure
      */
-    public function __construct(ManagedAccountPlanChangePreviewObject $object, FromPlan $fromPlan, ToPlan $toPlan, Effective $effective, int $proratedAmountCents, int $nextInvoiceAmountCents, string $currency, array $deactivates, ?\DateTime $effectiveAt = null, ?\DateTime $renewsAt = null)
+    public function __construct(ManagedAccountPlanChangePreviewObject $object, FromPlan $fromPlan, ToPlan $toPlan, Effective $effective, int $proratedAmountCents, int $nextInvoiceAmountCents, string $currency, array $deactivates, ?\DateTime $effectiveAt = null, ?\DateTime $renewsAt = null, ?ManagedAccountPlanChangePreviewWelcomeOffer $welcomeOffer = null, ?ManagedAccountPlanChangePreviewPricingModel $pricingModel = null)
     {
         $this->object = $object;
         $this->fromPlan = $fromPlan;
@@ -122,5 +143,7 @@ class ManagedAccountPlanChangePreview
         $this->deactivates = $deactivates;
         $this->effectiveAt = $effectiveAt;
         $this->renewsAt = $renewsAt;
+        $this->welcomeOffer = $welcomeOffer;
+        $this->pricingModel = $pricingModel;
     }
 }

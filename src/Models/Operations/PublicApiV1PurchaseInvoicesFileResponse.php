@@ -58,6 +58,12 @@ class PublicApiV1PurchaseInvoicesFileResponse
     public ?string $twoHundredImagePngBytes = null;
 
     /**
+     *
+     * @var ?string $twoHundredApplicationOctetStreamBytes
+     */
+    public ?string $twoHundredApplicationOctetStreamBytes = null;
+
+    /**
      * @param  string  $contentType
      * @param  int  $statusCode
      * @param  \Psr\Http\Message\ResponseInterface  $rawResponse
@@ -65,9 +71,10 @@ class PublicApiV1PurchaseInvoicesFileResponse
      * @param  ?string  $twoHundredApplicationPdfBytes
      * @param  ?string  $twoHundredImageJpegBytes
      * @param  ?string  $twoHundredImagePngBytes
+     * @param  ?string  $twoHundredApplicationOctetStreamBytes
      * @phpstan-pure
      */
-    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?string $twoHundredApplicationPdfBytes = null, ?string $twoHundredImageJpegBytes = null, ?string $twoHundredImagePngBytes = null, ?array $headers = [])
+    public function __construct(string $contentType, int $statusCode, \Psr\Http\Message\ResponseInterface $rawResponse, ?string $twoHundredApplicationPdfBytes = null, ?string $twoHundredImageJpegBytes = null, ?string $twoHundredImagePngBytes = null, ?string $twoHundredApplicationOctetStreamBytes = null, ?array $headers = [])
     {
         $this->contentType = $contentType;
         $this->statusCode = $statusCode;
@@ -76,5 +83,6 @@ class PublicApiV1PurchaseInvoicesFileResponse
         $this->twoHundredApplicationPdfBytes = $twoHundredApplicationPdfBytes;
         $this->twoHundredImageJpegBytes = $twoHundredImageJpegBytes;
         $this->twoHundredImagePngBytes = $twoHundredImagePngBytes;
+        $this->twoHundredApplicationOctetStreamBytes = $twoHundredApplicationOctetStreamBytes;
     }
 }

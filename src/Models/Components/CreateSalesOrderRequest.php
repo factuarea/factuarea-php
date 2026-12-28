@@ -218,6 +218,15 @@ class CreateSalesOrderRequest
     public ?string $shippingCountry = null;
 
     /**
+     * When `true`, the `unit_price` of every line is the FINAL price with taxes (VAT included), it is required on every line, and the system computes the net base to the cent, so the order total equals the sum of the amounts you sent. If one cent cannot be placed on any line, a free line of one to three cents is added after the largest one. If no distribution reaches that total the request is rejected with 422 `amount_reconciliation_failed`. Defaults to `false`: `unit_price` is the net price.
+     *
+     * @var ?bool $pricesIncludeTax
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('prices_include_tax')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $pricesIncludeTax = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\CreateSalesOrderRequestChannel  $channel
      * @param  LocalDate  $orderDate
      * @param  string  $buyerName
@@ -241,9 +250,10 @@ class CreateSalesOrderRequest
      * @param  ?string  $shippingProvince
      * @param  ?string  $shippingPostalCode
      * @param  ?string  $shippingCountry
+     * @param  ?bool  $pricesIncludeTax
      * @phpstan-pure
      */
-    public function __construct(CreateSalesOrderRequestChannel $channel, LocalDate $orderDate, string $buyerName, array $lines, ?LocalDate $expectedDeliveryDate = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $externalId = null, ?string $notes = null, ?string $buyerEmail = null, ?string $buyerPhone = null, ?string $buyerTaxId = null, ?string $billingAddressLine = null, ?string $billingCity = null, ?string $billingProvince = null, ?string $billingPostalCode = null, ?string $billingCountry = null, ?string $shippingAddressLine = null, ?string $shippingCity = null, ?string $shippingProvince = null, ?string $shippingPostalCode = null, ?string $shippingCountry = null)
+    public function __construct(CreateSalesOrderRequestChannel $channel, LocalDate $orderDate, string $buyerName, array $lines, ?LocalDate $expectedDeliveryDate = null, ?string $seriesId = null, ?string $warehouseId = null, ?string $businessContactId = null, ?string $externalId = null, ?string $notes = null, ?string $buyerEmail = null, ?string $buyerPhone = null, ?string $buyerTaxId = null, ?string $billingAddressLine = null, ?string $billingCity = null, ?string $billingProvince = null, ?string $billingPostalCode = null, ?string $billingCountry = null, ?string $shippingAddressLine = null, ?string $shippingCity = null, ?string $shippingProvince = null, ?string $shippingPostalCode = null, ?string $shippingCountry = null, ?bool $pricesIncludeTax = null)
     {
         $this->channel = $channel;
         $this->orderDate = $orderDate;
@@ -268,5 +278,6 @@ class CreateSalesOrderRequest
         $this->shippingProvince = $shippingProvince;
         $this->shippingPostalCode = $shippingPostalCode;
         $this->shippingCountry = $shippingCountry;
+        $this->pricesIncludeTax = $pricesIncludeTax;
     }
 }

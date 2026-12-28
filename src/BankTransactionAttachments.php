@@ -437,6 +437,7 @@ class BankTransactionAttachments
      * - Send `multipart/form-data` with `file`: PDF, JPEG, PNG, WebP or XML, up to 10 MB. The type is decided by the content of the file, never by its name or extension.
      * - Responds 201 with the attachment and no `Location` header: an attachment has no read of its own, only its download.
      * - The storage quota of the plan answers 402 `storage_quota_exceeded`; an invalid file, 422 `invalid_bank_attachment`.
+     * - Returns 422 `malware_detected` if the security scan rejects the file.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1BankTransactionAttachmentsUploadRequest  $request
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1BankTransactionAttachmentsUploadResponse

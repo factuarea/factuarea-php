@@ -71,6 +71,8 @@ if ($response->statusCode === 200) {
 ## publicApiV1ProductsVideoUpload
 
 Attach a video file (mp4, mov, avi or webm; up to 10 MB) to the product. Replaces any existing video.
+- Returns 422 `malware_detected` if the security scan rejects the file.
+- Returns 402 `storage_quota_exceeded` if it does not fit in the storage of your plan.
 
 ### Example Usage: api_key_revoked
 
@@ -379,11 +381,11 @@ if ($response->object !== null) {
 
 ### Errors
 
-| Error Type                   | Status Code                  | Content Type                 |
-| ---------------------------- | ---------------------------- | ---------------------------- |
-| Errors\Error                 | 400, 401, 403, 404, 422, 429 | application/json             |
-| Errors\Error                 | 500                          | application/json             |
-| Errors\APIException          | 4XX, 5XX                     | \*/\*                        |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| Errors\Error                      | 400, 401, 402, 403, 404, 422, 429 | application/json                  |
+| Errors\Error                      | 500                               | application/json                  |
+| Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ProductsVideoDownload
 

@@ -338,6 +338,7 @@ if ($response->object !== null) {
 | --------------------------------- | --------------------------------- | --------------------------------- |
 | Errors\Error                      | 400, 401, 403, 409, 413, 422, 429 | application/json                  |
 | Errors\Error                      | 500                               | application/json                  |
+| Errors\Error                      | 503                               | application/json                  |
 | Errors\APIException               | 4XX, 5XX                          | \*/\*                             |
 
 ## publicApiV1ManagedAccountsImportsTemplate
@@ -716,4 +717,5 @@ if ($response->object !== null) {
 | ---------------------------- | ---------------------------- | ---------------------------- |
 | Errors\Error                 | 400, 401, 403, 413, 422, 429 | application/json             |
 | Errors\Error                 | 500                          | application/json             |
+| Errors\Error                 | 503                          | application/json             |
 | Errors\APIException          | 4XX, 5XX                     | \*/\*                        |

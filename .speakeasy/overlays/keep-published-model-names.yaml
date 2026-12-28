@@ -46,3 +46,21 @@ actions:
     update: { title: TriggeredRuleType }
   - target: $.components.schemas.TreasuryAlertRuleList.properties.meta.properties.summary.properties.last_notices.items.properties.type
     update: { title: LastNoticeType }
+  # Tiered seat prices, documents above the plan limit, automation statistics and
+  # the body of a role assignment add more competing names.
+  - target: $.components.schemas.AdditionalNifPricing.properties.interval
+    update: { title: AdditionalNifPricingInterval }
+  - target: $.components.schemas.AccountDocumentOverage.properties.companies.items.properties.window
+    update: { title: AccountDocumentOverageWindow }
+  - target: $.components.schemas.AutomationStats.properties.by_rule.items
+    update: { title: AutomationStatsByRule }
+  - target: $.components.schemas.ContactLeadSummary.properties.stage
+    update: { title: ContactLeadSummaryStage }
+  - target: $.components.schemas.AssignContactRoleV1Request.properties.customer_profile.properties.operation_regime
+    update: { title: AssignContactRoleV1RequestCustomerProfileOperationRegime }
+  - target: $.components.schemas.AssignContactRoleV1Request.properties.customer_profile.properties.payment_method
+    update: { title: AssignContactRoleV1RequestCustomerProfilePaymentMethod }
+  - target: $.components.schemas.AssignContactRoleV1Request.properties.supplier_profile.properties.operation_regime
+    update: { title: AssignContactRoleV1RequestSupplierProfileOperationRegime }
+  - target: $.components.schemas.AssignContactRoleV1Request.properties.supplier_profile.properties.payment_method
+    update: { title: AssignContactRoleV1RequestSupplierProfilePaymentMethod }

@@ -1,6 +1,6 @@
 # EntityType
 
-Type of the entity the tasks are linked to. The schema lists the accepted values: sales and purchase documents, ERP orders, receipts and transfers, contacts, products and employees.
+Type of the entity the tasks are linked to. The schema lists the accepted values: sales and purchase documents, ERP orders, receipts and transfers, CRM records, contacts, products and employees.
 
 
 ## Values
@@ -21,4 +21,6 @@ Type of the entity the tasks are linked to. The schema lists the accepted values
 | `ReturnOrder`      | return_order       |
 | `GoodsReceipt`     | goods_receipt      |
 | `StockTransfer`    | stock_transfer     |
+| `Opportunity`      | opportunity        |
+| `ServiceTicket`    | service_ticket     |
 | `BankMovement`     | bank_movement      |

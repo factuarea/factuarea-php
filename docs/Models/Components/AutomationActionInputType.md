@@ -19,6 +19,13 @@ Kind of action to run. Must be one of the action types `GET /v1/companies/{compa
 | `ChangeTaskStatus`                   | change_task_status                   |
 | `AssignTask`                         | assign_task                          |
 | `AddTaskComment`                     | add_task_comment                     |
+| `AssignOwner`                        | assign_owner                         |
+| `MoveStage`                          | move_stage                           |
+| `CreateActivity`                     | create_activity                      |
+| `CloseServiceTicket`                 | close_service_ticket                 |
+| `CreateRenewalOpportunity`           | create_renewal_opportunity           |
+| `RequestCommercialApproval`          | request_commercial_approval          |
+| `DecideCommercialApproval`           | decide_commercial_approval           |
 | `ReserveStock`                       | reserve_stock                        |
 | `ReleaseStockReservation`            | release_stock_reservation            |
 | `CreatePurchaseOrder`                | create_purchase_order                |

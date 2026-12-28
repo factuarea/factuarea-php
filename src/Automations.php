@@ -17,6 +17,8 @@ class Automations
 
     public Catalog $catalog;
 
+    public Stats $stats;
+
     public Usage $usage;
 
     public Runs $runs;
@@ -29,6 +31,7 @@ class Automations
         $this->sdkConfiguration = $sdkConfig;
         $this->rules = new Rules($this->sdkConfiguration);
         $this->catalog = new Catalog($this->sdkConfiguration);
+        $this->stats = new Stats($this->sdkConfiguration);
         $this->usage = new Usage($this->sdkConfiguration);
         $this->runs = new Runs($this->sdkConfiguration);
     }

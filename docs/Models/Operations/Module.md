@@ -26,6 +26,7 @@ Module key of the rule’s trigger, as the catalogue publishes it (e.g. `invoice
 | `ControlHorario`        | control_horario         |
 | `Automations`           | automations             |
 | `Tasks`                 | tasks                   |
+| `Crm`                   | crm                     |
 | `SalesOrders`           | sales_orders            |
 | `PurchaseOrders`        | purchase_orders         |
 | `Warehouses`            | warehouses              |

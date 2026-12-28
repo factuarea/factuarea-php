@@ -316,10 +316,11 @@ class ManagedAccounts
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan  $plan
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?string  $taxId
      * @return \Factuarea\Sdk\Models\Operations\PublicApiV1ManagedAccountsProvisioningPreviewResponse
      * @throws \Factuarea\Sdk\Models\Errors\APIException
      */
-    public function publicApiV1ManagedAccountsProvisioningPreview(Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan $plan, ?LocalDate $factuareaVersion = null, ?Options $options = null): Operations\PublicApiV1ManagedAccountsProvisioningPreviewResponse
+    public function publicApiV1ManagedAccountsProvisioningPreview(Operations\PublicApiV1ManagedAccountsProvisioningPreviewPlan $plan, ?LocalDate $factuareaVersion = null, ?string $taxId = null, ?Options $options = null): Operations\PublicApiV1ManagedAccountsProvisioningPreviewResponse
     {
         $retryConfig = $options->retryConfig ?? $this->sdkConfiguration->retryConfig;
         if ($retryConfig === null) {
@@ -344,6 +345,7 @@ class ManagedAccounts
         $request = new Operations\PublicApiV1ManagedAccountsProvisioningPreviewRequest(
             plan: $plan,
             factuareaVersion: $factuareaVersion,
+            taxId: $taxId,
         );
         $baseUrl = $this->sdkConfiguration->getTemplatedServerUrl();
         $url = Utils\Utils::generateUrl($baseUrl, '/accounts/provisioning-preview');

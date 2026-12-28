@@ -23,4 +23,5 @@ enum AgendaItemType: string
     case Holiday = 'holiday';
     case SalesOrderDelivery = 'sales_order_delivery';
     case PurchaseOrderReceipt = 'purchase_order_receipt';
+    case CrmActivity = 'crm_activity';
 }

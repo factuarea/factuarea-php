@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
+/** UpdateBusinessContactV1RequestAddress - Fiscal address. The names the response uses (`line1`, `line2`, `country`) are accepted as well as `line_1`, `line_2`, `country_code`, so an address can be sent back as it was read. */
 class UpdateBusinessContactV1RequestAddress
 {
     /**

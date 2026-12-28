@@ -15,6 +15,7 @@ Typed reason the step was parked, from a CLOSED catalogue — never free-form te
 | `MonthlyBudgetExhausted`             | monthly_budget_exhausted             |
 | `TenantMismatch`                     | tenant_mismatch                      |
 | `SandboxNeutralized`                 | sandbox_neutralized                  |
+| `AuthorPermissionMissing`            | author_permission_missing            |
 | `ActionTypeUnregistered`             | action_type_unregistered             |
 | `ActionParametersInvalid`            | action_parameters_invalid            |
 | `ChannelIntegrationInactive`         | channel_integration_inactive         |

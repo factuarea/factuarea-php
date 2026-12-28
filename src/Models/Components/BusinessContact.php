@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** BusinessContact - A canonical business contact with cumulative customer, supplier and fiscal lead roles, or no assigned role. The fiscal lead role requires the same fiscal identity as other contacts; pre-fiscal opportunities belong to the separately planned CRM. */
+/** BusinessContact - A canonical business contact with cumulative customer, supplier and lead roles, or no assigned role. A contact whose only role is lead does not need a tax identifier; it needs one to become a customer or a supplier. */
 class BusinessContact
 {
     /**
@@ -289,6 +289,25 @@ class BusinessContact
     public ?\DateTime $archivedAt;
 
     /**
+     * Commercial profile when the contact has the lead role, or `null`.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ContactLeadSummary $lead
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('lead')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ContactLeadSummary|null')]
+    public ?ContactLeadSummary $lead;
+
+    /**
+     * Other contacts of the company that match what was just saved, strongest first. It only warns: the contact is already saved. Empty when nothing matches. A contact that is only a lead and that the owner of the credential may not see never appears.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\DuplicateCandidate> $duplicateCandidates
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('duplicate_candidates')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\DuplicateCandidate>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $duplicateCandidates = null;
+
+    /**
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\BusinessContactObject  $object
      * @param  \Factuarea\Sdk\Models\Components\BusinessContactKind  $kind
@@ -324,9 +343,11 @@ class BusinessContact
      * @param  ?\Factuarea\Sdk\Models\Components\LatestActivity  $latestActivity
      * @param  ?\Factuarea\Sdk\Models\Components\ContactLogo  $logo
      * @param  ?\DateTime  $archivedAt
+     * @param  ?\Factuarea\Sdk\Models\Components\ContactLeadSummary  $lead
+     * @param  ?array<\Factuarea\Sdk\Models\Components\DuplicateCandidate>  $duplicateCandidates
      * @phpstan-pure
      */
-    public function __construct(string $id, BusinessContactObject $object, BusinessContactKind $kind, string $name, BusinessContactAddress $address, array $billingEmails, array $tags, bool $accumulate347, array $roles, array $bankAccounts, FinancialSummary $financialSummary, bool $isArchived, \DateTime $createdAt, \DateTime $updatedAt, ?string $businessName = null, ?string $commercialName = null, ?string $taxId = null, ?string $vatId = null, ?BusinessContactAlternativeId $alternativeId = null, ?BusinessContactDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?Coordinates $coordinates = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?BusinessContactCustomerProfile $customerProfile = null, ?BusinessContactSupplierProfile $supplierProfile = null, ?LatestActivity $latestActivity = null, ?ContactLogo $logo = null, ?\DateTime $archivedAt = null)
+    public function __construct(string $id, BusinessContactObject $object, BusinessContactKind $kind, string $name, BusinessContactAddress $address, array $billingEmails, array $tags, bool $accumulate347, array $roles, array $bankAccounts, FinancialSummary $financialSummary, bool $isArchived, \DateTime $createdAt, \DateTime $updatedAt, ?string $businessName = null, ?string $commercialName = null, ?string $taxId = null, ?string $vatId = null, ?BusinessContactAlternativeId $alternativeId = null, ?BusinessContactDeliveryAddress $deliveryAddress = null, ?string $contactPerson = null, ?string $email = null, ?string $phone = null, ?string $mobile = null, ?string $fax = null, ?string $website = null, ?Coordinates $coordinates = null, ?string $notes = null, ?array $metadata = null, ?string $externalId = null, ?BusinessContactCustomerProfile $customerProfile = null, ?BusinessContactSupplierProfile $supplierProfile = null, ?LatestActivity $latestActivity = null, ?ContactLogo $logo = null, ?\DateTime $archivedAt = null, ?ContactLeadSummary $lead = null, ?array $duplicateCandidates = null)
     {
         $this->id = $id;
         $this->object = $object;
@@ -363,5 +384,7 @@ class BusinessContact
         $this->latestActivity = $latestActivity;
         $this->logo = $logo;
         $this->archivedAt = $archivedAt;
+        $this->lead = $lead;
+        $this->duplicateCandidates = $duplicateCandidates;
     }
 }

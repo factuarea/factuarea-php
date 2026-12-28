@@ -13,7 +13,7 @@ namespace Factuarea\Sdk\Models\Components;
 class EventDataContactRoleAssigned
 {
     /**
-     * A canonical business contact with cumulative customer, supplier and fiscal lead roles, or no assigned role. The fiscal lead role requires the same fiscal identity as other contacts; pre-fiscal opportunities belong to the separately planned CRM.
+     * A canonical business contact with cumulative customer, supplier and lead roles, or no assigned role. A contact whose only role is lead does not need a tax identifier; it needs one to become a customer or a supplier.
      *
      * @var \Factuarea\Sdk\Models\Components\BusinessContact $object
      */

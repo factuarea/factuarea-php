@@ -3033,10 +3033,10 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesCorrective
 
-Issue a corrective invoice amending an issued one; returns 201.
-- Born issued, or a draft with `draft: true` (no number, no VERI*FACTU record); AEAT alta is asynchronous.
-- 422 `series_invoice_kind_mismatch`.
-- `payment_terms` defaults to `[]`; negative instalments must add up to a negative `total_to_pay`.
+Issue a corrective invoice for an issued one; returns 201.
+- Born issued, or a draft with `draft: true` (no number or VERI*FACTU record).
+- An F3 is not corrected: correct its simplified invoice by differences and pass that corrective to `substitute-simplified`.
+- Negative `payment_terms` add up to `total_to_pay`.
 
 **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
 
@@ -11121,7 +11121,10 @@ if ($response->object !== null) {
 
 ## publicApiV1InvoicesSubstituteSimplified
 
-Groups N simplified invoices (F2) under a single substitutive full invoice (F3) with complete recipient data. Marks the originals as substituted.
+Issues a full invoice (F3) that replaces the invoices of `simplified_invoice_ids` and marks them as substituted.
+- Sale: issued simplified invoices (F2).
+- Refund of an exchanged sale: its correctives by differences (R5). Same amounts, negative, and same `client_id` as the F3 of the sale.
+- Never both kinds in one call.
 
 **Signing certificate (NO VERI*FACTU).** Only in that mode, a missing or invalid company certificate is rejected before the invoice is issued: 422 `verifactu_not_eligible`, `error.subcode: signing_certificate_unavailable`; nothing is consumed, so fix it and repeat the call.
 

@@ -51,10 +51,11 @@ class BankReconciliationBatches
     /**
      * Create a bank reconciliation batch
      *
-     * Reconcile many movements in the background. IRREVERSIBLE, so an `Idempotency-Key` is required: it IS the key of the batch.
-     * - `items`: 1 to 200 movements, each with `bank_transaction_id` and EITHER `suggestion_id` (an open suggestion) OR explicit `allocations` with `payment_date`.
-     * - Items run one at a time and a failure does not stop the rest; paying an expense with another bank payment in progress fails its item with `business_rule_violation`. Responds 202 with the batch and a `Location` to poll.
-     * - The same key and content returns the same batch.
+     * Reconcile many movements in the background. IRREVERSIBLE: the `Idempotency-Key` IS the key of the batch, and repeating it returns the same batch.
+     * - `items`: 1 to 200 movements, each with `bank_transaction_id` and EITHER `suggestion_id` OR explicit `allocations` with `payment_date`.
+     * - Items run one at a time and a failure does not stop the rest: an expense with a bank payment in progress fails with `business_rule_violation`.
+     * - `register_difference_as_commission` also needs `purchase_invoices:write`, plus `contacts:write` without `supplier_contact_id`.
+     * - Responds 202 with a `Location`.
      *
      * @param  \Factuarea\Sdk\Models\Components\CreateBankReconciliationBatchRequest  $body
      * @param  string  $company

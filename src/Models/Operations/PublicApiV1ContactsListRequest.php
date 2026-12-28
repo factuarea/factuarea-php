@@ -125,7 +125,7 @@ class PublicApiV1ContactsListRequest
     public ?string $city = null;
 
     /**
-     * Exact match on the province.
+     * Province name, exact match.
      *
      * @var ?string $province
      */
@@ -133,7 +133,7 @@ class PublicApiV1ContactsListRequest
     public ?string $province = null;
 
     /**
-     * Exact ISO 3166-1 alpha-2 country code.
+     * ISO 3166-1 alpha-2 country code (e.g. `ES`), exact match.
      *
      * @var ?\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListCountryCode $countryCode
      */
@@ -189,6 +189,54 @@ class PublicApiV1ContactsListRequest
     public ?SortOrder $sortOrder = null;
 
     /**
+     * Only contacts whose commercial profile has these statuses: `open`, `disqualified` or `converted`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadStatus> $leadStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_status[]')]
+    public ?array $leadStatus = null;
+
+    /**
+     * Only contacts whose commercial profile is in these stages: `inbox`, `contacted` or `qualified`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadStage> $leadStage
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_stage[]')]
+    public ?array $leadStage = null;
+
+    /**
+     * Only contacts whose commercial profile is at these points of the Lead lifecycle: `new`, `contacted`, `qualified`, `converted` or `disqualified`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadLifecycle> $leadLifecycle
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_lifecycle[]')]
+    public ?array $leadLifecycle = null;
+
+    /**
+     * Only contacts whose commercial profile is assigned to these people, by public identifier (UUID v7).
+     *
+     * @var ?array<string> $ownerId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=owner_id[]')]
+    public ?array $ownerId = null;
+
+    /**
+     * Only contacts whose commercial profile has these origins, for example `manual`, `public_form`, `import` or `referral`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadSource> $leadSource
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_source[]')]
+    public ?array $leadSource = null;
+
+    /**
+     * `true` returns only contacts whose commercial profile has a person in charge and `false` only those without one. Contacts without a commercial profile match neither.
+     *
+     * @var ?bool $hasOwner
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=has_owner')]
+    public ?bool $hasOwner = null;
+
+    /**
      * @param  string  $company
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?int  $limit
@@ -211,9 +259,15 @@ class PublicApiV1ContactsListRequest
      * @param  ?LocalDate  $createdTo
      * @param  ?array<string>  $metadata
      * @param  ?\Factuarea\Sdk\Models\Operations\SortOrder  $sortOrder
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadStatus>  $leadStatus
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadStage>  $leadStage
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadLifecycle>  $leadLifecycle
+     * @param  ?array<string>  $ownerId
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsListLeadSource>  $leadSource
+     * @param  ?bool  $hasOwner
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?int $limit = null, ?string $startingAfter = null, ?string $search = null, ?array $roles = null, ?PublicApiV1ContactsListRoleMatch $roleMatch = null, ?PublicApiV1ContactsListRoleStatus $roleStatus = null, ?PublicApiV1ContactsListKind $kind = null, ?string $fiscalIdentity = null, ?string $externalId = null, ?array $tags = null, ?bool $isArchived = null, ?string $city = null, ?string $province = null, ?PublicApiV1ContactsListCountryCode $countryCode = null, ?bool $hasEmail = null, ?bool $hasPhone = null, ?LocalDate $createdFrom = null, ?LocalDate $createdTo = null, ?array $metadata = null, ?SortOrder $sortOrder = null)
+    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?int $limit = null, ?string $startingAfter = null, ?string $search = null, ?array $roles = null, ?PublicApiV1ContactsListRoleMatch $roleMatch = null, ?PublicApiV1ContactsListRoleStatus $roleStatus = null, ?PublicApiV1ContactsListKind $kind = null, ?string $fiscalIdentity = null, ?string $externalId = null, ?array $tags = null, ?bool $isArchived = null, ?string $city = null, ?string $province = null, ?PublicApiV1ContactsListCountryCode $countryCode = null, ?bool $hasEmail = null, ?bool $hasPhone = null, ?LocalDate $createdFrom = null, ?LocalDate $createdTo = null, ?array $metadata = null, ?SortOrder $sortOrder = null, ?array $leadStatus = null, ?array $leadStage = null, ?array $leadLifecycle = null, ?array $ownerId = null, ?array $leadSource = null, ?bool $hasOwner = null)
     {
         $this->company = $company;
         $this->factuareaVersion = $factuareaVersion;
@@ -237,5 +291,11 @@ class PublicApiV1ContactsListRequest
         $this->createdTo = $createdTo;
         $this->metadata = $metadata;
         $this->sortOrder = $sortOrder;
+        $this->leadStatus = $leadStatus;
+        $this->leadStage = $leadStage;
+        $this->leadLifecycle = $leadLifecycle;
+        $this->ownerId = $ownerId;
+        $this->leadSource = $leadSource;
+        $this->hasOwner = $hasOwner;
     }
 }

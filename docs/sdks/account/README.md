@@ -5,6 +5,7 @@
 ### Available Operations
 
 * [publicApiV1AccountBilling](#publicapiv1accountbilling) - Retrieve account billing details
+* [publicApiV1AccountDocumentOverage](#publicapiv1accountdocumentoverage) - Retrieve the document overage of the account
 * [publicApiV1AccountUsage](#publicapiv1accountusage) - Retrieve account usage for the current period
 * [publicApiV1AccountShow](#publicapiv1accountshow) - Retrieve the calling credential
 * [publicApiV1AccountProvisioningUsage](#publicapiv1accountprovisioningusage) - Retrieve provisioning usage
@@ -12,7 +13,7 @@
 
 ## publicApiV1AccountBilling
 
-Return the subscription billing snapshot of the company: base plan, additional NIF subscription and default payment method.
+Return the subscription billing snapshot of the company: base plan, additional NIF subscription, default payment method and document overage of the account.
 - The additional NIF subscription is `null` without additional tax IDs.
 - A tax ID paid by another account gets `managed: true`, plan `gestionada`, no payment data.
 - Amounts are 2-decimal euro strings; unresolved ones are `null`.
@@ -60,6 +61,66 @@ if ($response->object !== null) {
 ### Response
 
 **[?Operations\PublicApiV1AccountBillingResponse](../../Models/Operations/PublicApiV1AccountBillingResponse.md)**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| Errors\Error            | 400, 401, 403, 404, 429 | application/json        |
+| Errors\Error            | 500                     | application/json        |
+| Errors\APIException     | 4XX, 5XX                | \*/\*                   |
+
+## publicApiV1AccountDocumentOverage
+
+Retrieve the documents above the plan limit for every tax ID in the credential scope: annual count, limit, extra documents, price of each one and amount still to be settled, with the totals of those tax IDs.
+- Each tax ID has its own limit and annual window; one below its limit does not offset another above it.
+- When another account pays for a tax ID, `reason`, the price and the amounts are `null`.
+- Distinct from account usage, which counts requests and documents without limits or prices.
+- An account identifier that is not yours returns 404 `account_not_found`.
+
+### Example Usage
+
+<!-- UsageSnippet language="php" operationID="public-api.v1.account.document_overage" method="get" path="/accounts/{account}/document-overage" example="success" -->
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Components;
+
+$sdk = Sdk\Factuarea::builder()
+    ->setSecurity(
+        new Components\Security(
+            bearerAuth: '<YOUR_BEARER_TOKEN_HERE>',
+        )
+    )
+    ->build();
+
+
+
+$response = $sdk->account->publicApiV1AccountDocumentOverage(
+    account: 'b423657e-576a-45eb-8951-83203126b31f',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                                                    | Type                                                                                                                                                                                                                                                                                                                                                                         | Required                                                                                                                                                                                                                                                                                                                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                  | Example                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account`                                                                                                                                                                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                                                                                                                                                                     | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                                           | Public identifier (UUID v7) of your account. Get it from `GET /v1/me` (`data.account.id`).                                                                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                                                                                                                              |
+| `factuareaVersion`                                                                                                                                                                                                                                                                                                                                                           | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                                                                                                                                                                                                                                                                                                                | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                                           | Pin the API version (`YYYY-MM-DD`, Stripe-style date versioning) for this request; omit to use the key's pinned version, or the latest if none. Unsupported version → `400 unsupported_api_version`; malformed → `400 parameter_invalid_format`. The effective version is echoed in the `Factuarea-Version` response header. See the [Versioning guide](/guides/versioning). | 2026-06-01                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Response
+
+**[?Operations\PublicApiV1AccountDocumentOverageResponse](../../Models/Operations/PublicApiV1AccountDocumentOverageResponse.md)**
 
 ### Errors
 

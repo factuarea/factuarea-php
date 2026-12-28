@@ -134,7 +134,7 @@ class ErrorDetails
     public ?int $limit = null;
 
     /**
-     * Resource whose quota was reached on plan_limit_exceeded, for example documents_year, users or packs.
+     * Resource whose quota was reached on plan_limit_exceeded, for example documents_year, users, packs or clients.
      *
      * @var ?string $resource
      */

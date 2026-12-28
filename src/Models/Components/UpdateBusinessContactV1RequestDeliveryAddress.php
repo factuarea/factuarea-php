@@ -9,11 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/**
- * UpdateBusinessContactV1RequestDeliveryAddress - Optional delivery address of the contact. `line_1` accepts 255 characters although the column holds 500;
- *
- * the other parts follow the postal address limits, except `line_2` (100) and `postal_code` (10).
- */
+/** UpdateBusinessContactV1RequestDeliveryAddress - Delivery address. The names the response uses (`line1`, `line2`, `country`) are accepted as well as `line_1`, `line_2`, `country_code`, so an address can be sent back as it was read. */
 class UpdateBusinessContactV1RequestDeliveryAddress
 {
     /**

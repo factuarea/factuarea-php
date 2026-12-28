@@ -29,13 +29,63 @@ class PublicApiV1ContactsStatsRequest
     public ?LocalDate $factuareaVersion = null;
 
     /**
+     * Only contacts whose commercial profile has these statuses: `open`, `disqualified` or `converted`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadStatus> $leadStatus
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_status[]')]
+    public ?array $leadStatus = null;
+
+    /**
+     * Only contacts whose commercial profile is in these stages: `inbox`, `contacted` or `qualified`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadStage> $leadStage
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_stage[]')]
+    public ?array $leadStage = null;
+
+    /**
+     * Only contacts whose commercial profile is at these points of the Lead lifecycle: `new`, `contacted`, `qualified`, `converted` or `disqualified`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadLifecycle> $leadLifecycle
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_lifecycle[]')]
+    public ?array $leadLifecycle = null;
+
+    /**
+     * Only contacts whose commercial profile is assigned to these people, by public identifier (UUID v7).
+     *
+     * @var ?array<string> $ownerId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=owner_id[]')]
+    public ?array $ownerId = null;
+
+    /**
+     * Only contacts whose commercial profile has these origins, for example `manual`, `public_form`, `import` or `referral`.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadSource> $leadSource
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=lead_source[]')]
+    public ?array $leadSource = null;
+
+    /**
      * @param  string  $company
      * @param  ?LocalDate  $factuareaVersion
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadStatus>  $leadStatus
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadStage>  $leadStage
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadLifecycle>  $leadLifecycle
+     * @param  ?array<string>  $ownerId
+     * @param  ?array<\Factuarea\Sdk\Models\Operations\PublicApiV1ContactsStatsLeadSource>  $leadSource
      * @phpstan-pure
      */
-    public function __construct(string $company, ?LocalDate $factuareaVersion = null)
+    public function __construct(string $company, ?LocalDate $factuareaVersion = null, ?array $leadStatus = null, ?array $leadStage = null, ?array $leadLifecycle = null, ?array $ownerId = null, ?array $leadSource = null)
     {
         $this->company = $company;
         $this->factuareaVersion = $factuareaVersion;
+        $this->leadStatus = $leadStatus;
+        $this->leadStage = $leadStage;
+        $this->leadLifecycle = $leadLifecycle;
+        $this->ownerId = $ownerId;
+        $this->leadSource = $leadSource;
     }
 }

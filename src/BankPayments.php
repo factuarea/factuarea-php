@@ -420,7 +420,7 @@ class BankPayments
      * List bank payments
      *
      * List the payments ordered through the bank, the most recent first, with cursor-based pagination: `limit` (1 to 100, default 25) and `starting_after`, the `id` of the last order of the previous page.
-     * - Filter by `status`, `expense_id` or `remittance_id`. IBANs come masked.
+     * - Filter by `status`, `expense_id` or `remittance_id`. IBANs come masked; `authorization_url` is `null` without `bank_payments:write` or if the key creator may no longer order payments.
      * - Reading `bank_payment.*` events, or subscribing a webhook to them, also needs this scope.
      * - Requires the `bank_payments:read` scope.
      *
@@ -537,7 +537,7 @@ class BankPayments
      * Retrieve a bank payment
      *
      * Retrieve one payment order by its `id`: lines, approvals, status, `executed_amount` (what has left the account) and, once reconciled, the bank allocation.
-     * - `authorization_url` only while it is `pending_sca`: the holder opens it to authorize.
+     * - `authorization_url` only while `pending_sca`, to a key with `bank_payments:write` whose creator may still order payments: the holder opens it to authorize.
      * - An order of another company answers 404 `bank_payment_not_found`. Requires the `bank_payments:read` scope.
      *
      * @param  string  $company

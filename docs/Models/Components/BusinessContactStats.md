@@ -1,6 +1,6 @@
 # BusinessContactStats
 
-Aggregated counters for canonical identities and their cumulative customer, supplier and fiscal lead roles. A contact with multiple roles is counted once in `total` and in each applicable role counter.
+Aggregated counters for canonical identities and their cumulative customer, supplier and lead roles. A contact with multiple roles is counted once in `total` and in each applicable role counter.
 
 
 ## Fields
@@ -26,3 +26,5 @@ Aggregated counters for canonical identities and their cumulative customer, supp
 | `withEmail`                                                                                    | *int*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `withPhone`                                                                                    | *int*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `newThisMonth`                                                                                 | *int*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `byLeadStatus`                                                                                 | [Components\ByLeadStatus](../../Models/Components/ByLeadStatus.md)                             | :heavy_check_mark:                                                                             | Contacts with a commercial profile, by status.                                                 |
+| `byLeadStage`                                                                                  | [Components\ByLeadStage](../../Models/Components/ByLeadStage.md)                               | :heavy_check_mark:                                                                             | Contacts with a commercial profile, by stage.                                                  |

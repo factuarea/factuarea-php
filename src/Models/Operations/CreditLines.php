@@ -29,22 +29,6 @@ class CreditLines
     public string $limit;
 
     /**
-     * Sum drawn, as a decimal string.
-     *
-     * @var string $drawn
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('drawn')]
-    public string $drawn;
-
-    /**
-     * Sum available, as a decimal string.
-     *
-     * @var string $available
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('available')]
-    public string $available;
-
-    /**
      * Credit lines whose drawn amount is unknown.
      *
      * @var int $unknownCount
@@ -53,19 +37,35 @@ class CreditLines
     public int $unknownCount;
 
     /**
+     * Sum drawn, as a decimal string; `null` without `bank_balances:read`.
+     *
+     * @var ?string $drawn
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('drawn')]
+    public ?string $drawn;
+
+    /**
+     * Sum available, as a decimal string; `null` without `bank_balances:read`.
+     *
+     * @var ?string $available
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('available')]
+    public ?string $available;
+
+    /**
      * @param  int  $count
      * @param  string  $limit
-     * @param  string  $drawn
-     * @param  string  $available
      * @param  int  $unknownCount
+     * @param  ?string  $drawn
+     * @param  ?string  $available
      * @phpstan-pure
      */
-    public function __construct(int $count, string $limit, string $drawn, string $available, int $unknownCount)
+    public function __construct(int $count, string $limit, int $unknownCount, ?string $drawn = null, ?string $available = null)
     {
         $this->count = $count;
         $this->limit = $limit;
+        $this->unknownCount = $unknownCount;
         $this->drawn = $drawn;
         $this->available = $available;
-        $this->unknownCount = $unknownCount;
     }
 }

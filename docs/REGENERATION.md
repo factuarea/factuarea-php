@@ -32,22 +32,24 @@ form the documentation portal serves it at
 `https://docs.factuarea.com/api/openapi`: without `x-codeSamples` (docs-only
 snippets), pretty-printed with two spaces and a final newline, and with
 integer-like keys, such as response status codes, in ascending order (see
-[The form of the pin](#the-form-of-the-pin)). The `0.16.0` pin is the final
-contract of banking and treasury; until the portal publishes it, that URL still
-serves the previous contract (see [`SPEC_SYNC.md`](SPEC_SYNC.md)). The pin is
+[The form of the pin](#the-form-of-the-pin)). The `0.17.0` pin goes ahead of the
+published contract: until the API serves it, that URL still returns the previous
+one and `0.17.0` must not be tagged (see [`SPEC_SYNC.md`](SPEC_SYNC.md)). The pin is
 committed so the SDK is reproducible from this repo alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **1168** over **924** paths: 1083 operations under `/companies/{company}`, 74 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `b2e1882ee6f8a8e4e7ddc9b6c52d8d0872dba167a3f382438e5ec13c0c2b2f16` |
+| Operations | **1170** over **926** paths: 1084 operations under `/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b` |
 
 `src/` is generated from this pin (Speakeasy `1.814.8`, generator `2.973.9`):
-**1168 typed methods, one per operation**. Against the 1022-operation contract of
-`0.15.0` it adds **146 operations** and removes none: banking and treasury (see
-[Banking and treasury contract](#banking-and-treasury-contract-regenerated-0160)
-and [`CHANGELOG.md`](../CHANGELOG.md)). The `0.15.0` pin carried the same
+**1170 typed methods, one per operation**. Against the 1168-operation contract of
+`0.16.0` it adds **2 operations** and removes none: the documents above the plan
+limit and the automation statistics (see
+[Plan limits and seat prices contract](#plan-limits-and-seat-prices-contract-regenerated-0170)
+and [`CHANGELOG.md`](../CHANGELOG.md)). The `0.16.0` pin added the 146 operations
+of banking and treasury. The `0.15.0` pin carried the same
 operations as `0.14.0`, which added 53 (self-billing, purchase receipts, the
 VeriFactu XML downloads and requirement remissions, contact logos, public-link
 regeneration and refunds). The `0.13.0`
@@ -149,9 +151,24 @@ and the ones published after it are appended again in the published order. It
 uses the `copy` action of Overlay 1.1.0, so no definition is duplicated, and its
 filters make it do nothing on a contract without the property.
 
+A new **scalar** needs no move: nullable and with a `null` default it already goes
+after every published argument, and the `null` is never sent. Objects and arrays
+ignore that default and have to be moved. A required property goes before the
+optional ones wherever it is, so a new one also has to leave `required` when the
+class has optional arguments published after it (`DeliveryNote::$recipient`).
+
+Two more cases are solved there. When the new query parameters of an operation
+exceed `maxMethodParams`, the generator replaces its arguments with a request
+object: `x-speakeasy-max-method-params` on that operation keeps them
+(`contacts->publicApiV1ContactsStats`). And when a response switches to a schema
+that repeats a published one and adds a property, as with the created contact, the
+property is added to the published schema and the response keeps pointing to it.
+
 It cannot keep a published argument whose property becomes nullable: the
 generator has no required nullable argument, so it moves among the optional ones.
-That is the case of `AutomationRun` in `0.16.0`.
+That is the case of `AutomationRun` in `0.16.0`, and of the loan balances and the
+upload link of a task in `0.17.0`. A published required property that becomes
+optional moves for the same reason, like `clientId` in the documents of `0.17.0`.
 
 `Tests/Custom/Compatibility/PublishedSignaturesTest.php` fails when a released
 argument moves or disappears, also in the Spec sync run, which then opens no pull
@@ -191,7 +208,7 @@ is sent once.
 
 ### Overlay: published model names
 
-`.speakeasy/overlays/keep-published-model-names.yaml` keeps eleven published model
+`.speakeasy/overlays/keep-published-model-names.yaml` keeps eighteen published model
 classes under their names.
 
 Two of them are the role enums of the contact imports
@@ -201,10 +218,15 @@ of `target_roles[]` in both bodies; without it a regeneration renames both to
 `…TargetRoles`. Those two actions have no effect on a contract that still names
 the property `target_roles`.
 
-The other nine are there because banking and treasury add inline schemas that
+Nine more are there because banking and treasury add inline schemas that
 share a property name with schemas already published (`rows`, `bucket`, `type`…),
 and Speakeasy then prefixes both sides with the parent name. The overlay sets a
 `title` on each new competing schema, so the published one keeps the short name.
+
+The `0.17.0` contract adds eight more titles, all on new schemas too: the interval
+of the seat prices, the annual window of the document overage, the rules of the
+automation statistics, the stage of a contact profile and the four enums of the
+role assignment.
 
 The titles go on the new schemas on purpose: `x-speakeasy-name-override` on the
 published side also renames the property, and a `title` there does not win the
@@ -213,6 +235,24 @@ names, add its title here, and after every regeneration check that no file under
 `src/Models/` was deleted. An action whose target does not exist is ignored, so
 the overlay also applies to the previous contract. Remove it only to rename those
 classes in a breaking release.
+
+### Overlay: global security
+
+`.speakeasy/overlays/global-security.yaml` removes the operation-level `security`
+of `GET /me`. The contract lists there the two global schemes plus OAuth, which
+this SDK does not offer, and for an operation with its own security the generator
+adds a required `$security` first argument: every published
+`account->publicApiV1AccountShow()` call would break and ask again for the key the
+client already holds. Without it the operation uses the global security, as
+before. Remove the overlay if the SDK ever offers OAuth.
+
+### Overlay: usage examples
+
+`.speakeasy/overlays/usage-examples.yaml` chooses the operations shown in
+`USAGE.md` and in the *SDK Example Usage* section of the README; without it the
+generator shows a random one. `USAGE.md` is regenerated whole, so an example
+written there by hand is lost: add the operation to the overlay. The rest of the
+README, outside the generated sections, is hand-written and stays.
 
 ### Manual layer for field presence and extra headers
 
@@ -743,6 +783,51 @@ The compile step is skipped during generation, so also load every class under
   pinned document, which no longer fits in 128 MB. It lifts `memory_limit` only
   while it reads it; `phpunit.xml` is regenerated, so a limit set there would be
   lost.
+
+---
+
+## Plan limits and seat prices contract: regenerated (0.17.0)
+
+The `0.17.0` pin (1170 operations, see [The pinned spec](#the-pinned-spec)) was
+regenerated locally with Speakeasy `1.814.8` (generator `2.973.9`) and the eight
+overlays of `workflow.yaml` in order, [without uploading](#generating-without-uploading).
+
+- **Result:** 1170 typed methods, one per operation: 2 added
+  (`account->publicApiV1AccountDocumentOverage` and
+  `automations->stats->publicApiV1AutomationsStatsShow`), none removed. One
+  resource class (`Stats`), 71 component models and 18 operation models are added,
+  and no class or method is removed or renamed. `src/Custom/`, `src/Hooks/` and
+  `examples/` are untouched.
+- **Nested groups:** `automations.stats` flattens into `Stats`, which clashes with
+  no short name the generated classes import. `src/Options.php` still does not
+  exist.
+- **Operation security:** `GET /me` now declares its own, and the generator adds a
+  required `$security` argument to its method. See
+  [the overlay](#overlay-global-security).
+- **Replaced classes:** none, thanks to the overlays. Without them the generator
+  renames these:
+
+| Published class, kept | Name without the overlay |
+| --- | --- |
+| `Components\ByRule` | `AutomationUsageByRule` |
+| `Components\Interval` | `SeatOfferPackageLossInterval` |
+| `Components\StageEnum` | `StorefrontOrderTrackingShipmentStage` |
+| `Components\Window` | `ReturnWindow` |
+| `Components\CustomerProfileOperationRegime`, `CustomerProfilePaymentMethod`, `SupplierProfileOperationRegime`, `SupplierProfilePaymentMethod` | the same with the prefix `CreateBusinessContactV1Request` |
+| `Components\Coordinates`, `FinancialSummary`, `Sales`, `Purchases`, `LatestActivity`, `LatestActivityType` | the same with the prefix `BusinessContact` |
+
+- **Arguments that move:** eleven signatures, listed in
+  [`CHANGELOG.md`](../CHANGELOG.md). In all of them the contract makes a published
+  value optional or nullable, or the method takes new filters, which always go
+  before `$options`.
+- **Overlays:** `global-security.yaml` and `usage-examples.yaml` are new, and
+  `keep-published-model-names.yaml` and `append-new-arguments.yaml` grow. All the
+  actions added for this contract find their target. In a contract without these
+  properties they do nothing, except the block that gives an imported row its
+  welcome discount: remove it if that field ever disappears.
+- **Tests:** `Tests/Custom/Client/SeatPricingAndDocumentOverageTest.php` pins how
+  the new fields are read, the filters that travel and the calls the overlays keep
+  working.
 
 ---
 

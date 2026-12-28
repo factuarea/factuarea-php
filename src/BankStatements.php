@@ -164,9 +164,9 @@ class BankStatements
      * Confirm a statement import
      *
      * Import a statement file: creates its statements and movements, skipping those already in the account. All or nothing.
-     * - Same fields as the preview plus `save_profile_as`: saves `column_mapping` as a profile applied to later imports of the account; no id is returned.
+     * - Same fields as the preview plus `save_profile_as`, which saves `column_mapping` as a profile for later imports of the account.
      * - Responds 201 with one element per statement and a `Location` header to the first; the same `Idempotency-Key` returns the same body.
-     * - 422 `statement_balance_mismatch`; 422 `bank_statement_balances_not_declared` (send `closing_balance`); 409 `bank_statement_import_in_progress`; 402 `storage_quota_exceeded`.
+     * - 422 `statement_balance_mismatch`; 422 `bank_statement_balances_not_declared` (send `closing_balance`); 409 `bank_statement_import_in_progress`; 402 `storage_quota_exceeded`; 422 `malware_detected`.
      *
      * @param  \Factuarea\Sdk\Models\Components\ConfirmBankStatementImportRequest  $body
      * @param  string  $company

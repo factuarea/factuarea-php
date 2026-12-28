@@ -24,6 +24,13 @@ enum ActionType: string
     case ChangeTaskStatus = 'change_task_status';
     case AssignTask = 'assign_task';
     case AddTaskComment = 'add_task_comment';
+    case AssignOwner = 'assign_owner';
+    case MoveStage = 'move_stage';
+    case CreateActivity = 'create_activity';
+    case CloseServiceTicket = 'close_service_ticket';
+    case CreateRenewalOpportunity = 'create_renewal_opportunity';
+    case RequestCommercialApproval = 'request_commercial_approval';
+    case DecideCommercialApproval = 'decide_commercial_approval';
     case ReserveStock = 'reserve_stock';
     case ReleaseStockReservation = 'release_stock_reservation';
     case CreatePurchaseOrder = 'create_purchase_order';

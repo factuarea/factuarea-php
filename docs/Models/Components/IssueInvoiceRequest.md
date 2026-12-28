@@ -1,6 +1,6 @@
 # IssueInvoiceRequest
 
-Optional reviewed presentation precondition for issuing an invoice: seven top-level fields that travel together. They only take effect when revisioned presentation is enabled for the company; otherwise they are ignored. When it is enabled, the request must carry all seven, and omitting them returns 428 `pdf_presentation_precondition_required`.
+Optional reviewed presentation precondition for issuing an invoice: seven top-level fields that travel together. They only take effect when revisioned presentation is enabled for the company; otherwise they are ignored. When it is enabled, the request must carry all seven, and omitting them returns 428 `pdf_presentation_precondition_required`. They come from a `persisted_draft` preview of the invoice (`POST /v1/companies/{company}/pdf-template-previews`), which needs the `pdfs:read` and `pdf_templates:read` scopes besides the scope of this operation.
 
 
 ## Fields

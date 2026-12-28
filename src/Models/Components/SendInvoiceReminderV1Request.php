@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** SendInvoiceReminderV1Request - Fields of the payment reminder, shared by `POST /v1/companies/{company}/invoices/{invoice}/send-reminder` and `POST /v1/companies/{company}/invoices/{invoice}/reminder-preview`. Every field is optional: without overrides the standard payment reminder template is used. */
+/** SendInvoiceReminderV1Request - Fields of the payment reminder, shared by `POST /v1/companies/{company}/invoices/{invoice}/send-reminder` and `POST /v1/companies/{company}/invoices/{invoice}/reminder-preview`. Every field is optional: without overrides the standard payment reminder template is used. Up to 10 distinct addresses in total across `email`, `cc` and `bcc`, ignoring letter case and counting the client email when `email` is omitted. Above that the request is rejected with 422 `too_many_recipients` (`param` `to`) and nothing is sent. */
 class SendInvoiceReminderV1Request
 {
     /**

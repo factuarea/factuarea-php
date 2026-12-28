@@ -422,6 +422,7 @@ class BankLoans
      *
      * List the loans, credit lines and renting contracts of the company with `limit` (1 to 100, default 25) and `starting_after`. Filter by `status`, `kind` and `account_id`; `sort` orders them.
      * - With `page` (and `per_page`) it paginates by page and adds `meta`; `include_summary=true` adds `summary`, the figures strip of all the loans.
+     * - Figures derived from the balance of a credit line are `null` without `bank_balances:read`.
      * - Requires the `bank_transactions:read` scope.
      *
      * @param  \Factuarea\Sdk\Models\Operations\PublicApiV1BankLoansListRequest  $request
@@ -663,6 +664,7 @@ class BankLoans
      * Retrieve a bank loan
      *
      * Retrieve one loan by its `id`: terms, lender, charge account, schedule source, counts of installments, the outstanding principal, the next installment and, for a credit line, the limit, the drawn and the available amounts.
+     * - In a credit line `drawn`, `available`, `over_limit` and `outstanding_principal` are `null` without `bank_balances:read`, also in the answers of the writes.
      * - A loan of another company answers 404 `bank_loan_not_found`.
      * - Requires the `bank_transactions:read` scope.
      *

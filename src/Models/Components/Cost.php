@@ -48,17 +48,29 @@ class Cost
     public ManagedAccountImportPreviewTotal $total;
 
     /**
+     * How your managed accounts are priced. `plan`: each account pays the price of its plan. `graduated`: the price depends on how many managed accounts and additional tax IDs you already pay for.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\ManagedAccountImportPreviewPricingModel $pricingModel
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('pricing_model')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ManagedAccountImportPreviewPricingModel|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?ManagedAccountImportPreviewPricingModel $pricingModel = null;
+
+    /**
      * @param  string  $currency
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountImportPreviewManagedAccount  $managedAccount
      * @param  \Factuarea\Sdk\Models\Components\OwnNif  $ownNif
      * @param  \Factuarea\Sdk\Models\Components\ManagedAccountImportPreviewTotal  $total
+     * @param  ?\Factuarea\Sdk\Models\Components\ManagedAccountImportPreviewPricingModel  $pricingModel
      * @phpstan-pure
      */
-    public function __construct(string $currency, ManagedAccountImportPreviewManagedAccount $managedAccount, OwnNif $ownNif, ManagedAccountImportPreviewTotal $total)
+    public function __construct(string $currency, ManagedAccountImportPreviewManagedAccount $managedAccount, OwnNif $ownNif, ManagedAccountImportPreviewTotal $total, ?ManagedAccountImportPreviewPricingModel $pricingModel = null)
     {
         $this->currency = $currency;
         $this->managedAccount = $managedAccount;
         $this->ownNif = $ownNif;
         $this->total = $total;
+        $this->pricingModel = $pricingModel;
     }
 }

@@ -16,3 +16,4 @@
 | `Holiday`              | holiday                |
 | `SalesOrderDelivery`   | sales_order_delivery   |
 | `PurchaseOrderReceipt` | purchase_order_receipt |
+| `CrmActivity`          | crm_activity           |

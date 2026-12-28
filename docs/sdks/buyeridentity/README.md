@@ -8,10 +8,11 @@
 
 ## publicApiV1StorefrontOrdersBuyerIdentityUpdate
 
-Complete the buyer fiscal identity of a placed order not invoiced yet (a draft, or one its payment confirmed), with the publishable storefront key; the body is PARTIAL (tax id, five billing address fields, full invoice request).
-- Above the simplified invoice ceiling, identification and address are required, else 422 `buyer_identity_incomplete_for_full_invoice`.
-- It promotes the buyer to a contact, reusing the one with that tax id.
-- 422 `sales_order_not_payable`; another company's order answers 404; no idempotency key needed.
+Complete the buyer fiscal identity of a placed order not invoiced yet (draft or payment-confirmed), with the publishable storefront key; the body is PARTIAL (tax id, five billing address fields, full invoice request).
+- Above the simplified invoice ceiling, identification and address are required: 422 `buyer_identity_incomplete_for_full_invoice`.
+- The buyer becomes a contact, reusing the one with that tax id.
+- Another shop's order: 404 `sales_order_not_found`; closed public link: 410 `link_expired`/`link_revoked`, nothing written.
+- 422 `sales_order_not_payable`; no idempotency key needed.
 
 ### Example Usage: completo
 

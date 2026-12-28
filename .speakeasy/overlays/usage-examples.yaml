@@ -1,0 +1,20 @@
+overlay: 1.0.0
+info:
+  title: Choose the examples of USAGE.md and the README
+  version: 1.0.0
+  # Generation input only: the pinned spec is unchanged.
+  # Without this the generator shows a random operation. USAGE.md is regenerated
+  # whole, so an example written there by hand is lost in the next run.
+actions:
+  - target: $.paths["/me"].get
+    update:
+      x-speakeasy-usage-example:
+        title: Read the calling credential
+        description: Tells which account and which companies the API key reaches.
+        position: 1
+  - target: $.paths["/accounts/{account}/document-overage"].get
+    update:
+      x-speakeasy-usage-example:
+        title: Read the documents above the plan limit
+        description: The account identifier is the `data->account->id` of the previous response.
+        position: 2

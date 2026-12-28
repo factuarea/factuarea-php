@@ -70,7 +70,7 @@ if ($response->object !== null) {
 
 Register the representation that lets Factuarea remit your VeriFactu records to AEAT; send `multipart/form-data`.
 - Required: `kind` (`social_collaboration_annex_i`/`aeat_power_of_attorney`), `signer_name`, `signer_tax_id`, `granted_on`, `document` (PDF, up to 5 MB).
-- An active one is revoked; `remission_mode` may change. Returns 201 with `data`.
+- A previous one is revoked, unless it is verified and in use: it stays until the new one is verified. Returns 201 with the registered one in `data`.
 
 ### Example Usage: factuarea_version_invalid_format
 
@@ -292,7 +292,7 @@ if ($response->object !== null) {
 ## publicApiV1VerifactuRepresentationRevoke
 
 Revoke the active representation: Factuarea stops remitting on your behalf and `remission_mode` returns to `own_certificate`.
-- Terminal: a revoked representation is never reactivated; register another one.
+- Any representation pending verification is revoked too. Terminal: a revoked representation is never reactivated; register another one.
 - `reason` is optional (3 to 500 characters). Returns 204; with no current representation, 422 `business_rule_violation` / `invalid_representation`.
 
 ### Example Usage

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** AccountBilling - Billing snapshot of the authenticated company: current plan (trial, grace period, pending change), additional NIF subscription in `gestoria_seats` (when the account has additional tax IDs) and payment method. A tax ID whose billing is paid by another account returns `managed: true` with plan `gestionada`, no additional NIF subscription and no payment method: what the payer pays is never shown to it. */
+/** AccountBilling - Billing snapshot of the authenticated company: current plan (trial, grace period, pending change), additional NIF subscription in `gestoria_seats` (when the account has additional tax IDs), payment method and documents above the plan limit in `document_overage`. A tax ID whose billing is paid by another account returns `managed: true` with plan `gestionada`, no additional NIF subscription, no payment method and no document overage: what the payer pays is never shown to it. */
 class AccountBilling
 {
     /**
@@ -22,7 +22,7 @@ class AccountBilling
     public AccountBillingObject $object;
 
     /**
-     * true when the effective tax ID is paid by another account: it has no plan billing of its own, so `gestoria_seats` and `payment_method` are null.
+     * true when the effective tax ID is paid by another account: it has no plan billing of its own, so `gestoria_seats`, `payment_method` and `document_overage` are null.
      *
      * @var bool $managed
      */
@@ -57,19 +57,30 @@ class AccountBilling
     public ?AccountBillingPaymentMethod $paymentMethod;
 
     /**
+     * Documents above the plan limit, added up across every company the account pays for. Null when `managed` is true: read it on the company that pays.
+     *
+     * @var ?\Factuarea\Sdk\Models\Components\DocumentOverage $documentOverage
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_overage')]
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentOverage|null')]
+    public ?DocumentOverage $documentOverage;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\AccountBillingObject  $object
      * @param  bool  $managed
      * @param  \Factuarea\Sdk\Models\Components\AccountBillingPlan  $plan
      * @param  ?\Factuarea\Sdk\Models\Components\GestoriaSeats  $gestoriaSeats
      * @param  ?\Factuarea\Sdk\Models\Components\AccountBillingPaymentMethod  $paymentMethod
+     * @param  ?\Factuarea\Sdk\Models\Components\DocumentOverage  $documentOverage
      * @phpstan-pure
      */
-    public function __construct(AccountBillingObject $object, bool $managed, AccountBillingPlan $plan, ?GestoriaSeats $gestoriaSeats = null, ?AccountBillingPaymentMethod $paymentMethod = null)
+    public function __construct(AccountBillingObject $object, bool $managed, AccountBillingPlan $plan, ?GestoriaSeats $gestoriaSeats = null, ?AccountBillingPaymentMethod $paymentMethod = null, ?DocumentOverage $documentOverage = null)
     {
         $this->object = $object;
         $this->managed = $managed;
         $this->plan = $plan;
         $this->gestoriaSeats = $gestoriaSeats;
         $this->paymentMethod = $paymentMethod;
+        $this->documentOverage = $documentOverage;
     }
 }

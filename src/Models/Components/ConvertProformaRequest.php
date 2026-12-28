@@ -93,6 +93,14 @@ class ConvertProformaRequest
     public ?string $format = null;
 
     /**
+     *
+     * @var ?string $documentPromotionJson
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('document_promotion_json')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $documentPromotionJson = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\ConvertProformaRequestTarget  $target
      * @param  ?string  $presentationPrecondition
      * @param  ?string  $expectedSelectionVersion
@@ -102,9 +110,10 @@ class ConvertProformaRequest
      * @param  ?string  $expectedCommercialIdentityRevisionId
      * @param  ?string  $purpose
      * @param  ?string  $format
+     * @param  ?string  $documentPromotionJson
      * @phpstan-pure
      */
-    public function __construct(ConvertProformaRequestTarget $target, ?string $presentationPrecondition = null, ?string $expectedSelectionVersion = null, ?string $expectedSourceToken = null, ?string $expectedPreviewContextFingerprint = null, ?string $expectedTemplateRevisionId = null, ?string $expectedCommercialIdentityRevisionId = null, ?string $purpose = null, ?string $format = null)
+    public function __construct(ConvertProformaRequestTarget $target, ?string $presentationPrecondition = null, ?string $expectedSelectionVersion = null, ?string $expectedSourceToken = null, ?string $expectedPreviewContextFingerprint = null, ?string $expectedTemplateRevisionId = null, ?string $expectedCommercialIdentityRevisionId = null, ?string $purpose = null, ?string $format = null, ?string $documentPromotionJson = null)
     {
         $this->target = $target;
         $this->presentationPrecondition = $presentationPrecondition;
@@ -115,5 +124,6 @@ class ConvertProformaRequest
         $this->expectedCommercialIdentityRevisionId = $expectedCommercialIdentityRevisionId;
         $this->purpose = $purpose;
         $this->format = $format;
+        $this->documentPromotionJson = $documentPromotionJson;
     }
 }

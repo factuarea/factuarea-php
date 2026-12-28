@@ -38,14 +38,6 @@ class TaskUploadLink
     public string $taskId;
 
     /**
-     * Public upload page. It carries the secret token and is shown only in this response.
-     *
-     * @var string $url
-     */
-    #[\Speakeasy\Serializer\Annotation\SerializedName('url')]
-    public string $url;
-
-    /**
      * Where the uploaded files are attached.
      *
      * @var \Factuarea\Sdk\Models\Components\TaskUploadLinkTarget $target
@@ -63,6 +55,14 @@ class TaskUploadLink
     public \DateTime $expiresAt;
 
     /**
+     * Public upload page. It carries the secret token and is shown only in this response; `null` when the response is an idempotent replay.
+     *
+     * @var ?string $url
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('url')]
+    public ?string $url;
+
+    /**
      * Text of the comment created with the files, or `null`.
      *
      * @var ?string $note
@@ -74,20 +74,20 @@ class TaskUploadLink
      * @param  string  $id
      * @param  \Factuarea\Sdk\Models\Components\TaskUploadLinkObject  $object
      * @param  string  $taskId
-     * @param  string  $url
      * @param  \Factuarea\Sdk\Models\Components\TaskUploadLinkTarget  $target
      * @param  \DateTime  $expiresAt
+     * @param  ?string  $url
      * @param  ?string  $note
      * @phpstan-pure
      */
-    public function __construct(string $id, TaskUploadLinkObject $object, string $taskId, string $url, TaskUploadLinkTarget $target, \DateTime $expiresAt, ?string $note = null)
+    public function __construct(string $id, TaskUploadLinkObject $object, string $taskId, TaskUploadLinkTarget $target, \DateTime $expiresAt, ?string $url = null, ?string $note = null)
     {
         $this->id = $id;
         $this->object = $object;
         $this->taskId = $taskId;
-        $this->url = $url;
         $this->target = $target;
         $this->expiresAt = $expiresAt;
+        $this->url = $url;
         $this->note = $note;
     }
 }
