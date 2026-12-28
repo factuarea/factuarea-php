@@ -40,8 +40,8 @@ committed so the SDK is reproducible from this repo alone.
 | Pin | Value |
 | --- | --- |
 | Operations | **1170** over **926** paths: 1084 operations under `/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b` |
+| SHA-256 of the file | `f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374` |
 
 `src/` is generated from this pin (Speakeasy `1.814.8`, generator `2.973.9`):
 **1170 typed methods, one per operation**. Against the 1168-operation contract of

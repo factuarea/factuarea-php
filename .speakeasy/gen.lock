@@ -6,9 +6,9 @@ management:
   generationVersion: 2.973.9
   releaseVersion: 0.17.0
 persistentEdits:
-  generation_id: 874d8394-fcc6-448a-9060-a84f0cbbcb2b
-  pristine_commit_hash: 746e04c0227d2533a928c1310773fd4b1e729193
-  pristine_tree_hash: 8c822bd2dce3e9225b401d1a55f311a14d016807
+  generation_id: 4a8804d1-5bc2-4bad-87ec-546aac1a9504
+  pristine_commit_hash: 76e3e62dede22c543266ab6aea3682c9d82f98d4
+  pristine_tree_hash: 73d70c8a707ffb7292bdee9a5a61632c079a0bc1
 features:
   php:
     additionalProperties: 0.1.1
@@ -8150,8 +8150,8 @@ trackedFiles:
     pristine_git_object: a6395f8a731cb75d0f6f73897d92d18426043c34
   docs/Models/Components/ManagedAccountImportManagedAccountImportRow.md:
     id: 6f063bad5c39
-    last_write_checksum: sha1:b8bdc09c7374ab5b6ce22f11b89fe91bb42c78f0
-    pristine_git_object: 761d087fedb84f2a9199bc976bde5276af942ced
+    last_write_checksum: sha1:d6e256d99903d12ec859c79ff09ade72011ec7cc
+    pristine_git_object: 8aec4b79b1d9f013d3591db0432e2d02c92019d3
   docs/Models/Components/ManagedAccountImportMode.md:
     id: 3343b0fd33bd
     last_write_checksum: sha1:48f61e50b6e0a52384aee1ba7a276961aa83f95c
@@ -8178,8 +8178,8 @@ trackedFiles:
     pristine_git_object: c8d15fadcd35ec4001dd861a1f044e40a624291d
   docs/Models/Components/ManagedAccountImportPreviewManagedAccount.md:
     id: a761e373b6c6
-    last_write_checksum: sha1:cfb779030e2edd7faa54993722f3c523161c7596
-    pristine_git_object: 5b7e30eac8548b8c26d3be5a70cf1139b1adb8ed
+    last_write_checksum: sha1:76a67e080ea3f0fbb2425ffd80e30795e3111f20
+    pristine_git_object: 1974acbe08600e3cfbda1cf7be777be9ba3f176f
   docs/Models/Components/ManagedAccountImportPreviewObject.md:
     id: b00d96487853
     last_write_checksum: sha1:690307ebccb0e59991f1837d313003cc760833e6
@@ -8198,16 +8198,16 @@ trackedFiles:
     pristine_git_object: 5bc8992330564ec12df42d92eff1eb741bf1797e
   docs/Models/Components/ManagedAccountImportPreviewTotal.md:
     id: 37862eaf845f
-    last_write_checksum: sha1:91bfd41a5b85623bd8bf70103bae6148682363d5
-    pristine_git_object: 1102692d7a5dd3636ac131800492d84353d17372
+    last_write_checksum: sha1:36d399148c52338f041560ec3e0f8caf895006d9
+    pristine_git_object: b5e5a70362d235a058442ff6ceaa2cdd14302262
   docs/Models/Components/ManagedAccountImportPreviewTotals.md:
     id: 2ea4f8a9bb86
     last_write_checksum: sha1:37846918eb32d1c38600906344bdae0af8e8f2de
     pristine_git_object: 2f7f9e5347b5fb907f71bb52dca37f23ab96adb9
   docs/Models/Components/ManagedAccountImportRow.md:
     id: fd030e64d9a6
-    last_write_checksum: sha1:68bfd94804e90aeea37b8abca7c02b75312016e2
-    pristine_git_object: e024968ea6e58e5ba28950e70d846d73df8f3c73
+    last_write_checksum: sha1:23a5c0985ef85cdae6d5ce7d26ae725199bd1181
+    pristine_git_object: 92a18deb7fd14c29528dc4796bba5ce0bf93193a
   docs/Models/Components/ManagedAccountImportRowCustomersCode.md:
     id: e3a88ca0cfb4
     last_write_checksum: sha1:5a5620935169ef42e7a3fa5b5a8b70accef68d6d
@@ -8234,8 +8234,8 @@ trackedFiles:
     pristine_git_object: 5874fa0d945428b1d371b468e9dbb1ba82a775ac
   docs/Models/Components/ManagedAccountImportStats.md:
     id: 08fabce6434a
-    last_write_checksum: sha1:8be73fd85ef9fbb86a5657dc7f95db2194f68866
-    pristine_git_object: d5934dbfc28bc641c6e31d5d3a8f64fb237444d6
+    last_write_checksum: sha1:1152833a455c6681f7e838de5aee79ba780b4fcc
+    pristine_git_object: c1919bc868a80900bb0e22e1ca843e9e0d1006b9
   docs/Models/Components/ManagedAccountImportStatus.md:
     id: e4f92652921d
     last_write_checksum: sha1:98ad9e6ecf0a7de8a16a80f8e10c6bcacc8c6f61
@@ -33790,8 +33790,8 @@ trackedFiles:
     pristine_git_object: 2e3fa3c83fd0d7cd2a6fe2a3a2762e2ffd90aa56
   docs/sdks/companies/README.md:
     id: 67e8a49afa67
-    last_write_checksum: sha1:ba21245c06a54c107e57c0cd4d77a2c95f501a17
-    pristine_git_object: 9c9d794edb9a9162cb00b2cf2265a84259803dd8
+    last_write_checksum: sha1:fec4b704d55e4f6d2e3affb78af150cba09de88a
+    pristine_git_object: b7c7f9a351e30e2ec83d7430031f40198c4c3010
   docs/sdks/config/README.md:
     id: 1cb3aceda90c
     last_write_checksum: sha1:0dce3f4343db187c4bcaf7408d3411c0d3ca17dc
@@ -34742,8 +34742,8 @@ trackedFiles:
     pristine_git_object: 536b45b7bdcb23b6e98150e07e93b0865992f02c
   src/Companies.php:
     id: b95fd1af6510
-    last_write_checksum: sha1:2e625005256266037227e85c9b837cf623a200a4
-    pristine_git_object: 78996f28d538a0a584418a7407726c9965206752
+    last_write_checksum: sha1:ea6b1ade9c2efc1162445cdc455ef1d2e1a28777
+    pristine_git_object: 5c171600449a37890b9de365b0e212fee92f362b
   src/Config.php:
     id: 9e016464127b
     last_write_checksum: sha1:c4a267e2ab17b8ca3eac9f75161644671d8de79e
@@ -72635,7 +72635,7 @@ examples:
           X-Active-Profile: "01931b3e-7c4a-7f2e-9a8b-3c5d6e7f8a0c"
       responses:
         "200":
-          application/json: {"data": {"object": "account_billing", "managed": false, "plan": {"slug": "empresario", "name": "Profesional", "status": "active", "billing_interval": "month", "is_trialing": false, "trial_days_remaining": 0, "is_on_grace_period": false, "grace_period_days_remaining": 0, "current_period_end": "2026-08-01T09:12:00+00:00", "ends_at": null, "pending_change": null}, "gestoria_seats": {"status": "active", "quantity": 6, "active_companies": 6, "unit_amount": "14.50", "tax_rate": 21, "tax_amount": "3.05", "total_per_seat": "17.55", "recurring_total": "105.27", "currency": "EUR", "billing_interval": "month", "next_invoice_at": "2026-08-01T09:12:00+00:00", "ends_at": null, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": null, "unit_amount_cents": 500}], "marginal_unit_amount_cents": 1200, "tier_breakdown": [{"from": 1, "to": 5, "units": 5, "unit_amount_cents": 1500, "subtotal_cents": 7500}, {"from": 6, "to": 6, "units": 1, "unit_amount_cents": 1200, "subtotal_cents": 1200}]}}, "payment_method": {"brand": "visa", "last_four": "4242"}, "document_overage": {"mode": "billable", "reason": null, "units": 40, "billed_units": 0, "accrued_amount": "2.80", "next_settlement_on": "2027-03-31", "rates": [{"plan": "empresario", "unit_amount": "0.07"}]}}}
+          application/json: {"data": {"object": "account_billing", "managed": false, "plan": {"slug": "empresario", "name": "Profesional", "status": "active", "billing_interval": "month", "is_trialing": false, "trial_days_remaining": 0, "is_on_grace_period": false, "grace_period_days_remaining": 0, "current_period_end": "2026-08-01T09:12:00+00:00", "ends_at": null, "pending_change": null}, "gestoria_seats": {"status": "active", "quantity": 6, "active_companies": 6, "unit_amount": "14.50", "tax_rate": 21, "tax_amount": "3.05", "total_per_seat": "17.55", "recurring_total": "105.27", "currency": "EUR", "billing_interval": "month", "next_invoice_at": "2026-08-01T09:12:00+00:00", "ends_at": null, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": 250, "unit_amount_cents": 500}, {"from": 251, "to": 500, "unit_amount_cents": 400}, {"from": 501, "to": null, "unit_amount_cents": 300}], "marginal_unit_amount_cents": 1200, "tier_breakdown": [{"from": 1, "to": 5, "units": 5, "unit_amount_cents": 1500, "subtotal_cents": 7500}, {"from": 6, "to": 6, "units": 1, "unit_amount_cents": 1200, "subtotal_cents": 1200}]}}, "payment_method": {"brand": "visa", "last_four": "4242"}, "document_overage": {"mode": "billable", "reason": null, "units": 40, "billed_units": 0, "accrued_amount": "2.80", "next_settlement_on": "2027-03-31", "rates": [{"plan": "empresario", "unit_amount": "0.07"}]}}}
     retired_active_profile_header:
       parameters:
         path:
@@ -77746,7 +77746,7 @@ examples:
           Factuarea-Version: "2026-06-01"
       responses:
         "200":
-          application/json: {"data": {"object": "additional_nif_seats", "subscribed": true, "quantity": 3, "seats_billable": true, "max_additional_nifs": null, "seats": {"contracted": 3, "occupied": 2, "free": 1, "agreed_minimum": 0, "agreed_minimum_ends_at": null, "reducible_to": 0, "pending_reduction": null, "enforced": true}, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": null, "unit_amount_cents": 500}], "marginal_unit_amount_cents": 1500, "tier_breakdown": [{"from": 1, "to": 3, "units": 3, "unit_amount_cents": 1500, "subtotal_cents": 4500}]}}}
+          application/json: {"data": {"object": "additional_nif_seats", "subscribed": true, "quantity": 3, "seats_billable": true, "max_additional_nifs": null, "seats": {"contracted": 3, "occupied": 2, "free": 1, "agreed_minimum": 0, "agreed_minimum_ends_at": null, "reducible_to": 0, "pending_reduction": null, "enforced": true}, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": 250, "unit_amount_cents": 500}, {"from": 251, "to": 500, "unit_amount_cents": 400}, {"from": 501, "to": null, "unit_amount_cents": 300}], "marginal_unit_amount_cents": 1500, "tier_breakdown": [{"from": 1, "to": 3, "units": 3, "unit_amount_cents": 1500, "subtotal_cents": 4500}]}}}
     missing_api_key:
       parameters:
         path:
@@ -77803,7 +77803,7 @@ examples:
         application/json: {"contracted_seats": 5}
       responses:
         "200":
-          application/json: {"data": {"object": "additional_nif_seats", "subscribed": true, "quantity": 3, "seats_billable": true, "max_additional_nifs": null, "seats": {"contracted": 3, "occupied": 2, "free": 1, "agreed_minimum": 0, "agreed_minimum_ends_at": null, "reducible_to": 0, "pending_reduction": null, "enforced": true}, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": null, "unit_amount_cents": 500}], "marginal_unit_amount_cents": 1500, "tier_breakdown": [{"from": 1, "to": 3, "units": 3, "unit_amount_cents": 1500, "subtotal_cents": 4500}]}}}
+          application/json: {"data": {"object": "additional_nif_seats", "subscribed": true, "quantity": 3, "seats_billable": true, "max_additional_nifs": null, "seats": {"contracted": 3, "occupied": 2, "free": 1, "agreed_minimum": 0, "agreed_minimum_ends_at": null, "reducible_to": 0, "pending_reduction": null, "enforced": true}, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": 250, "unit_amount_cents": 500}, {"from": 251, "to": 500, "unit_amount_cents": 400}, {"from": 501, "to": null, "unit_amount_cents": 300}], "marginal_unit_amount_cents": 1500, "tier_breakdown": [{"from": 1, "to": 3, "units": 3, "unit_amount_cents": 1500, "subtotal_cents": 4500}]}}}
     reduction_scheduled:
       parameters:
         path:
@@ -77815,7 +77815,7 @@ examples:
         application/json: {"contracted_seats": 5}
       responses:
         "200":
-          application/json: {"data": {"object": "additional_nif_seats", "subscribed": true, "quantity": 3, "seats_billable": true, "max_additional_nifs": null, "seats": {"contracted": 3, "occupied": 2, "free": 1, "agreed_minimum": 0, "agreed_minimum_ends_at": null, "reducible_to": 0, "pending_reduction": {"contracted": 1, "effective_at": "2026-12-01T00:00:00+00:00", "deactivations": [{"id": "0198f2d4-1b7e-7c3a-9d41-6a5e8b2c4f21", "name": "Taller Norte, S.L."}], "offer_package_loss": null}, "enforced": true}, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": null, "unit_amount_cents": 500}], "marginal_unit_amount_cents": 1500, "tier_breakdown": [{"from": 1, "to": 3, "units": 3, "unit_amount_cents": 1500, "subtotal_cents": 4500}]}}}
+          application/json: {"data": {"object": "additional_nif_seats", "subscribed": true, "quantity": 3, "seats_billable": true, "max_additional_nifs": null, "seats": {"contracted": 3, "occupied": 2, "free": 1, "agreed_minimum": 0, "agreed_minimum_ends_at": null, "reducible_to": 0, "pending_reduction": {"contracted": 1, "effective_at": "2026-12-01T00:00:00+00:00", "deactivations": [{"id": "0198f2d4-1b7e-7c3a-9d41-6a5e8b2c4f21", "name": "Taller Norte, S.L."}], "offer_package_loss": null}, "enforced": true}, "pricing": {"model": "graduated", "interval": "month", "currency": "EUR", "tiers": [{"from": 1, "to": 5, "unit_amount_cents": 1500}, {"from": 6, "to": 20, "unit_amount_cents": 1200}, {"from": 21, "to": 50, "unit_amount_cents": 900}, {"from": 51, "to": 100, "unit_amount_cents": 700}, {"from": 101, "to": 250, "unit_amount_cents": 500}, {"from": 251, "to": 500, "unit_amount_cents": 400}, {"from": 501, "to": null, "unit_amount_cents": 300}], "marginal_unit_amount_cents": 1500, "tier_breakdown": [{"from": 1, "to": 3, "units": 3, "unit_amount_cents": 1500, "subtotal_cents": 4500}]}}}
     missing_api_key:
       parameters:
         path:
