@@ -9,9 +9,9 @@ it. Until the portal publishes it, that URL serves the previous contract.
 
 - OpenAPI **3.1.2**, **1170** operations over **926** paths (1084 operations under
   `/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root).
-  SHA-256 `2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02`.
+  SHA-256 `f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4`.
 - Canonical fingerprint
-  `6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b` (keys sorted
+  `cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374` (keys sorted
   recursively, `x-codeSamples` dropped, serialised without whitespace).
 - `src/` is the generation of this pin: **1170 typed methods, one per operation**. See
   [`../docs/REGENERATION.md`](../docs/REGENERATION.md).

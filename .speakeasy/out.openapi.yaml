@@ -164726,8 +164726,14 @@ paths:
                               to: 100
                               unit_amount_cents: 700
                             - from: 101
-                              to: null
+                              to: 250
                               unit_amount_cents: 500
+                            - from: 251
+                              to: 500
+                              unit_amount_cents: 400
+                            - from: 501
+                              to: null
+                              unit_amount_cents: 300
                           marginal_unit_amount_cents: 1200
                           tier_breakdown:
                             - from: 1
@@ -166495,8 +166501,14 @@ paths:
                             to: 100
                             unit_amount_cents: 700
                           - from: 101
-                            to: null
+                            to: 250
                             unit_amount_cents: 500
+                          - from: 251
+                            to: 500
+                            unit_amount_cents: 400
+                          - from: 501
+                            to: null
+                            unit_amount_cents: 300
                         marginal_unit_amount_cents: 1500
                         tier_breakdown:
                           - from: 1
@@ -166758,8 +166770,14 @@ paths:
                             to: 100
                             unit_amount_cents: 700
                           - from: 101
-                            to: null
+                            to: 250
                             unit_amount_cents: 500
+                          - from: 251
+                            to: 500
+                            unit_amount_cents: 400
+                          - from: 501
+                            to: null
+                            unit_amount_cents: 300
                         marginal_unit_amount_cents: 1500
                         tier_breakdown:
                           - from: 1
@@ -166809,8 +166827,14 @@ paths:
                             to: 100
                             unit_amount_cents: 700
                           - from: 101
-                            to: null
+                            to: 250
                             unit_amount_cents: 500
+                          - from: 251
+                            to: 500
+                            unit_amount_cents: 400
+                          - from: 501
+                            to: null
+                            unit_amount_cents: 300
                         marginal_unit_amount_cents: 1500
                         tier_breakdown:
                           - from: 1
@@ -186972,7 +186996,7 @@ paths:
   /accounts/{account}/companies/seat-charge-preview:
     get:
       operationId: "public-api.v1.companies.seat_charge_preview"
-      description: "Preview the prorated amount of registering or activating ADDITIONAL tax IDs, without charging.\n- Use `count` for a batch or `company_ids` for a coverage-aware preview; covered tax IDs cost `0`.\n- Amounts are 2-decimal euro strings; this read never returns 402 or plan and cap rejections.\n- Returns 403 `billing_managed_by_provider` when a provider manages billing."
+      description: "Preview the prorated amount of registering or activating ADDITIONAL tax IDs, without charging.\n- Use `count` for a batch or `company_ids` for a coverage-aware preview; covered tax IDs cost `0`.\n- Amounts are 2-decimal euro strings; this read never returns 402 or plan and cap rejections.\n- Returns 403 `billing_managed_by_provider` when a provider pays for the account at volume pricing and you do not operate its billing."
       summary: "Preview the seat charge of adding a company"
       tags:
         - "Companies"
@@ -371460,22 +371484,22 @@ components:
             monthly_amount_cents:
               type: "integer"
               minimum: 0
-              example: 5000
+              example: 3990
               description: "Monthly net amount added to your subscription, in cents."
             proration_amount_cents:
               type: "integer"
               minimum: 0
-              example: 2500
+              example: 1995
               description: "Prorated net amount charged at once, in cents."
             tax_amount_cents:
               type: "integer"
               minimum: 0
-              example: 525
+              example: 419
               description: "VAT of the amount charged at once, in cents (already rounded per account). 0 in imports saved before VAT was charged and in test imports."
             total_amount_cents:
               type: "integer"
               minimum: 0
-              example: 3025
+              example: 2414
               description: "Amount actually charged at once with VAT (prorated amount plus `tax_amount_cents`), in cents. 0 in imports saved before VAT was charged and in test imports."
           required:
             - "total_rows"
@@ -371582,12 +371606,12 @@ components:
                   monthly_amount_cents:
                     type: "integer"
                     minimum: 0
-                    example: 3500
+                    example: 2490
                     description: "Monthly net amount the row adds to your subscription, in cents (0 when it is not charged: test import, row not applicable, already existing, trial)."
                   proration_amount_cents:
                     type: "integer"
                     minimum: 0
-                    example: 1750
+                    example: 1245
                     description: "Net amount prorated to the end of your current billing period that applying the row charges at once, in cents."
                   account_id:
                     type:
@@ -371791,22 +371815,22 @@ components:
                 monthly_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 3500
+                  example: 2490
                   description: "Monthly net amount, in cents."
                 proration_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 1750
+                  example: 1245
                   description: "Net amount prorated to the end of your current billing period and charged at once when applying, in cents."
                 tax_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 368
+                  example: 261
                   description: "VAT of the prorated amount charged at once, in cents (the VAT of the batch is the sum of the VAT rounded per account). 0 when nothing is charged."
                 total_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 2118
+                  example: 1506
                   description: "Prorated amount plus its VAT: what is charged today, in cents."
                 tax_rate:
                   type:
@@ -371833,28 +371857,28 @@ components:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 3500
+                  example: 2490
                   description: "Joint monthly fee that follows, taxable base, in cents, or `null`."
                 recurring_total_cents:
                   type:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 4235
+                  example: 3013
                   description: "Joint monthly fee that follows with VAT, in cents; `null` without a VAT rate."
                 monthly_tax_amount_cents:
                   type:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 735
+                  example: 523
                   description: "VAT of the monthly fee the batch ADDS, in cents, or `null` without a VAT rate."
                 monthly_total_cents:
                   type:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 4235
+                  example: 3013
                   description: "Monthly fee the batch adds with VAT, in cents, or `null` without a VAT rate."
               required:
                 - "monthly_amount_cents"
@@ -371941,22 +371965,22 @@ components:
                 monthly_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 5000
+                  example: 3990
                   description: "Monthly net amount, in cents."
                 proration_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 2500
+                  example: 1995
                   description: "Net amount prorated to the end of your current billing period and charged at once when applying, in cents."
                 tax_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 525
+                  example: 419
                   description: "VAT of the prorated amount charged at once, in cents (the VAT of the batch is the sum of the VAT rounded per account). 0 when nothing is charged."
                 total_amount_cents:
                   type: "integer"
                   minimum: 0
-                  example: 3025
+                  example: 2414
                   description: "Prorated amount plus its VAT: what is charged today, in cents."
                 tax_rate:
                   type:
@@ -371983,28 +372007,28 @@ components:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 5000
+                  example: 3990
                   description: "Joint monthly fee that follows, taxable base, in cents, or `null`."
                 recurring_total_cents:
                   type:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 6050
+                  example: 4828
                   description: "Joint monthly fee that follows with VAT, in cents; `null` without a VAT rate."
                 monthly_tax_amount_cents:
                   type:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 1050
+                  example: 838
                   description: "VAT of the monthly fee the batch ADDS, in cents, or `null` without a VAT rate."
                 monthly_total_cents:
                   type:
                     - "integer"
                     - "null"
                   minimum: 0
-                  example: 6050
+                  example: 4828
                   description: "Monthly fee the batch adds with VAT, in cents, or `null` without a VAT rate."
               required:
                 - "monthly_amount_cents"
@@ -372163,12 +372187,12 @@ components:
         monthly_amount_cents:
           type: "integer"
           minimum: 0
-          example: 3500
+          example: 2490
           description: "Monthly net amount the row adds to your subscription, in cents (0 when it is not charged: test import, row not applicable, already existing, trial)."
         proration_amount_cents:
           type: "integer"
           minimum: 0
-          example: 1750
+          example: 1245
           description: "Net amount prorated to the end of your current billing period that applying the row charges at once, in cents."
         account_id:
           type:

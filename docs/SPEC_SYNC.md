@@ -11,9 +11,9 @@ describes the two sides of keeping that copy in sync.
 
 The pinned `spec/openapi.json` of this wave (`0.17.0`) goes ahead of the published
 one: it is a contract the API does not serve yet (SHA-256
-`2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02`, 1170
+`f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4`, 1170
 operations over 926 paths). Its canonical fingerprint is
-`6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b`. It comes from
+`cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374`. It comes from
 the JavaScript procedure of `factuarea-node`; the `jq` digests of the compare step
 are comparable only with each other, never with this value. The previous wave
 (`0.16.0`) pinned the contract of banking and treasury (SHA-256

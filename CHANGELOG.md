@@ -123,8 +123,8 @@ Named arguments are not affected, except where a value can now be `null`.
   additional tax IDs (`flat` or `graduated`) and `pricingModel` for the managed
   accounts (`plan` or `graduated`).
 - SHA-256 of the pin
-  `2978c92b236f185a130a2bf56c4f9bd0411ab234103c128766538c6cf861bd02`; canonical
-  SHA-256 `6efb16cd7b656c65a24f827cc43e6b7697c8d848082b2cd851880da2cc5d684b`.
+  `f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4`; canonical
+  SHA-256 `cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374`.
 - Generated with Speakeasy `1.814.8` (generator `2.973.9`). Two overlays are new:
   `global-security.yaml` keeps `account->publicApiV1AccountShow()` on the
   credential of the client, and `usage-examples.yaml` chooses the examples of
