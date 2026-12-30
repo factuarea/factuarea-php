@@ -1,0 +1,9 @@
+# CrmUpdateLeadRequestTypedFields
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `expectedDefinitionVersion`                                                                    | *int*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `values`                                                                                       | [Components\CrmUpdateLeadRequestValues](../../Models/Components/CrmUpdateLeadRequestValues.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |

@@ -1,0 +1,11 @@
+# OpportunityExportJSON
+
+
+## Fields
+
+| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `format`                                                                              | *string*                                                                              | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `snapshotHash`                                                                        | *string*                                                                              | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `columns`                                                                             | array<[Components\ColumnEnum1](../../Models/Components/ColumnEnum1.md)>               | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `rows`                                                                                | array<array<string, [string\|int](../../Models/Components/OpportunityExportValue.md)>> | :heavy_check_mark:                                                                    | N/A                                                                                   |

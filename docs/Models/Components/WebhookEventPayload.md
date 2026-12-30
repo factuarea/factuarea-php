@@ -2381,3 +2381,192 @@ Components\WebhookEventPayloadBankPaymentExpired $value = /* values here */
 Components\WebhookEventPayloadBankPaymentReconciled $value = /* values here */
 ```
 
+### `Components\WebhookEventPayloadConfigurationChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadConfigurationChanged
+*/
+Components\WebhookEventPayloadConfigurationChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadContactPersonArchived`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadContactPersonArchived
+*/
+Components\WebhookEventPayloadContactPersonArchived $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadContactPersonCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadContactPersonCreated
+*/
+Components\WebhookEventPayloadContactPersonCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadContactPersonMerged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadContactPersonMerged
+*/
+Components\WebhookEventPayloadContactPersonMerged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadContactPersonUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadContactPersonUpdated
+*/
+Components\WebhookEventPayloadContactPersonUpdated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadContactRelationshipChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadContactRelationshipChanged
+*/
+Components\WebhookEventPayloadContactRelationshipChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadCrmAccessPolicyChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadCrmAccessPolicyChanged
+*/
+Components\WebhookEventPayloadCrmAccessPolicyChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadCrmSalesTeamChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadCrmSalesTeamChanged
+*/
+Components\WebhookEventPayloadCrmSalesTeamChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadFieldValuesChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadFieldValuesChanged
+*/
+Components\WebhookEventPayloadFieldValuesChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadAssigned`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadAssigned
+*/
+Components\WebhookEventPayloadLeadAssigned $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadConsentChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadConsentChanged
+*/
+Components\WebhookEventPayloadLeadConsentChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadConverted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadConverted
+*/
+Components\WebhookEventPayloadLeadConverted $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadCreated
+*/
+Components\WebhookEventPayloadLeadCreated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadDisqualified`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadDisqualified
+*/
+Components\WebhookEventPayloadLeadDisqualified $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadQualified`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadQualified
+*/
+Components\WebhookEventPayloadLeadQualified $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadReopened`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadReopened
+*/
+Components\WebhookEventPayloadLeadReopened $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadScoreRecalculated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadScoreRecalculated
+*/
+Components\WebhookEventPayloadLeadScoreRecalculated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadStageChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadStageChanged
+*/
+Components\WebhookEventPayloadLeadStageChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadLeadUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadLeadUpdated
+*/
+Components\WebhookEventPayloadLeadUpdated $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadOpportunityChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadOpportunityChanged
+*/
+Components\WebhookEventPayloadOpportunityChanged $value = /* values here */
+```
+
+### `Components\WebhookEventPayloadPipelineChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\WebhookEventPayloadPipelineChanged
+*/
+Components\WebhookEventPayloadPipelineChanged $value = /* values here */
+```
+

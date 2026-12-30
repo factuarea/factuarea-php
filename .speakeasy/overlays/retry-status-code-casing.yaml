@@ -1,7 +1,7 @@
-overlay: 1.0.0
+overlay: 1.1.0
 info:
   title: Normalize retry status-code casing for the Speakeasy PHP runtime
-  version: 1.0.0
+  version: 1.1.0
   # The pinned source spec declares `x-speakeasy-retries.statusCodes: ["429", "5XX"]`
   # (uppercase, the OpenAPI-conventional family notation). The Speakeasy PHP retry
   # runtime (RetryUtils::isRetryableResponse, feature `retries@0.1.1`) matches the
@@ -12,14 +12,13 @@ info:
   # intended. It does NOT modify the pinned source spec on disk; it is applied as a
   # generation input only. Remove this overlay once Speakeasy fixes the runtime
   # regex to be case-insensitive (tracked in docs/REGENERATION.md).
+  # Only a list that has `5XX` changes: an operation that declares an empty list is
+  # not retried (see declared-no-retry.yaml), and writing codes there would repeat
+  # it against the contract.
 actions:
-  # The overlay `update` action merges into arrays (it appends rather than
-  # replacing), so we first drop the existing statusCodes array and then re-add it
-  # with the lowercase family code. The net result is exactly `["429", "5xx"]`.
-  - target: $.paths[*][*].x-speakeasy-retries.statusCodes
+  # The overlay `update` action appends to an array, so the lowercase code goes in
+  # first and the uppercase one is removed after. The net result is `["429", "5xx"]`.
+  - target: $.paths[*][*]["x-speakeasy-retries"][?@[?@=="5XX"]]
+    update: ["5xx"]
+  - target: $.paths[*][*]["x-speakeasy-retries"].statusCodes[?@=="5XX"]
     remove: true
-  - target: $.paths[*][*].x-speakeasy-retries
-    update:
-      statusCodes:
-        - "429"
-        - "5xx"

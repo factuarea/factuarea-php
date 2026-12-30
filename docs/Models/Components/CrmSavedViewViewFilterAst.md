@@ -1,0 +1,11 @@
+# CrmSavedViewViewFilterAst
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `version`                                                                                     | [Components\CrmSavedViewViewVersion](../../Models/Components/CrmSavedViewViewVersion.md)      | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `join`                                                                                        | [Components\CrmSavedViewViewJoin](../../Models/Components/CrmSavedViewViewJoin.md)            | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `clauses`                                                                                     | array<[Components\CrmSavedViewViewClause](../../Models/Components/CrmSavedViewViewClause.md)> | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `definitionVersion`                                                                           | *?int*                                                                                        | :heavy_minus_sign:                                                                            | N/A                                                                                           |

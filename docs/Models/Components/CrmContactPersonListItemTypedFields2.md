@@ -1,0 +1,9 @@
+# CrmContactPersonListItemTypedFields2
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `values`                                                                                                 | [Components\CrmContactPersonListItemValues2](../../Models/Components/CrmContactPersonListItemValues2.md) | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
+| `definitionsVersion`                                                                                     | *mixed*                                                                                                  | :heavy_check_mark:                                                                                       | N/A                                                                                                      |

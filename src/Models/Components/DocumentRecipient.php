@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** DocumentRecipient - Commercial recipient of the document, as accepted on it and as the current actor is allowed to read it. It is independent of the fiscal `client`. */
+/** DocumentRecipient - Commercial recipient of the document, as you are allowed to read it. It is independent of the fiscal `client`. */
 class DocumentRecipient
 {
     /**
@@ -22,16 +22,16 @@ class DocumentRecipient
     public DocumentRecipientKind $kind;
 
     /**
-     * Recipient data frozen on the document when it was accepted. A field the current actor may not read is `null`.
+     * Recipient data saved on the document when it was accepted. A field you cannot read is `null`.
      *
-     * @var \Factuarea\Sdk\Models\Components\Snapshot $snapshot
+     * @var \Factuarea\Sdk\Models\Components\DocumentRecipientSnapshot $snapshot
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('snapshot')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\Snapshot')]
-    public Snapshot $snapshot;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\DocumentRecipientSnapshot')]
+    public DocumentRecipientSnapshot $snapshot;
 
     /**
-     * Version of the accepted recipient snapshot.
+     * Version of the saved recipient data.
      *
      * @var int $version
      */
@@ -48,12 +48,12 @@ class DocumentRecipient
 
     /**
      * @param  \Factuarea\Sdk\Models\Components\DocumentRecipientKind  $kind
-     * @param  \Factuarea\Sdk\Models\Components\Snapshot  $snapshot
+     * @param  \Factuarea\Sdk\Models\Components\DocumentRecipientSnapshot  $snapshot
      * @param  int  $version
      * @param  ?string  $id
      * @phpstan-pure
      */
-    public function __construct(DocumentRecipientKind $kind, Snapshot $snapshot, int $version, ?string $id = null)
+    public function __construct(DocumentRecipientKind $kind, DocumentRecipientSnapshot $snapshot, int $version, ?string $id = null)
     {
         $this->kind = $kind;
         $this->snapshot = $snapshot;

@@ -9,9 +9,11 @@ sources:
             - location: .speakeasy/overlays/product-options-namespace.yaml
             - location: .speakeasy/overlays/drop-speakeasy-pagination.yaml
             - location: .speakeasy/overlays/face-no-retry.yaml
+            - location: .speakeasy/overlays/declared-no-retry.yaml
             - location: .speakeasy/overlays/keep-published-model-names.yaml
             - location: .speakeasy/overlays/append-new-arguments.yaml
             - location: .speakeasy/overlays/global-security.yaml
+            - location: .speakeasy/overlays/time-zones-as-text.yaml
             - location: .speakeasy/overlays/usage-examples.yaml
         output: .speakeasy/out.openapi.yaml
         registry:

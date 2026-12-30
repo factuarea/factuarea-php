@@ -1,0 +1,9 @@
+# CrmReplaceOpportunityLinesRequestLine
+
+
+## Fields
+
+| Field                                                                                                     | Type                                                                                                      | Required                                                                                                  | Description                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `id`                                                                                                      | *string*                                                                                                  | :heavy_check_mark:                                                                                        | UUID v7 of the line. Reuse it to keep or replace an existing line. For a new line, generate one yourself. |
+| `input`                                                                                                   | [Components\Input](../../Models/Components/Input.md)                                                      | :heavy_check_mark:                                                                                        | The line. `null` keeps an existing line as it is, a new line needs its content.                           |

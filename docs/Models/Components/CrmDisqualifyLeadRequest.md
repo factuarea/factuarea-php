@@ -1,0 +1,10 @@
+# CrmDisqualifyLeadRequest
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `expectedVersion`                                                                                      | *int*                                                                                                  | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `reason`                                                                                               | [Components\CrmDisqualifyLeadRequestReason](../../Models/Components/CrmDisqualifyLeadRequestReason.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `note`                                                                                                 | *?string*                                                                                              | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |

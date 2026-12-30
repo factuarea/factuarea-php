@@ -1,0 +1,9 @@
+# UpdateContactPersonV1RequestTypedFields
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `expectedDefinitionVersion`                                                                                    | *int*                                                                                                          | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
+| `values`                                                                                                       | [Components\UpdateContactPersonV1RequestValues](../../Models/Components/UpdateContactPersonV1RequestValues.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |

@@ -1,14 +1,17 @@
-overlay: 1.0.0
+overlay: 1.1.0
 info:
   title: Authenticate every operation with the client credential
-  version: 1.0.0
+  version: 1.1.0
   # Generation input only: the pinned spec is unchanged.
-  # `GET /me` now lists its own security: the two global schemes plus OAuth, which
-  # this SDK does not offer. For an operation with its own security the generator
-  # adds a required `$security` first argument, which would break every published
-  # `account->publicApiV1AccountShow()` call and ask again for the key the client
-  # already holds. Without it the operation uses the global security, as before.
+  # `GET /me` and the CRM operations list their own security: the two global
+  # schemes plus OAuth, which this SDK does not offer. For an operation with its
+  # own security the generator adds a required `$security` first argument, which
+  # would break every published `account->publicApiV1AccountShow()` call and ask
+  # again for the key the client already holds. Without it the operation uses the
+  # global security, as the rest do.
+  # The filter keeps the security of an operation that only accepts OAuth
+  # (`crmGetOAuthCredentialContext`): the key of the client cannot call it.
   # Remove it if the SDK ever offers OAuth.
 actions:
-  - target: $.paths["/me"].get.security
+  - target: $.paths[*][?@.security[?@.BearerAuth]].security
     remove: true

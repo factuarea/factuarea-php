@@ -1,0 +1,10 @@
+# CrmConfigurationValuesEnvelope
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `definitionVersion`                                                                                   | *int*                                                                                                 | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
+| `valueVersion`                                                                                        | *int*                                                                                                 | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
+| `values`                                                                                              | array<[Components\CrmConfigurationFieldEntry](../../Models/Components/CrmConfigurationFieldEntry.md)> | :heavy_check_mark:                                                                                    | N/A                                                                                                   |

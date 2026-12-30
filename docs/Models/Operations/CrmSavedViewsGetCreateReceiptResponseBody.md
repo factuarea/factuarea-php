@@ -1,0 +1,10 @@
+# CrmSavedViewsGetCreateReceiptResponseBody
+
+The export and its state. It can only be downloaded when it is ready.
+
+
+## Fields
+
+| Field                                                                                                                                             | Type                                                                                                                                              | Required                                                                                                                                          | Description                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                                                            | [Components\CrmSavedViewSaveResultCrmSavedViewsCreate\|Components\CrmSavedViewSaveResultActive](../../Models/Components/CrmSavedViewSaveResult.md) | :heavy_check_mark:                                                                                                                                | N/A                                                                                                                                               |

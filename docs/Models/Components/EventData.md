@@ -2381,3 +2381,192 @@ Components\EventDataBankPaymentExpired $value = /* values here */
 Components\EventDataBankPaymentReconciled $value = /* values here */
 ```
 
+### `Components\EventDataConfigurationChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataConfigurationChanged
+*/
+Components\EventDataConfigurationChanged $value = /* values here */
+```
+
+### `Components\EventDataContactPersonArchived`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataContactPersonArchived
+*/
+Components\EventDataContactPersonArchived $value = /* values here */
+```
+
+### `Components\EventDataContactPersonCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataContactPersonCreated
+*/
+Components\EventDataContactPersonCreated $value = /* values here */
+```
+
+### `Components\EventDataContactPersonMerged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataContactPersonMerged
+*/
+Components\EventDataContactPersonMerged $value = /* values here */
+```
+
+### `Components\EventDataContactPersonUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataContactPersonUpdated
+*/
+Components\EventDataContactPersonUpdated $value = /* values here */
+```
+
+### `Components\EventDataContactRelationshipChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataContactRelationshipChanged
+*/
+Components\EventDataContactRelationshipChanged $value = /* values here */
+```
+
+### `Components\EventDataCrmAccessPolicyChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataCrmAccessPolicyChanged
+*/
+Components\EventDataCrmAccessPolicyChanged $value = /* values here */
+```
+
+### `Components\EventDataCrmSalesTeamChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataCrmSalesTeamChanged
+*/
+Components\EventDataCrmSalesTeamChanged $value = /* values here */
+```
+
+### `Components\EventDataFieldValuesChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataFieldValuesChanged
+*/
+Components\EventDataFieldValuesChanged $value = /* values here */
+```
+
+### `Components\EventDataLeadAssigned`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadAssigned
+*/
+Components\EventDataLeadAssigned $value = /* values here */
+```
+
+### `Components\EventDataLeadConsentChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadConsentChanged
+*/
+Components\EventDataLeadConsentChanged $value = /* values here */
+```
+
+### `Components\EventDataLeadConverted`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadConverted
+*/
+Components\EventDataLeadConverted $value = /* values here */
+```
+
+### `Components\EventDataLeadCreated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadCreated
+*/
+Components\EventDataLeadCreated $value = /* values here */
+```
+
+### `Components\EventDataLeadDisqualified`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadDisqualified
+*/
+Components\EventDataLeadDisqualified $value = /* values here */
+```
+
+### `Components\EventDataLeadQualified`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadQualified
+*/
+Components\EventDataLeadQualified $value = /* values here */
+```
+
+### `Components\EventDataLeadReopened`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadReopened
+*/
+Components\EventDataLeadReopened $value = /* values here */
+```
+
+### `Components\EventDataLeadScoreRecalculated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadScoreRecalculated
+*/
+Components\EventDataLeadScoreRecalculated $value = /* values here */
+```
+
+### `Components\EventDataLeadStageChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadStageChanged
+*/
+Components\EventDataLeadStageChanged $value = /* values here */
+```
+
+### `Components\EventDataLeadUpdated`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataLeadUpdated
+*/
+Components\EventDataLeadUpdated $value = /* values here */
+```
+
+### `Components\EventDataOpportunityChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataOpportunityChanged
+*/
+Components\EventDataOpportunityChanged $value = /* values here */
+```
+
+### `Components\EventDataPipelineChanged`
+
+```php
+/**
+* @var \Factuarea\Sdk\Models\Components\EventDataPipelineChanged
+*/
+Components\EventDataPipelineChanged $value = /* values here */
+```
+

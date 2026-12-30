@@ -13,8 +13,9 @@ shipments, stock movements and the storefront API, with bulk imports of
 warehouses, opening stock, sales orders and purchase orders; and banking and
 treasury: bank accounts, connections, statements and transactions,
 reconciliation and bank rules, SEPA mandates and remittances, treasury
-forecasting and bank payments. All 1170 operations of the public API have a
-typed method.
+forecasting and bank payments; and the CRM: leads, people, activities,
+opportunities, pipelines, forecast, sales goals and website forms. All 1348
+operations of the public API have a typed method.
 
 Type-safe, PSR-4, built on Guzzle, with automatic retries, automatic idempotency,
 cursor auto-pagination, typed errors and a webhook signature verifier.
@@ -27,29 +28,9 @@ cursor auto-pagination, typed errors and a webhook signature verifier.
 
 ## Installation
 
-> **Not yet on Packagist — coming soon.** Until the package is published you can
-> install it directly from GitHub.
-
-Once published:
-
 ```bash
 composer require factuarea/factuarea-php
 ```
-
-Until then, install from the repository by adding it to your `composer.json`:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/factuarea/factuarea-php" }
-    ],
-    "require": {
-        "factuarea/factuarea-php": "dev-main"
-    }
-}
-```
-
-then run `composer update`.
 
 **Requirements:** PHP 8.3 or higher, with the `json` and `mbstring` extensions
 (both bundled with standard PHP builds).
@@ -142,6 +123,9 @@ dropped connection raises; repeat the call yourself with the same
 the `429`/`5xx` retries off on any other call, pass `options: NoRetry::options()`
 (`Custom\Request\NoRetry`).
 
+The CRM operations are not retried either, because the contract declares them so:
+see [CRM](#crm).
+
 ### Automatic idempotency
 
 Every mutating request (`POST`, `PUT`, `PATCH`, `DELETE`) gets a generated
@@ -178,6 +162,8 @@ foreach ($pages->items() as $invoice) {
     // one invoice at a time, across every page
 }
 ```
+
+`PageIterator` does not read most of the CRM listings: see [CRM](#crm).
 
 ### Typed errors
 
@@ -372,6 +358,126 @@ $factuarea->bankTransactions->publicApiV1BankTransactionsReconcile(
     ),
 );
 ```
+
+### CRM
+
+Leads, people, activities, opportunities and the rest of the CRM have typed methods
+like every other company resource: pass the company `id` as `company`. A lead is a
+contact with the `lead` role. The plan of the company decides what it can use:
+
+| Area | Classes | From |
+| --- | --- | --- |
+| Leads, people, activities and linked tasks | `crmContactLeads`, `crmContactPeople`, `crmActivities`, `crmTaskLinks` | Esencial |
+| Website forms, their submissions and Make webhooks | `crmCaptureForms`, `crmCaptureSubmissions`, `crmMakeWebhooks` | Esencial |
+| Private documents, custom fields, imports and exports | `crmDocuments`, `crmConfiguration`, `crmSpreadsheetImports`, `crmEntityExports` | Esencial |
+| What the credential can do | `crmAccessContext`, `crmCredentialContext` | Esencial |
+| Opportunities, their lines and their documents | `crmOpportunities`, `crmOpportunityLineItems`, `crmOpportunitydocuments` | Profesional |
+| Pipelines, forecast, reports and sales goals | `crmPipelines`, `crmForecast`, `crmInsights`, `crmSalesGoals` | Profesional |
+| Sales teams, access policies and saved views | `crmSalesTeams`, `crmAccessPolicies`, `crmSavedViews` | Profesional (setting an access policy, Esencial) |
+
+Three things differ from the other resources:
+
+- **A call is sent once.** A `429`, a `5xx` or a dropped connection is raised at the
+  first attempt. Pass your own `idempotencyKey` and repeat the call with it. The
+  methods that end in `Original` or `Receipt` read what happened with a write whose
+  answer you lost. Only the status and the download of a report export
+  (`crmInsights`) are retried.
+- **`PageIterator` only reads the listings of forms and submissions.** The others are
+  paged by hand: most nest the page in `data`, with `items` and the `nextCursor` to
+  pass as `cursor`; people and private documents take `page`.
+- **`crmCredentialContext` needs an OAuth access token**, its first argument. An API
+  key reads its own access with `crmAccessContext`.
+
+```php
+use Factuarea\Sdk\Custom\FactuareaClient;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$factuarea = FactuareaClient::create((string) getenv('FACTUAREA_API_KEY'));
+$companyId = '0193f1a0-ba01-7b41-8d06-9a1e2f3c5000';
+
+$cursor = null;
+do {
+    $page = $factuarea->crmOpportunities->crmListOpportunities(
+        new Operations\CrmListOpportunitiesRequest(company: $companyId, cursor: $cursor),
+    )->object?->data;
+
+    foreach ($page->items ?? [] as $opportunity) {
+        echo $opportunity->title, ' ', $opportunity->amount, ' ', $opportunity->currency, PHP_EOL;
+    }
+
+    $cursor = $page?->nextCursor;
+} while ($cursor !== null);
+
+// Your own key lets you repeat the call after a timeout without a second activity.
+$factuarea->crmActivities->crmCreateCrmActivity(
+    new Components\CrmCreateCrmActivityRequest(
+        type: Components\CrmCreateCrmActivityRequestType::Call,
+        title: 'First call',
+        target: new Components\CrmCreateCrmActivityRequestTarget(
+            type: Components\CrmCreateCrmActivityRequestTargetType::Contact,
+            id: '0193f1a0-ba01-7b41-8d06-9a1e2f3c5301',
+        ),
+        timezone: 'Europe/Madrid',
+    ),
+    $companyId,
+    idempotencyKey: 'first-call-4711',
+);
+```
+
+### Expenses of several activities
+
+A company with more than one economic activity can say which one an expense
+belongs to (`activityId`) or that several share it (`isCommonExpense`).
+`companyActivities` lists them, archived ones included. Each line can also state
+the share of its VAT that is deducted, so a partly deductible expense needs one
+line, not two:
+
+```php
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk\Custom\FactuareaClient;
+use Factuarea\Sdk\Custom\Request\RequestOverrides;
+use Factuarea\Sdk\Models\Components;
+use Factuarea\Sdk\Models\Operations;
+
+$factuarea = FactuareaClient::create((string) getenv('FACTUAREA_API_KEY'));
+$companyId = '0193f1a0-ba01-7b41-8d06-9a1e2f3c5000';
+
+// Empty until the company, in the app, says whether it deducts the VAT of its expenses or registers a second activity.
+$activities = $factuarea->companyActivities->publicApiV1CompanyActivitiesList($companyId)->object->data ?? [];
+$active = array_values(array_filter($activities, fn ($activity) => $activity->archivedAt === null));
+
+$created = $factuarea->purchaseInvoices->publicApiV1PurchaseInvoicesCreate(
+    new Components\CreatePurchaseInvoiceRequest(
+        externalInvoiceNumber: 'F-2026-031',
+        issuedOn: LocalDate::parse('2026-03-02'),
+        lines: [
+            // Without a percentage, the activity proposes it.
+            new Components\CreatePurchaseInvoiceRequestLine(quantity: 1, taxRate: 21, description: 'Camera', unitPrice: 900),
+            // Only 80% of the VAT of this line is deducted.
+            new Components\CreatePurchaseInvoiceRequestLine(quantity: 1, taxRate: 21, description: 'Phone line', unitPrice: 40, vatDeductiblePercentage: 80),
+        ],
+        activityId: $active[0]->id ?? null,
+    ),
+    $companyId,
+);
+
+// Removing the activity takes an explicit null, which the models leave out.
+RequestOverrides::run(
+    fn () => $factuarea->purchaseInvoices->publicApiV1PurchaseInvoicesUpdate(
+        new Operations\PublicApiV1PurchaseInvoicesUpdateRequest(
+            company: $companyId,
+            purchaseInvoice: (string) $created->object?->data->id,
+            body: new Components\UpdatePurchaseInvoiceRequest(),
+        ),
+    ),
+    clear: ['activity_id'],
+);
+```
+
+`vatDeductiblePercentage` is the share of the VAT (Modelo 303). The share of the
+expense for personal income tax (Modelo 130) is `deductiblePercentage`, on the
+expense itself: neither one changes the other.
 
 ### Documents above the plan limit and seat prices
 
@@ -696,6 +802,37 @@ $response = $sdk->bankRuleProposals->publicApiV1BankRuleProposalsAccept(
     company: 'c8025ef0-ed09-433f-a599-76659c969c1e',
     bankRuleProposal: 'fc3f0a82-d90e-4cf5-ba79-6ab83b6255b8',
     idempotencyKey: '01928f10-7c0e-7c4a-9b7d-2f8a6e3c1d4b',
+    factuareaVersion: LocalDate::parse('2026-06-01')
+
+);
+
+if ($response->object !== null) {
+    // handle response
+}
+```
+
+### Per-Operation Security Schemes
+
+Some operations in this SDK require the security scheme to be specified at the request level. For example:
+```php
+declare(strict_types=1);
+
+require 'vendor/autoload.php';
+
+use Brick\DateTime\LocalDate;
+use Factuarea\Sdk;
+use Factuarea\Sdk\Models\Operations;
+
+$sdk = Sdk\Factuarea::builder()->build();
+
+
+$requestSecurity = new Operations\CrmGetOAuthCredentialContextSecurity(
+    oAuth2: '<YOUR_O_AUTH2_HERE>',
+);
+
+$response = $sdk->crmCredentialContext->crmGetOAuthCredentialContext(
+    security: $requestSecurity,
+    company: '7a5f6c73-041c-4f07-9baa-79a964f79d73',
     factuareaVersion: LocalDate::parse('2026-06-01')
 
 );
@@ -1062,6 +1199,10 @@ if ($response->object !== null) {
 * [publicApiV1CompaniesCreate](docs/sdks/companies/README.md#publicapiv1companiescreate) - Register a tax ID in the account
 * [publicApiV1CompaniesVerifyCreation](docs/sdks/companies/README.md#publicapiv1companiesverifycreation) - Verify the creation of a tax ID
 
+### [CompanyActivities](docs/sdks/companyactivities/README.md)
+
+* [publicApiV1CompanyActivitiesList](docs/sdks/companyactivities/README.md#publicapiv1companyactivitieslist) - List the activities of a company
+
 ### [Contacts](docs/sdks/contacts/README.md)
 
 * [publicApiV1ContactsArchive](docs/sdks/contacts/README.md#publicapiv1contactsarchive) - Archive a contact
@@ -1103,6 +1244,252 @@ if ($response->object !== null) {
 * [publicApiV1ContactsLogoRemove](docs/sdks/logo/README.md#publicapiv1contactslogoremove) - Remove a contact logo
 * [publicApiV1ContactsLogoUpload](docs/sdks/logo/README.md#publicapiv1contactslogoupload) - Upload a contact logo
 * [publicApiV1ContactsLogoSearch](docs/sdks/logo/README.md#publicapiv1contactslogosearch) - Look for a contact logo again
+
+### [CrmAccessContext](docs/sdks/crmaccesscontext/README.md)
+
+* [crmGetCrmAccessContext](docs/sdks/crmaccesscontext/README.md#crmgetcrmaccesscontext) - Retrieve your CRM access
+
+### [CrmAccessPolicies](docs/sdks/crmaccesspolicies/README.md)
+
+* [crmListCrmAccessPolicies](docs/sdks/crmaccesspolicies/README.md#crmlistcrmaccesspolicies) - List CRM permissions
+* [crmSetCrmAccessPolicy](docs/sdks/crmaccesspolicies/README.md#crmsetcrmaccesspolicy) - Set the CRM permissions of a person
+
+### [CrmActivities](docs/sdks/crmactivities/README.md)
+
+* [crmCommentCrmActivity](docs/sdks/crmactivities/README.md#crmcommentcrmactivity) - Comment on an activity
+* [crmCreateCrmActivity](docs/sdks/crmactivities/README.md#crmcreatecrmactivity) - Create an activity
+* [crmListCrmActivities](docs/sdks/crmactivities/README.md#crmlistcrmactivities) - List activities
+* [crmDeleteCrmActivityAttachment](docs/sdks/crmactivities/README.md#crmdeletecrmactivityattachment) - Remove an attachment from an activity
+* [crmDownloadCrmActivityAttachment](docs/sdks/crmactivities/README.md#crmdownloadcrmactivityattachment) - Retrieve an attachment of an activity
+* [crmGetCrmActivityCreateOriginal](docs/sdks/crmactivities/README.md#crmgetcrmactivitycreateoriginal) - Check the result of creating an activity
+* [crmGetActivityResponseSla](docs/sdks/crmactivities/README.md#crmgetactivityresponsesla) - Retrieve the response time of an activity
+* [publicApiV1CrmActivitiesStats](docs/sdks/crmactivities/README.md#publicapiv1crmactivitiesstats) - Retrieve activity statistics
+* [crmGetCrmActivity](docs/sdks/crmactivities/README.md#crmgetcrmactivity) - Retrieve an activity
+* [crmUpdateCrmActivity](docs/sdks/crmactivities/README.md#crmupdatecrmactivity) - Update an activity
+* [crmLogCrmEmail](docs/sdks/crmactivities/README.md#crmlogcrmemail) - Log an email
+* [crmTransitionCrmActivity](docs/sdks/crmactivities/README.md#crmtransitioncrmactivity) - Change the status of an activity
+* [crmUploadCrmActivityAttachment](docs/sdks/crmactivities/README.md#crmuploadcrmactivityattachment) - Attach a file to an activity
+
+### [CrmCaptureForms](docs/sdks/crmcaptureforms/README.md)
+
+* [crmGetCaptureForm](docs/sdks/crmcaptureforms/README.md#crmgetcaptureform) - Retrieve a capture form
+* [crmGetCaptureMetricsSummary](docs/sdks/crmcaptureforms/README.md#crmgetcapturemetricssummary) - Retrieve the metrics of all forms
+* [crmGetCaptureMetrics](docs/sdks/crmcaptureforms/README.md#crmgetcapturemetrics) - Retrieve the metrics of a form
+* [crmGetOriginalCaptureFormSave](docs/sdks/crmcaptureforms/README.md#crmgetoriginalcaptureformsave) - Check the result of saving a form
+* [crmListCaptureForms](docs/sdks/crmcaptureforms/README.md#crmlistcaptureforms) - List capture forms
+* [crmSaveCaptureForm](docs/sdks/crmcaptureforms/README.md#crmsavecaptureform) - Create or update a capture form
+* [crmPrepareCaptureFormSave](docs/sdks/crmcaptureforms/README.md#crmpreparecaptureformsave) - Prepare a safe save of a form
+* [crmPublishCaptureForm](docs/sdks/crmcaptureforms/README.md#crmpublishcaptureform) - Publish a capture form
+* [crmReauthorizeCaptureForm](docs/sdks/crmcaptureforms/README.md#crmreauthorizecaptureform) - Change the person responsible for a form
+* [crmRotateCaptureAccess](docs/sdks/crmcaptureforms/README.md#crmrotatecaptureaccess) - Renew the code of a form
+
+### [CrmCaptureSubmissions](docs/sdks/crmcapturesubmissions/README.md)
+
+* [crmGetServiceFormSubmission](docs/sdks/crmcapturesubmissions/README.md#crmgetserviceformsubmission) - Retrieve a form submission
+* [crmListCaptureSubmissions](docs/sdks/crmcapturesubmissions/README.md#crmlistcapturesubmissions) - List form submissions
+* [crmReplayCaptureSubmission](docs/sdks/crmcapturesubmissions/README.md#crmreplaycapturesubmission) - Retry a form submission
+* [crmSubmitAuthenticatedCapture](docs/sdks/crmcapturesubmissions/README.md#crmsubmitauthenticatedcapture) - Send a submission to a form
+
+### [CrmConfiguration](docs/sdks/crmconfiguration/README.md)
+
+* [crmConfigurationArchiveFieldDefinition](docs/sdks/crmconfiguration/README.md#crmconfigurationarchivefielddefinition) - Archive a custom field
+* [crmConfigurationEnableContactLifecycle](docs/sdks/crmconfiguration/README.md#crmconfigurationenablecontactlifecycle) - Turn on the stages of contacts
+* [crmConfigurationExportCrmFieldValues](docs/sdks/crmconfiguration/README.md#crmconfigurationexportcrmfieldvalues) - Export the custom fields of a record
+* [crmConfigurationGetCrmFieldValues](docs/sdks/crmconfiguration/README.md#crmconfigurationgetcrmfieldvalues) - Retrieve the custom fields of a record
+* [crmConfigurationReplaceCrmFieldValues](docs/sdks/crmconfiguration/README.md#crmconfigurationreplacecrmfieldvalues) - Update the custom fields of a record
+* [crmConfigurationGetCrmOptions](docs/sdks/crmconfiguration/README.md#crmconfigurationgetcrmoptions) - List the options of a field
+* [crmConfigurationListCrmConfiguration](docs/sdks/crmconfiguration/README.md#crmconfigurationlistcrmconfiguration) - List custom fields
+* [crmConfigurationPreviewCrmFieldValues](docs/sdks/crmconfiguration/README.md#crmconfigurationpreviewcrmfieldvalues) - Check the custom fields of a record
+* [crmConfigurationSaveFieldDefinition](docs/sdks/crmconfiguration/README.md#crmconfigurationsavefielddefinition) - Create or update a custom field
+* [crmConfigurationSaveFieldOption](docs/sdks/crmconfiguration/README.md#crmconfigurationsavefieldoption) - Create or update an option of a field
+
+### [CrmContactLeads](docs/sdks/crmcontactleads/README.md)
+
+* [crmAssignLead](docs/sdks/crmcontactleads/README.md#crmassignlead) - Assign a lead
+* [crmBulkUpdateLeads](docs/sdks/crmcontactleads/README.md#crmbulkupdateleads) - Update leads in bulk
+* [crmChangeLeadStage](docs/sdks/crmcontactleads/README.md#crmchangeleadstage) - Change the stage of a lead
+* [crmDisqualifyLead](docs/sdks/crmcontactleads/README.md#crmdisqualifylead) - Discard a lead
+* [crmExportLeadData](docs/sdks/crmcontactleads/README.md#crmexportleaddata) - Export the data of a lead
+* [crmGetLeadHistory](docs/sdks/crmcontactleads/README.md#crmgetleadhistory) - List the history of a lead
+* [crmGetLeadStats](docs/sdks/crmcontactleads/README.md#crmgetleadstats) - Retrieve lead statistics
+* [crmFindLead](docs/sdks/crmcontactleads/README.md#crmfindlead) - Retrieve the lead of a contact
+* [crmUpdateLead](docs/sdks/crmcontactleads/README.md#crmupdatelead) - Update a lead
+* [crmPreviewLeadErasure](docs/sdks/crmcontactleads/README.md#crmpreviewleaderasure) - Preview the erasure of a lead
+* [crmQualifyLead](docs/sdks/crmcontactleads/README.md#crmqualifylead) - Qualify a lead
+* [crmRecordLeadConsent](docs/sdks/crmcontactleads/README.md#crmrecordleadconsent) - Record a consent of a lead
+* [crmReopenLead](docs/sdks/crmcontactleads/README.md#crmreopenlead) - Reopen a lead
+
+### [CrmContactPeople](docs/sdks/crmcontactpeople/README.md)
+
+* [crmContactPeopleArchive](docs/sdks/crmcontactpeople/README.md#crmcontactpeoplearchive) - Archive a contact person
+* [crmContactPeopleCreate](docs/sdks/crmcontactpeople/README.md#crmcontactpeoplecreate) - Create a contact person
+* [crmContactPeopleIndex](docs/sdks/crmcontactpeople/README.md#crmcontactpeopleindex) - List contact people
+* [crmContactPeopleDuplicates](docs/sdks/crmcontactpeople/README.md#crmcontactpeopleduplicates) - Find possible duplicates of a person
+* [crmContactPeopleShow](docs/sdks/crmcontactpeople/README.md#crmcontactpeopleshow) - Retrieve a contact person
+* [crmContactPeopleUpdate](docs/sdks/crmcontactpeople/README.md#crmcontactpeopleupdate) - Update a contact person
+* [crmContactPeopleInteractions](docs/sdks/crmcontactpeople/README.md#crmcontactpeopleinteractions) - Retrieve the interactions with a person
+* [crmContactPeopleOptions](docs/sdks/crmcontactpeople/README.md#crmcontactpeopleoptions) - List options for contact people
+* [crmContactPeopleMerge](docs/sdks/crmcontactpeople/README.md#crmcontactpeoplemerge) - Merge two people
+* [crmContactPeopleNormalize](docs/sdks/crmcontactpeople/README.md#crmcontactpeoplenormalize) - Check the data of a person
+* [crmContactPeopleMergePreview](docs/sdks/crmcontactpeople/README.md#crmcontactpeoplemergepreview) - Preview the merge of two people
+* [crmContactPeopleRelationships](docs/sdks/crmcontactpeople/README.md#crmcontactpeoplerelationships) - Set the relationships of a person
+
+### [CrmCredentialContext](docs/sdks/crmcredentialcontext/README.md)
+
+* [crmGetOAuthCredentialContext](docs/sdks/crmcredentialcontext/README.md#crmgetoauthcredentialcontext) - Retrieve the CRM credential context
+
+### [CrmDocuments](docs/sdks/crmdocuments/README.md)
+
+* [crmArchiveCommercialDocument](docs/sdks/crmdocuments/README.md#crmarchivecommercialdocument) - Archive a private document
+* [crmDownloadCommercialDocument](docs/sdks/crmdocuments/README.md#crmdownloadcommercialdocument) - Download a private document
+* [crmGetCommercialDocument](docs/sdks/crmdocuments/README.md#crmgetcommercialdocument) - Retrieve a private document
+* [crmGetInvoiceConversionOriginal](docs/sdks/crmdocuments/README.md#crmgetinvoiceconversionoriginal) - Check the invoice created from a document
+* [crmGetCommercialDocumentRestoreOriginal](docs/sdks/crmdocuments/README.md#crmgetcommercialdocumentrestoreoriginal) - Check the result of restoring a document
+* [crmLinkCommercialDocument](docs/sdks/crmdocuments/README.md#crmlinkcommercialdocument) - Link a private document to a record
+* [crmListCommercialDocuments](docs/sdks/crmdocuments/README.md#crmlistcommercialdocuments) - List private documents
+* [crmUploadCommercialDocument](docs/sdks/crmdocuments/README.md#crmuploadcommercialdocument) - Upload a private document
+* [crmRenameCommercialDocument](docs/sdks/crmdocuments/README.md#crmrenamecommercialdocument) - Rename a private document
+* [crmReplaceCommercialDocumentVersion](docs/sdks/crmdocuments/README.md#crmreplacecommercialdocumentversion) - Upload a new version of a document
+* [crmRestoreCommercialDocument](docs/sdks/crmdocuments/README.md#crmrestorecommercialdocument) - Restore a private document
+* [crmRevokeCommercialDocumentShare](docs/sdks/crmdocuments/README.md#crmrevokecommercialdocumentshare) - Stop sharing a private document
+* [crmShareCommercialDocument](docs/sdks/crmdocuments/README.md#crmsharecommercialdocument) - Share a private document
+
+### [CrmEntityExports](docs/sdks/crmentityexports/README.md)
+
+* [publicApiV1CrmEntityExportsDownload](docs/sdks/crmentityexports/README.md#publicapiv1crmentityexportsdownload) - Download a CRM export
+* [publicApiV1CrmEntityExportsShow](docs/sdks/crmentityexports/README.md#publicapiv1crmentityexportsshow) - Retrieve a CRM export
+* [publicApiV1CrmEntityExportsRequest](docs/sdks/crmentityexports/README.md#publicapiv1crmentityexportsrequest) - Request a CRM export
+
+### [CrmForecast](docs/sdks/crmforecast/README.md)
+
+* [exportCrmInsights](docs/sdks/crmforecast/README.md#exportcrminsights) - Export a sales report
+* [getCrmForecast](docs/sdks/crmforecast/README.md#getcrmforecast) - Retrieve the sales forecast
+* [getCrmSalesInsights](docs/sdks/crmforecast/README.md#getcrmsalesinsights) - Retrieve sales results
+* [listStalledOpportunities](docs/sdks/crmforecast/README.md#liststalledopportunities) - List stalled opportunities
+
+### [CrmInsights](docs/sdks/crminsights/README.md)
+
+* [publicApiV1CrmInsightsExportDownload](docs/sdks/crminsights/README.md#publicapiv1crminsightsexportdownload) - Download the export of a report
+* [publicApiV1CrmInsightsForecastSeries](docs/sdks/crminsights/README.md#publicapiv1crminsightsforecastseries) - Retrieve the forecast by month
+* [publicApiV1CrmInsightsExportStatus](docs/sdks/crminsights/README.md#publicapiv1crminsightsexportstatus) - Retrieve the export of a report
+* [publicApiV1CrmInsightsStageFlow](docs/sdks/crminsights/README.md#publicapiv1crminsightsstageflow) - Retrieve the flow between stages
+
+### [CrmMakeWebhooks](docs/sdks/crmmakewebhooks/README.md)
+
+* [attachCrmMakeWebhook](docs/sdks/crmmakewebhooks/README.md#attachcrmmakewebhook) - Attach a Make webhook
+* [detachCrmMakeWebhook](docs/sdks/crmmakewebhooks/README.md#detachcrmmakewebhook) - Detach a Make webhook
+* [getCrmMakeWebhookOriginal](docs/sdks/crmmakewebhooks/README.md#getcrmmakewebhookoriginal) - Retrieve a delivery sent to Make
+* [prepareCrmMakeWebhookVerification](docs/sdks/crmmakewebhooks/README.md#preparecrmmakewebhookverification) - Prepare a Make webhook
+
+### [CrmOpportunities](docs/sdks/crmopportunities/README.md)
+
+* [crmBulkUpdateOpportunities](docs/sdks/crmopportunities/README.md#crmbulkupdateopportunities) - Update opportunities in bulk
+* [crmCloseOpportunity](docs/sdks/crmopportunities/README.md#crmcloseopportunity) - Close an opportunity
+* [crmCreateOpportunity](docs/sdks/crmopportunities/README.md#crmcreateopportunity) - Create an opportunity
+* [crmListOpportunities](docs/sdks/crmopportunities/README.md#crmlistopportunities) - List opportunities
+* [crmExportOpportunities](docs/sdks/crmopportunities/README.md#crmexportopportunities) - Export opportunities
+* [crmGetOpportunityCreateOriginal](docs/sdks/crmopportunities/README.md#crmgetopportunitycreateoriginal) - Check the result of creating an opportunity
+* [crmGetOpportunityStageOriginal](docs/sdks/crmopportunities/README.md#crmgetopportunitystageoriginal) - Check the result of a stage change
+* [publicApiV1CrmOpportunitiesTimeline](docs/sdks/crmopportunities/README.md#publicapiv1crmopportunitiestimeline) - List the timeline of an opportunity
+* [publicApiV1CrmOpportunitiesTrend](docs/sdks/crmopportunities/README.md#publicapiv1crmopportunitiestrend) - Retrieve the trend of opportunities
+* [crmGetOpportunity](docs/sdks/crmopportunities/README.md#crmgetopportunity) - Retrieve an opportunity
+* [crmUpdateOpportunity](docs/sdks/crmopportunities/README.md#crmupdateopportunity) - Update an opportunity
+* [crmMoveOpportunityStage](docs/sdks/crmopportunities/README.md#crmmoveopportunitystage) - Move an opportunity to another stage
+* [crmReopenOpportunity](docs/sdks/crmopportunities/README.md#crmreopenopportunity) - Reopen an opportunity
+* [crmSetOpportunityParticipants](docs/sdks/crmopportunities/README.md#crmsetopportunityparticipants) - Set the participants of an opportunity
+
+### [CrmOpportunitydocuments](docs/sdks/crmopportunitydocuments/README.md)
+
+* [crmConvertOpportunityQuoteToInvoice](docs/sdks/crmopportunitydocuments/README.md#crmconvertopportunityquotetoinvoice) - Convert the quote of an opportunity into an invoice
+* [crmCreateOpportunityQuote](docs/sdks/crmopportunitydocuments/README.md#crmcreateopportunityquote) - Create a quote from an opportunity
+* [crmGetOpportunityFinancialSummary](docs/sdks/crmopportunitydocuments/README.md#crmgetopportunityfinancialsummary) - Retrieve the financial summary of an opportunity
+* [crmLinkOpportunityDocument](docs/sdks/crmopportunitydocuments/README.md#crmlinkopportunitydocument) - Link a document to an opportunity
+* [crmListOpportunityDocuments](docs/sdks/crmopportunitydocuments/README.md#crmlistopportunitydocuments) - List the documents of an opportunity
+* [crmListOpportunityDocumentCandidates](docs/sdks/crmopportunitydocuments/README.md#crmlistopportunitydocumentcandidates) - Search documents to link
+* [crmUnlinkOpportunityDocument](docs/sdks/crmopportunitydocuments/README.md#crmunlinkopportunitydocument) - Unlink a document from an opportunity
+
+### [CrmOpportunityLineItems](docs/sdks/crmopportunitylineitems/README.md)
+
+* [crmAddOpportunityLine](docs/sdks/crmopportunitylineitems/README.md#crmaddopportunityline) - Add a line to an opportunity
+* [crmReplaceOpportunityLines](docs/sdks/crmopportunitylineitems/README.md#crmreplaceopportunitylines) - Replace the lines of an opportunity
+* [crmGetAddOpportunityLineOriginal](docs/sdks/crmopportunitylineitems/README.md#crmgetaddopportunitylineoriginal) - Check the result of adding a line
+* [crmGetReplaceOpportunityLinesOriginal](docs/sdks/crmopportunitylineitems/README.md#crmgetreplaceopportunitylinesoriginal) - Check the result of replacing the lines
+* [crmGetUpdateOpportunityLineOriginal](docs/sdks/crmopportunitylineitems/README.md#crmgetupdateopportunitylineoriginal) - Check the result of updating a line
+* [crmGetRemoveOpportunityLineOriginal](docs/sdks/crmopportunitylineitems/README.md#crmgetremoveopportunitylineoriginal) - Check the result of removing a line
+* [crmGetOpportunityLineTotals](docs/sdks/crmopportunitylineitems/README.md#crmgetopportunitylinetotals) - Retrieve the totals of the lines
+* [crmGetOpportunityQuotePreview](docs/sdks/crmopportunitylineitems/README.md#crmgetopportunityquotepreview) - Preview the quote of an opportunity
+* [crmRemoveOpportunityLine](docs/sdks/crmopportunitylineitems/README.md#crmremoveopportunityline) - Remove a line from an opportunity
+* [crmUpdateOpportunityLine](docs/sdks/crmopportunitylineitems/README.md#crmupdateopportunityline) - Update a line of an opportunity
+
+### [CrmPipelines](docs/sdks/crmpipelines/README.md)
+
+* [archivePipelineStage](docs/sdks/crmpipelines/README.md#archivepipelinestage) - Archive a stage
+* [archivePipeline](docs/sdks/crmpipelines/README.md#archivepipeline) - Archive a pipeline
+* [createCrmStagePlaybook](docs/sdks/crmpipelines/README.md#createcrmstageplaybook) - Create the guide of a stage
+* [findCrmStagePlaybook](docs/sdks/crmpipelines/README.md#findcrmstageplaybook) - Retrieve the guide of a stage
+* [saveCrmStagePlaybook](docs/sdks/crmpipelines/README.md#savecrmstageplaybook) - Update the guide of a stage
+* [createPipeline](docs/sdks/crmpipelines/README.md#createpipeline) - Create a pipeline
+* [listPipelines](docs/sdks/crmpipelines/README.md#listpipelines) - List pipelines
+* [getPipeline](docs/sdks/crmpipelines/README.md#getpipeline) - Retrieve a pipeline
+* [updatePipeline](docs/sdks/crmpipelines/README.md#updatepipeline) - Update a pipeline
+* [previewStageRemap](docs/sdks/crmpipelines/README.md#previewstageremap) - Preview archiving a pipeline or a stage
+* [publishCrmStagePlaybook](docs/sdks/crmpipelines/README.md#publishcrmstageplaybook) - Publish the guide of a stage
+* [reorderPipelineStages](docs/sdks/crmpipelines/README.md#reorderpipelinestages) - Reorder the stages of a pipeline
+* [saveLossReason](docs/sdks/crmpipelines/README.md#savelossreason) - Create or update a loss reason
+* [savePipelineStage](docs/sdks/crmpipelines/README.md#savepipelinestage) - Create or update a stage
+* [saveStageHealthConfiguration](docs/sdks/crmpipelines/README.md#savestagehealthconfiguration) - Configure the health of a stage
+
+### [CrmSalesGoals](docs/sdks/crmsalesgoals/README.md)
+
+* [crmArchiveSalesGoal](docs/sdks/crmsalesgoals/README.md#crmarchivesalesgoal) - Archive a sales goal
+* [crmCreateSalesGoal](docs/sdks/crmsalesgoals/README.md#crmcreatesalesgoal) - Create a sales goal
+* [crmListSalesGoals](docs/sdks/crmsalesgoals/README.md#crmlistsalesgoals) - List sales goals
+* [crmGetOpportunityHealth](docs/sdks/crmsalesgoals/README.md#crmgetopportunityhealth) - Retrieve the health of an opportunity
+* [publicApiV1CrmSalesGoalsBreakdown](docs/sdks/crmsalesgoals/README.md#publicapiv1crmsalesgoalsbreakdown) - Retrieve the breakdown of a goal
+* [crmGetSalesGoalDrillThrough](docs/sdks/crmsalesgoals/README.md#crmgetsalesgoaldrillthrough) - List the sales of a goal
+* [crmGetSalesGoalProgress](docs/sdks/crmsalesgoals/README.md#crmgetsalesgoalprogress) - Retrieve the progress of a goal
+* [publicApiV1CrmSalesGoalsSeries](docs/sdks/crmsalesgoals/README.md#publicapiv1crmsalesgoalsseries) - Retrieve the evolution of a goal
+* [crmUpdateSalesGoal](docs/sdks/crmsalesgoals/README.md#crmupdatesalesgoal) - Update a sales goal
+
+### [CrmSalesTeams](docs/sdks/crmsalesteams/README.md)
+
+* [crmArchiveSalesTeam](docs/sdks/crmsalesteams/README.md#crmarchivesalesteam) - Archive a sales team
+* [crmCreateSalesTeam](docs/sdks/crmsalesteams/README.md#crmcreatesalesteam) - Create a sales team
+* [crmListSalesTeams](docs/sdks/crmsalesteams/README.md#crmlistsalesteams) - List sales teams
+* [crmGetSalesTeam](docs/sdks/crmsalesteams/README.md#crmgetsalesteam) - Retrieve a sales team
+* [crmUpdateSalesTeam](docs/sdks/crmsalesteams/README.md#crmupdatesalesteam) - Update a sales team
+* [crmSetSalesTeamMember](docs/sdks/crmsalesteams/README.md#crmsetsalesteammember) - Set a member of a sales team
+
+### [CrmSavedViews](docs/sdks/crmsavedviews/README.md)
+
+* [crmSavedViewsDelete](docs/sdks/crmsavedviews/README.md#crmsavedviewsdelete) - Delete a saved view
+* [crmSavedViewsGet](docs/sdks/crmsavedviews/README.md#crmsavedviewsget) - Retrieve a saved view
+* [crmSavedViewsUpdate](docs/sdks/crmsavedviews/README.md#crmsavedviewsupdate) - Update a saved view
+* [crmSavedViewsEvaluate](docs/sdks/crmsavedviews/README.md#crmsavedviewsevaluate) - List the records of a saved view
+* [crmSavedViewsExport](docs/sdks/crmsavedviews/README.md#crmsavedviewsexport) - Export a saved view
+* [crmSavedViewsGetExport](docs/sdks/crmsavedviews/README.md#crmsavedviewsgetexport) - Retrieve the export of a saved view
+* [crmSavedViewsGetCreateReceipt](docs/sdks/crmsavedviews/README.md#crmsavedviewsgetcreatereceipt) - Check the result of creating a view
+* [crmSavedViewsGetUpdateReceipt](docs/sdks/crmsavedviews/README.md#crmsavedviewsgetupdatereceipt) - Check the result of updating a view
+* [crmSavedViewsGetDeleteReceipt](docs/sdks/crmsavedviews/README.md#crmsavedviewsgetdeletereceipt) - Check the result of deleting a view
+* [crmSavedViewsList](docs/sdks/crmsavedviews/README.md#crmsavedviewslist) - List saved views
+* [crmSavedViewsSave](docs/sdks/crmsavedviews/README.md#crmsavedviewssave) - Create a saved view
+* [crmSavedViewsRecoverExport](docs/sdks/crmsavedviews/README.md#crmsavedviewsrecoverexport) - Check the result of requesting an export
+
+### [CrmSpreadsheetImports](docs/sdks/crmspreadsheetimports/README.md)
+
+* [publicApiV1CrmSpreadsheetImportsApply](docs/sdks/crmspreadsheetimports/README.md#publicapiv1crmspreadsheetimportsapply) - Apply an import
+* [publicApiV1CrmSpreadsheetImportsShow](docs/sdks/crmspreadsheetimports/README.md#publicapiv1crmspreadsheetimportsshow) - Retrieve an import
+* [publicApiV1CrmSpreadsheetImportsApplyOriginal](docs/sdks/crmspreadsheetimports/README.md#publicapiv1crmspreadsheetimportsapplyoriginal) - Check the result of applying an import
+* [publicApiV1CrmSpreadsheetImportsRecoveryPreview](docs/sdks/crmspreadsheetimports/README.md#publicapiv1crmspreadsheetimportsrecoverypreview) - Preview the recovery of an import
+* [publicApiV1CrmSpreadsheetImportsPreview](docs/sdks/crmspreadsheetimports/README.md#publicapiv1crmspreadsheetimportspreview) - Preview an import
+
+### [CrmTaskLinks](docs/sdks/crmtasklinks/README.md)
+
+* [crmCreateLinkedCrmTask](docs/sdks/crmtasklinks/README.md#crmcreatelinkedcrmtask) - Create a task for a record
+* [crmListLinkedCrmTasks](docs/sdks/crmtasklinks/README.md#crmlistlinkedcrmtasks) - List the tasks of a record
+* [crmGetCrmTaskActionAvailability](docs/sdks/crmtasklinks/README.md#crmgetcrmtaskactionavailability) - Check what you can do with the tasks of a record
+* [crmUnlinkCrmTask](docs/sdks/crmtasklinks/README.md#crmunlinkcrmtask) - Unlink a task from a record
+* [crmUpdateLinkedCrmTask](docs/sdks/crmtasklinks/README.md#crmupdatelinkedcrmtask) - Update a linked task
 
 ### [DeliveryNotes](docs/sdks/deliverynotes/README.md)
 

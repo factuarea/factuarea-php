@@ -20,7 +20,7 @@ class CreateWebhookEndpointRequest
     public string $url;
 
     /**
-     * $enabledEvents
+     * Event types to subscribe to, at least one. The CRM events need the CRM in the plan of the company.
      *
      * @var array<\Factuarea\Sdk\Models\Components\CreateWebhookEndpointRequestEnabledEvent> $enabledEvents
      */

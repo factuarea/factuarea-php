@@ -193,6 +193,7 @@ class UpdatePurchaseInvoiceRequest
     public ?bool $isReverseCharge = null;
 
     /**
+     * Share of the whole expense, from 0 to 100 with up to two decimals, that is deductible in personal income tax (IRPF): it feeds box [02] of Modelo 130. Partial update: omitted, it does not change; `null` sets it back to 100. It does NOT affect VAT: for the VAT of Modelo 303 use `lines[].vat_deductible_percentage`.
      *
      * @var ?float $deductiblePercentage
      */
@@ -209,6 +210,24 @@ class UpdatePurchaseInvoiceRequest
     #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestOperationClass|null')]
     #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
     public ?UpdatePurchaseInvoiceRequestOperationClass $operationClass = null;
+
+    /**
+     * Economic activity the expense belongs to: the `id` (UUID v7) of an activity of the company, from `GET /v1/companies/{company}/activities`. Partial update: omitted, it does not change; `null` removes it. Assigning one clears `is_common_expense`. If you do not send `lines`, the lines that followed the previous proposal take the one of the new activity, and the ones whose share was set by hand keep it. An archived activity is only accepted if the expense already has it (422 `invalid_expense_activity` otherwise).
+     *
+     * @var ?string $activityId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('activity_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $activityId = null;
+
+    /**
+     * Whether the expense serves several activities of the company at once, for example accounting fees or the phone line. Partial update: omitted, it does not change; `true` removes its `activity_id`; `false` or `null` removes the mark. As on create, it may need the percentage the company sets for the shared expenses of the year (422 `common_vat_percentage_required`).
+     *
+     * @var ?bool $isCommonExpense
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('is_common_expense')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?bool $isCommonExpense = null;
 
     /**
      * @param  ?string  $supplierId
@@ -234,9 +253,11 @@ class UpdatePurchaseInvoiceRequest
      * @param  ?bool  $isReverseCharge
      * @param  ?float  $deductiblePercentage
      * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestOperationClass  $operationClass
+     * @param  ?string  $activityId
+     * @param  ?bool  $isCommonExpense
      * @phpstan-pure
      */
-    public function __construct(?string $supplierId = null, ?string $externalInvoiceNumber = null, ?LocalDate $issuedOn = null, ?bool $exclude347 = null, ?array $lines = null, ?string $expenseCategoryId = null, ?string $externalId = null, ?string $internalCode = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?string $notes = null, ?array $metadata = null, ?string $internalNotes = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?int $bankAccountId = null, ?string $expenseAccount = null, ?string $taxPeriod = null, ?array $tags = null, ?array $customFields = null, ?bool $isReverseCharge = null, ?float $deductiblePercentage = null, ?UpdatePurchaseInvoiceRequestOperationClass $operationClass = null)
+    public function __construct(?string $supplierId = null, ?string $externalInvoiceNumber = null, ?LocalDate $issuedOn = null, ?bool $exclude347 = null, ?array $lines = null, ?string $expenseCategoryId = null, ?string $externalId = null, ?string $internalCode = null, ?LocalDate $receivedOn = null, ?LocalDate $dueOn = null, ?string $notes = null, ?array $metadata = null, ?string $internalNotes = null, ?string $paymentMethod = null, ?int $paymentTermsDays = null, ?int $bankAccountId = null, ?string $expenseAccount = null, ?string $taxPeriod = null, ?array $tags = null, ?array $customFields = null, ?bool $isReverseCharge = null, ?float $deductiblePercentage = null, ?UpdatePurchaseInvoiceRequestOperationClass $operationClass = null, ?string $activityId = null, ?bool $isCommonExpense = null)
     {
         $this->supplierId = $supplierId;
         $this->externalInvoiceNumber = $externalInvoiceNumber;
@@ -261,5 +282,7 @@ class UpdatePurchaseInvoiceRequest
         $this->isReverseCharge = $isReverseCharge;
         $this->deductiblePercentage = $deductiblePercentage;
         $this->operationClass = $operationClass;
+        $this->activityId = $activityId;
+        $this->isCommonExpense = $isCommonExpense;
     }
 }

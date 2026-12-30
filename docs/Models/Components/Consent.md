@@ -1,0 +1,12 @@
+# Consent
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `purposeKey`                                                                 | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `state`                                                                      | [Components\ContactLeadState](../../Models/Components/ContactLeadState.md)   | :heavy_check_mark:                                                           | N/A                                                                          |
+| `version`                                                                    | *int*                                                                        | :heavy_check_mark:                                                           | N/A                                                                          |
+| `medium`                                                                     | [Components\ContactLeadMedium](../../Models/Components/ContactLeadMedium.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `recordedAt`                                                                 | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                | :heavy_check_mark:                                                           | N/A                                                                          |

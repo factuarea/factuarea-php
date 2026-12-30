@@ -1,0 +1,12 @@
+overlay: 1.1.0
+info:
+  title: Do not retry the operations that declare no retryable status
+  version: 1.0.0
+  # Generation input only: the pinned spec is unchanged.
+  # Most CRM operations declare `x-speakeasy-retries` with an empty `statusCodes`
+  # and `retryConnectionErrors: false`: they must not be repeated on their own. The
+  # generator replaces an empty list with its default, `429` and `5XX`. Without the
+  # extension the generated method sends the request once, as in face-no-retry.yaml.
+actions:
+  - target: $.paths[*][?@["x-speakeasy-retries"].statusCodes && !@["x-speakeasy-retries"].statusCodes[0]]["x-speakeasy-retries"]
+    remove: true

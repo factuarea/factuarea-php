@@ -1,0 +1,11 @@
+# EventDataContactPersonArchived
+
+Payload (`data`) emitted with the `contact_person.archived` event: the full resource snapshot captured at emission time under `object`, plus event-specific keys.
+
+
+## Fields
+
+| Field                                                                                                              | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `type`                                                                                                             | *string*                                                                                                           | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+| `object`                                                                                                           | [Components\EventDataContactPersonArchivedObject](../../Models/Components/EventDataContactPersonArchivedObject.md) | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |

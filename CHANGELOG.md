@@ -4,21 +4,176 @@ All notable changes to the Factuarea PHP SDK are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/). The SDK pins the
 `Factuarea-Version` it was generated against and sends it on every request.
 
-## [0.17.0] — Unreleased
+## [0.17.0] — 2026-12-30
 
-Adds the documents above the plan limit, the price of the additional tax IDs by
-tier and the welcome discount of managed accounts, on top of `0.16.0`. The spec
-declares **1170 operations** over **926 paths** (+2 / −0; 1084 operations under
-`/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root) and every
-one of them has a typed method. One resource class, 71 component models and 18
-operation models are added. No method or class is removed or renamed; some
-arguments move, see below. The default `Factuarea-Version` is unchanged
+Adds the CRM, the activities of a company to its expenses, the documents above the
+plan limit, the price of the additional tax IDs by tier and the welcome discount of
+managed accounts, on top of `0.16.0`. The spec declares **1348 operations** over
+**1079 paths** (+180 / −0; 1262 operations under `/companies/{company}`, 75 under
+`/accounts/{account}`, 11 at the root) and every one of them has a typed method.
+25 resource classes, 992 component models and 722 operation models are added. No
+method or class is removed or renamed; eleven signatures change and three enum
+values are withdrawn, see below. The default `Factuarea-Version` is unchanged
 (`2026-10-01`). In `0.x` a breaking change travels in a `minor`.
 
-The models follow the contract, and several new response fields are always
-present in it: this version cannot read an API that does not serve them yet.
+### Added: CRM
 
-### Added
+177 operations in 23 resource classes. Access depends on the plan of the company:
+leads, people, activities, forms, documents, custom fields, imports and exports
+start at Esencial; opportunities, pipelines, forecast, sales goals, sales teams,
+saved views and the list of access policies start at Profesional. The methods take
+the name of the operation in the contract, most of them without the `publicApiV1`
+prefix:
+
+- Leads: `crmContactLeads` (`crmAssignLead`, `crmBulkUpdateLeads`,
+  `crmChangeLeadStage`, `crmDisqualifyLead`, `crmExportLeadData`, `crmFindLead`,
+  `crmGetLeadHistory`, `crmGetLeadStats`, `crmPreviewLeadErasure`,
+  `crmQualifyLead`, `crmRecordLeadConsent`, `crmReopenLead`, `crmUpdateLead`).
+- People and their relationships: `crmContactPeople` (`crmContactPeopleArchive`,
+  `crmContactPeopleCreate`, `crmContactPeopleDuplicates`,
+  `crmContactPeopleIndex`, `crmContactPeopleInteractions`,
+  `crmContactPeopleMerge`, `crmContactPeopleMergePreview`,
+  `crmContactPeopleNormalize`, `crmContactPeopleOptions`,
+  `crmContactPeopleRelationships`, `crmContactPeopleShow`,
+  `crmContactPeopleUpdate`).
+- Activities, comments and attachments: `crmActivities`
+  (`crmCommentCrmActivity`, `crmCreateCrmActivity`,
+  `crmDeleteCrmActivityAttachment`, `crmDownloadCrmActivityAttachment`,
+  `crmGetActivityResponseSla`, `crmGetCrmActivity`,
+  `crmGetCrmActivityCreateOriginal`, `crmListCrmActivities`, `crmLogCrmEmail`,
+  `crmTransitionCrmActivity`, `crmUpdateCrmActivity`,
+  `crmUploadCrmActivityAttachment`, `publicApiV1CrmActivitiesStats`).
+- Tasks linked to a record: `crmTaskLinks` (`crmCreateLinkedCrmTask`,
+  `crmGetCrmTaskActionAvailability`, `crmListLinkedCrmTasks`,
+  `crmUnlinkCrmTask`, `crmUpdateLinkedCrmTask`).
+- Private documents: `crmDocuments` (`crmArchiveCommercialDocument`,
+  `crmDownloadCommercialDocument`, `crmGetCommercialDocument`,
+  `crmGetCommercialDocumentRestoreOriginal`, `crmGetInvoiceConversionOriginal`,
+  `crmLinkCommercialDocument`, `crmListCommercialDocuments`,
+  `crmRenameCommercialDocument`, `crmReplaceCommercialDocumentVersion`,
+  `crmRestoreCommercialDocument`, `crmRevokeCommercialDocumentShare`,
+  `crmShareCommercialDocument`, `crmUploadCommercialDocument`).
+- Website forms: `crmCaptureForms` (`crmGetCaptureForm`, `crmGetCaptureMetrics`,
+  `crmGetCaptureMetricsSummary`, `crmGetOriginalCaptureFormSave`,
+  `crmListCaptureForms`, `crmPrepareCaptureFormSave`, `crmPublishCaptureForm`,
+  `crmReauthorizeCaptureForm`, `crmRotateCaptureAccess`, `crmSaveCaptureForm`).
+- Submissions of the forms: `crmCaptureSubmissions`
+  (`crmGetServiceFormSubmission`, `crmListCaptureSubmissions`,
+  `crmReplayCaptureSubmission`, `crmSubmitAuthenticatedCapture`).
+- Make webhooks: `crmMakeWebhooks` (`attachCrmMakeWebhook`,
+  `detachCrmMakeWebhook`, `getCrmMakeWebhookOriginal`,
+  `prepareCrmMakeWebhookVerification`).
+- Custom fields: `crmConfiguration` (`crmConfigurationArchiveFieldDefinition`,
+  `crmConfigurationEnableContactLifecycle`,
+  `crmConfigurationExportCrmFieldValues`, `crmConfigurationGetCrmFieldValues`,
+  `crmConfigurationGetCrmOptions`, `crmConfigurationListCrmConfiguration`,
+  `crmConfigurationPreviewCrmFieldValues`,
+  `crmConfigurationReplaceCrmFieldValues`,
+  `crmConfigurationSaveFieldDefinition`, `crmConfigurationSaveFieldOption`).
+- Spreadsheet imports: `crmSpreadsheetImports`
+  (`publicApiV1CrmSpreadsheetImportsApply`,
+  `publicApiV1CrmSpreadsheetImportsApplyOriginal`,
+  `publicApiV1CrmSpreadsheetImportsPreview`,
+  `publicApiV1CrmSpreadsheetImportsRecoveryPreview`,
+  `publicApiV1CrmSpreadsheetImportsShow`).
+- Record exports: `crmEntityExports` (`publicApiV1CrmEntityExportsDownload`,
+  `publicApiV1CrmEntityExportsRequest`, `publicApiV1CrmEntityExportsShow`).
+- Access of the key: `crmAccessContext` (`crmGetCrmAccessContext`).
+- Access of an OAuth token: `crmCredentialContext`
+  (`crmGetOAuthCredentialContext`).
+- Access policies: `crmAccessPolicies` (`crmListCrmAccessPolicies`,
+  `crmSetCrmAccessPolicy`).
+- Sales teams: `crmSalesTeams` (`crmArchiveSalesTeam`, `crmCreateSalesTeam`,
+  `crmGetSalesTeam`, `crmListSalesTeams`, `crmSetSalesTeamMember`,
+  `crmUpdateSalesTeam`).
+- Pipelines, stages, loss reasons and stage guides: `crmPipelines`
+  (`archivePipeline`, `archivePipelineStage`, `createCrmStagePlaybook`,
+  `createPipeline`, `findCrmStagePlaybook`, `getPipeline`, `listPipelines`,
+  `previewStageRemap`, `publishCrmStagePlaybook`, `reorderPipelineStages`,
+  `saveCrmStagePlaybook`, `saveLossReason`, `savePipelineStage`,
+  `saveStageHealthConfiguration`, `updatePipeline`).
+- Opportunities: `crmOpportunities` (`crmBulkUpdateOpportunities`,
+  `crmCloseOpportunity`, `crmCreateOpportunity`, `crmExportOpportunities`,
+  `crmGetOpportunity`, `crmGetOpportunityCreateOriginal`,
+  `crmGetOpportunityStageOriginal`, `crmListOpportunities`,
+  `crmMoveOpportunityStage`, `crmReopenOpportunity`,
+  `crmSetOpportunityParticipants`, `crmUpdateOpportunity`,
+  `publicApiV1CrmOpportunitiesTimeline`, `publicApiV1CrmOpportunitiesTrend`).
+- Lines of an opportunity: `crmOpportunityLineItems` (`crmAddOpportunityLine`,
+  `crmGetAddOpportunityLineOriginal`, `crmGetOpportunityLineTotals`,
+  `crmGetOpportunityQuotePreview`, `crmGetRemoveOpportunityLineOriginal`,
+  `crmGetReplaceOpportunityLinesOriginal`,
+  `crmGetUpdateOpportunityLineOriginal`, `crmRemoveOpportunityLine`,
+  `crmReplaceOpportunityLines`, `crmUpdateOpportunityLine`).
+- Quotes and documents of an opportunity: `crmOpportunitydocuments`
+  (`crmConvertOpportunityQuoteToInvoice`, `crmCreateOpportunityQuote`,
+  `crmGetOpportunityFinancialSummary`, `crmLinkOpportunityDocument`,
+  `crmListOpportunityDocumentCandidates`, `crmListOpportunityDocuments`,
+  `crmUnlinkOpportunityDocument`).
+- Forecast, funnel and stalled opportunities: `crmForecast`
+  (`exportCrmInsights`, `getCrmForecast`, `getCrmSalesInsights`,
+  `listStalledOpportunities`).
+- Forecast series, stage flow and report export: `crmInsights`
+  (`publicApiV1CrmInsightsExportDownload`, `publicApiV1CrmInsightsExportStatus`,
+  `publicApiV1CrmInsightsForecastSeries`, `publicApiV1CrmInsightsStageFlow`).
+- Sales goals and health of an opportunity: `crmSalesGoals`
+  (`crmArchiveSalesGoal`, `crmCreateSalesGoal`, `crmGetOpportunityHealth`,
+  `crmGetSalesGoalDrillThrough`, `crmGetSalesGoalProgress`, `crmListSalesGoals`,
+  `crmUpdateSalesGoal`, `publicApiV1CrmSalesGoalsBreakdown`,
+  `publicApiV1CrmSalesGoalsSeries`).
+- Saved views: `crmSavedViews` (`crmSavedViewsDelete`, `crmSavedViewsEvaluate`,
+  `crmSavedViewsExport`, `crmSavedViewsGet`, `crmSavedViewsGetCreateReceipt`,
+  `crmSavedViewsGetDeleteReceipt`, `crmSavedViewsGetExport`,
+  `crmSavedViewsGetUpdateReceipt`, `crmSavedViewsList`,
+  `crmSavedViewsRecoverExport`, `crmSavedViewsSave`, `crmSavedViewsUpdate`).
+
+How they differ from the rest of the SDK:
+
+- **They are not retried.** The contract asks for it, so a `429`, a `5xx` or a
+  dropped connection is raised at the first attempt. Repeat the call with the same
+  `Idempotency-Key`. The methods that end in `Original` or `Receipt` tell what
+  happened with a write whose answer was lost, without repeating it. The status and
+  the download of a report export (`crmInsights`) are the exception: they retry.
+- **`PageIterator` only reads the listings of forms and submissions.** The others are
+  paged by hand: most nest the page in `data` (`$response->object->data->items` and
+  `->nextCursor`) and take `cursor`; people and private documents take `page`.
+- **`crmCredentialContext->crmGetOAuthCredentialContext()` takes an OAuth access
+  token** as its first argument (`CrmGetOAuthCredentialContextSecurity`): the API
+  does not accept an API key there. Every other operation uses the key of the client.
+- Time zones are plain strings, such as `Europe/Madrid`.
+
+The CRM also adds 21 webhook events (`lead.*`, `contact_person.*`,
+`contact_relationship.changed`, `opportunity.changed`, `pipeline.changed`,
+`configuration.changed`, `field_values.changed`, `crm_access_policy.changed` and
+`crm_sales_team.changed`) and the enum values that name its scopes, automation
+actions, agenda items and task links. Some of those values belong to features that
+no published operation uses yet.
+
+### Added: activities and deducted VAT of an expense
+
+- **Activities of a company.**
+  `companyActivities->publicApiV1CompanyActivitiesList()` returns every
+  `CompanyActivity` of the company, archived ones included and without
+  pagination. Its scope is `purchase_invoices:read`. Activities are managed in the
+  app; the API only reads them.
+- **The activity of an expense.** `CreatePurchaseInvoiceRequest` and
+  `UpdatePurchaseInvoiceRequest` take `activityId`, for an expense of one
+  activity, or `isCommonExpense`, for one shared by several. `PurchaseInvoice`
+  returns both, and `commonVatPercentage` with the share of the VAT that the
+  company deducts on its shared expenses.
+- **The deducted share of the VAT of a line.** The lines of both requests take
+  `vatDeductiblePercentage`, from 0 to 100, and `PurchaseInvoiceLine` returns it. A
+  partly deductible expense no longer needs two lines. `null` means that nobody
+  stated a share, which is not the same as 100.
+- **Two filters** in `purchaseInvoices->publicApiV1PurchaseInvoicesList()`:
+  `activityId`, which also takes `none`, and `isCommonExpense`.
+- **Rejections.** Creating or updating an expense can answer `422`
+  `common_vat_percentage_required` (the year has no percentage for shared
+  expenses), `vat_deductibility_conflict` (a line sends `vatDeductible` and a
+  percentage that contradict each other) and `business_rule_violation` with the
+  subcode `invalid_expense_activity`.
+
+### Added: prices, documents and contacts
 
 - **Documents above the plan limit**:
   `account->publicApiV1AccountDocumentOverage()` reads, for every company in the
@@ -59,14 +214,14 @@ present in it: this version cannot read an API that does not serve them yet.
   `…AlternativeIdType`, `…AlternativeIdCountryCode`, `…CustomerProfile`,
   `…SupplierProfile` and the `…OperationRegime` and `…PaymentMethod` of both). A
   contact with the `lead` role carries its profile in `$lead`
-  (`ContactLeadSummary`, `…Status`, `…Stage`, `…Restriction`, `EstimatedValue`),
-  the counters add `$byLeadStatus` and `$byLeadStage` (`ByLeadStatus`,
-  `ByLeadStage`), and the list, the search and the counters filter by it
+  (`ContactLeadSummary`, `…Status`, `…Stage`, `…Restriction`,
+  `…EstimatedValue`), the counters add `$byLeadStatus` and `$byLeadStage`
+  (`ByLeadStatus`, `ByLeadStage`), and the list, the search and the counters filter by it
   (`PublicApiV1Contacts{List,Search,Stats}Lead{Lifecycle,Source,Stage,Status}`).
 - **Quotes, proformas and delivery notes**: `recipient` and `documentRevision` in
-  the document (`DocumentRecipient`, `DocumentRecipientKind`, `Snapshot`), and
-  `recipient`, `expectedRecipientVersion` and `expectedDocumentRevision` when
-  creating or updating one
+  the document (`DocumentRecipient`, `DocumentRecipientKind`,
+  `DocumentRecipientSnapshot`), and `recipient`, `expectedRecipientVersion` and
+  `expectedDocumentRevision` when creating or updating one
   (`{Create,Update}{Quote,Proforma,DeliveryNote}Request{Recipient,Kind}`).
   Delivery notes have a `deliveryPurpose` (`DeliveryNoteDeliveryPurpose`,
   `CreateDeliveryNoteRequestDeliveryPurpose`,
@@ -76,11 +231,12 @@ present in it: this version cannot read an API that does not serve them yet.
 - **Sales orders** can be created with `pricesIncludeTax`.
 - The attachment of an expense is also read when it is neither a PDF nor an image,
   in `twoHundredApplicationOctetStreamBytes`.
-
-The operation models of the two new methods are `PublicApiV1AccountDocumentOverage`
-and `PublicApiV1AutomationsStatsShow`, each with `…Request`, `…Response` and
-`…ResponseBody`. The contract also has enum values that no published operation
-uses yet; they are not listed here.
+- **The preview of a contact import** shows the data read from each row: `name`,
+  `taxId`, `email`, `city` and the `roles` it would be imported with, at the end of
+  `Row`.
+- **Modelo 130**: `GenerateModelo130V1Request` takes
+  `cifraNegociosReferenciaCentimos`, the net turnover that sets the rate of the
+  instalment from 2027 on.
 
 ### Changed — breaking
 
@@ -108,6 +264,26 @@ Named arguments are not affected, except where a value can now be `null`.
   `MandateExpired`.** The API withdraws those three test events and there is no
   replacement; the `sepa_mandate.*` events are other ones and stay.
 
+### Changed in the API
+
+These are behaviours of the API that the documentation of the SDK now states.
+
+- **`deductiblePercentage` of an expense is about income tax, not VAT.** It is the
+  share that is deductible in personal income tax (IRPF, Modelo 130), and an
+  expense for which nobody stated one returns 100. The generated documentation
+  described it as the share of the input VAT.
+- **`vatDeductible` of a line** is `true` when any of its VAT is deducted. When a
+  line states neither this nor a percentage, the activity of the expense decides;
+  without an activity, all the VAT is deducted, unless the company has active
+  activities and all of them have the `vatDeduction` `none`: then a new expense
+  deducts none.
+- **`documentedWithoutInvoice` and `sourceDocument`** are still read-only, but
+  sending back the value you read is accepted. Only changing it answers `400`
+  `parameter_unknown`.
+- **`lineVatDeductible` in the origin of a fixed asset** is `true` when any of the
+  VAT of the line is deductible. The part that is not is included in the
+  amortizable value.
+
 ### Changed
 
 - `ManagedAccountPlanChangePreview::$proratedAmountCents` can be negative, a
@@ -116,20 +292,28 @@ Named arguments are not affected, except where a value can now be `null`.
   can answer `503` when the price of a managed account cannot be read.
 - With tiered prices, `GestoriaSeats::$unitAmount` is the average of the billed
   seats; what each one costs is in `pricing`.
+- Published enums gain values: webhook and event types, API key scopes, automation
+  actions, agenda items, task types and links, modules and integration providers. A
+  `match` over one of them needs a `default` branch. `Event::$data` and
+  `WebhookDelivery::$payload` accept the models of the new events too.
 
 ### Notes
 
 - How an account is priced is always in the response: `pricing->model` for the
   additional tax IDs (`flat` or `graduated`) and `pricingModel` for the managed
   accounts (`plan` or `graduated`).
+- `PurchaseInvoice::$isCommonExpense` is typed as nullable so that no released
+  argument moves. The API always returns it.
 - SHA-256 of the pin
-  `f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4`; canonical
-  SHA-256 `cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374`.
-- Generated with Speakeasy `1.814.8` (generator `2.973.9`). Two overlays are new:
-  `global-security.yaml` keeps `account->publicApiV1AccountShow()` on the
-  credential of the client, and `usage-examples.yaml` chooses the examples of
-  `USAGE.md`. The ones of published names and arguments cover the new schemas:
-  `BusinessContact` is still what creating a contact answers.
+  `d433e3efc5a8f2f767cf6c273a82628fa6ac1e25ec71e45952ba2326f796a409`; canonical
+  SHA-256 `45e32dd3808b471def5623c3b2bf6d7af5aedbf02146af645feab8bd4d194582`.
+- Generated with Speakeasy `1.814.8` (generator `2.973.9`). Four overlays are new:
+  `global-security.yaml` keeps every operation that accepts an API key on the
+  credential of the client, `declared-no-retry.yaml` honours the operations that
+  must not be retried, `time-zones-as-text.yaml` types the time zones as strings and
+  `usage-examples.yaml` chooses the examples of `USAGE.md`. The ones of published
+  names and arguments cover the new schemas: `BusinessContact` is still what creating
+  a contact answers.
 
 ## [0.16.0] — 2026-12-23
 

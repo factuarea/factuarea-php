@@ -115,11 +115,11 @@ class ContactLeadSummary
 
     /**
      *
-     * @var ?\Factuarea\Sdk\Models\Components\EstimatedValue $estimatedValue
+     * @var ?\Factuarea\Sdk\Models\Components\ContactLeadSummaryEstimatedValue $estimatedValue
      */
     #[\Speakeasy\Serializer\Annotation\SerializedName('estimated_value')]
-    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\EstimatedValue|null')]
-    public ?EstimatedValue $estimatedValue;
+    #[\Speakeasy\Serializer\Annotation\Type('\Factuarea\Sdk\Models\Components\ContactLeadSummaryEstimatedValue|null')]
+    public ?ContactLeadSummaryEstimatedValue $estimatedValue;
 
     /**
      * When the contact became a customer.
@@ -144,7 +144,7 @@ class ContactLeadSummary
     public ?\DateTime $updatedAt;
 
     /**
-     * Person in charge of the lead. Omitted when the actor may not read the owner.
+     * Person in charge of the lead. Omitted when you cannot read the owner.
      *
      * @var ?string $ownerId
      */
@@ -166,14 +166,14 @@ class ContactLeadSummary
      * @param  ?string  $originReference
      * @param  ?string  $sourceTermId
      * @param  ?string  $disqualifiedReason
-     * @param  ?\Factuarea\Sdk\Models\Components\EstimatedValue  $estimatedValue
+     * @param  ?\Factuarea\Sdk\Models\Components\ContactLeadSummaryEstimatedValue  $estimatedValue
      * @param  ?\DateTime  $convertedAt
      * @param  ?\DateTime  $createdAt
      * @param  ?\DateTime  $updatedAt
      * @param  ?string  $ownerId
      * @phpstan-pure
      */
-    public function __construct(string $contactId, int $version, ContactLeadSummaryStatus $status, ContactLeadSummaryStage $stage, array $firstAttribution, array $lastAttribution, ?string $teamId = null, ?ContactLeadSummaryRestriction $restriction = null, ?string $originSource = null, ?string $originConnectionId = null, ?string $originReference = null, ?string $sourceTermId = null, ?string $disqualifiedReason = null, ?EstimatedValue $estimatedValue = null, ?\DateTime $convertedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?string $ownerId = null)
+    public function __construct(string $contactId, int $version, ContactLeadSummaryStatus $status, ContactLeadSummaryStage $stage, array $firstAttribution, array $lastAttribution, ?string $teamId = null, ?ContactLeadSummaryRestriction $restriction = null, ?string $originSource = null, ?string $originConnectionId = null, ?string $originReference = null, ?string $sourceTermId = null, ?string $disqualifiedReason = null, ?ContactLeadSummaryEstimatedValue $estimatedValue = null, ?\DateTime $convertedAt = null, ?\DateTime $createdAt = null, ?\DateTime $updatedAt = null, ?string $ownerId = null)
     {
         $this->contactId = $contactId;
         $this->version = $version;

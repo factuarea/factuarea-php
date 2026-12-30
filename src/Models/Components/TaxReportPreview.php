@@ -48,7 +48,7 @@ class TaxReportPreview
     public array $breakdown303;
 
     /**
-     * Aggregated totals of the declaration (amounts in cents). For the Modelo 303 they also carry `baseInversion` and `cuotaInversion` (boxes [30] and [31]): the input VAT of the investment goods (bienes de inversión) of domestic purchases, which the Modelo 303 routes per expense line.
+     * Aggregated totals of the declaration (amounts in cents). For the Modelo 303 they also carry `baseInversion` and `cuotaInversion` (boxes [30] and [31]): the input VAT of the investment goods (bienes de inversión) of domestic purchases, which the Modelo 303 routes per expense line. In the fourth quarter, `resultadoLiquidacion` already includes the yearly adjustment of the deducted VAT of shared expenses (box [44]), which is not published as a separate total.
      *
      * @var array<string, int> $totals
      */

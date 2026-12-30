@@ -1,0 +1,13 @@
+# LeadNextAction
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `status`                                                                           | [Components\LeadNextActionStatus](../../Models/Components/LeadNextActionStatus.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `activityId`                                                                       | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `type`                                                                             | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `title`                                                                            | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `dueAt`                                                                            | [\DateTime](https://www.php.net/manual/en/class.datetime.php)                      | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `reason`                                                                           | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |

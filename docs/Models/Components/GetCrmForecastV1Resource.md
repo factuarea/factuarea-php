@@ -1,0 +1,10 @@
+# GetCrmForecastV1Resource
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `insights`                                                                                        | [Components\CrmForecastGetInsights](../../Models/Components/CrmForecastGetInsights.md)            | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `adjustments`                                                                                     | array<[Components\CrmForecastGetAdjustment](../../Models/Components/CrmForecastGetAdjustment.md)> | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `targets`                                                                                         | array<[Components\CrmForecastGetTarget](../../Models/Components/CrmForecastGetTarget.md)>         | :heavy_check_mark:                                                                                | N/A                                                                                               |

@@ -1,0 +1,9 @@
+# CreateContactPersonV1RequestTypedFields
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `expectedDefinitionVersion`                                                                                    | *int*                                                                                                          | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
+| `values`                                                                                                       | [Components\CreateContactPersonV1RequestValues](../../Models/Components/CreateContactPersonV1RequestValues.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |

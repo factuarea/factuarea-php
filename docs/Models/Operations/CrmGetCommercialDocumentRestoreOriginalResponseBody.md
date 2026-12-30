@@ -1,0 +1,10 @@
+# CrmGetCommercialDocumentRestoreOriginalResponseBody
+
+The saved result of the original write, or `UNKNOWN` when it cannot be confirmed. It is sent with `Cache-Control: private, no-store`.
+
+
+## Fields
+
+| Field                                                                                                                                                | Type                                                                                                                                                 | Required                                                                                                                                             | Description                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                                                               | [Components\CrmDocumentRestoreOriginalUnknown\|Components\CrmDocumentRestoreOriginalConfirmed](../../Models/Components/CrmDocumentRestoreOriginal.md) | :heavy_check_mark:                                                                                                                                   | N/A                                                                                                                                                  |

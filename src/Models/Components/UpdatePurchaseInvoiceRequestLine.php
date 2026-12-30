@@ -119,7 +119,7 @@ class UpdatePurchaseInvoiceRequestLine
     public ?string $unit = null;
 
     /**
-     * Per-line IRPF retention and deductible VAT. Same shape rules as create.
+     * IRPF withheld from the supplier on the line, as a percentage of its subtotal (0–100).
      *
      * @var ?float $retentionRate
      */
@@ -128,6 +128,7 @@ class UpdatePurchaseInvoiceRequestLine
     public ?float $retentionRate = null;
 
     /**
+     * Whether the VAT of the line is deducted at all. It does not change the amount paid, but a `false` line is excluded from the deductible input VAT of Modelo 303 (boxes [28]-[37]). To deduct only a part, send `vat_deductible_percentage` instead: if you send both and they contradict each other, the request is rejected with 422 `vat_deductibility_conflict`. Omitted without a percentage, the activity of the expense decides; without an activity, all the VAT is deducted, unless the company has active activities and all of them have `vat_deduction` `none`: then none is. `null` without a percentage means `false`. On an edit, if the expense already had no activity, that exception only applies when one of its saved lines has a `vat_deductible_percentage` of 0.
      *
      * @var ?bool $vatDeductible
      */
@@ -299,6 +300,15 @@ class UpdatePurchaseInvoiceRequestLine
     public ?UpdatePurchaseInvoiceRequestFixedAsset $fixedAsset = null;
 
     /**
+     * Share of the VAT of the line that you deduct in the VAT return (Modelo 303), from 0 to 100 with up to two decimals. It does not change the amount paid. Omitted or `null`, no share is stated: `vat_deductible` decides and, if you omit that one too, the activity of the expense proposes the share. Without an activity, all the VAT is deducted, unless the company has active activities and all of them have `vat_deduction` `none`: then none is. This is not the personal income tax (IRPF) share of Modelo 130, which is the `deductible_percentage` of the expense. On an edit, if the expense already had no activity, that exception only applies when one of its saved lines has a `vat_deductible_percentage` of 0.
+     *
+     * @var ?float $vatDeductiblePercentage
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('vat_deductible_percentage')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $vatDeductiblePercentage = null;
+
+    /**
      * @param  float  $quantity
      * @param  float  $taxRate
      * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestPurchaseMeasurement  $purchaseMeasurement
@@ -333,9 +343,10 @@ class UpdatePurchaseInvoiceRequestLine
      * @param  ?LocalDate  $soldOn
      * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestChannel  $channel
      * @param  ?\Factuarea\Sdk\Models\Components\UpdatePurchaseInvoiceRequestFixedAsset  $fixedAsset
+     * @param  ?float  $vatDeductiblePercentage
      * @phpstan-pure
      */
-    public function __construct(float $quantity, float $taxRate, ?UpdatePurchaseInvoiceRequestPurchaseMeasurement $purchaseMeasurement = null, ?string $description = null, ?float $discountPercent = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?string $supplierOfferId = null, ?float $confirmedBaseQuantity = null, ?string $unit = null, ?float $retentionRate = null, ?bool $vatDeductible = null, ?float $surchargeRate = null, ?UpdatePurchaseInvoiceRequestExemptionReason $exemptionReason = null, ?UpdatePurchaseInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?UpdatePurchaseInvoiceRequestPriceSource $priceSource = null, ?int $sourceLineIndex = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?UpdatePurchaseInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?UpdatePurchaseInvoiceRequestChannel $channel = null, ?UpdatePurchaseInvoiceRequestFixedAsset $fixedAsset = null)
+    public function __construct(float $quantity, float $taxRate, ?UpdatePurchaseInvoiceRequestPurchaseMeasurement $purchaseMeasurement = null, ?string $description = null, ?float $discountPercent = null, ?string $additionalDescription = null, float|string|null $unitPrice = null, ?string $productId = null, ?string $variantId = null, ?string $presentationId = null, ?string $supplierOfferId = null, ?float $confirmedBaseQuantity = null, ?string $unit = null, ?float $retentionRate = null, ?bool $vatDeductible = null, ?float $surchargeRate = null, ?UpdatePurchaseInvoiceRequestExemptionReason $exemptionReason = null, ?UpdatePurchaseInvoiceRequestIndirectTaxRegime $indirectTaxRegime = null, ?UpdatePurchaseInvoiceRequestPriceSource $priceSource = null, ?int $sourceLineIndex = null, ?string $configurationUuid = null, ?float $countedQuantity = null, ?array $options = null, ?string $configurationSignature = null, ?string $configurationName = null, ?UpdatePurchaseInvoiceRequestPriceSemantics $priceSemantics = null, ?float $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?string $promotionUuidSnapshot = null, ?string $promotionNameSnapshot = null, ?float $regularUnitPrice = null, ?LocalDate $soldOn = null, ?UpdatePurchaseInvoiceRequestChannel $channel = null, ?UpdatePurchaseInvoiceRequestFixedAsset $fixedAsset = null, ?float $vatDeductiblePercentage = null)
     {
         $this->quantity = $quantity;
         $this->taxRate = $taxRate;
@@ -371,5 +382,6 @@ class UpdatePurchaseInvoiceRequestLine
         $this->soldOn = $soldOn;
         $this->channel = $channel;
         $this->fixedAsset = $fixedAsset;
+        $this->vatDeductiblePercentage = $vatDeductiblePercentage;
     }
 }

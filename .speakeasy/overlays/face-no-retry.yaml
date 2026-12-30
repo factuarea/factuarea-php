@@ -7,8 +7,8 @@ actions:
   # administration that is not idempotent for us: an automatic retry after a 5xx
   # or a dropped connection could send the invoice (or the cancellation) twice.
   # Dropping the extension makes the generated operations carry no retry policy.
-  # Must run after retry-status-code-casing.yaml, which rewrites the extension on
-  # every operation. Callers can still retry explicitly with the same
+  # Must run after retry-status-code-casing.yaml, which rewrites the extension of
+  # the operations that have it. Callers can still retry explicitly with the same
   # Idempotency-Key.
   #
   # The targets carry the COMPANY AXIS (/companies/{company}/…): the flat paths

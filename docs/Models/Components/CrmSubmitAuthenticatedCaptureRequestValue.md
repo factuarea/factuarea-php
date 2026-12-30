@@ -1,0 +1,9 @@
+# CrmSubmitAuthenticatedCaptureRequestValue
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `fieldId`                                                                                          | *string*                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `value`                                                                                            | [string\|bool\|int\|array](../../Models/Components/CrmSubmitAuthenticatedCaptureRequestValueUnion.md) | :heavy_check_mark:                                                                                 | Value of the field. Decimal numbers are strings, and `false` and zero are kept.                    |
