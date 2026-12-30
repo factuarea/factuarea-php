@@ -1,0 +1,10 @@
+# OpportunityQuoteInvoiceConversion
+
+
+## Fields
+
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `quoteId`                                                                                | *string*                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `quoteRevision`                                                                          | *int*                                                                                    | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `invoiceLink`                                                                            | [Components\OpportunityDocumentLink](../../Models/Components/OpportunityDocumentLink.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |

@@ -1,0 +1,16 @@
+# CrmGetCaptureMetricsResponseBuckets
+
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `start`                                                              | [\DateTime](https://www.php.net/manual/en/class.datetime.php)        | :heavy_check_mark:                                                   | Calendar day of the bucket in the company time zone (Europe/Madrid). |
+| `received`                                                           | *int*                                                                | :heavy_check_mark:                                                   | Submissions of the day, in any state.                                |
+| `accepted`                                                           | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `processing`                                                         | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `delivered`                                                          | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `retryable`                                                          | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `blocked`                                                            | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `ambiguous`                                                          | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |
+| `rejected`                                                           | *int*                                                                | :heavy_check_mark:                                                   | N/A                                                                  |

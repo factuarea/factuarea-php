@@ -1,0 +1,10 @@
+# CrmActivityDetail
+
+
+## Fields
+
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`                                                                                  | [Components\CrmActivity](../../Models/Components/CrmActivity.md)                            | :heavy_check_mark:                                                                          | N/A                                                                                         |
+| `comments`                                                                                  | array<[Components\CrmActivityComment](../../Models/Components/CrmActivityComment.md)>       | :heavy_check_mark:                                                                          | N/A                                                                                         |
+| `attachments`                                                                               | array<[Components\CrmActivityAttachment](../../Models/Components/CrmActivityAttachment.md)> | :heavy_check_mark:                                                                          | N/A                                                                                         |

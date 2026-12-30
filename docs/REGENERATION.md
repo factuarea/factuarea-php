@@ -32,22 +32,23 @@ form the documentation portal serves it at
 `https://docs.factuarea.com/api/openapi`: without `x-codeSamples` (docs-only
 snippets), pretty-printed with two spaces and a final newline, and with
 integer-like keys, such as response status codes, in ascending order (see
-[The form of the pin](#the-form-of-the-pin)). The `0.17.0` pin goes ahead of the
-published contract: until the API serves it, that URL still returns the previous
-one and `0.17.0` must not be tagged (see [`SPEC_SYNC.md`](SPEC_SYNC.md)). The pin is
+[The form of the pin](#the-form-of-the-pin)). The `0.17.0` pin is what the API
+serves at `https://api.factuarea.com/v1/openapi.json` on 2026-12-30; that day the
+portal still publishes the contract without the documents above the plan limit and
+the prices by tier (see [`SPEC_SYNC.md`](SPEC_SYNC.md)). The pin is
 committed so the SDK is reproducible from this repo alone.
 
 | Pin | Value |
 | --- | --- |
-| Operations | **1170** over **926** paths: 1084 operations under `/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root |
-| SHA-256 of the file | `f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4` |
-| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374` |
+| Operations | **1348** over **1079** paths: 1262 operations under `/companies/{company}`, 75 under `/accounts/{account}`, 11 at the root |
+| SHA-256 of the file | `d433e3efc5a8f2f767cf6c273a82628fa6ac1e25ec71e45952ba2326f796a409` |
+| Canonical SHA-256 (keys sorted recursively, `x-codeSamples` dropped, compact JSON; the procedure of `scripts/spec-sync.mjs` in `factuarea-node`) | `45e32dd3808b471def5623c3b2bf6d7af5aedbf02146af645feab8bd4d194582` |
 
 `src/` is generated from this pin (Speakeasy `1.814.8`, generator `2.973.9`):
-**1170 typed methods, one per operation**. Against the 1168-operation contract of
-`0.16.0` it adds **2 operations** and removes none: the documents above the plan
-limit and the automation statistics (see
-[Plan limits and seat prices contract](#plan-limits-and-seat-prices-contract-regenerated-0170)
+**1348 typed methods, one per operation**. Against the 1168-operation contract of
+`0.16.0` it adds **180 operations** and removes none: 177 of the CRM, the activities
+of a company, the documents above the plan limit and the automation statistics (see
+[CRM, expenses and prices contract](#crm-expenses-and-prices-contract-regenerated-0170)
 and [`CHANGELOG.md`](../CHANGELOG.md)). The `0.16.0` pin added the 146 operations
 of banking and treasury. The `0.15.0` pin carried the same
 operations as `0.14.0`, which added 53 (self-billing, purchase receipts, the
@@ -108,7 +109,7 @@ composer stan -- src/Custom --level=8
 
 `.speakeasy/overlays/drop-speakeasy-pagination.yaml` removes the
 `x-speakeasy-pagination` extension from every operation before generation. The
-public spec declares it only on the e-commerce store listings, and the Speakeasy
+public spec declares it on fourteen cursor listings, and the Speakeasy
 PHP generator turns it into a `next()` closure that re-calls the request
 constructor with the raw parameter name (`starting_after: $nextCursor`) while
 the generated request model exposes it camelCased (`$startingAfter`); PHPStan
@@ -116,7 +117,8 @@ then fails the generation with *Unknown parameter $starting_after* (Spec Sync
 run of 2026-09-09). Every other cursor-paginated listing of this SDK carries no
 extension and is iterated by the hand-written page iterator in `src/Custom/`,
 which already follows `next_cursor`, so dropping the extension makes the store
-listings behave like the rest. Remove the overlay (and its `overlays:` entry in
+listings behave like the rest. Most CRM listings are paged by hand (see the
+[README](../README.md#crm)). Remove the overlay (and its `overlays:` entry in
 `.speakeasy/workflow.yaml`) once Speakeasy emits the camelCased argument.
 
 ### Overlay: retry status-code casing
@@ -133,9 +135,30 @@ matches and **5xx responses would not be retried**. Lowercasing it via the
 overlay makes backoff retries fire on 5xx as intended, **without modifying the
 pinned source spec**.
 
+Only a list that has `5XX` changes. Before `0.17.0` the overlay wrote both codes on
+every operation, which would retry the ones that declare an empty list (next
+section).
+
 This is an upstream Speakeasy runtime bug; if a future Speakeasy release makes the
 regex case-insensitive, remove the overlay and its `overlays:` entry in
 `.speakeasy/workflow.yaml`.
+
+### Overlay: declared no retry
+
+`.speakeasy/overlays/declared-no-retry.yaml` removes `x-speakeasy-retries` from the
+operations whose `statusCodes` is empty. 175 of the 177 CRM operations declare it so,
+with `retryConnectionErrors: false`: they must not be repeated on their own. The
+generator replaces an empty list with `429` and `5XX`; without the extension the
+method sends the request once, as the two of FACe do. It must stay after
+`retry-status-code-casing.yaml`. Remove it if the generator honours an empty list.
+
+### Overlay: time zones as text
+
+`.speakeasy/overlays/time-zones-as-text.yaml` removes the `enum` of the ten CRM
+properties and parameters that list the 598 IANA time zones. `Etc/GMT0` and
+`Etc/GMT-0` (and `GMT0` and `GMT-0`) give the same case name, and the generator
+rejects the whole document for it. The property stays a plain string that the API
+validates.
 
 ### Overlay: new arguments at the end
 
@@ -155,7 +178,9 @@ A new **scalar** needs no move: nullable and with a `null` default it already go
 after every published argument, and the `null` is never sent. Objects and arrays
 ignore that default and have to be moved. A required property goes before the
 optional ones wherever it is, so a new one also has to leave `required` when the
-class has optional arguments published after it (`DeliveryNote::$recipient`).
+class has optional arguments published after it (`DeliveryNote::$recipient`,
+`PurchaseInvoice::$isCommonExpense`). Its PHP type is then nullable although the API
+always returns it.
 
 Two more cases are solved there. When the new query parameters of an operation
 exceed `maxMethodParams`, the generator replaces its arguments with a request
@@ -208,7 +233,7 @@ is sent once.
 
 ### Overlay: published model names
 
-`.speakeasy/overlays/keep-published-model-names.yaml` keeps eighteen published model
+`.speakeasy/overlays/keep-published-model-names.yaml` keeps 38 published model
 classes under their names.
 
 Two of them are the role enums of the contact imports
@@ -223,10 +248,13 @@ share a property name with schemas already published (`rows`, `bucket`, `type`�
 and Speakeasy then prefixes both sides with the parent name. The overlay sets a
 `title` on each new competing schema, so the published one keeps the short name.
 
-The `0.17.0` contract adds eight more titles, all on new schemas too: the interval
-of the seat prices, the annual window of the document overage, the rules of the
-automation statistics, the stage of a contact profile and the four enums of the
-role assignment.
+The `0.17.0` contract adds more titles, all on new schemas too: eight for the
+interval of the seat prices, the annual window of the document overage, the rules of
+the automation statistics, the stage of a contact profile and the four enums of the
+role assignment, and 83 for the CRM, whose inline schemas compete for 26 published
+names (`stage`, `rows`, `document_type`, `entity_type`…).
+`Tests/Custom/Client/CrmBehaviourTest.php` checks the names of the enums, which
+`published-signatures.txt` does not cover.
 
 The titles go on the new schemas on purpose: `x-speakeasy-name-override` on the
 published side also renames the property, and a `title` there does not win the
@@ -239,12 +267,15 @@ classes in a breaking release.
 ### Overlay: global security
 
 `.speakeasy/overlays/global-security.yaml` removes the operation-level `security`
-of `GET /me`. The contract lists there the two global schemes plus OAuth, which
-this SDK does not offer, and for an operation with its own security the generator
-adds a required `$security` first argument: every published
+of `GET /me` and of 174 CRM operations. The contract lists there the two global
+schemes plus OAuth, which this SDK does not offer, and for an operation with its own
+security the generator adds a required `$security` first argument: every published
 `account->publicApiV1AccountShow()` call would break and ask again for the key the
-client already holds. Without it the operation uses the global security, as
-before. Remove the overlay if the SDK ever offers OAuth.
+client already holds. Without it the operation uses the global security, as before.
+
+One operation keeps its own, `crmGetOAuthCredentialContext`: it only accepts an OAuth
+token, so its method takes it as an argument. Because of it the generator also writes
+`src/Hooks/OAuth2Scope.php`. Remove the overlay if the SDK ever offers OAuth.
 
 ### Overlay: usage examples
 
@@ -786,23 +817,24 @@ The compile step is skipped during generation, so also load every class under
 
 ---
 
-## Plan limits and seat prices contract: regenerated (0.17.0)
+## CRM, expenses and prices contract: regenerated (0.17.0)
 
-The `0.17.0` pin (1170 operations, see [The pinned spec](#the-pinned-spec)) was
-regenerated locally with Speakeasy `1.814.8` (generator `2.973.9`) and the eight
+The `0.17.0` pin (1348 operations, see [The pinned spec](#the-pinned-spec)) was
+regenerated locally with Speakeasy `1.814.8` (generator `2.973.9`) and the ten
 overlays of `workflow.yaml` in order, [without uploading](#generating-without-uploading).
 
-- **Result:** 1170 typed methods, one per operation: 2 added
-  (`account->publicApiV1AccountDocumentOverage` and
-  `automations->stats->publicApiV1AutomationsStatsShow`), none removed. One
-  resource class (`Stats`), 71 component models and 18 operation models are added,
-  and no class or method is removed or renamed. `src/Custom/`, `src/Hooks/` and
-  `examples/` are untouched.
+- **Result:** 1348 typed methods, one per operation: 180 added, none removed. 25
+  resource classes, 992 component models and 722 operation models are added, and no
+  class or method is removed or renamed. `src/Custom/` and `examples/` are untouched,
+  and `src/Hooks/` gains `OAuth2Scope.php`.
+- **Method names:** most CRM methods do not start with `publicApi`, because their
+  `operationId` does not (`crmListOpportunities`, `getPipeline`). A count that greps
+  `publicApi` misses 160 of them.
 - **Nested groups:** `automations.stats` flattens into `Stats`, which clashes with
   no short name the generated classes import. `src/Options.php` still does not
   exist.
-- **Operation security:** `GET /me` now declares its own, and the generator adds a
-  required `$security` argument to its method. See
+- **Operation security:** `GET /me` and the CRM now declare their own, and the
+  generator adds a required `$security` argument to those methods. See
   [the overlay](#overlay-global-security).
 - **Replaced classes:** none, thanks to the overlays. Without them the generator
   renames these:
@@ -815,19 +847,31 @@ overlays of `workflow.yaml` in order, [without uploading](#generating-without-up
 | `Components\Window` | `ReturnWindow` |
 | `Components\CustomerProfileOperationRegime`, `CustomerProfilePaymentMethod`, `SupplierProfileOperationRegime`, `SupplierProfilePaymentMethod` | the same with the prefix `CreateBusinessContactV1Request` |
 | `Components\Coordinates`, `FinancialSummary`, `Sales`, `Purchases`, `LatestActivity`, `LatestActivityType` | the same with the prefix `BusinessContact` |
+| `Components\BlockedReasonEnum`, `BlockerEnum`, `BoardStatus`, `Bucket`, `BySource`, `Category`, `Change`, `Counts`, `Coverage`, `DocumentType`, `ErrorCode`, `GroupEnum`, `History`, `ItemStatus`, `Member`, `PreviousStatus`, `Row`, `TargetKind` | the same with the name of the parent schema as prefix (`ErrorBucket`, `TaskCounts`…) |
+| `Operations\Counts`, `EntityType`, `File`, `Mode`, `SortOrder`, `SourceType`, `Type` | the same with the name of the operation as prefix |
 
 - **Arguments that move:** eleven signatures, listed in
   [`CHANGELOG.md`](../CHANGELOG.md). In all of them the contract makes a published
   value optional or nullable, or the method takes new filters, which always go
   before `$options`.
-- **Overlays:** `global-security.yaml` and `usage-examples.yaml` are new, and
+- **Expenses:** the new arguments go at the end of `PurchaseInvoice`,
+  `PurchaseInvoiceLine`, the bodies that create and update an expense, their lines
+  and the filters of the list. Without the overlay the generator moves the published
+  arguments of those seven constructors.
+- **Overlays:** `global-security.yaml`, `declared-no-retry.yaml`,
+  `time-zones-as-text.yaml` and `usage-examples.yaml` are new;
+  `retry-status-code-casing.yaml` leaves the empty lists alone, and
   `keep-published-model-names.yaml` and `append-new-arguments.yaml` grow. All the
   actions added for this contract find their target. In a contract without these
   properties they do nothing, except the block that gives an imported row its
   welcome discount: remove it if that field ever disappears.
+- **Models against the contract:** the 1398 examples of successful responses in the
+  pin are read by the generated models.
 - **Tests:** `Tests/Custom/Client/SeatPricingAndDocumentOverageTest.php` pins how
   the new fields are read, the filters that travel and the calls the overlays keep
-  working.
+  working; `ExpenseActivitiesTest.php`, the activities, the deducted share of the VAT,
+  the filters and the rejections; and `CrmBehaviourTest.php`, what the overlays give
+  to the CRM: the credential, no retries, time zones as text and the published names.
 
 ---
 

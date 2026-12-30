@@ -1,0 +1,12 @@
+# PublicApiV1CrmSpreadsheetImportsPreviewConfiguration
+
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `mappingJson`                                                                        | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `objectTypesJson`                                                                    | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `timezone`                                                                           | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `currency`                                                                           | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `duplicateMode`                                                                      | [Operations\DuplicateModeResponse](../../Models/Operations/DuplicateModeResponse.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |

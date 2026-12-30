@@ -1,0 +1,19 @@
+# LeadAttribution1
+
+
+## Fields
+
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `observedAt`                                                  | [\DateTime](https://www.php.net/manual/en/class.datetime.php) | :heavy_check_mark:                                            | N/A                                                           |
+| `source`                                                      | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `medium`                                                      | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `campaign`                                                    | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `content`                                                     | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `term`                                                        | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `sourceTermId`                                                | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `formId`                                                      | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `formVersion`                                                 | *?int*                                                        | :heavy_minus_sign:                                            | N/A                                                           |
+| `installationKey`                                             | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `pageUrl`                                                     | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |
+| `referrer`                                                    | *?string*                                                     | :heavy_minus_sign:                                            | N/A                                                           |

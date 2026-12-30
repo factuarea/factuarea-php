@@ -1,0 +1,11 @@
+# CrmCreateCrmActivityRequestType
+
+
+## Values
+
+| Name      | Value     |
+| --------- | --------- |
+| `Task`    | task      |
+| `Call`    | call      |
+| `Meeting` | meeting   |
+| `Note`    | note      |

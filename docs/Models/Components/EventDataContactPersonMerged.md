@@ -1,0 +1,11 @@
+# EventDataContactPersonMerged
+
+Payload (`data`) emitted with the `contact_person.merged` event: the full resource snapshot captured at emission time under `object`, plus event-specific keys.
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                         | *string*                                                                                                       | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
+| `object`                                                                                                       | [Components\EventDataContactPersonMergedObject](../../Models/Components/EventDataContactPersonMergedObject.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |

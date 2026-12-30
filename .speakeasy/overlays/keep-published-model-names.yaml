@@ -64,3 +64,170 @@ actions:
     update: { title: AssignContactRoleV1RequestSupplierProfileOperationRegime }
   - target: $.components.schemas.AssignContactRoleV1Request.properties.supplier_profile.properties.payment_method
     update: { title: AssignContactRoleV1RequestSupplierProfilePaymentMethod }
+  # The CRM adds inline schemas that compete for 26 more published names.
+  - target: $.components.schemas.LeadErasurePreview.properties.blocked_reasons.items
+    update: { title: LeadErasurePreviewBlockedReason }
+  - target: $.components.schemas.PipelineStageUsagePreview.properties.blockers.items
+    update: { title: PipelineStageUsagePreviewBlocker }
+  - target: $.components.schemas.OpportunityHealth.properties.next_task.properties.board_status.anyOf[0]
+    update: { title: OpportunityHealthBoardStatus }
+  - target: $.components.schemas.GetCrmForecastSeriesResource.properties.currencies.items.properties.buckets.items
+    update: { title: GetCrmForecastSeriesResourceBucket }
+  - target: $.components.schemas.OpportunityTrend.properties.bucket
+    update: { title: OpportunityTrendBucket }
+  - target: $.components.schemas.SalesGoalSeries.properties.bucket
+    update: { title: SalesGoalSeriesBucket }
+  - target: $.components.schemas.LeadStats.properties.by_source.items
+    update: { title: LeadStatsBySource }
+  - target: $.components.schemas.CrmForecastGetAdjustment.properties.category
+    update: { title: CrmForecastGetAdjustmentCategory }
+  - target: $.components.schemas.LeadHistoryItem.oneOf[0].properties.snapshot.properties.change
+    update: { title: LeadHistoryItemChange }
+  - target: $.components.schemas.CrmLinkedTaskSnapshot.properties.counts
+    update: { title: CrmLinkedTaskSnapshotCounts }
+  - target: $.components.schemas.CrmForecastGetInsights.properties.coverage
+    update: { title: CrmForecastGetInsightsCoverage }
+  - target: $.components.schemas.CrmSalesInsightsCurrent.properties.coverage
+    update: { title: CrmSalesInsightsCurrentCoverage }
+  - target: $.components.schemas.ExportCrmInsightsV1Resource.properties.coverage
+    update: { title: ExportCrmInsightsV1ResourceCoverage }
+  - target: $.components.schemas.OpportunityFinancialSummary.properties.coverage
+    update: { title: OpportunityFinancialSummaryCoverage }
+  - target: $.components.schemas.OpportunityDocumentLink.properties.document_type
+    update: { title: OpportunityDocumentLinkDocumentType }
+  - target: $.components.schemas.OpportunityDocumentUnlink.properties.document_type
+    update: { title: OpportunityDocumentUnlinkDocumentType }
+  - target: $.components.schemas.OpportunityLineTotals.properties.document_links.items.properties.document_type
+    update: { title: OpportunityLineTotalsDocumentType }
+  - target: $.components.schemas.crmLinkOpportunityDocumentRequest.properties.document_type
+    update: { title: CrmLinkOpportunityDocumentRequestDocumentType }
+  - target: $.components.schemas.LeadBulkResult.properties.items.items.properties.error_code.anyOf[0]
+    update: { title: LeadBulkResultErrorCode }
+  - target: $.components.schemas.LeadBulkResult.properties.items.items.properties.status
+    update: { title: LeadBulkResultStatus }
+  - target: $.components.schemas.OpportunityBulkResult.properties.items.items.properties.status
+    update: { title: OpportunityBulkResultStatus }
+  - target: $.components.schemas.CrmConfigurationFieldDefinitionRow.properties.group
+    update: { title: CrmConfigurationFieldDefinitionRowGroup }
+  - target: $.components.schemas.CrmConfigurationsave_field_definitionRequest.properties.group.anyOf[0]
+    update: { title: CrmConfigurationsaveFieldDefinitionRequestGroup }
+  - target: $.components.schemas.Opportunity.properties.history.anyOf[0].items
+    update: { title: OpportunityHistory }
+  - target: $.components.schemas.OpportunityDetail.properties.history.anyOf[0].items
+    update: { title: OpportunityDetailHistory }
+  - target: $.components.schemas.OpportunityListItem.properties.history.anyOf[0].items
+    update: { title: OpportunityListItemHistory }
+  - target: $.components.schemas.CrmAccessSalesTeam.properties.members.items
+    update: { title: CrmAccessSalesTeamMember }
+  - target: $.components.schemas.LeadHistoryItem.oneOf[0].properties.snapshot.properties.previous_status.anyOf[0]
+    update: { title: LeadHistoryItemPreviousStatus }
+  - target: $.components.schemas.SalesGoalBreakdown.properties.rows.items
+    update: { title: SalesGoalBreakdownRow }
+  - target: $.components.schemas.ContactLead.properties.stage
+    update: { title: ContactLeadStage }
+  - target: $.components.schemas.OpportunityExport.oneOf[0].properties.rows.items.additionalProperties
+    update: { title: OpportunityExportValue }
+  - target: $.components.schemas.OpportunityLineTotals.properties.document_links.items.properties.document.properties.type
+    update: { title: OpportunityLineTotalsLinkedDocumentType }
+  - target: $.components.schemas.EventDataLeadAssigned.properties.object.properties.stage
+    update: { title: EventDataLeadAssignedStage }
+  - target: $.components.schemas.EventDataLeadAssigned.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadAssignedLeadStage }
+  - target: $.components.schemas.EventDataLeadConsentChanged.properties.object.properties.stage
+    update: { title: EventDataLeadConsentChangedStage }
+  - target: $.components.schemas.EventDataLeadConsentChanged.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadConsentChangedLeadStage }
+  - target: $.components.schemas.EventDataLeadConverted.properties.object.properties.stage
+    update: { title: EventDataLeadConvertedStage }
+  - target: $.components.schemas.EventDataLeadConverted.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadConvertedLeadStage }
+  - target: $.components.schemas.EventDataLeadCreated.properties.object.properties.stage
+    update: { title: EventDataLeadCreatedStage }
+  - target: $.components.schemas.EventDataLeadCreated.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadCreatedLeadStage }
+  - target: $.components.schemas.EventDataLeadDisqualified.properties.object.properties.stage
+    update: { title: EventDataLeadDisqualifiedStage }
+  - target: $.components.schemas.EventDataLeadDisqualified.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadDisqualifiedLeadStage }
+  - target: $.components.schemas.EventDataLeadQualified.properties.object.properties.stage
+    update: { title: EventDataLeadQualifiedStage }
+  - target: $.components.schemas.EventDataLeadQualified.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadQualifiedLeadStage }
+  - target: $.components.schemas.EventDataLeadReopened.properties.object.properties.stage
+    update: { title: EventDataLeadReopenedStage }
+  - target: $.components.schemas.EventDataLeadReopened.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadReopenedLeadStage }
+  - target: $.components.schemas.EventDataLeadScoreRecalculated.properties.object.properties.stage
+    update: { title: EventDataLeadScoreRecalculatedStage }
+  - target: $.components.schemas.EventDataLeadScoreRecalculated.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadScoreRecalculatedLeadStage }
+  - target: $.components.schemas.EventDataLeadStageChanged.properties.object.properties.stage
+    update: { title: EventDataLeadStageChangedStage }
+  - target: $.components.schemas.EventDataLeadStageChanged.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadStageChangedLeadStage }
+  - target: $.components.schemas.EventDataLeadUpdated.properties.object.properties.stage
+    update: { title: EventDataLeadUpdatedStage }
+  - target: $.components.schemas.EventDataLeadUpdated.properties.object.properties.lead.properties.stage
+    update: { title: EventDataLeadUpdatedLeadStage }
+  - target: $.components.schemas.GetCrmStageFlowResource.properties.stages.items
+    update: { title: GetCrmStageFlowResourceStage }
+  - target: $.components.schemas.LeadExport.properties.data.properties.lead.properties.stage
+    update: { title: LeadExportStage }
+  - target: $.components.schemas.LeadHistoryItem.oneOf[0].properties.snapshot.properties.stage
+    update: { title: LeadHistoryItemStage }
+  - target: $.components.schemas.Pipeline.properties.stages.items
+    update: { title: PipelineStage }
+  - target: $.components.schemas.crmBulkUpdateLeadsRequest.properties.stage
+    update: { title: CrmBulkUpdateLeadsRequestStage }
+  - target: $.components.schemas.crmChangeLeadStageRequest.properties.stage
+    update: { title: CrmChangeLeadStageRequestStage }
+  - target: $.components.schemas.crmGetOriginalCaptureFormSaveResponse.properties.data.oneOf[1].properties.original.properties.target_kind
+    update: { title: CrmGetOriginalCaptureFormSaveResponseTargetKind }
+  - target: $.components.schemas.crmListCaptureFormsResponse.properties.data.items.properties.target_kind
+    update: { title: CrmListCaptureFormsResponseTargetKind }
+  - target: $.paths["/companies/{company}/crm/imports/{run}"].get.responses["200"].content["application/json"].schema.properties.data.properties.counts
+    update: { title: PublicApiV1CrmSpreadsheetImportsShowCounts }
+  - target: $.paths["/companies/{company}/crm/imports/preview"].post.responses["201"].content["application/json"].schema.properties.data.properties.counts
+    update: { title: PublicApiV1CrmSpreadsheetImportsPreviewCounts }
+  - target: $.paths["/companies/{company}/crm/task-links"].get.parameters[?(@.name=="entity_type")].schema
+    update: { title: CrmListLinkedCrmTasksEntityType }
+  - target: $.paths["/companies/{company}/crm/task-links/availability"].get.parameters[?(@.name=="entity_type")].schema
+    update: { title: CrmGetCrmTaskActionAvailabilityEntityType }
+  - target: $.paths["/companies/{company}/crm/imports/{run}"].get.responses["200"].content["application/json"].schema.properties.data.properties.rows.items.properties.entity_type
+    update: { title: PublicApiV1CrmSpreadsheetImportsShowEntityType }
+  - target: $.paths["/companies/{company}/crm/imports/preview"].post.responses["201"].content["application/json"].schema.properties.data.properties.rows.items.properties.entity_type
+    update: { title: PublicApiV1CrmSpreadsheetImportsPreviewRowEntityType }
+  - target: $.paths["/companies/{company}/crm/imports/preview"].post.responses["201"].content["application/json"].schema.properties.data.properties.entity_type
+    update: { title: PublicApiV1CrmSpreadsheetImportsPreviewEntityTypeResponse }
+  - target: $.paths["/companies/{company}/crm/entity-exports"].post.requestBody.content["application/json"].schema.properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsRequestEntityTypeRequest }
+  - target: $.paths["/companies/{company}/crm/imports/preview"].post.requestBody.content["application/json"].schema.properties.entity_type
+    update: { title: PublicApiV1CrmSpreadsheetImportsPreviewEntityTypeRequest }
+  - target: $.paths["/companies/{company}/crm/entity-exports"].post.responses["200"].content["application/json"].schema.properties.data.oneOf[0].properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsRequestEntityTypeResponse1 }
+  - target: $.paths["/companies/{company}/crm/entity-exports"].post.responses["200"].content["application/json"].schema.properties.data.oneOf[1].properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsRequestEntityTypeResponse2 }
+  - target: $.paths["/companies/{company}/crm/entity-exports"].post.responses["202"].content["application/json"].schema.properties.data.oneOf[0].properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsRequestEntityTypeResponse3 }
+  - target: $.paths["/companies/{company}/crm/entity-exports"].post.responses["202"].content["application/json"].schema.properties.data.oneOf[1].properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsRequestEntityTypeResponse4 }
+  - target: $.paths["/companies/{company}/crm/entity-exports/{export}"].get.responses["200"].content["application/json"].schema.properties.data.oneOf[0].properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsShowEntityType1 }
+  - target: $.paths["/companies/{company}/crm/entity-exports/{export}"].get.responses["200"].content["application/json"].schema.properties.data.oneOf[1].properties.entity_type
+    update: { title: PublicApiV1CrmEntityExportsShowEntityType2 }
+  - target: $.paths["/companies/{company}/crm/imports/{run}/apply"].post.requestBody.content["application/json"].schema.properties.mode
+    update: { title: PublicApiV1CrmSpreadsheetImportsApplyMode }
+  - target: $.paths["/companies/{company}/crm/imports/{run}/recovery-preview"].post.requestBody.content["application/json"].schema.properties.mode
+    update: { title: PublicApiV1CrmSpreadsheetImportsRecoveryPreviewMode }
+  - target: $.paths["/companies/{company}/crm/crmactivity/{activity}/response-sla"].get.responses["200"].content["application/json"].schema.properties.data.properties.fields.properties.policy.anyOf[0].properties.mode
+    update: { title: CrmGetActivityResponseSlaMode }
+  - target: $.paths["/companies/{company}/crm/capture/submissions"].get.parameters[?(@.name=="sort_order")].schema.anyOf[0]
+    update: { title: CrmListCaptureSubmissionsSortOrder }
+  - target: $.paths["/companies/{company}/crm/documents/invoice-original/{sourceType}/{source}"].get.parameters[?(@.name=="sourceType")].schema
+    update: { title: CrmGetInvoiceConversionOriginalSourceType }
+  - target: $.paths["/companies/{company}/crm/opportunities/{opportunity}/documents/candidates"].get.responses["200"].content["application/json"].schema.properties.data.properties.items.items.properties.type
+    update: { title: CrmListOpportunityDocumentCandidatesType }
+  - target: $.paths["/companies/{company}/crm/documents"].post.requestBody.content["multipart/form-data"].schema.properties.file
+    update: { title: CrmUploadCommercialDocumentFile }
+  - target: $.paths["/companies/{company}/crm/documents/{document}/versions"].post.requestBody.content["multipart/form-data"].schema.properties.file
+    update: { title: CrmReplaceCommercialDocumentVersionFile }

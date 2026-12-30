@@ -1,0 +1,9 @@
+# CrmInsightsExportStatusFormat
+
+
+## Values
+
+| Name   | Value  |
+| ------ | ------ |
+| `Csv`  | csv    |
+| `Xlsx` | xlsx   |

@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Factuarea\Sdk\Models\Components;
 
 
-/** SourceDocument - Read-only. The self-billing document that generated this expense, or `null` for an expense created by the API, by the app or by the scanner. An expense with a source document is managed by it: its data, lines and status cannot be edited or deleted (422 `purchase_invoice_managed_by_self_billing`); only payments and attachments can. Sending it in a create or update request is rejected with 400 `parameter_unknown`. */
+/** SourceDocument - Read-only. The self-billing document that generated this expense, or `null` for an expense created by the API, by the app or by the scanner. An expense with a source document is managed by it: its data, lines and status cannot be edited or deleted (422 `purchase_invoice_managed_by_self_billing`); only payments and attachments can. Changing it in a create or update request is rejected with 400 `parameter_unknown`; sending back the value you read is accepted. */
 class SourceDocument
 {
     /**

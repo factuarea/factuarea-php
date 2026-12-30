@@ -70,6 +70,15 @@ class GenerateModelo130V1Request
     public ?int $rendimientoNetoEjercicioAnteriorCentimos = null;
 
     /**
+     * Box [04], from 2027 on: net turnover of the fiscal year two years before (2025 for 2027), in cents. Below 250,000 EUR, or with no activity that year, the instalment is 19 % of the net income; otherwise it is 20 %. If you omit it, Factuarea uses what was invoiced in it that year. It has no effect before 2027.
+     *
+     * @var ?int $cifraNegociosReferenciaCentimos
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('cifra_negocios_referencia_centimos')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?int $cifraNegociosReferenciaCentimos = null;
+
+    /**
      * @param  int  $year
      * @param  \Factuarea\Sdk\Models\Components\GenerateModelo130V1RequestFormat  $format
      * @param  ?int  $quarter
@@ -77,9 +86,10 @@ class GenerateModelo130V1Request
      * @param  ?int  $resultadoComplementariaCentimos
      * @param  ?int  $pagosFraccionadosAnterioresOverrideCentimos
      * @param  ?int  $rendimientoNetoEjercicioAnteriorCentimos
+     * @param  ?int  $cifraNegociosReferenciaCentimos
      * @phpstan-pure
      */
-    public function __construct(int $year, GenerateModelo130V1RequestFormat $format, ?int $quarter = null, ?int $deduccionViviendaCentimos = null, ?int $resultadoComplementariaCentimos = null, ?int $pagosFraccionadosAnterioresOverrideCentimos = null, ?int $rendimientoNetoEjercicioAnteriorCentimos = null)
+    public function __construct(int $year, GenerateModelo130V1RequestFormat $format, ?int $quarter = null, ?int $deduccionViviendaCentimos = null, ?int $resultadoComplementariaCentimos = null, ?int $pagosFraccionadosAnterioresOverrideCentimos = null, ?int $rendimientoNetoEjercicioAnteriorCentimos = null, ?int $cifraNegociosReferenciaCentimos = null)
     {
         $this->year = $year;
         $this->format = $format;
@@ -88,5 +98,6 @@ class GenerateModelo130V1Request
         $this->resultadoComplementariaCentimos = $resultadoComplementariaCentimos;
         $this->pagosFraccionadosAnterioresOverrideCentimos = $pagosFraccionadosAnterioresOverrideCentimos;
         $this->rendimientoNetoEjercicioAnteriorCentimos = $rendimientoNetoEjercicioAnteriorCentimos;
+        $this->cifraNegociosReferenciaCentimos = $cifraNegociosReferenciaCentimos;
     }
 }

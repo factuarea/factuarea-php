@@ -1,0 +1,10 @@
+# OpportunityTrendMetric
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `metric`                                                                                         | [Components\OpportunityTrendMetricEnum2](../../Models/Components/OpportunityTrendMetricEnum2.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `dataAvailable`                                                                                  | *bool*                                                                                           | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `series`                                                                                         | array<[Components\MetricSeries](../../Models/Components/MetricSeries.md)>                        | :heavy_check_mark:                                                                               | N/A                                                                                              |

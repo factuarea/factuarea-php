@@ -1,0 +1,10 @@
+# PublicApiV1CrmSpreadsheetImportsRecoveryPreviewResponseBody
+
+What can be recovered from the import. Reading it does not change anything.
+
+
+## Fields
+
+| Field                                                                                                                                            | Type                                                                                                                                             | Required                                                                                                                                         | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `data`                                                                                                                                           | [Operations\PublicApiV1CrmSpreadsheetImportsRecoveryPreviewData](../../Models/Operations/PublicApiV1CrmSpreadsheetImportsRecoveryPreviewData.md) | :heavy_check_mark:                                                                                                                               | N/A                                                                                                                                              |

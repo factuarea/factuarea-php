@@ -1,0 +1,11 @@
+# CrmSavedViewPage
+
+
+## Fields
+
+| Field                                                                             | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `items`                                                                           | array<[Components\CrmSavedViewView](../../Models/Components/CrmSavedViewView.md)> | :heavy_check_mark:                                                                | N/A                                                                               |
+| `nextCursor`                                                                      | *string*                                                                          | :heavy_check_mark:                                                                | N/A                                                                               |
+| `authorizedCount`                                                                 | *int*                                                                             | :heavy_check_mark:                                                                | N/A                                                                               |
+| `authorizationVersion`                                                            | *string*                                                                          | :heavy_check_mark:                                                                | N/A                                                                               |

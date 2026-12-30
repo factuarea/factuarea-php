@@ -61,7 +61,7 @@ class FixedAssetOrigin
     public string $lineVat;
 
     /**
-     * Whether the VAT of the line is deductible in modelo 303. When it is not, it is part of the amortizable value.
+     * Whether any of the VAT of the line is deductible in modelo 303. The part that is not deductible is included in the amortizable value.
      *
      * @var bool $lineVatDeductible
      */

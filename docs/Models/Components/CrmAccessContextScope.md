@@ -1,0 +1,11 @@
+# CrmAccessContextScope
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `mode`                                                                             | [Components\CrmAccessContextMode](../../Models/Components/CrmAccessContextMode.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `ownerIds`                                                                         | array<*string*>                                                                    | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `teamIds`                                                                          | array<*string*>                                                                    | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `authorizationVersion`                                                             | *string*                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |

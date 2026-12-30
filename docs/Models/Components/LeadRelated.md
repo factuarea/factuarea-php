@@ -1,0 +1,10 @@
+# LeadRelated
+
+
+## Fields
+
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `interactions`                                                                           | [Components\LeadRelatedInteractions](../../Models/Components/LeadRelatedInteractions.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `documentsCount`                                                                         | *int*                                                                                    | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `source`                                                                                 | *string*                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |

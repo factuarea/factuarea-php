@@ -85,6 +85,8 @@ class Factuarea
 
     public RecurringInvoices $recurringInvoices;
 
+    public CrmOpportunityLineItems $crmOpportunityLineItems;
+
     public PurchaseOrders $purchaseOrders;
 
     public SalesOrders $salesOrders;
@@ -103,6 +105,8 @@ class Factuarea
 
     public BankLoans $bankLoans;
 
+    public CrmSpreadsheetImports $crmSpreadsheetImports;
+
     public ManagedAccounts $managedAccounts;
 
     public AbsenceRequests $absenceRequests;
@@ -119,13 +123,25 @@ class Factuarea
 
     public BankAccounts $bankAccounts;
 
+    public CrmDocuments $crmDocuments;
+
     public PdfCommercialIdentities $pdfCommercialIdentities;
 
+    public CrmContactPeople $crmContactPeople;
+
+    public CrmConfiguration $crmConfiguration;
+
     public Packs $packs;
+
+    public CrmPipelines $crmPipelines;
 
     public Projects $projects;
 
     public PurchaseScans $purchaseScans;
+
+    public CrmSalesGoals $crmSalesGoals;
+
+    public CrmSalesTeams $crmSalesTeams;
 
     public SepaCreditorIdentifiers $sepaCreditorIdentifiers;
 
@@ -137,7 +153,11 @@ class Factuarea
 
     public WorkSchedules $workSchedules;
 
+    public CrmContactLeads $crmContactLeads;
+
     public CollectionAccountAssignments $collectionAccountAssignments;
+
+    public CrmMakeWebhooks $crmMakeWebhooks;
 
     public StockAvailability $stockAvailability;
 
@@ -146,6 +166,8 @@ class Factuarea
     public Storefront $storefront;
 
     public GoodsReceipts $goodsReceipts;
+
+    public CrmOpportunities $crmOpportunities;
 
     public Taxes $taxes;
 
@@ -171,6 +193,8 @@ class Factuarea
 
     public MonthlyTimeRecordCloses $monthlyTimeRecordCloses;
 
+    public CrmActivities $crmActivities;
+
     public BankDetectionFindings $bankDetectionFindings;
 
     public BankStatements $bankStatements;
@@ -178,6 +202,8 @@ class Factuarea
     public SepaMandates $sepaMandates;
 
     public Stores $stores;
+
+    public CrmOpportunitydocuments $crmOpportunitydocuments;
 
     public BankReconciliationBatches $bankReconciliationBatches;
 
@@ -190,6 +216,8 @@ class Factuarea
     public Employees $employees;
 
     public FixedAssets $fixedAssets;
+
+    public CrmTaskLinks $crmTaskLinks;
 
     public PdfTemplatePreviews $pdfTemplatePreviews;
 
@@ -217,13 +245,21 @@ class Factuarea
 
     public BankTransactionAttachments $bankTransactionAttachments;
 
+    public CrmSavedViews $crmSavedViews;
+
     public TreasuryDetectedRecurrences $treasuryDetectedRecurrences;
+
+    public CrmEntityExports $crmEntityExports;
+
+    public CrmInsights $crmInsights;
 
     public WarehouseStock $warehouseStock;
 
     public PdfArtifacts $pdfArtifacts;
 
     public TaxReports $taxReports;
+
+    public CrmForecast $crmForecast;
 
     public SelfBilling $selfBilling;
 
@@ -233,7 +269,11 @@ class Factuarea
 
     public Agenda $agenda;
 
+    public CrmCaptureForms $crmCaptureForms;
+
     public Gestoria $gestoria;
+
+    public CrmAccessContext $crmAccessContext;
 
     public Users $users;
 
@@ -248,6 +288,8 @@ class Factuarea
     public TaskTimers $taskTimers;
 
     public SelfBillingSettings $selfBillingSettings;
+
+    public CrmCaptureSubmissions $crmCaptureSubmissions;
 
     public TaxCatalog $taxCatalog;
 
@@ -269,7 +311,11 @@ class Factuarea
 
     public BankSettlementGroups $bankSettlementGroups;
 
+    public CompanyActivities $companyActivities;
+
     public StockMovements $stockMovements;
+
+    public CrmAccessPolicies $crmAccessPolicies;
 
     public EventCatalog $eventCatalog;
 
@@ -288,6 +334,8 @@ class Factuarea
     public PurchaseScanEmails $purchaseScanEmails;
 
     public TaxReportPayments $taxReportPayments;
+
+    public CrmCredentialContext $crmCredentialContext;
 
     public BankReconciliations $bankReconciliations;
 
@@ -332,6 +380,7 @@ class Factuarea
         $this->companies = new Companies($this->sdkConfiguration);
         $this->verifactu = new Verifactu($this->sdkConfiguration);
         $this->recurringInvoices = new RecurringInvoices($this->sdkConfiguration);
+        $this->crmOpportunityLineItems = new CrmOpportunityLineItems($this->sdkConfiguration);
         $this->purchaseOrders = new PurchaseOrders($this->sdkConfiguration);
         $this->salesOrders = new SalesOrders($this->sdkConfiguration);
         $this->sepaBatches = new SepaBatches($this->sdkConfiguration);
@@ -341,6 +390,7 @@ class Factuarea
         $this->invoices = new Invoices($this->sdkConfiguration);
         $this->selfBilledInvoices = new SelfBilledInvoices($this->sdkConfiguration);
         $this->bankLoans = new BankLoans($this->sdkConfiguration);
+        $this->crmSpreadsheetImports = new CrmSpreadsheetImports($this->sdkConfiguration);
         $this->managedAccounts = new ManagedAccounts($this->sdkConfiguration);
         $this->absenceRequests = new AbsenceRequests($this->sdkConfiguration);
         $this->bankPayments = new BankPayments($this->sdkConfiguration);
@@ -349,20 +399,29 @@ class Factuarea
         $this->absencePolicies = new AbsencePolicies($this->sdkConfiguration);
         $this->absenceTypes = new AbsenceTypes($this->sdkConfiguration);
         $this->bankAccounts = new BankAccounts($this->sdkConfiguration);
+        $this->crmDocuments = new CrmDocuments($this->sdkConfiguration);
         $this->pdfCommercialIdentities = new PdfCommercialIdentities($this->sdkConfiguration);
+        $this->crmContactPeople = new CrmContactPeople($this->sdkConfiguration);
+        $this->crmConfiguration = new CrmConfiguration($this->sdkConfiguration);
         $this->packs = new Packs($this->sdkConfiguration);
+        $this->crmPipelines = new CrmPipelines($this->sdkConfiguration);
         $this->projects = new Projects($this->sdkConfiguration);
         $this->purchaseScans = new PurchaseScans($this->sdkConfiguration);
+        $this->crmSalesGoals = new CrmSalesGoals($this->sdkConfiguration);
+        $this->crmSalesTeams = new CrmSalesTeams($this->sdkConfiguration);
         $this->sepaCreditorIdentifiers = new SepaCreditorIdentifiers($this->sdkConfiguration);
         $this->series = new Series($this->sdkConfiguration);
         $this->pdfTemplates = new PdfTemplates($this->sdkConfiguration);
         $this->warehouses = new Warehouses($this->sdkConfiguration);
         $this->workSchedules = new WorkSchedules($this->sdkConfiguration);
+        $this->crmContactLeads = new CrmContactLeads($this->sdkConfiguration);
         $this->collectionAccountAssignments = new CollectionAccountAssignments($this->sdkConfiguration);
+        $this->crmMakeWebhooks = new CrmMakeWebhooks($this->sdkConfiguration);
         $this->stockAvailability = new StockAvailability($this->sdkConfiguration);
         $this->products = new Products($this->sdkConfiguration);
         $this->storefront = new Storefront($this->sdkConfiguration);
         $this->goodsReceipts = new GoodsReceipts($this->sdkConfiguration);
+        $this->crmOpportunities = new CrmOpportunities($this->sdkConfiguration);
         $this->taxes = new Taxes($this->sdkConfiguration);
         $this->employeeBatches = new EmployeeBatches($this->sdkConfiguration);
         $this->employeeInvitations = new EmployeeInvitations($this->sdkConfiguration);
@@ -375,16 +434,19 @@ class Factuarea
         $this->bankTransactions = new BankTransactions($this->sdkConfiguration);
         $this->timeEntries = new TimeEntries($this->sdkConfiguration);
         $this->monthlyTimeRecordCloses = new MonthlyTimeRecordCloses($this->sdkConfiguration);
+        $this->crmActivities = new CrmActivities($this->sdkConfiguration);
         $this->bankDetectionFindings = new BankDetectionFindings($this->sdkConfiguration);
         $this->bankStatements = new BankStatements($this->sdkConfiguration);
         $this->sepaMandates = new SepaMandates($this->sdkConfiguration);
         $this->stores = new Stores($this->sdkConfiguration);
+        $this->crmOpportunitydocuments = new CrmOpportunitydocuments($this->sdkConfiguration);
         $this->bankReconciliationBatches = new BankReconciliationBatches($this->sdkConfiguration);
         $this->bankRules = new BankRules($this->sdkConfiguration);
         $this->carriers = new Carriers($this->sdkConfiguration);
         $this->stripeAutoinvoicing = new StripeAutoinvoicing($this->sdkConfiguration);
         $this->employees = new Employees($this->sdkConfiguration);
         $this->fixedAssets = new FixedAssets($this->sdkConfiguration);
+        $this->crmTaskLinks = new CrmTaskLinks($this->sdkConfiguration);
         $this->pdfTemplatePreviews = new PdfTemplatePreviews($this->sdkConfiguration);
         $this->priceLists = new PriceLists($this->sdkConfiguration);
         $this->purchaseReceipts = new PurchaseReceipts($this->sdkConfiguration);
@@ -398,15 +460,21 @@ class Factuarea
         $this->treasuryScheduledItems = new TreasuryScheduledItems($this->sdkConfiguration);
         $this->webhookEndpoints = new WebhookEndpoints($this->sdkConfiguration);
         $this->bankTransactionAttachments = new BankTransactionAttachments($this->sdkConfiguration);
+        $this->crmSavedViews = new CrmSavedViews($this->sdkConfiguration);
         $this->treasuryDetectedRecurrences = new TreasuryDetectedRecurrences($this->sdkConfiguration);
+        $this->crmEntityExports = new CrmEntityExports($this->sdkConfiguration);
+        $this->crmInsights = new CrmInsights($this->sdkConfiguration);
         $this->warehouseStock = new WarehouseStock($this->sdkConfiguration);
         $this->pdfArtifacts = new PdfArtifacts($this->sdkConfiguration);
         $this->taxReports = new TaxReports($this->sdkConfiguration);
+        $this->crmForecast = new CrmForecast($this->sdkConfiguration);
         $this->selfBilling = new SelfBilling($this->sdkConfiguration);
         $this->vatRegisters = new VatRegisters($this->sdkConfiguration);
         $this->additionalNifSeats = new AdditionalNifSeats($this->sdkConfiguration);
         $this->agenda = new Agenda($this->sdkConfiguration);
+        $this->crmCaptureForms = new CrmCaptureForms($this->sdkConfiguration);
         $this->gestoria = new Gestoria($this->sdkConfiguration);
+        $this->crmAccessContext = new CrmAccessContext($this->sdkConfiguration);
         $this->users = new Users($this->sdkConfiguration);
         $this->emails = new Emails($this->sdkConfiguration);
         $this->presence = new Presence($this->sdkConfiguration);
@@ -414,6 +482,7 @@ class Factuarea
         $this->payouts = new Payouts($this->sdkConfiguration);
         $this->taskTimers = new TaskTimers($this->sdkConfiguration);
         $this->selfBillingSettings = new SelfBillingSettings($this->sdkConfiguration);
+        $this->crmCaptureSubmissions = new CrmCaptureSubmissions($this->sdkConfiguration);
         $this->taxCatalog = new TaxCatalog($this->sdkConfiguration);
         $this->absenceCalendar = new AbsenceCalendar($this->sdkConfiguration);
         $this->timeTrackingSettings = new TimeTrackingSettings($this->sdkConfiguration);
@@ -424,7 +493,9 @@ class Factuarea
         $this->bankInstitutions = new BankInstitutions($this->sdkConfiguration);
         $this->bankInternalTransfers = new BankInternalTransfers($this->sdkConfiguration);
         $this->bankSettlementGroups = new BankSettlementGroups($this->sdkConfiguration);
+        $this->companyActivities = new CompanyActivities($this->sdkConfiguration);
         $this->stockMovements = new StockMovements($this->sdkConfiguration);
+        $this->crmAccessPolicies = new CrmAccessPolicies($this->sdkConfiguration);
         $this->eventCatalog = new EventCatalog($this->sdkConfiguration);
         $this->events = new Events($this->sdkConfiguration);
         $this->holidays = new Holidays($this->sdkConfiguration);
@@ -434,6 +505,7 @@ class Factuarea
         $this->payrollExportFormats = new PayrollExportFormats($this->sdkConfiguration);
         $this->purchaseScanEmails = new PurchaseScanEmails($this->sdkConfiguration);
         $this->taxReportPayments = new TaxReportPayments($this->sdkConfiguration);
+        $this->crmCredentialContext = new CrmCredentialContext($this->sdkConfiguration);
         $this->bankReconciliations = new BankReconciliations($this->sdkConfiguration);
         $this->bankConnectionAuthorizations = new BankConnectionAuthorizations($this->sdkConfiguration);
         $this->bankPosition = new BankPosition($this->sdkConfiguration);

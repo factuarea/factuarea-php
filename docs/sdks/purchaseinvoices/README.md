@@ -1030,7 +1030,7 @@ if ($response->object !== null) {
 Record an invoice received from a supplier.
 - With `supplier_offer_id`, cost, purchase unit and base conversion are frozen; `unit_price` is optional.
 - `pending` registers inbound stock once; `draft` leaves stock untouched until marked as paid.
-- When `operation_class` is omitted, it is proposed from the supplier's country and tax identification (`operation_class_source` says where it came from).
+- When omitted, `operation_class` is proposed from the supplier's country and tax identification, and the deducted VAT of each line, from the activity (`activity_id` or `is_common_expense`).
 - A line that is an investment good carries a `fixed_asset` block: the server creates the asset and derives its value from the line.
 
 ### Example Usage: api_key_revoked

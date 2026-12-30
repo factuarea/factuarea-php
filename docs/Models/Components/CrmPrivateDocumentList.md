@@ -1,0 +1,11 @@
+# CrmPrivateDocumentList
+
+
+## Fields
+
+| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `items`                                                                               | array<[Components\CrmPrivateDocument](../../Models/Components/CrmPrivateDocument.md)> | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `total`                                                                               | *int*                                                                                 | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `page`                                                                                | *int*                                                                                 | :heavy_check_mark:                                                                    | N/A                                                                                   |
+| `perPage`                                                                             | *int*                                                                                 | :heavy_check_mark:                                                                    | N/A                                                                                   |

@@ -1,0 +1,11 @@
+# OpportunityExportCsv
+
+
+## Fields
+
+| Field                                                                                    | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `format`                                                                                 | *string*                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `snapshotHash`                                                                           | *string*                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `columns`                                                                                | array<[Components\ColumnEnum2](../../Models/Components/ColumnEnum2.md)>                  | :heavy_check_mark:                                                                       | N/A                                                                                      |
+| `csv`                                                                                    | *string*                                                                                 | :heavy_check_mark:                                                                       | CSV file with every row of the selection. Cells that could run formulas are neutralized. |

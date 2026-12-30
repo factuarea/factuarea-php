@@ -72,6 +72,16 @@ class Row
     public ?BusinessContactImportPreviewReason $reason = null;
 
     /**
+     * Roles the row would be imported with, from its mapped column or from `target_roles`; empty when none applies. Present for planned preview rows.
+     *
+     * @var ?array<\Factuarea\Sdk\Models\Components\BusinessContactImportPreviewRole> $roles
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('roles')]
+    #[\Speakeasy\Serializer\Annotation\Type('array<\Factuarea\Sdk\Models\Components\BusinessContactImportPreviewRole>|null')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?array $roles = null;
+
+    /**
      * Name read from the row, or its email or phone for a lead without a name. Present for planned preview rows.
      *
      * @var ?string $name
@@ -81,6 +91,33 @@ class Row
     public ?string $name = null;
 
     /**
+     * Tax ID read from the row, or its alternative identification when it has no tax ID; null when the row has neither. Present for planned preview rows.
+     *
+     * @var ?string $taxId
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('tax_id')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $taxId = null;
+
+    /**
+     * Email read from the row; null when the row has none. Present for planned preview rows.
+     *
+     * @var ?string $email
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('email')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $email = null;
+
+    /**
+     * City read from the row; null when the row has none. Present for planned preview rows.
+     *
+     * @var ?string $city
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('city')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?string $city = null;
+
+    /**
      * @param  int  $row
      * @param  \Factuarea\Sdk\Models\Components\BusinessContactImportPreviewAction  $action
      * @param  array<\Factuarea\Sdk\Models\Components\BusinessContactImportPreviewError>  $errors
@@ -88,10 +125,14 @@ class Row
      * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactImportPreviewResult  $result
      * @param  ?string  $targetUuid
      * @param  ?string  $name
+     * @param  ?string  $taxId
+     * @param  ?string  $email
+     * @param  ?string  $city
      * @param  ?\Factuarea\Sdk\Models\Components\BusinessContactImportPreviewReason  $reason
+     * @param  ?array<\Factuarea\Sdk\Models\Components\BusinessContactImportPreviewRole>  $roles
      * @phpstan-pure
      */
-    public function __construct(int $row, BusinessContactImportPreviewAction $action, array $errors, array $warnings, ?BusinessContactImportPreviewResult $result = null, ?string $targetUuid = null, ?BusinessContactImportPreviewReason $reason = null, ?string $name = null)
+    public function __construct(int $row, BusinessContactImportPreviewAction $action, array $errors, array $warnings, ?BusinessContactImportPreviewResult $result = null, ?string $targetUuid = null, ?BusinessContactImportPreviewReason $reason = null, ?array $roles = null, ?string $name = null, ?string $taxId = null, ?string $email = null, ?string $city = null)
     {
         $this->row = $row;
         $this->action = $action;
@@ -100,6 +141,10 @@ class Row
         $this->result = $result;
         $this->targetUuid = $targetUuid;
         $this->reason = $reason;
+        $this->roles = $roles;
         $this->name = $name;
+        $this->taxId = $taxId;
+        $this->email = $email;
+        $this->city = $city;
     }
 }

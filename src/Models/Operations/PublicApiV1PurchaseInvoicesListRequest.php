@@ -293,6 +293,22 @@ class PublicApiV1PurchaseInvoicesListRequest
     public ?bool $pendingSupportingDocument = null;
 
     /**
+     * Activity ID (UUID v7), archived ones included, or `none` for expenses with no activity and not shared. An unknown or foreign activity returns an empty page. Exact match on `activity_id`.
+     *
+     * @var ?string $activityId
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=activity_id')]
+    public ?string $activityId = null;
+
+    /**
+     * `true` returns only expenses shared by several activities, `false` only the others (`1` and `0` also work). Other values give 422. Exact match on `is_common_expense`.
+     *
+     * @var ?bool $isCommonExpense
+     */
+    #[SpeakeasyMetadata('queryParam:style=form,explode=true,name=is_common_expense')]
+    public ?bool $isCommonExpense = null;
+
+    /**
      * @param  string  $company
      * @param  ?int  $limit
      * @param  ?string  $startingAfter
@@ -328,9 +344,11 @@ class PublicApiV1PurchaseInvoicesListRequest
      * @param  ?array<string, string>  $metadata
      * @param  ?LocalDate  $factuareaVersion
      * @param  ?bool  $pendingSupportingDocument
+     * @param  ?string  $activityId
+     * @param  ?bool  $isCommonExpense
      * @phpstan-pure
      */
-    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $supplierIdIn = null, ?string $expenseCategoryId = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $issuedOnGte = null, ?LocalDate $issuedOnLte = null, ?LocalDate $issuedOnGt = null, ?LocalDate $issuedOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $externalInvoiceNumber = null, ?string $externalInvoiceNumberContains = null, ?string $tags = null, ?string $tagsIn = null, ?string $purchaseOrderId = null, ?MatchStatus $matchStatus = null, ?string $matchStatusIn = null, ?PublicApiV1PurchaseInvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25, ?bool $pendingSupportingDocument = null)
+    public function __construct(string $company, ?string $startingAfter = null, ?string $endingBefore = null, ?string $status = null, ?string $statusIn = null, ?string $supplierId = null, ?string $supplierIdIn = null, ?string $expenseCategoryId = null, ?\DateTime $createdGte = null, ?\DateTime $createdLte = null, ?\DateTime $createdGt = null, ?\DateTime $createdLt = null, ?LocalDate $issuedOnGte = null, ?LocalDate $issuedOnLte = null, ?LocalDate $issuedOnGt = null, ?LocalDate $issuedOnLt = null, ?float $totalGte = null, ?float $totalLte = null, ?float $totalGt = null, ?float $totalLt = null, ?string $currency = null, ?string $currencyIn = null, ?string $externalInvoiceNumber = null, ?string $externalInvoiceNumberContains = null, ?string $tags = null, ?string $tagsIn = null, ?string $purchaseOrderId = null, ?MatchStatus $matchStatus = null, ?string $matchStatusIn = null, ?PublicApiV1PurchaseInvoicesListSort $sort = null, ?string $search = null, ?array $metadata = null, ?LocalDate $factuareaVersion = null, ?int $limit = 25, ?bool $pendingSupportingDocument = null, ?string $activityId = null, ?bool $isCommonExpense = null)
     {
         $this->company = $company;
         $this->startingAfter = $startingAfter;
@@ -367,5 +385,7 @@ class PublicApiV1PurchaseInvoicesListRequest
         $this->factuareaVersion = $factuareaVersion;
         $this->limit = $limit;
         $this->pendingSupportingDocument = $pendingSupportingDocument;
+        $this->activityId = $activityId;
+        $this->isCommonExpense = $isCommonExpense;
     }
 }

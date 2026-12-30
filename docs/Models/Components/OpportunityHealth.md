@@ -1,0 +1,21 @@
+# OpportunityHealth
+
+
+## Fields
+
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `opportunityId`                                               | *string*                                                      | :heavy_check_mark:                                            | N/A                                                           |
+| `available`                                                   | *bool*                                                        | :heavy_check_mark:                                            | N/A                                                           |
+| `unavailableReason`                                           | *string*                                                      | :heavy_check_mark:                                            | N/A                                                           |
+| `opportunityVersion`                                          | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `pipelineVersion`                                             | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `configurationVersion`                                        | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `status`                                                      | *string*                                                      | :heavy_check_mark:                                            | N/A                                                           |
+| `daysInStage`                                                 | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `expectedDays`                                                | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `warningDays`                                                 | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `stalledDays`                                                 | *int*                                                         | :heavy_check_mark:                                            | N/A                                                           |
+| `evaluatedAt`                                                 | [\DateTime](https://www.php.net/manual/en/class.datetime.php) | :heavy_check_mark:                                            | N/A                                                           |
+| `reasons`                                                     | array<*string*>                                               | :heavy_check_mark:                                            | N/A                                                           |
+| `nextTask`                                                    | [?Components\NextTask](../../Models/Components/NextTask.md)   | :heavy_minus_sign:                                            | N/A                                                           |

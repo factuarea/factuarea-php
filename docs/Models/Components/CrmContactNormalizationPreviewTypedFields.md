@@ -1,0 +1,9 @@
+# CrmContactNormalizationPreviewTypedFields
+
+
+## Fields
+
+| Field                                                                                                              | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `expectedDefinitionVersion`                                                                                        | *int*                                                                                                              | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |
+| `values`                                                                                                           | [Components\CrmContactNormalizationPreviewValues](../../Models/Components/CrmContactNormalizationPreviewValues.md) | :heavy_check_mark:                                                                                                 | N/A                                                                                                                |

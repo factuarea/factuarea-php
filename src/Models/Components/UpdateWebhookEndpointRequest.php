@@ -12,7 +12,7 @@ namespace Factuarea\Sdk\Models\Components;
 class UpdateWebhookEndpointRequest
 {
     /**
-     * $enabledEvents
+     * Complete new list of event types, at least one. It replaces the current list. The CRM events need the CRM in the plan of the company.
      *
      * @var ?array<\Factuarea\Sdk\Models\Components\UpdateWebhookEndpointRequestEnabledEvent> $enabledEvents
      */

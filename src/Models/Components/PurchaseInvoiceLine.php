@@ -91,7 +91,7 @@ class PurchaseInvoiceLine
     public string $surchargeAmount;
 
     /**
-     * Whether the line VAT is deductible. It does not change the amount paid, but a `false` line is excluded from the deductible input VAT of Modelo 303 (boxes [28]-[37]).
+     * Whether any of the VAT of the line is deducted: `true` when the deducted share is above 0. It does not change the amount paid, but a `false` line is excluded from the deductible input VAT of Modelo 303 (boxes [28]-[37]). `vat_deductible_percentage` says how much of it.
      *
      * @var bool $vatDeductible
      */
@@ -310,6 +310,15 @@ class PurchaseInvoiceLine
     public ?PurchaseInvoiceLineIndirectTaxRegime $indirectTaxRegime = null;
 
     /**
+     * Share of the VAT of the line that is deducted in the VAT return (Modelo 303), from 0 to 100 with up to two decimals: with `80`, a line with 21.00 of VAT deducts 16.80. It does not change the amount paid. `null` means that nobody stated a share, and then `vat_deductible` decides: all the VAT when it is `true`, none when it is `false`. `null` is not the same as 100: send it back as `null` to keep it unstated. This is not the personal income tax (IRPF) share of Modelo 130, which is the `deductible_percentage` of the expense.
+     *
+     * @var ?float $vatDeductiblePercentage
+     */
+    #[\Speakeasy\Serializer\Annotation\SerializedName('vat_deductible_percentage')]
+    #[\Speakeasy\Serializer\Annotation\SkipWhenNull]
+    public ?float $vatDeductiblePercentage = null;
+
+    /**
      * @param  \Factuarea\Sdk\Models\Components\PurchaseInvoiceLineObject  $object
      * @param  float|string  $quantity
      * @param  string  $unitPrice
@@ -347,9 +356,10 @@ class PurchaseInvoiceLine
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLinePurchaseMeasurement  $purchaseMeasurement
      * @param  ?string  $exemptionReason
      * @param  ?\Factuarea\Sdk\Models\Components\PurchaseInvoiceLineIndirectTaxRegime  $indirectTaxRegime
+     * @param  ?float  $vatDeductiblePercentage
      * @phpstan-pure
      */
-    public function __construct(PurchaseInvoiceLineObject $object, float|string $quantity, string $unitPrice, float $taxRate, float $retentionRate, float $surchargeRate, string $subtotal, string $taxes, string $retentionAmount, string $surchargeAmount, bool $vatDeductible, string $total, array $options, ?string $description = null, ?string $additionalDescription = null, ?float $discountPercent = null, ?ProductRef $product = null, ?PurchaseInvoiceLineVariant $variant = null, ?PurchaseInvoiceLinePresentation $presentation = null, ?string $supplierOfferId = null, ?string $itemKind = null, ?string $commercialUnitCode = null, ?string $baseUnitCode = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $priceSource = null, ?string $priceUnitCode = null, ?PurchaseInvoiceLineConfiguration $configuration = null, ?PurchaseInvoiceLinePriceSemantics $priceSemantics = null, ?string $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?PurchaseInvoiceLineFixedAsset $fixedAsset = null, ?int $sourceLineIndex = null, ?string $confirmedBaseQuantity = null, ?PurchaseInvoiceLinePurchaseMeasurement $purchaseMeasurement = null, ?string $exemptionReason = null, ?PurchaseInvoiceLineIndirectTaxRegime $indirectTaxRegime = null)
+    public function __construct(PurchaseInvoiceLineObject $object, float|string $quantity, string $unitPrice, float $taxRate, float $retentionRate, float $surchargeRate, string $subtotal, string $taxes, string $retentionAmount, string $surchargeAmount, bool $vatDeductible, string $total, array $options, ?string $description = null, ?string $additionalDescription = null, ?float $discountPercent = null, ?ProductRef $product = null, ?PurchaseInvoiceLineVariant $variant = null, ?PurchaseInvoiceLinePresentation $presentation = null, ?string $supplierOfferId = null, ?string $itemKind = null, ?string $commercialUnitCode = null, ?string $baseUnitCode = null, ?string $conversionFactor = null, ?string $baseQuantity = null, ?string $priceSource = null, ?string $priceUnitCode = null, ?PurchaseInvoiceLineConfiguration $configuration = null, ?PurchaseInvoiceLinePriceSemantics $priceSemantics = null, ?string $priceAdjustmentTotal = null, ?bool $optionAdjustmentsAbsorbed = null, ?PurchaseInvoiceLineFixedAsset $fixedAsset = null, ?int $sourceLineIndex = null, ?string $confirmedBaseQuantity = null, ?PurchaseInvoiceLinePurchaseMeasurement $purchaseMeasurement = null, ?string $exemptionReason = null, ?PurchaseInvoiceLineIndirectTaxRegime $indirectTaxRegime = null, ?float $vatDeductiblePercentage = null)
     {
         $this->object = $object;
         $this->quantity = $quantity;
@@ -388,5 +398,6 @@ class PurchaseInvoiceLine
         $this->purchaseMeasurement = $purchaseMeasurement;
         $this->exemptionReason = $exemptionReason;
         $this->indirectTaxRegime = $indirectTaxRegime;
+        $this->vatDeductiblePercentage = $vatDeductiblePercentage;
     }
 }

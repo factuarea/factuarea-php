@@ -275,4 +275,25 @@ enum WebhookEndpointEnabledEvent: string
     case BankPaymentRejected = 'bank_payment.rejected';
     case BankPaymentExpired = 'bank_payment.expired';
     case BankPaymentReconciled = 'bank_payment.reconciled';
+    case ConfigurationChanged = 'configuration.changed';
+    case ContactPersonArchived = 'contact_person.archived';
+    case ContactPersonCreated = 'contact_person.created';
+    case ContactPersonMerged = 'contact_person.merged';
+    case ContactPersonUpdated = 'contact_person.updated';
+    case ContactRelationshipChanged = 'contact_relationship.changed';
+    case CrmAccessPolicyChanged = 'crm_access_policy.changed';
+    case CrmSalesTeamChanged = 'crm_sales_team.changed';
+    case FieldValuesChanged = 'field_values.changed';
+    case LeadAssigned = 'lead.assigned';
+    case LeadConsentChanged = 'lead.consent_changed';
+    case LeadConverted = 'lead.converted';
+    case LeadCreated = 'lead.created';
+    case LeadDisqualified = 'lead.disqualified';
+    case LeadQualified = 'lead.qualified';
+    case LeadReopened = 'lead.reopened';
+    case LeadScoreRecalculated = 'lead.score_recalculated';
+    case LeadStageChanged = 'lead.stage_changed';
+    case LeadUpdated = 'lead.updated';
+    case OpportunityChanged = 'opportunity.changed';
+    case PipelineChanged = 'pipeline.changed';
 }

@@ -1,0 +1,9 @@
+# PublicationPreview
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `checksum`                                                                                                   | *string*                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
+| `snapshot`                                                                                                   | [Components\CrmGetCaptureFormResponseSnapshot](../../Models/Components/CrmGetCaptureFormResponseSnapshot.md) | :heavy_check_mark:                                                                                           | What would be published now. Send its checksum unchanged when you publish.                                   |

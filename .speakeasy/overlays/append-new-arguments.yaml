@@ -9,6 +9,8 @@ info:
   # every published argument where it was; its PHP type and what travels on the
   # wire do not change. A query parameter also needs a `null` default: without it
   # it stays ahead of the parameters that have one.
+  # A new required property of a response has no default either, so it also leaves
+  # `required`: the API always returns it, but its PHP type becomes nullable.
   # The filters make each block do nothing when the contract has no such property.
   # Generation input only. Once a release ships the order it gives, keep it.
 actions:
@@ -284,13 +286,33 @@ actions:
   - target: $.components.schemas.BusinessContactCreated
     remove: true
 
-  # Contacts: counters, the name of an imported row and the list filters
+  # Contacts: counters, the data of an imported row and the list filters
   - target: $.components.schemas.BusinessContactStats.properties.by_lead_status
     update: { type: [object, "null"] }
   - target: $.components.schemas.BusinessContactStats.properties.by_lead_stage
     update: { type: [object, "null"] }
   - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.name
     update: { default: null }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.tax_id
+    update: { default: null }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.email
+    update: { default: null }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.city
+    update: { default: null }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items[?@.roles]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.zz_moved
+    copy: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.roles
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.roles
+    remove: true
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items[?@.zz_moved]
+    update: { roles: {} }
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.roles
+    copy: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.zz_moved
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.BusinessContactImportPreview.properties.rows.items.properties.roles
+    update: { type: [array, "null"] }
   - target: $.paths["/companies/{company}/contacts"].get[?@[?@.name=="lead_status[]"]]
     update:
       - { x-moved: "lead_status[]" }
@@ -522,3 +544,169 @@ actions:
     update: { type: string }
   - target: $.components.schemas.UpdateQuoteRequest.properties.client_id
     update: { type: string }
+
+  # PurchaseInvoice: activity_id, is_common_expense and common_vat_percentage
+  - target: $.components.schemas.PurchaseInvoice[?@.activity_id]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.PurchaseInvoice.properties.zz_moved
+    copy: $.components.schemas.PurchaseInvoice.properties.activity_id
+  - target: $.components.schemas.PurchaseInvoice.properties.activity_id
+    remove: true
+  - target: $.components.schemas.PurchaseInvoice[?@.zz_moved]
+    update: { activity_id: {} }
+  - target: $.components.schemas.PurchaseInvoice.properties.activity_id
+    copy: $.components.schemas.PurchaseInvoice.properties.zz_moved
+  - target: $.components.schemas.PurchaseInvoice.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.PurchaseInvoice[?@.is_common_expense]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.PurchaseInvoice.properties.zz_moved
+    copy: $.components.schemas.PurchaseInvoice.properties.is_common_expense
+  - target: $.components.schemas.PurchaseInvoice.properties.is_common_expense
+    remove: true
+  - target: $.components.schemas.PurchaseInvoice[?@.zz_moved]
+    update: { is_common_expense: {} }
+  - target: $.components.schemas.PurchaseInvoice.properties.is_common_expense
+    copy: $.components.schemas.PurchaseInvoice.properties.zz_moved
+  - target: $.components.schemas.PurchaseInvoice.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.PurchaseInvoice[?@.common_vat_percentage]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.PurchaseInvoice.properties.zz_moved
+    copy: $.components.schemas.PurchaseInvoice.properties.common_vat_percentage
+  - target: $.components.schemas.PurchaseInvoice.properties.common_vat_percentage
+    remove: true
+  - target: $.components.schemas.PurchaseInvoice[?@.zz_moved]
+    update: { common_vat_percentage: {} }
+  - target: $.components.schemas.PurchaseInvoice.properties.common_vat_percentage
+    copy: $.components.schemas.PurchaseInvoice.properties.zz_moved
+  - target: $.components.schemas.PurchaseInvoice.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.PurchaseInvoice.required[?@=="is_common_expense"]
+    remove: true
+
+  # PurchaseInvoiceLine: vat_deductible_percentage
+  - target: $.components.schemas.PurchaseInvoiceLine[?@.vat_deductible_percentage]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.PurchaseInvoiceLine.properties.zz_moved
+    copy: $.components.schemas.PurchaseInvoiceLine.properties.vat_deductible_percentage
+  - target: $.components.schemas.PurchaseInvoiceLine.properties.vat_deductible_percentage
+    remove: true
+  - target: $.components.schemas.PurchaseInvoiceLine[?@.zz_moved]
+    update: { vat_deductible_percentage: {} }
+  - target: $.components.schemas.PurchaseInvoiceLine.properties.vat_deductible_percentage
+    copy: $.components.schemas.PurchaseInvoiceLine.properties.zz_moved
+  - target: $.components.schemas.PurchaseInvoiceLine.properties.zz_moved
+    remove: true
+  - target: $.components.schemas.PurchaseInvoiceLine.required[?@=="vat_deductible_percentage"]
+    remove: true
+
+  # CreatePurchaseInvoiceRequest: activity_id and is_common_expense, and
+  # vat_deductible_percentage in its lines
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest[?@.activity_id]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.zz_moved
+    copy: $.components.schemas.CreatePurchaseInvoiceRequest.properties.activity_id
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.activity_id
+    remove: true
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest[?@.zz_moved]
+    update: { activity_id: {} }
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.activity_id
+    copy: $.components.schemas.CreatePurchaseInvoiceRequest.properties.zz_moved
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest[?@.is_common_expense]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.zz_moved
+    copy: $.components.schemas.CreatePurchaseInvoiceRequest.properties.is_common_expense
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.is_common_expense
+    remove: true
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest[?@.zz_moved]
+    update: { is_common_expense: {} }
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.is_common_expense
+    copy: $.components.schemas.CreatePurchaseInvoiceRequest.properties.zz_moved
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items[?@.vat_deductible_percentage]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items.properties.zz_moved
+    copy: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items.properties.vat_deductible_percentage
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items.properties.vat_deductible_percentage
+    remove: true
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items[?@.zz_moved]
+    update: { vat_deductible_percentage: {} }
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items.properties.vat_deductible_percentage
+    copy: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items.properties.zz_moved
+  - target: $.components.schemas.CreatePurchaseInvoiceRequest.properties.lines.items.properties.zz_moved
+    remove: true
+
+  # UpdatePurchaseInvoiceRequest: activity_id and is_common_expense, and
+  # vat_deductible_percentage in its lines
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest[?@.activity_id]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.zz_moved
+    copy: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.activity_id
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.activity_id
+    remove: true
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest[?@.zz_moved]
+    update: { activity_id: {} }
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.activity_id
+    copy: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.zz_moved
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest[?@.is_common_expense]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.zz_moved
+    copy: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.is_common_expense
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.is_common_expense
+    remove: true
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest[?@.zz_moved]
+    update: { is_common_expense: {} }
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.is_common_expense
+    copy: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.zz_moved
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.zz_moved
+    remove: true
+
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items[?@.vat_deductible_percentage]
+    update: { zz_moved: {} }
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items.properties.zz_moved
+    copy: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items.properties.vat_deductible_percentage
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items.properties.vat_deductible_percentage
+    remove: true
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items[?@.zz_moved]
+    update: { vat_deductible_percentage: {} }
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items.properties.vat_deductible_percentage
+    copy: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items.properties.zz_moved
+  - target: $.components.schemas.UpdatePurchaseInvoiceRequest.properties.lines.items.properties.zz_moved
+    remove: true
+
+  # Purchase invoice list filters: activity_id and is_common_expense, in that order
+  # after pending_supporting_document
+  - target: $.paths["/companies/{company}/purchase-invoices"].get[?@[?@.name=="activity_id"]]
+    update:
+      - { x-moved: true }
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@["x-moved"]]
+    copy: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="activity_id"]
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="activity_id" && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="activity_id"].schema
+    update: { type: [string, "null"], default: null }
+
+  - target: $.paths["/companies/{company}/purchase-invoices"].get[?@[?@.name=="is_common_expense"]]
+    update:
+      - { x-moved: true }
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@["x-moved"]]
+    copy: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="is_common_expense"]
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="is_common_expense" && !@["x-moved"]]
+    remove: true
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@["x-moved"]]["x-moved"]
+    remove: true
+  - target: $.paths["/companies/{company}/purchase-invoices"].get.parameters[?@.name=="is_common_expense"].schema
+    update: { type: [boolean, "null"], default: null }

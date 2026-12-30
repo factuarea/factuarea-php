@@ -1,0 +1,13 @@
+# CrmContactPersonAccess
+
+Whether the record can be assigned is checked again when it is saved. This setting does not grant any other permission.
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `ownerId`                                                                                         | *?string*                                                                                         | :heavy_minus_sign:                                                                                | N/A                                                                                               |
+| `teamId`                                                                                          | *?string*                                                                                         | :heavy_minus_sign:                                                                                | N/A                                                                                               |
+| `restriction`                                                                                     | [?Components\CrmContactPersonRestriction](../../Models/Components/CrmContactPersonRestriction.md) | :heavy_minus_sign:                                                                                | N/A                                                                                               |
+| `allowedUserIds`                                                                                  | array<*string*>                                                                                   | :heavy_minus_sign:                                                                                | N/A                                                                                               |

@@ -7,27 +7,24 @@ describes the two sides of keeping that copy in sync.
 
 ---
 
-## Wave note — documents above the plan limit and seat prices
+## Wave note — CRM, expenses and prices
 
-The pinned `spec/openapi.json` of this wave (`0.17.0`) goes ahead of the published
-one: it is a contract the API does not serve yet (SHA-256
-`f677bc214b139d800cc63dbb36ae5ea0a6663498170abb350a4002bec6232ed4`, 1170
-operations over 926 paths). Its canonical fingerprint is
-`cdf1fd9447259df92e2c69b2ff1110a51d74381ef36a728f5d085d484c169374`. It comes from
+The pinned `spec/openapi.json` of this wave (`0.17.0`) is what the API serves in
+production on 2026-12-30, at `https://api.factuarea.com/v1/openapi.json` (SHA-256
+`d433e3efc5a8f2f767cf6c273a82628fa6ac1e25ec71e45952ba2326f796a409`, 1348
+operations over 1079 paths). Its canonical fingerprint is
+`45e32dd3808b471def5623c3b2bf6d7af5aedbf02146af645feab8bd4d194582`. It comes from
 the JavaScript procedure of `factuarea-node`; the `jq` digests of the compare step
 are comparable only with each other, never with this value. The previous wave
 (`0.16.0`) pinned the contract of banking and treasury (SHA-256
 `6fa5b4aea3090ccb89f9e1e05ba84998251f090e90a8712569ba98529ce206f6`).
 
-**Do not tag `0.17.0` until the API serves this contract.** First pin again the
-document the portal publishes at that moment and regenerate: it may differ from
-this one, and the SDK reads as required several response fields that the API does
-not send yet.
-
-**Until then, do not merge a Spec sync pull request either.** `$SPEC_URL` still
-serves the previous contract, so any run (schedule, dispatch or manual) finds a
-difference and opens a `spec-sync/update` pull request that replaces this pin with
-an older one. Close it or leave it unmerged.
+**Until the portal publishes this contract, do not merge a Spec sync pull request.**
+On 2026-12-30 `$SPEC_URL` still serves 1347 operations, without
+`GET /accounts/{account}/document-overage` and the prices by tier, so any run
+(schedule, dispatch or manual) finds a difference and opens a `spec-sync/update` pull
+request that withdraws them from this pin. Close it or leave it unmerged. Once the
+portal publishes this contract, the compare step finds nothing to do.
 
 Since `0.15.0`, a run whose generation would move a released argument fails in
 PHPUnit and opens no pull request (see

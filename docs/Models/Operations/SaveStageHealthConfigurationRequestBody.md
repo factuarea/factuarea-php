@@ -1,0 +1,10 @@
+# SaveStageHealthConfigurationRequestBody
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `expectedVersion`                                                                              | *int*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `expectedStageRevision`                                                                        | *int*                                                                                          | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `healthConfiguration`                                                                          | [Operations\HealthConfigurationRequest](../../Models/Operations/HealthConfigurationRequest.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |

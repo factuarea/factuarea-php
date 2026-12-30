@@ -1,0 +1,13 @@
+overlay: 1.1.0
+info:
+  title: Send and read time zones as text
+  version: 1.0.0
+  # Generation input only: the pinned spec is unchanged.
+  # The CRM lists every IANA time zone as an enum of 598 values. The generator
+  # rejects the whole document, because `Etc/GMT0` and `Etc/GMT-0` (and `GMT0` and
+  # `GMT-0`) give the same case name. Without the enum the property is a plain
+  # string such as `Europe/Madrid`, and the API still validates it.
+  # Remove it once the contract no longer lists both names of a zone.
+actions:
+  - target: $..[?@.enum[?@=="Etc/GMT0"]].enum
+    remove: true

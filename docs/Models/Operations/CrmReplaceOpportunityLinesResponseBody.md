@@ -1,0 +1,10 @@
+# CrmReplaceOpportunityLinesResponseBody
+
+The line with its amounts and references. Fields you cannot read are omitted.
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `data`                                                                                         | [Components\OpportunityLineWriteResult](../../Models/Components/OpportunityLineWriteResult.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
