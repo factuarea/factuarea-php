@@ -36,7 +36,7 @@ class GenerateModelo130V1Request
     public ?int $quarter = null;
 
     /**
-     * Optional period inputs (in cents) for boxes [16] / [18] / override [05].
+     * Box [16]: main-home deduction (transitional regime for homes bought before 2013), in cents.
      *
      * @var ?int $deduccionViviendaCentimos
      */
@@ -45,6 +45,7 @@ class GenerateModelo130V1Request
     public ?int $deduccionViviendaCentimos = null;
 
     /**
+     * Box [18]: result of previous self-assessments of the same period, in cents. Only for a supplementary return.
      *
      * @var ?int $resultadoComplementariaCentimos
      */
@@ -53,6 +54,7 @@ class GenerateModelo130V1Request
     public ?int $resultadoComplementariaCentimos = null;
 
     /**
+     * Box [05]: sum of the positive boxes [07] minus the boxes [16] of the Modelo 130 of the previous quarters of the year, in cents. It is not the amount paid, which boxes [13] and [15] also lower. If you omit it, Factuarea calculates it.
      *
      * @var ?int $pagosFraccionadosAnterioresOverrideCentimos
      */

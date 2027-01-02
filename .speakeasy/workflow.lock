@@ -2,8 +2,8 @@ speakeasyVersion: 1.814.8
 sources:
     Factuarea Public API:
         sourceNamespace: factuarea-public-api
-        sourceRevisionDigest: sha256:5772e4b291348b2e01c9d8c61ef69a651e70da05aed4c27a4813102a351c664d
-        sourceBlobDigest: sha256:537867f67de9517bb332d249c56648a048286799731137ebacdc636e5968aa1a
+        sourceRevisionDigest: sha256:9b45eeefc1ab9bb6e212233c4efc5bc78edf39288b6c5719782808e81bc751e8
+        sourceBlobDigest: sha256:00e78302f05d24b1c1045124e1fba6b2258676069c38e6091956ee75d3a21099
         tags:
             - latest
             - main
@@ -12,10 +12,10 @@ targets:
     factuarea:
         source: Factuarea Public API
         sourceNamespace: factuarea-public-api
-        sourceRevisionDigest: sha256:5772e4b291348b2e01c9d8c61ef69a651e70da05aed4c27a4813102a351c664d
-        sourceBlobDigest: sha256:537867f67de9517bb332d249c56648a048286799731137ebacdc636e5968aa1a
+        sourceRevisionDigest: sha256:9b45eeefc1ab9bb6e212233c4efc5bc78edf39288b6c5719782808e81bc751e8
+        sourceBlobDigest: sha256:00e78302f05d24b1c1045124e1fba6b2258676069c38e6091956ee75d3a21099
         codeSamplesNamespace: factuarea-public-api-php-code-samples
-        codeSamplesRevisionDigest: sha256:7cc8a0884ce36ff47eb09b38af469b1030f48ccc65a59449150712a783c1162b
+        codeSamplesRevisionDigest: sha256:75230ef1c7d89370ee290bcc965bef70380fc8d8099f8509f5adfa53640ea8da
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
@@ -28,7 +28,12 @@ workflow:
                 - location: .speakeasy/overlays/product-options-namespace.yaml
                 - location: .speakeasy/overlays/drop-speakeasy-pagination.yaml
                 - location: .speakeasy/overlays/face-no-retry.yaml
+                - location: .speakeasy/overlays/declared-no-retry.yaml
                 - location: .speakeasy/overlays/keep-published-model-names.yaml
+                - location: .speakeasy/overlays/append-new-arguments.yaml
+                - location: .speakeasy/overlays/global-security.yaml
+                - location: .speakeasy/overlays/time-zones-as-text.yaml
+                - location: .speakeasy/overlays/usage-examples.yaml
             output: .speakeasy/out.openapi.yaml
             registry:
                 location: registry.speakeasyapi.dev/factuarea/factuarea/factuarea-public-api

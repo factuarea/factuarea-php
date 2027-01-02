@@ -443668,17 +443668,19 @@ components:
           type:
             - "integer"
             - "null"
-          description: "Optional period inputs (in cents) for boxes [16] / [18] / override [05]."
+          description: "Box [16]: main-home deduction (transitional regime for homes bought before 2013), in cents."
           minimum: 0
         resultado_complementaria_centimos:
           type:
             - "integer"
             - "null"
+          description: "Box [18]: result of previous self-assessments of the same period, in cents. Only for a supplementary return."
           minimum: 0
         pagos_fraccionados_anteriores_override_centimos:
           type:
             - "integer"
             - "null"
+          description: "Box [05]: sum of the positive boxes [07] minus the boxes [16] of the Modelo 130 of the previous quarters of the year, in cents. It is not the amount paid, which boxes [13] and [15] also lower. If you omit it, Factuarea calculates it."
           minimum: 0
         rendimiento_neto_ejercicio_anterior_centimos:
           type:
